@@ -4,12 +4,16 @@ import {seed} from '../dist/model.mjs'
 import {createApp, readConfig} from '../server/app.mjs'
 import {once} from 'node:events'
 import {fileURLToPath} from 'node:url'
+import {execFileSync} from 'node:child_process'
 
 const launch = process.env.ATLAS_PLAYWRIGHT_MODULE ? pathToFileURL(process.env.ATLAS_PLAYWRIGHT_MODULE).href : 'playwright'
 const {chromium} = await import(launch)
 const browser = await chromium.launch({headless: true, ...(process.env.ATLAS_BROWSER_EXECUTABLE ? {executablePath: process.env.ATLAS_BROWSER_EXECUTABLE} : {})})
 const key = 'atlas-v03-smoke-session'
 const directory = fileURLToPath(new URL('..', import.meta.url))
+// Após o merge da v0.3, refs/heads/main coincide com HEAD. A base padrão passa a ser o commit anterior à criação do vault.
+const added = execFileSync('git', ['-C', directory, 'log', '--diff-filter=A', '--format=%H', '--', 'vault/INDEX.md'], {encoding: 'utf8'}).trim().split('\n').pop()
+const smokeBase = process.env.ATLAS_SMOKE_BASE || (added ? execFileSync('git', ['-C', directory, 'rev-parse', added + '^'], {encoding: 'utf8'}).trim() : 'refs/heads/main')
 const config = readConfig({
   ATLAS_ACCESS_KEY: key,
   ATLAS_MEMORY_BINDINGS: JSON.stringify({hermes: {directory, label: 'Projeto Hermes', projects: ['atlas'], roots: ['vault']}})
@@ -50,7 +54,7 @@ try {
   await page.getByRole('button', {name: 'Exportar', exact: true}).click()
   assert.match((await download).suggestedFilename(), /^atlas-contexto-.*\.md$/)
   await go('branches')
-  await page.getByLabel('Base', {exact: true}).fill('refs/heads/main')
+  await page.getByLabel('Base', {exact: true}).fill(smokeBase)
   await page.getByLabel('Comparação', {exact: true}).fill('HEAD')
   await page.getByRole('button', {name: 'Comparar', exact: true}).click()
   await page.getByRole('button', {name: 'Memory Diff', exact: true}).click()

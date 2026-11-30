@@ -48,7 +48,8 @@ export function branchView(state) {
     const metrics = [['À frente', result.ahead], ['Atrás', result.behind], ['Arquivos', changes.length], ['Documentos', changes.filter(docPath).length], ['Decisões tipadas', typed(/decision/)], ['Registros de teste e evidência', typed(/test|evidence|audit/)],
       ['Linhas adicionadas', changes.reduce((sum, item) => sum + (item.added ?? 0), 0)], ['Linhas removidas', changes.reduce((sum, item) => sum + (item.removed ?? 0), 0)]]
     const summary = '<div class="metrics">' + metrics.map(([label, count]) => '<div><small>' + label + '</small><strong>' + count + '</strong></div>').join('') + '</div>'
-    if (tab === 'overview') content = summary + (result.classificationsLimited ? '<p>Classificação por frontmatter limitada a 40 alterações do vault.</p>' : '') + fields([['Base resolvida', esc(result.left)], ['Destino resolvido', esc(result.right)],
+    if (tab === 'overview') content = summary + (result.classificationsLimited ? '<p>Classificação por frontmatter limitada a 40 alterações do vault.</p>' : '') +
+      (result.restricted ? '<p role="note">' + esc(result.restricted) + ' alteração(ões) ocultada(s) pela política de acesso (exclusões, segredos ou caminhos não permitidos).</p>' : '') + fields([['Base resolvida', esc(result.left)], ['Destino resolvido', esc(result.right)],
       ['Ancestrais comuns', esc(result.mergeBases.join(', ') || 'Nenhum')]]) + '<p>' + (result.from ? 'Revisão efetiva de origem ' + esc(result.from) : 'Contribuição indisponível sem um único ancestral comum.') + '</p>' +
       '<p>' + ['A', 'M', 'D', 'R'].map((kind, index) => ['Adicionados', 'Modificados', 'Removidos', 'Renomeados'][index] + ' ' + changes.filter(item => item.change.startsWith(kind)).length).join(' · ') + '</p>'
     else if (tab === 'commits') {

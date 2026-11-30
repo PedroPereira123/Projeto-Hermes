@@ -3,7 +3,7 @@ import path from 'node:path'
 import {createGitProvider} from '../git/local.mjs'
 import {createLocalVault} from './local.mjs'
 import {parseNote, searchNotes} from './document.mjs'
-import {failure, inside, isMarkdown, safePath} from './paths.mjs'
+import {excluded, failure, inside, isMarkdown, safePath} from './paths.mjs'
 
 const id = /^[\w-]{1,100}$/
 const validList = list => Array.isArray(list) && list.length <= 32 && list.every(safePath)
@@ -92,7 +92,7 @@ export function createMemoryApi(bindings = new Map()) {
     const binding = configured.find(item => item.source === source)
     if (!binding) throw failure('Fonte não autorizada para o projeto.', 404)
     const git = await provider(binding)
-    const allowedCode = file => safePath(file) && !binding.exclude.some(item => file === item || file.startsWith(item + '/'))
+    const allowedCode = file => safePath(file) && !excluded(file, binding.exclude)
     if (route === 'git' && method === 'GET') {
       const result = await git.overview()
       result.status = result.status.filter(item => allowedCode(item.path))
@@ -103,7 +103,10 @@ export function createMemoryApi(bindings = new Map()) {
     if (route === 'initialize' && method === 'POST') return init(binding)
     if (route === 'compare' && method === 'GET') {
       const result = await git.compare(params.get('base'), params.get('target'), params.get('mode') || undefined)
-      result.changes = result.changes.filter(item => allowedCode(item.path) && (!item.previousPath || allowedCode(item.previousPath)))
+      const visible = result.changes.filter(item => allowedCode(item.path) && (!item.previousPath || allowedCode(item.previousPath)))
+      // Itens ocultos pela política continuam contados para que a lista não aparente completude.
+      result.restricted = (result.restricted || 0) + result.changes.length - visible.length
+      result.changes = visible
       const [before, after] = await Promise.all([git.history(result.left), git.history(result.right), documentTypes(result, git, binding, allowedCode)])
       return {...result, before, after}
     }

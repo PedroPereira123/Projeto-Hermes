@@ -49,8 +49,8 @@ export function branchPackage({project, repository, ref, commit, profile, docume
   let diff = null
   let markdown = header
   if (comparison?.from && comparison.right === commit) {
-    const {from, right, mode, ahead, behind, changes} = comparison
-    const summary = {from, to: right, mode, ahead, behind, files: changes.length}
+    const {from, right, mode, ahead, behind, changes, restricted = 0} = comparison
+    const summary = {from, to: right, mode, ahead, behind, files: changes.length, restricted}
     const section = '\n## Comparação Git\n\n' + Object.entries(summary).map(([key, value]) => key + ': ' + value).join('\n') + '\n'
     if (markdown.length + section.length <= maxChars) { markdown += section; manifest.comparison = summary }
     if (includeCommits) {
