@@ -84,3 +84,37 @@ test('CLA-AUD-011: sessões expiradas são descartadas e o total de sessões é 
   assert.equal(await probe(sessions.at(-1)), 200)
   assert.equal((await Promise.all(sessions.slice(-20).map(probe))).every(status => status === 200), true)
 })
+
+test('coexistência: GitHub readonly e Atlas Memory no mesmo servidor e na mesma sessão local', async t => {
+  const {mkdtempSync, mkdirSync, writeFileSync, rmSync} = await import('node:fs')
+  const {execFileSync} = await import('node:child_process')
+  const {tmpdir} = await import('node:os')
+  const path = await import('node:path')
+  const {fixtureFetch} = await import('./fixtures/github.mjs')
+  const root = mkdtempSync(path.join(tmpdir(), 'atlas-coexist-'))
+  t.after(() => rmSync(root, {recursive: true, force: true}))
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], {env: {...process.env, GIT_CONFIG_GLOBAL: '/dev/null'}})
+  git('init', '-q', '-b', 'main'); git('config', 'user.email', 'a@example.test'); git('config', 'user.name', 'Auditoria'); git('config', 'commit.gpgsign', 'false')
+  mkdirSync(path.join(root, 'vault')); writeFileSync(path.join(root, 'vault/nota.md'), '---\nissues:\n  - repository: acme/web\n    number: 1\n---\n# Nota vinculada\n')
+  git('add', '.'); git('commit', '-qm', 'vault')
+  const key = 'chave-ficticia-coexistencia', token = 'token-ficticio-coexistencia'
+  const app = createApp(readConfig({ATLAS_GITHUB_MODE: 'readonly', GITHUB_TOKEN: token, ATLAS_ACCESS_KEY: key,
+    ATLAS_MEMORY_BINDINGS: JSON.stringify({hermes: {directory: root, projects: ['atlas'], roots: ['vault']}})}), {fetch: fixtureFetch()})
+  app.listen(0, '127.0.0.1'); await once(app, 'listening')
+  t.after(() => new Promise(resolve => app.close(resolve)))
+  const base = 'http://127.0.0.1:' + app.address().port, headers = {'x-atlas-request': '1'}
+  assert.equal((await fetch(base + '/api/integrations/github/capabilities', {headers})).status, 401)
+  assert.equal((await fetch(base + '/api/memory/sources?project=atlas', {headers})).status, 401)
+  const cookie = (await fetch(base + '/api/session', {method: 'POST', headers, body: JSON.stringify({key})})).headers.get('set-cookie').split(';')[0]
+  const authed = {...headers, cookie}
+  const sync = await fetch(base + '/api/integrations/github/sync', {method: 'POST', headers: {...authed, 'content-type': 'application/json'}, body: JSON.stringify({projectId: 'PVT_1'})})
+  const text = await sync.text()
+  assert.equal(sync.status, 200); assert.ok(!text.includes(token))
+  assert.ok(JSON.parse(text).items.length > 0)
+  const catalog = await fetch(base + '/api/memory/catalog?project=atlas&source=hermes', {method: 'POST', headers: {...authed, 'content-type': 'application/json'}, body: JSON.stringify({roots: ['vault']})})
+  const notes = (await catalog.json()).documents
+  assert.deepEqual(notes.map(n => [n.path, n.issues[0].repository, n.issues[0].number]), [['vault/nota.md', 'acme/web', 1]])
+  await fetch(base + '/api/session', {method: 'DELETE', headers: authed})
+  assert.equal((await fetch(base + '/api/integrations/github/capabilities', {headers: authed})).status, 401)
+  assert.equal((await fetch(base + '/api/memory/sources?project=atlas', {headers: authed})).status, 401)
+})

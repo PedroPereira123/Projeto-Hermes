@@ -11,6 +11,7 @@ import {PROFILES, PRESETS, compile} from './domain/context.mjs'
 import {demoSnapshot} from './data/github-demo.mjs'
 import {adapters, agents} from './model.mjs'
 import {zip} from './ui/zip.mjs'
+import {KEY as STATE_KEY} from './domain/store.mjs'
 import {roadmap, focus} from './ui/navigation.mjs'
 import {docs, docResults, sourceView, decisions, timeline, contextBuilder, buildContext} from './ui/memory.mjs'
 import {portfolio, cards, overview, quickSummary, agentsPage, approvals, settings, wizardHtml, projectStatus} from './ui/operations.mjs'
@@ -302,6 +303,17 @@ document.addEventListener('change', e => {
     }).catch(error => toast('Backup recusado: ' + error.message))
     t.value = ''
   }
+})
+
+// Outra aba gravou o estado: esta aba passa a usá-lo antes da próxima gravação, para não apagá-lo.
+// Continua valendo a última gravação; a persistência central fica para a v0.4.
+window.addEventListener('storage', event => {
+  if (event.key !== STATE_KEY || event.newValue === null || event.storageArea !== window.localStorage) return
+  const loaded = store.load()
+  if (loaded.status !== 'loaded') return
+  app.s = loaded.state
+  toast('Os dados foram atualizados em outra aba.')
+  repaint()
 })
 
 let previous = null
