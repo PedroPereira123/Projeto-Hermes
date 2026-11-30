@@ -3,7 +3,7 @@ import {app, store, save, savePref, toast, modal, closeModal, download, esc, url
 import {descendants, ancestors} from './domain/progress.mjs'
 import {setExecution, reopen, editableFields, EXECUTION, REVIEW, APPROVAL} from './domain/states.mjs'
 import {decideApproval, addEvidence, verifyEvidence, checkpoint, logEvent, uid, createApproval, createDecision, createLink, removeLink, markReviewed, EVIDENCE_TYPES, OPEN_APPROVAL} from './domain/ops.mjs'
-import {createAutoSync} from './domain/autosync.mjs'
+import {createAutoSync, syncAll} from './domain/autosync.mjs'
 import {openForm} from './ui/panel.mjs'
 import {validate} from './domain/validate.mjs'
 import {applyImport, previewImport, markSyncFailure, DEFAULT_MAPPING} from './domain/sync.mjs'
@@ -167,7 +167,7 @@ const repaint = () => { if (!$('#dialog').open && !document.activeElement?.match
 const auto = createAutoSync({
   isOnline: () => navigator.onLine !== false,
   onChange: status => { app.view.autoStatus = status },
-  run: async () => { for (const c of app.s.connections) await resyncProject(c.p).finally(repaint) }
+  run: () => syncAll(app.s.connections.map(c => c.p), p => resyncProject(p).finally(repaint))
 })
 function configureAutoSync() {
   const pref = app.pref.autoSync || {enabled: false, minutes: 5}

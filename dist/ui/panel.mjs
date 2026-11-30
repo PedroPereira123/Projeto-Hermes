@@ -24,7 +24,8 @@ const KIND = {issue: 'Issue', draft: 'Rascunho (Draft Issue)', pull_request: 'Pu
 export function warnings(node) {
   const out = []
   if (node.reviewStale) out.push((node.reviewStale.invalidated ? 'Aceite anterior deixou de valer: ' : 'Revisar o aceite: ') + node.reviewStale.reason + ' (' + dateTime(node.reviewStale.at) + '). O registro anterior está no histórico.')
-  if (node.parentOutside) out.push('O pai desta Issue está fora deste Project: ' + (node.parentOutside.title || node.parentOutside.ref || 'referência inacessível') + '. A hierarquia mostrada é parcial.')
+  if (node.parentOutside?.hidden) out.push('O pai desta Issue está em um repositório fora do escopo autorizado. A hierarquia mostrada é parcial.')
+  else if (node.parentOutside) out.push('O pai desta Issue está fora deste Project: ' + (node.parentOutside.title || node.parentOutside.ref || 'referência inacessível') + '. A hierarquia mostrada é parcial.')
   if (node.childrenOutside) out.push(node.childrenOutside + ' sub-issue(s) fora deste Project ou sem acesso. A estrutura abaixo é parcial.')
   if (node.sync && node.sync.state !== 'current') out.push('Dados ' + (SYNC[node.sync.state] || node.sync.state).toLowerCase() + (node.sync.reason ? ' (' + REASON[node.sync.reason] + ')' : '') + '.')
   return out.map(text => '<p class="errorbox" role="note">' + esc(text) + '</p>').join('') + (node.parentOutside?.url ? '<p>' + external(node.parentOutside.url, 'Abrir pai externo') + '</p>' : '')

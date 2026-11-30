@@ -111,7 +111,7 @@ export function restrictRepositories(snapshot, allowed) {
     const parent = i.parent && ok(i.parent.repository) ? i.parent : null
     // PRs e commits de um item autorizado podem estar em outro repositório.
     const linked = list => (list || []).filter(x => ok(repositoryOf(x.url)))
-    return {...i, parent, parentNodeId: parent ? i.parentNodeId : null, pullRequests: linked(i.pullRequests), commits: linked(i.commits), blockedBy, hiddenBlockers: (i.hiddenBlockers || 0) + (i.blockedBy || []).length - blockedBy.length}
+    return {...i, parent, parentNodeId: parent ? i.parentNodeId : null, parentHidden: !!i.parent && !parent, pullRequests: linked(i.pullRequests), commits: linked(i.commits), blockedBy, hiddenBlockers: (i.hiddenBlockers || 0) + (i.blockedBy || []).length - blockedBy.length}
   })
   return {...snapshot, items}
 }
