@@ -2,13 +2,15 @@
 
 **Estado:** simulada. Nenhuma API do Notion é chamada e não há credencial.
 
+**Estratégia (Local First, Cloud Optional):** o Notion é a memória estratégica; o vault guarda apenas referências por link, sem sincronização de conteúdo. A API do Notion só será considerada depois de persistência central e autenticação.
+
 ## Contrato (`server/notion/provider.mjs`)
 
 `listPages`, `getPage`, `getProperties`, `getBlocks` (paginado), `listChildPages`, `getReferences`, `getUpdateMetadata`, `syncDocument` e `linkPage`.
 
 `MockNotionProvider` opera sobre os documentos fictícios e aplica um filtro de acesso. Página sem acesso e página inexistente respondem igual. `RealNotionProvider` rejeita tudo com `not_implemented`. Não há rotas HTTP para o Notion; a tela de integrações usa uma verificação simulada local.
 
-## Implementação futura (v0.3)
+## Requisitos para uma implementação futura (sem versão planejada)
 
 Consultar https://developers.notion.com/ antes de codificar (não foi consultado nesta versão). Manter o token no servidor; referenciar páginas por ID estável; percorrer toda a paginação de blocos; converter blocos em Markdown sem executar HTML; marcar blocos não suportados como indisponíveis; não inventar revisões; aplicar o mesmo escopo de acesso na biblioteca e no Context Builder.
 

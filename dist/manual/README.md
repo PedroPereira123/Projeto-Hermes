@@ -2,7 +2,7 @@
 
 Gestão de projetos para trabalho conduzido por agentes de IA: o humano dirige, supervisiona e decide. A interface é em português brasileiro. O objetivo do repositório continua sendo rastrear e documentar outros projetos.
 
-Versão 0.3.0. Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
+Versão 0.3.1, **em preparação**: ainda não integrada à `main`, sem tag e não publicada. Veja o [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md). Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
 
 ## Executar
 
@@ -37,10 +37,14 @@ Para ler Projects reais, siga [GITHUB_INTEGRATION.md](GITHUB_INTEGRATION.md) e u
 4. No Context Builder, troque de perfil e reduza o limite para ver o que é omitido.
 5. Em Integrações, abra o assistente, use a demonstração e importe. Repita: nada é duplicado.
 
+## Estratégia de memória: Local First, Cloud Optional
+
+O Markdown versionado de cada projeto (compatível com o Obsidian) é a **memória técnica primária**. O Notion é a **memória estratégica**: o vault guarda só referências por link, sem copiar nem sincronizar conteúdo. Nenhum serviço em nuvem é necessário para usar o Atlas. Veja a [decisão registrada](vault/03%20-%20Decisions/ADR-LOCAL-FIRST-001.md).
+
 ## Vault local e comparação Git
 
 Veja [Atlas Memory e Branch Intelligence](vault/00%20-%20Overview/ATLAS_MEMORY_V03.md) para autorizar o vault e consultar revisões.
 
 ## Limitações
 
-O estado fica no navegador, sem colaboração entre dispositivos. A leitura real do GitHub foi homologada só em parte. Veja [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) e [TEST_REPORT.md](TEST_REPORT.md).
+O estado fica no navegador, sem colaboração entre dispositivos; com várias abas, vale a última gravação. A leitura real do GitHub foi homologada só em parte. Há defeitos de reconciliação conhecidos e abertos, listados no [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md). Veja [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) e [TEST_REPORT.md](TEST_REPORT.md).

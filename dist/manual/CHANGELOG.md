@@ -1,5 +1,26 @@
 # Registro de alterações
 
+## 0.3.1 · em preparação (não publicada)
+
+### GitHub e operações (auditoria da Frente A, executada pelo Claude em substituição ao Codex)
+- PR mesclado aparece como executado; fechado sem merge, como cancelado. O painel deixou de dizer que um PR fechado sem merge encerra a Issue.
+- Pai oculto pelo filtro de repositórios gera aviso de hierarquia parcial.
+- A atualização automática tenta todos os Projects mesmo quando um falha.
+- Mitigação para várias abas: uma aba não apaga mais, em silêncio, o que outra gravou antes. Continua valendo a última gravação.
+- CLA-AUD-011 resolvido: sessões com limpeza, limite de 20 e encerramento por `DELETE /api/session`.
+
+### Memória e Git (auditoria da Frente B)
+- Consultas Git deixam de executar verificador de assinatura e filtros declarados depois da inicialização.
+- Material de chave e `*.env` bloqueados em todos os caminhos; exclusões sem distinção de caixa.
+- Compatibilidade com Git anterior a 2.36; notas removidas só do worktree continuam no snapshot commitado.
+
+### Homologação
+- HOM-031-001: manifesto, omissões e avisos exportados passam pela remoção de segredos.
+- HOM-031-002: com filtro de repositórios, os diagnósticos não citam repositórios excluídos.
+
+### Documentação
+- Estratégia Local First, Cloud Optional formalizada. Defeitos abertos e backlog no relatório da 0.3.1.
+
 ## 0.3.0 · 30 de novembro de 2026
 
 ### Atlas Memory

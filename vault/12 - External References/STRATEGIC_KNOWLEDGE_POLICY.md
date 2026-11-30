@@ -6,6 +6,8 @@ type: policy
 
 # Política de memória estratégica
 
+A estratégia é Local First, Cloud Optional ([[ADR-LOCAL-FIRST-001]]): o vault Markdown, compatível com o Obsidian, é a memória técnica primária, e o Notion é a memória estratégica.
+
 Registre no vault arquitetura, decisões técnicas, evidências, testes e handoffs. Quando existir uma referência estratégica aprovada, registre título, URL e relação no campo YAML `strategic_references`. Trate a URL como referência externa.
 
 Para uma mudança candidata à consolidação estratégica, registre um resumo explícito e a relação com a fonte oficial. Use o perfil **Consolidação estratégica** na exportação, revise o manifesto e encaminhe o material para atualização autorizada da fonte estratégica.
