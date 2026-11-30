@@ -223,3 +223,11 @@ test('sincronização automática: desligada por padrão, sem sobreposição, of
   mode = 'auth'; p = fire(); release(); await p; assert.equal(scheduled, null); assert.equal(auto.status, 'stopped')
   auto.configure({enabled: true, minutes: 5}); auto.pause(); assert.equal(scheduled, null)
 })
+
+test('SEC01: PRs e commits de repositório não autorizado não saem do servidor', async () => {
+  const snap = await sync()
+  const epic = snap.items.find(i => i.title === 'Épico')
+  epic.pullRequests = [{id: 'P', number: 1, title: 'segredo do outro repo', url: 'https://github.com/acme/api/pull/1', state: 'OPEN'}]
+  epic.commits = [{oid: 'c'.repeat(40), url: 'https://github.com/acme/api/commit/abc', message: 'mensagem do outro repo', relation: 'references'}]
+  assert.ok(!JSON.stringify(restrictRepositories(snap, ['acme/web'])).includes('outro repo'))
+})

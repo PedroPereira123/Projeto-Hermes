@@ -98,6 +98,8 @@ function normalizeItem(item, clean) {
     blockedBy: blockers.filter(Boolean).map(graphReference), hiddenBlockers: hidden, truncated, relationsComplete: clean}
 }
 
+const repositoryOf = url => /github\.com\/([^/]+\/[^/]+)\//.exec(url || '')?.[1] || 'desconhecido'
+
 // Aplica a lista de repositórios autorizados: o que está fora vira item oculto, sem título nem referência.
 export function restrictRepositories(snapshot, allowed) {
   if (!allowed?.length) return snapshot
@@ -107,7 +109,9 @@ export function restrictRepositories(snapshot, allowed) {
     if (!ok(i.repository)) return {itemId: i.itemId, type: 'REDACTED', outOfScope: true}
     const blockedBy = (i.blockedBy || []).filter(b => ok(b.repository))
     const parent = i.parent && ok(i.parent.repository) ? i.parent : null
-    return {...i, parent, parentNodeId: parent ? i.parentNodeId : null, blockedBy, hiddenBlockers: (i.hiddenBlockers || 0) + (i.blockedBy || []).length - blockedBy.length}
+    // PRs e commits de um item autorizado podem estar em outro repositório.
+    const linked = list => (list || []).filter(x => ok(repositoryOf(x.url)))
+    return {...i, parent, parentNodeId: parent ? i.parentNodeId : null, pullRequests: linked(i.pullRequests), commits: linked(i.commits), blockedBy, hiddenBlockers: (i.hiddenBlockers || 0) + (i.blockedBy || []).length - blockedBy.length}
   })
   return {...snapshot, items}
 }
