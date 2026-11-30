@@ -1,5 +1,22 @@
 # Registro de alterações
 
+## 0.2.1 · 30 de novembro de 2026
+
+### GitHub (somente leitura)
+- Consulta consolidada: descrições, rascunhos, labels, todos os tipos de campo, marcos, pais, bloqueios com estado, PRs e commits vinculados. Mapeamento de campos configurável.
+- Dependências externas resolvidas, pendentes ou desconhecidas; avisos de hierarquia parcial; lista opcional de repositórios.
+
+### Correções
+- Campo externo chamado `target`, `doc` ou `p` fazia o estado salvo ser tratado como corrompido.
+- Marcos antigos permaneciam associados; itens removidos contavam no progresso e eram recomendados; aceite continuava válido após mudança do requisito.
+- Contraste no tema claro, área de toque, assistente em 320 px, favicon e descrição duplicada.
+
+### Acréscimos
+- Solicitações, decisões e vínculos criados pela interface; atualização automática opcional.
+- Minimapa em mais telas, continuidade após recarga, painel recolhível e drawer no celular.
+- Context Builder com descrições, estados e vínculos, e remoção de padrões de credenciais.
+- Testes de navegador, medição com dados sintéticos e redução de custos quadráticos.
+
 ## 0.2.0 · 30 de novembro de 2026
 
 - Quatro eixos de estado e regra explícita de conclusão; execução e conclusão efetiva separadas.

@@ -1,32 +1,50 @@
-import {normalizeNode, isComplete} from './states.mjs'
+import {normalizeNode, isComplete, isActive} from './states.mjs'
 import {childIndex, progressOf, ancestors, descendants} from './progress.mjs'
 
 export const GROUPS = {ready: 'Prontas para execução', in_progress: 'Em andamento', waiting_deps: 'Aguardando dependências', waiting_human: 'Aguardando decisão humana', waiting_review: 'Aguardando revisão', blocked: 'Bloqueadas'}
 const DAY = 864e5
+
+function dependencyText(d, byId) {
+  if (!d.external) {
+    const from = byId.get(d.from)
+    return (from?.title || d.from) + (from && normalizeNode(from).execution === 'cancelled' ? ' (cancelada: revise a dependência)' : from && !isActive(from) ? ' (fora do trabalho ativo)' : '')
+  }
+  return (d.title ? d.title + ' · ' : '') + d.from.replace(/^ext:/, '') + (d.resolution === 'pending' ? ' (externa, pendente)' : ' (externa, situação desconhecida)')
+}
 
 // Classifica cada atividade terminal aberta e explica a recomendação.
 // Não calcula caminho crítico: os dados não têm durações.
 export function nextActions(s, p, now = new Date()) {
   const index = childIndex(s.nodes), byId = new Map(s.nodes.map(n => [n.id, n]))
   const edges = s.dependencies || []
+  // Adjacências montadas uma vez: sem elas o custo cresce com nós × dependências.
+  const incoming = new Map(), outgoing = new Map()
+  for (const d of edges) {
+    (incoming.get(d.to) || incoming.set(d.to, []).get(d.to)).push(d)
+    ;(outgoing.get(d.from) || outgoing.set(d.from, []).get(d.from)).push(d)
+  }
+  const memo = new Map()
   const groups = Object.fromEntries(Object.keys(GROUPS).map(k => [k, []]))
+  const groupDone = id => memo.has(id) ? memo.get(id) : memo.set(id, progressOf(s, id, index, byId).complete).get(id)
   const satisfied = d => d.external ? d.resolved === true : byId.has(d.from) && (index.has(d.from)
-    ? progressOf(s, d.from, index, byId).complete : isComplete(byId.get(d.from)))
+    ? groupDone(d.from) : isComplete(byId.get(d.from)))
   const impact = ids => {
     const seen = new Set(), queue = [...ids]
     while (queue.length) {
       const from = queue.pop()
-      for (const d of edges) if (d.from === from && !seen.has(d.to)) { seen.add(d.to); queue.push(d.to) }
+      for (const d of outgoing.get(from) || []) if (!seen.has(d.to)) { seen.add(d.to); queue.push(d.to) }
     }
     return seen.size
   }
-  for (const raw of s.nodes) {
+  // Project encerrado na origem não gera recomendações.
+  const closed = (s.projects || []).some(x => x.id === p && x.closed)
+  for (const raw of closed ? [] : s.nodes) {
     if (raw.p !== p || index.has(raw.id)) continue
-    const node = normalizeNode(raw), chain = ancestors(s, node.id)
-    if (isComplete(node) || chain.some(a => normalizeNode(a).execution === 'cancelled')) continue
+    const node = normalizeNode(raw), chain = ancestors(s, node.id, byId)
+    if (!isActive(node) || isComplete(node) || chain.some(a => normalizeNode(a).execution === 'cancelled')) continue
     const scope = chain.map(a => a.id)
     // Dependências do próprio nó e as herdadas dos grupos acima dele.
-    const unmet = edges.filter(d => scope.includes(d.to) && !satisfied(d))
+    const unmet = scope.flatMap(id => incoming.get(id) || []).filter(d => !satisfied(d))
     const missingDocs = (node.requires || []).filter(id => !(s.docs || []).some(d => d.id === id && d.available !== false))
     const pending = (s.approvals || []).filter(a => a.node === node.id && a.gate && a.status === 'Aguardando aprovação')
     const blockedUp = chain.find(a => a.blocked)
@@ -34,7 +52,7 @@ export function nextActions(s, p, now = new Date()) {
     const reasons = []
     let group
     if (blockedUp) { group = 'blocked'; reasons.push('Bloqueio: ' + (blockedUp.blocked.reason || 'sem motivo registrado')) }
-    else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + unmet.map(d => byId.get(d.from)?.title || d.from).join(', ')) }
+    else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + unmet.map(d => dependencyText(d, byId)).join(', ')) }
     else if (pending.length) { group = 'waiting_human'; reasons.push('Decisão pendente: ' + pending[0].title) }
     else if (node.review === 'changes_requested' || node.approval === 'rejected') { group = 'ready'; reasons.push('Correções solicitadas') }
     else if (node.execution === 'executed') {

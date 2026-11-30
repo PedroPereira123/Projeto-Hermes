@@ -1,6 +1,6 @@
 # Integração com o GitHub (somente leitura)
 
-**Estado:** implementada, testada com respostas simuladas e **homologada só em parte** com conta real (ver TEST_REPORT.md). A interface em modo `readonly` ainda não teve verificação observada.
+**Estado:** implementada e testada com fixtures. Servidor e interface foram verificados com um Project real de teste, **só nos casos que ele contém** (ver docs/V021_RELEASE_REPORT.md).
 
 ## Modos
 
@@ -40,6 +40,7 @@ Copie `.env.example` para `.env`, que está no `.gitignore`, e edite no seu edit
 | `GITHUB_TOKEN` | token, somente no servidor |
 | `ATLAS_ACCESS_KEY` | chave do Atlas local, 16 caracteres ou mais; opcional |
 | `ATLAS_GITHUB_ALLOWED_OWNERS` | proprietários permitidos |
+| `ATLAS_GITHUB_ALLOWED_REPOS` | opcional: repositórios `dono/nome` cujo conteúdo pode chegar ao navegador |
 | `ATLAS_HOST`, `ATLAS_PORT` | em `readonly`, o host precisa ser local |
 
 ### 5. Iniciar e verificar
@@ -73,40 +74,41 @@ Exclua o token no GitHub (Settings → Developer settings), apague-o do `.env` e
 
 ## APIs usadas
 
-- GraphQL: Projects V2, campos e itens, com paginação por cursor.
-- REST, versão `2026-03-10`: `/user`, `/user/repos`, `issues/{n}/sub_issues`, `issues/{n}/dependencies/blocked_by`, `milestones`, `commits`, `issues/{n}`.
+- **GraphQL:** Projects, campos e itens, com paginação por cursor. Por item: corpo, datas, labels, responsáveis, marco, pai, total de sub-issues, `blockedBy` com estado, PRs que encerram a Issue e eventos de referência e encerramento por commit. Os nomes foram confirmados por introspecção do esquema com leitura real.
+- **REST, versão `2026-03-10`:** `/user`, `/user/repos` e `dependencies/blocked_by` (só acima de 20 bloqueadores). O contrato do provedor também expõe sub-issues, milestones, commits e Issue individual, que a sincronização não usa.
 
-Em 30/11/2026 foram consultadas páginas de docs.github.com sobre Projects via API, sub-issues, dependências, versões da API, limites REST e GraphQL, tokens pessoais e referência GraphQL. **Não confirmados no texto lido:** os campos GraphQL `url`, `state`, `stateReason`, `updatedAt` e `repository` de Issue (vieram só em resumo) e a permissão de App para Projects de usuário. Os endpoints `/user`, `/user/repos`, milestones, commits e Issue individual não foram revisados nessa consulta. Valide tudo na homologação.
+Páginas de docs.github.com consultadas na v0.2: Projects via API, sub-issues, dependências, versões, limites, tokens e referência GraphQL.
 
 ## Mapeamento
 
 | GitHub | Atlas |
 |---|---|
-| Project V2 | Project |
-| Issue / Draft Issue | WorkNode / WorkNode preliminar |
-| Sub-issue | hierarquia |
-| `blocked_by` | Dependency (externa se estiver fora do Project) |
+| Project | Project |
+| Issue / Draft Issue | WorkNode / item preliminar |
+| Pull Request no Project | referência, fora do progresso |
+| Sub-issue (`parent`) | hierarquia; pai fora do Project vira aviso |
+| `blockedBy` | dependência interna, ou externa resolvida, pendente ou desconhecida |
 | Milestone | marco com membros; **nunca** pai |
-| Assignees e campos | metadados |
-| PR mesclado que fecha a Issue | evidência **importada** |
+| Campos | metadados; mapeamento opcional de prioridade, prazo, estimativa e percentual |
+| PR que encerra e commit vinculado | evidência **importada**, nunca verificada |
 
-Issue fechada como concluída vira "executada". Fechada como não planejada ou duplicada vira "cancelada". Nenhuma vira revisada nem aprovada: itens importados exigem revisão. O fechamento prevalece sobre o campo Status. Status sem correspondência fica com progresso desconhecido. Execução, progresso e bloqueio são editados na origem. Peso, prioridade, prazo, revisão, aprovação e critérios são do Atlas.
+Fechada como concluída vira "executada"; como não planejada ou duplicada, "cancelada". Nenhuma vira revisada ou aprovada. O fechamento prevalece sobre o Status. Status sem correspondência fica com progresso desconhecido. Um número só vira percentual se você mapear o campo e a escala. Uma dependência externa só é "resolvida" quando a Issue foi fechada sem ser descartada. Dependência interna continua exigindo conclusão efetiva no Atlas (inclusive revisão).
 
-## Reconciliação
+## Reconciliação e atualização
 
-- Importar de novo não duplica e preserva IDs internos.
-- Só uma consulta completa e sem itens ocultos marca ausentes como "não encontrados". Nada é apagado.
-- Arquivados são marcados. Falha de acesso marca os dados como desatualizados.
-- Consulta parcial não atualiza o "último sucesso".
+- Repetir não duplica e preserva IDs internos.
+- Um item consultado por inteiro atualiza suas próprias relações. Itens ausentes só viram "não encontrados" em consulta completa e sem itens ocultos; em consulta parcial ficam desatualizados. Nada é apagado.
+- Marco sem itens fica como "sem vínculo" ou "indisponível": isso não prova que foi excluído.
+- Atualização automática: desligada por padrão, intervalo mínimo de 1 minuto, uma consulta por vez, recuo após falha temporária e parada após falha de credencial ou acesso. Só funciona com a página aberta e o servidor rodando.
 
 ## Limitações conhecidas
 
-- São duas chamadas REST por Issue (sub-issues e dependências): Projects grandes consomem o limite.
-- Campos lidos: texto, data e seleção única, até 30 valores por item. Não há leitura de número, iteração nem progresso percentual.
-- Até 20 assignees e 10 PRs relacionados por Issue, sem paginação dessas listas.
-- Commits são consultáveis pelo provedor, mas não são importados.
-- Só são importados os milestones dos itens do Project.
-- Não há fila de conflitos.
+- Por item: até 20 bloqueadores antes do REST, 20 responsáveis, 30 labels, 20 PRs, 30 eventos e 50 valores de campo. Acima disso a lista é sinalizada como incompleta.
+- PRs que apenas citam a Issue não são importados, só os que a encerram. Commits só quando há evento registrado na Issue.
+- Descrições são cortadas em 20.000 caracteres. Imagens não são exibidas.
+- Campos de outros tipos (usuários, repositório, revisores) não são lidos como valor.
+- Sem fila de conflitos. Issue transferida não foi testada.
+- `ATLAS_GITHUB_ALLOWED_REPOS` filtra no servidor **depois** da consulta; para restringir o acesso em si, restrinja o token.
 
 ## Webhooks (preparação; não implementados nem registrados)
 

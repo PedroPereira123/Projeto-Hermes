@@ -74,6 +74,7 @@ export function validate(s, projectIds) {
     related(a, [a.node], 'Aprovação')
     if (a.decision && !(s.decisions || []).some(d => d.id === a.decision && d.p === a.p)) add('missing-ref', a.id, 'Decisão inexistente')
   }
+  for (const l of s.links || []) related(l, [l.node], 'Vínculo')
   for (const e of s.evidence || []) {
     related(e, [e.node], 'Evidência')
     if (e.doc && !(s.docs || []).some(d => d.id === e.doc && d.p === e.p)) add('missing-ref', e.id, 'Documento de evidência inexistente')

@@ -1,10 +1,11 @@
 // Atlas Navigation: minimapa, navegação transversal, roadmap, mapas e modo Focus.
 import {app, esc, url, link, button, data, tag, panel, head, empty, row, fields, bullets, date, dateTime, nodeOf, nodeTitle, nodeLink, own, kids, metric, pct, label, agentName, segments, docRows, decisionRows, I} from './core.mjs'
-import {ancestors, descendants, milestonesApproved} from '../domain/progress.mjs'
-import {EXECUTION, REVIEW, APPROVAL, isComplete} from '../domain/states.mjs'
+import {ancestors, descendants, milestonesApproved, childIndex, progressOf, progressText} from '../domain/progress.mjs'
+import {EXECUTION, REVIEW, APPROVAL, isComplete, statusLabel} from '../domain/states.mjs'
 import {nextActions, GROUPS} from '../domain/actions.mjs'
 import {contextualDocs} from '../domain/memory.mjs'
 import {VERIFICATION} from '../domain/ops.mjs'
+import {contextLayout, warnings, description, githubDetails, sourceLinks} from './panel.mjs'
 
 export const MODES = {segments: 'Roadmap segmentado', tree: 'Árvore', deps: 'Dependências', map: 'Mapa geral'}
 
@@ -18,13 +19,14 @@ function runningIds() {
 export function minimap(current, compact = false) {
   const chain = current === app.p ? [] : ancestors(app.s, current), path = new Set(chain.map(n => n.id)), running = runningIds()
   const levels = [app.p, ...chain.map(n => n.id)].filter(id => kids(id).length)
+  const groups = nextActions(app.s, app.p).groups, waiting = new Set([...groups.waiting_human, ...groups.waiting_review].flatMap(i => ancestors(app.s, i.node.id).map(n => n.id)))
   const line = id => {
     const m = metric(id), inside = chain.find(n => n.parent === id)
-    return '<li><div class="mmhead">' + (id === app.p ? link('road', esc(app.project.name)) : nodeLink(id)) + '<b>' + pct(m.execution) + '%</b></div>' + segments(id, {path, running, here: current}) + (compact ? '' : '<small>' + (inside ? 'Em: ' + esc(inside.title) + ' · ' + esc(label(inside)) : kids(id).length + ' elementos neste nível') + '</small>') + '</li>'
+    return '<li><div class="mmhead">' + (id === app.p ? link('road', esc(app.project.name)) : nodeLink(id)) + '<b>' + progressText(m) + '</b></div>' + segments(id, {path, running, here: current, waiting}) + (compact ? '' : '<small>' + (inside ? 'Em: ' + esc(inside.title) + ' · ' + esc(label(inside)) : kids(id).length + ' elementos neste nível') + '</small>') + '</li>'
   }
   const agentsAt = own('agentRuns').filter(r => !r.end && r.state === 'started').map(r => '<li>' + esc(agentName(r.agent)) + ' em ' + nodeLink(r.node) + (r.demo ? ' <small>(registro demonstrativo)</small>' : '') + '</li>').join('')
   return '<details class="minimap" ' + (app.pref.minimapClosed ? '' : 'open') + '><summary data-act="minimap">' + I('layers', 15) + ' Minimapa <small>' + esc(current === app.p ? app.project.name : nodeTitle(current)) + '</small></summary>' +
-    '<div class="row"><span class="legend"><i class="k here"></i> Você está aqui <i class="k running"></i> Agente executando</span>' + button('minimap-compact', app.pref.minimapCompact ? 'Detalhar' : 'Compactar', 'btn small') + '</div>' +
+    '<div class="row"><span class="legend"><i class="k here"></i> Você está aqui <i class="k running"></i> Agente executando <i class="k done"></i> Concluída ✓ <i class="k blocked"></i> Bloqueada ✕ <i class="k waiting"></i> Aguardando decisão ?</span>' + button('minimap-compact', app.pref.minimapCompact ? 'Detalhar' : 'Compactar', 'btn small') + '</div>' +
     '<ol class="levels">' + levels.map(line).join('') + '</ol>' +
     (!compact && !kids(current).length && current !== app.p ? '<p><small>Posição atual: ' + esc(nodeTitle(current)) + ' · ' + esc(label(nodeOf(current))) + '</small></p>' : '') +
     (agentsAt && !compact ? '<ul class="agentsat">' + agentsAt + '</ul>' : '') + '</details>'
@@ -53,8 +55,8 @@ export function transversal(current) {
 export function progressPanel(id) {
   const m = metric(id)
   const note = m.state === 'empty' ? 'Sem tarefas cadastradas: não é considerado concluído.' : m.state === 'cancelled' ? 'Ramo cancelado: não é considerado concluído.' : m.complete ? 'Conclusão efetiva atingida.' : ''
-  return '<div class="metrics">' + [['Execução', pct(m.execution) + '%'], ['Conclusão efetiva', pct(m.completion) + '%'], ['Tarefas concluídas', m.done + ' / ' + m.count], ['Marcos aprovados', id === app.p ? milestonesApproved(app.s, app.p) + ' / ' + own('milestones').length : '—'], ['Bloqueios', m.blocked]].map(([k, v]) => '<div><small>' + k + '</small><strong>' + v + '</strong></div>').join('') + '</div>' +
-    (note ? '<p>' + note + '</p>' : '') + (m.unknown ? '<p>' + m.unknown + ' atividade(s) com progresso desconhecido, contadas como 0% sem estimativa.</p>' : '') + (m.invalidWeights ? '<p>' + m.invalidWeights + ' peso(s) inválido(s), tratados como 1.</p>' : '')
+  return '<div class="metrics">' + [['Execução', progressText(m)], ['Conclusão efetiva', pct(m.completion) + '%'], ['Tarefas concluídas', m.done + ' / ' + m.count], ['Marcos aprovados', id === app.p ? milestonesApproved(app.s, app.p) + ' / ' + own('milestones').length : '—'], ['Bloqueios', m.blocked]].map(([k, v]) => '<div><small>' + k + '</small><strong>' + v + '</strong></div>').join('') + '</div>' +
+    (note ? '<p>' + note + '</p>' : '') + (m.unknown ? '<p>' + m.unknown + ' atividade(s) com progresso desconhecido. O percentual considera só o que há de informação e é parcial.</p>' : '') + (m.inactive ? '<p>' + m.inactive + ' item(ns) arquivado(s), removido(s) ou de referência fora do progresso ativo.</p>' : '') + (m.invalidWeights ? '<p>' + m.invalidWeights + ' peso(s) inválido(s), tratados como 1.</p>' : '')
 }
 
 const actionItem = i => row('road', i.node.title, i.reasons.join(' · '), i.node.id)
@@ -68,10 +70,15 @@ export function actionsPanel(scope = app.p, limit = 4) {
   return (recommended.slice(0, limit).map(actionItem).join('') || empty('Nenhuma atividade executável agora. Veja os grupos abaixo.')) + rest + '<p><small>Ordem por prioridade, prazo e atividades liberadas. Sem durações, o caminho crítico não é calculado.</small></p>'
 }
 
-function tree(parent, open, waits = situations()) {
-  return kids(parent).map(n => kids(n.id).length
-    ? '<details ' + (open.has(n.id) ? 'open' : '') + '><summary>' + nodeLink(n.id) + ' <small>' + pct(metric(n.id).execution) + '%</small></summary>' + tree(n.id, open, waits) + '</details>'
-    : '<div class="leaf">' + nodeLink(n.id) + ' <small>' + esc(itemMeta(n, waits)) + '</small></div>').join('')
+// Índices montados uma vez por desenho; sem eles a árvore custa nós × nós.
+function tree(root, open, waits = situations()) {
+  const index = childIndex(app.s.nodes), byId = new Map(app.s.nodes.map(n => [n.id, n]))
+  const walk = parent => (index.get(parent) || []).map(n => {
+    const title = link('road', esc(n.title), n.id, 'textlink')
+    if (index.has(n.id)) return '<details data-tree="' + esc(n.id) + '" ' + (open.has(n.id) ? 'open' : '') + '><summary>' + title + ' <small>' + pct(progressOf(app.s, n.id, index, byId).execution) + '%</small></summary>' + (open.has(n.id) ? walk(n.id) : '<div data-lazy></div>') + '</details>'
+    return '<div class="leaf">' + title + ' <small>' + esc(itemMeta(n, waits, true)) + '</small></div>'
+  }).join('')
+  return walk(root)
 }
 
 function dependencyView(root) {
@@ -126,8 +133,8 @@ function situations() {
 }
 
 // Resumo de um item nas listas: estado, espera por dependência, rascunho e status da origem.
-function itemMeta(n, map) {
-  return [kids(n.id).length ? 'Grupo' : label(n), map.get(n.id)?.group === 'waiting_deps' ? GROUPS.waiting_deps : '', n.preliminary ? 'Rascunho' : '', n.external?.status ? 'GitHub: ' + n.external.status : ''].filter(Boolean).join(' · ')
+function itemMeta(n, map, leaf = !kids(n.id).length) {
+  return [leaf ? statusLabel(n) : 'Grupo', map.get(n.id)?.group === 'waiting_deps' ? GROUPS.waiting_deps : '', n.preliminary ? 'Rascunho' : '', n.external?.status ? 'GitHub: ' + n.external.status : ''].filter(Boolean).join(' · ')
 }
 
 function githubStatus(node) {
@@ -142,12 +149,6 @@ function statesBlock(node) {
 }
 const criteriaBlock = node => node.criteria?.length ? '<ul class="criteria">' + node.criteria.map(c => '<li>' + (c.met ? '☑' : '☐') + ' ' + esc(c.text) + '</li>').join('') + '</ul>' : empty('Nenhum critério de aceite cadastrado.')
 
-// Relações explícitas por identificador entre Issue, página, documento, decisão e evidência.
-function sourceLinks(id) {
-  const list = own('links').filter(l => l.node === id)
-  return '<h3>Vínculos entre fontes (' + list.length + ')</h3>' + (list.map(l => fields([['GitHub', esc(l.githubRef)], ['Notion', esc(l.notionRef)], ['Documento', link('docs', 'Abrir', l.doc, 'textlink')], ['Decisão', link('decisions', 'Abrir', l.decision, 'textlink')], ['Evidência', esc(app.s.evidence.find(e => e.id === l.evidence)?.title || '—')], l.demo ? ['Origem', 'referência fictícia'] : null])).join('') || empty('Sem vínculos entre fontes.'))
-}
-
 export function roadmap() {
   const node = nodeOf(app.id)?.p === app.p ? nodeOf(app.id) : null, root = node?.id || app.p
   const mode = app.view.mode || 'segments', tab = app.view.tab || TABS[0], leaf = node && !kids(root).length
@@ -155,24 +156,23 @@ export function roadmap() {
   const docs = node ? contextualDocs(app.s, app.p, root) : null
   const waits = situations()
   const detail = {
-    'Visão geral': () => '<p>' + esc(node ? node.description || 'Sem descrição.' : app.project.description) + '</p>' + (node?.preliminary ? '<p>' + tag('Preliminar · rascunho do GitHub') + '</p>' : '') + (node && leaf ? statesBlock(node) + '<h3>Critérios de conclusão</h3>' + criteriaBlock(node) : '') + (node ? fields([githubStatus(node), ['Agente responsável', esc(agentName(node.agent))], ['Prioridade', esc(node.priority || 3)], ['Prazo', node.due ? date(node.due) : 'Não definido'], node.external?.url ? ['Origem', '<a class="textlink" target="_blank" rel="noopener noreferrer" href="' + esc(node.external.url) + '">Issue #' + esc(node.external.issueNumber) + '</a>'] : ['Origem', esc(node.external?.issueId || 'Rascunho')], node.sync ? ['Sincronização', esc({current: 'Atual', stale: 'Desatualizado', archived: 'Arquivado na origem', removed: 'Não encontrado na última consulta completa'}[node.sync.state])] : null]) + button('edit', 'Editar etapa') + ' ' + button('evidence-new', 'Declarar evidência') + (node.execution === 'executed' && !node.external?.connectionId ? ' ' + button('reopen', 'Reabrir') : '') : '') + '<h3>Próximas ações</h3>' + actionsPanel(root, 3),
-    Subetapas: () => kids(root).map(k => row('road', k.title, pct(metric(k.id).execution) + '% executado · ' + itemMeta(k, waits), k.id)).join('') || empty('Tarefa terminal.'),
-    Documentos: () => node ? [['direct', 'Diretamente associados'], ['inherited', 'Herdados das etapas superiores'], ['children', 'Produzidos pelas subetapas'], ['references', 'Referências complementares']].map(([k, t]) => '<h3>' + t + ' (' + docs[k].length + ')</h3>' + docRows(docs[k])).join('') + sourceLinks(root) : '<p>' + link('docs', 'Abrir a biblioteca do projeto', '', 'textlink') + '</p>',
+    'Visão geral': () => (node?.external?.connectionId ? '' : '<p>' + esc(node ? node.description || 'Sem descrição.' : app.project.description) + '</p>') + (node?.preliminary ? '<p>' + tag('Preliminar · rascunho do GitHub') + '</p>' : '') + (node ? warnings(node) + description(node) : '') + (node && leaf ? statesBlock(node) + '<h3>Critérios de conclusão</h3>' + criteriaBlock(node) : '') + (node ? fields([githubStatus(node), ['Agente responsável', esc(agentName(node.agent))], ['Prioridade', esc(node.priority || 3)], ['Prazo', node.due ? date(node.due) : 'Não definido'], node.external?.connectionId ? null : ['Origem', esc(node.external?.issueId || 'Local')]]) + githubDetails(node) + button('edit', 'Editar etapa') + ' ' + button('evidence-new', 'Declarar evidência') + ' ' + button('new-form', 'Solicitar aprovação', 'btn', 'data-val="approval"') + ' ' + button('new-form', 'Registrar decisão', 'btn', 'data-val="decision"') + ' ' + button('new-form', 'Criar vínculo', 'btn', 'data-val="link"') + (node.execution === 'executed' && !node.external?.connectionId ? ' ' + button('reopen', 'Reabrir') : '') : '') + '<h3>Próximas ações</h3>' + actionsPanel(root, 3),
+    Subetapas: () => kids(root).map(k => row('road', k.title, progressText(metric(k.id)) + ' · ' + itemMeta(k, waits), k.id)).join('') || empty('Tarefa terminal.'),
+    Documentos: () => node ? [['direct', 'Diretamente associados'], ['inherited', 'Herdados das etapas superiores'], ['children', 'Produzidos pelas subetapas'], ['references', 'Referências complementares']].map(([k, t]) => '<h3>' + t + ' (' + docs[k].length + ')</h3>' + docRows(docs[k])).join('') + sourceLinks(root) + button('new-form', 'Criar vínculo', 'btn', 'data-val="link"') : '<p>' + link('docs', 'Abrir a biblioteca do projeto', '', 'textlink') + '</p>',
     Decisões: () => decisionRows(own('decisions').filter(d => !node || d.nodes.some(n => inside.has(n)))),
     Dependências: () => dependencyView(root),
     Histórico: () => own('events').filter(e => !node || inside.has(e.node)).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 25).map(e => '<div class="event"><small>' + dateTime(e.date) + ' · ' + esc(e.by) + '</small><b>' + esc(e.title) + '</b></div>').join('') || empty('Sem eventos registrados.'),
     Evidências: () => evidenceList(root)
   }
   const views = {
-    segments: () => panel('Progresso ponderado', progressPanel(root) + segments(root) + kids(root).map(k => row('road', k.title, pct(metric(k.id).execution) + '% executado · ' + itemMeta(k, waits), k.id)).join('')),
-    tree: () => panel('Árvore do projeto', tree(app.p, new Set(ancestors(app.s, root).map(n => n.id)))),
+    segments: () => panel('Progresso ponderado', progressPanel(root) + segments(root) + kids(root).map(k => row('road', k.title, progressText(metric(k.id)) + ' · ' + itemMeta(k, waits), k.id)).join('')),
+    tree: () => panel('Árvore do projeto', tree(app.p, new Set([...ancestors(app.s, root).map(n => n.id), ...(app.pref.tree?.[app.p] || [])]))),
     deps: () => dependencyView(root),
     map: () => mapView(root)
   }
-  return '<div class="contextlayout"><div>' + crumbs(root) + head('Roadmap hierárquico', node?.title || 'Roadmap do projeto') + transversal(root) +
+  return contextLayout(crumbs(root) + head('Roadmap hierárquico', node?.title || 'Roadmap do projeto') + transversal(root) +
     '<div class="toolbar" role="tablist">' + Object.entries(MODES).map(([k, v]) => button('mode', v, k === mode ? 'btn on' : 'btn', data('val', k))).join('') + '</div>' + (views[mode] || views.segments)() +
-    '<section class="panel"><div class="tabs">' + TABS.map(t => button('tab', t, t === tab ? 'on' : '', data('val', t))).join('') + '</div>' + detail[tab]() + own('approvals').filter(a => a.node === root).map(a => '<p>Solicitação formal: ' + link('approval', esc(a.title), a.id, 'textlink') + ' ' + tag(a.status) + '</p>').join('') + '</section></div>' +
-    '<div class="contextpanel" role="complementary">' + minimap(root, app.pref.minimapCompact) + '</div></div>'
+    '<section class="panel"><div class="tabs">' + TABS.map(t => button('tab', t, t === tab ? 'on' : '', data('val', t))).join('') + '</div>' + detail[tab]() + own('approvals').filter(a => a.node === root).map(a => '<p>Solicitação formal: ' + link('approval', esc(a.title), a.id, 'textlink') + ' ' + tag(a.status) + '</p>').join('') + '</section>', root, minimap(root, app.pref.minimapCompact))
 }
 
 export function focus() {
@@ -181,7 +181,7 @@ export function focus() {
   if (!target) return head('Modo Focus', app.project.name) + empty('Não há atividade para focar.') + link('road', 'Voltar ao roadmap', '', 'btn')
   const docs = contextualDocs(app.s, app.p, target.id), leaf = !kids(target.id).length
   const open = [...target.criteria?.filter(c => !c.met).map(c => 'Critério aberto: ' + c.text) || [], target.blocked ? 'Bloqueio: ' + target.blocked.reason : '', ...app.s.dependencies.filter(d => d.to === target.id).map(d => 'Depende de: ' + nodeTitle(d.from))].filter(Boolean)
-  return '<div class="focusview"><div class="row wrap">' + crumbs(target.id) + link('road', '✕ Sair do foco', target.id, 'btn') + '</div>' + head('Modo Focus', target.title, target.description) + minimap(target.id, true) +
+  return '<div class="focusview"><div class="row wrap">' + crumbs(target.id) + link('road', '✕ Sair do foco', target.id, 'btn') + '</div>' + head('Modo Focus', target.title, target.external?.connectionId ? '' : target.description) + minimap(target.id, true) + warnings(target) + description(target) +
     panel('Estado', leaf ? statesBlock(target) + button('edit', 'Editar etapa', 'btn', data('val', target.id)) : progressPanel(target.id) + segments(target.id)) +
     (leaf ? panel('Critérios de conclusão', criteriaBlock(target)) : '') + panel('Pendências', bullets(open)) + panel('Próximas ações', actionsPanel(target.id, 3)) +
     panel('Documentos', docRows([...docs.direct, ...docs.inherited].slice(0, 6))) + panel('Decisões', decisionRows(own('decisions').filter(d => d.nodes.includes(target.id)))) + '</div>'

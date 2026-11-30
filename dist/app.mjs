@@ -1,8 +1,10 @@
 // Casca da aplicação: rotas, navegação global e tratamento de eventos.
-import {app, store, save, toast, modal, closeModal, download, esc, url, link, button, data, select, options, nodeOf, nodeTitle, projectOf, kids, own, fields, I} from './ui/core.mjs'
+import {app, store, save, savePref, toast, modal, closeModal, download, esc, url, link, button, data, select, options, nodeOf, nodeTitle, projectOf, kids, own, fields, I} from './ui/core.mjs'
 import {descendants, ancestors} from './domain/progress.mjs'
 import {setExecution, reopen, editableFields, EXECUTION, REVIEW, APPROVAL} from './domain/states.mjs'
-import {decideApproval, addEvidence, verifyEvidence, checkpoint, logEvent, uid, EVIDENCE_TYPES, OPEN_APPROVAL} from './domain/ops.mjs'
+import {decideApproval, addEvidence, verifyEvidence, checkpoint, logEvent, uid, createApproval, createDecision, createLink, removeLink, markReviewed, EVIDENCE_TYPES, OPEN_APPROVAL} from './domain/ops.mjs'
+import {createAutoSync} from './domain/autosync.mjs'
+import {openForm} from './ui/panel.mjs'
 import {validate} from './domain/validate.mjs'
 import {applyImport, previewImport, markSyncFailure, DEFAULT_MAPPING} from './domain/sync.mjs'
 import {PROFILES, PRESETS, compile} from './domain/context.mjs'
@@ -26,6 +28,22 @@ function parseRoute() {
   app.id = parts.slice(2).join('/')
 }
 
+// Preferências de navegação sobrevivem à recarga. Só elas são gravadas aqui, não o estado.
+function rememberPlace() {
+  if (!location.hash) return
+  app.pref.lastRoute = location.hash
+  if (['road', 'focus'].includes(app.area) && nodeOf(app.id)?.p === app.p) (app.pref.lastNode ??= {})[app.p] = app.id
+  if (app.view.mode) app.pref.mode = app.view.mode
+  if (app.view.expanded) app.pref.expanded = Object.fromEntries(Object.entries(app.view.expanded).map(([p, set]) => [p, [...set]]))
+  app.pref.trail = app.trail.slice(-30)
+  savePref()
+}
+function restorePreferences() {
+  app.view.mode = app.pref.mode
+  app.view.expanded = Object.fromEntries(Object.entries(app.pref.expanded || {}).map(([p, list]) => [p, new Set(list)]))
+  app.trail = Array.isArray(app.pref.trail) ? app.pref.trail : []
+}
+
 function render() {
   parseRoute()
   const title = NAV.find(x => x[0] === app.area)?.[1] || (app.area === 'focus' ? 'Modo Focus' : 'Fonte simulada')
@@ -36,10 +54,11 @@ function render() {
   const navlink = ([key, text, icon]) => '<a title="' + text + '" class="navlink ' + (app.area === key ? 'active' : '') + '" ' + (app.area === key ? 'aria-current="page" ' : '') + 'href="' + url(key) + '">' + I(icon || key) + '<span>' + text + '</span>' + (key === 'approval' && pending ? '<b>' + pending + '</b>' : '') + '</a>'
   const connected = app.s.connections.some(c => c.mode === 'readonly')
   const keep = document.activeElement?.id, scroll = $('.graph') ? [$('.graph').scrollLeft, $('.graph').scrollTop] : null
-  $('#app').innerHTML = '<aside class="sidebar"><a class="brand" href="' + url('portfolio') + '"><svg viewBox="0 0 38 36" width="34" height="34" aria-hidden="true"><path d="M2 30 18 3l5 9-11 18zm15 0 9-15 10 15z" fill="#80e1be"/></svg><strong>Project <b>Atlas</b></strong></a><div class="sidegroup"><small>WORKSPACE</small>' + navlink(NAV[0]) + '</div><div class="sidegroup"><small>PROJETO · ' + esc(app.project.name) + '</small>' + NAV.slice(1, 7).map(navlink).join('') + '</div><div class="sidegroup"><small>OPERAÇÕES</small>' + NAV.slice(7).map(navlink).join('') + '</div><div class="sidebottom"><div class="sim"><i class="dot ' + (connected ? '' : 'idle') + '"></i> ' + (connected ? 'Com dados importados' : 'Ambiente simulado') + '</div><div class="profile"><b>DI</b><span>Diretor<small>Supervisão do workspace</small></span></div></div></aside>' +
-    (mobile ? button('menu', '', 'veil', 'aria-label="Fechar navegação"') : '') + '<main><header>' + button('menu', I('menu'), 'mobilebutton icon', 'aria-label="Menu"') + button('collapse', I('panel', 17), 'desktopbutton icon', 'aria-label="Recolher navegação"') + '<span class="topcrumb">Workspace <i>/</i> <b>' + title + '</b></span><div class="topright"><a class="btn nextbtn" href="' + url('focus') + '" title="Ir para a próxima ação">◎ <span>Próxima ação</span></a><label class="switcher">' + I('layers', 16) + '<select id="project" aria-label="Selecionar projeto">' + options([...(app.area === 'portfolio' ? [['', 'Todos os projetos']] : []), ...app.s.projects.map(p => [p.id, p.name])], app.area === 'portfolio' ? '' : app.p) + '</select></label>' + button('theme', I('sun', 18), 'icon', 'aria-label="Alternar tema"') + '</div></header><div class="content">' + PAGES[app.area]() + '</div></main>'
+  $('#app').innerHTML = '<button type="button" class="skip" data-act="skip">Pular para o conteúdo</button><aside class="sidebar" aria-label="Navegação principal"><a class="brand" href="' + url('portfolio') + '"><svg viewBox="0 0 38 36" width="34" height="34" aria-hidden="true"><path d="M2 30 18 3l5 9-11 18zm15 0 9-15 10 15z" fill="#80e1be"/></svg><strong>Project <b>Atlas</b></strong></a><div class="sidegroup"><small>WORKSPACE</small>' + navlink(NAV[0]) + '</div><div class="sidegroup"><small>PROJETO · ' + esc(app.project.name) + '</small>' + NAV.slice(1, 7).map(navlink).join('') + '</div><div class="sidegroup"><small>OPERAÇÕES</small>' + NAV.slice(7).map(navlink).join('') + '</div><div class="sidebottom"><div class="sim"><i class="dot ' + (connected ? '' : 'idle') + '"></i> ' + (connected ? 'Com dados importados' : 'Ambiente simulado') + '</div><div class="profile"><b>DI</b><span>Diretor<small>Supervisão do workspace</small></span></div></div></aside>' +
+    (mobile ? button('menu', '', 'veil', 'aria-label="Fechar navegação"') : '') + '<main><header>' + button('menu', I('menu'), 'mobilebutton icon', 'aria-label="Menu"') + button('collapse', I('panel', 17), 'desktopbutton icon', 'aria-label="Recolher navegação"') + '<span class="topcrumb">Workspace <i>/</i> <b>' + title + '</b></span><div class="topright"><a class="btn nextbtn" href="' + url('focus') + '" title="Ir para a próxima ação">◎ <span>Próxima ação</span></a><label class="switcher">' + I('layers', 16) + '<select id="project" aria-label="Selecionar projeto">' + options([...(app.area === 'portfolio' ? [['', 'Todos os projetos']] : []), ...app.s.projects.map(p => [p.id, p.name])], app.area === 'portfolio' ? '' : app.p) + '</select></label>' + button('theme', I('sun', 18), 'icon', 'aria-label="Alternar tema"') + '</div></header><div class="content" id="conteudo" tabindex="-1">' + PAGES[app.area]() + '</div></main>'
   if (scroll && $('.graph')) { $('.graph').scrollLeft = scroll[0]; $('.graph').scrollTop = scroll[1] }
   if (keep) document.getElementById(keep)?.focus({preventScroll: true})
+  rememberPlace()
 }
 
 // Preserva a rolagem e os blocos abertos ao redesenhar a mesma tela.
@@ -53,9 +72,9 @@ const commit = message => { save(); refresh(); if (message) toast(message) }
 
 function editForm(id) {
   const n = nodeOf(id), leaf = !kids(id).length
-  const source = editableFields(n).includes('execution')
+  const can = editableFields(n), source = can.includes('execution')
   const pick = (name, text, map, value) => '<label>' + text + '<select name="' + name + '">' + options(Object.entries(map), value) + '</select></label>'
-  modal('Editar ' + n.title, '<form id="editform" ' + data('node', id) + '><label>Peso<input required min="0.1" step="0.1" type="number" name="weight" value="' + esc(n.weight) + '"></label><label>Prioridade (1 é a maior)<select name="priority">' + options([1, 2, 3, 4], n.priority || 3) + '</select></label><label>Prazo<input type="date" name="due" value="' + esc(n.due || '') + '"></label>' +
+  modal('Editar ' + n.title, '<form id="editform" ' + data('node', id) + '><label>Peso<input required min="0.1" step="0.1" type="number" name="weight" value="' + esc(n.weight) + '"></label>' + (can.includes('priority') ? '<label>Prioridade (1 é a maior)<select name="priority">' + options([1, 2, 3, 4], n.priority || 3) + '</select></label>' : '<p>Prioridade vem de um campo mapeado do GitHub.</p>') + (can.includes('due') ? '<label>Prazo<input type="date" name="due" value="' + esc(n.due || '') + '"></label>' : '<p>Prazo vem de um campo mapeado do GitHub.</p>') +
     (leaf ? (source ? pick('execution', 'Estado de execução', EXECUTION, n.execution) + '<label>Progresso realizado (%) · vazio = desconhecido<input name="progress" min="0" max="100" type="number" value="' + esc(n.progress ?? '') + '"></label>' : '<p>Execução, progresso e bloqueio vêm do GitHub. Altere na origem e sincronize.</p>') + pick('review', 'Estado de revisão', REVIEW, n.review) + pick('approval', 'Estado de aprovação', APPROVAL, n.approval) + '<label class="inline"><input type="checkbox" name="requiresReview"' + (n.requiresReview ? ' checked' : '') + '> Exige revisão para concluir</label>' + (source ? '<label>Motivo do bloqueio · vazio = sem bloqueio<input name="blocked" value="' + esc(n.blocked?.reason || '') + '"></label>' : '') +
       '<fieldset><legend>Critérios de aceite</legend>' + (n.criteria || []).map(c => '<label class="inline"><input type="checkbox" name="criterion" value="' + esc(c.id) + '"' + (c.met ? ' checked' : '') + '> ' + esc(c.text) + '</label>').join('') + '<label>Novo critério<input name="newCriterion"></label></fieldset>' : '') + '<button class="primary">Salvar alterações</button></form>')
 }
@@ -63,7 +82,8 @@ function editForm(id) {
 function submitEdit(form, values) {
   const n = nodeOf(form.dataset.node), before = JSON.stringify([n.execution, n.review, n.approval, !!n.blocked, n.weight])
   const draft = structuredClone(n)
-  draft.weight = Number(values.get('weight')); draft.priority = Number(values.get('priority')); draft.due = values.get('due') || null
+  draft.weight = Number(values.get('weight')); if (values.has('priority')) draft.priority = Number(values.get('priority'))
+  if (values.has('due')) draft.due = values.get('due') || null
   if (values.has('review')) {
     const source = editableFields(n).includes('execution')
     if (source) setExecution(draft, values.get('execution'), values.get('progress') === '' ? null : values.get('progress'))
@@ -78,6 +98,7 @@ function submitEdit(form, values) {
   const problems = validate({...app.s, nodes: app.s.nodes.map(x => x.id === n.id ? draft : x)}, app.s.projects.map(p => p.id)).filter(i => i.id === n.id)
   if (problems.length) { toast(problems[0].message); return false }
   Object.assign(n, draft)
+  if (n.review === 'approved') markReviewed(app.s, n)
   logEvent(app.s, {p: n.p, node: n.id, title: 'Etapa atualizada · ' + n.title, before, after: JSON.stringify([n.execution, n.review, n.approval, !!n.blocked, n.weight])})
   return true
 }
@@ -93,6 +114,7 @@ const paint = () => modal('Importar Project do GitHub', wizardHtml(wizard))
 async function api(path, body) {
   const res = await fetch(path, {method: body ? 'POST' : 'GET', headers: {'X-Atlas-Request': '1', ...(body ? {'Content-Type': 'application/json'} : {})}, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(120000)})
   const json = await res.json().catch(() => null)
+  // Sem resposta JSON, o servidor local não está disponível: é falha temporária.
   if (!res.ok || !json) throw Object.assign(Error(json?.error?.message || 'O servidor do Atlas não está disponível. Inicie com “npm start”.'), {code: json?.error?.code || 'unavailable'})
   return json
 }
@@ -109,17 +131,44 @@ async function connectReal() {
   wizard.step = 1
 }
 
+const running = new Map()
+function resyncProject(p) {
+  if (running.has(p)) return running.get(p)
+  const work = (async () => {
+    const connection = app.s.connections.find(c => c.p === p)
+    try {
+      const snapshot = connection.mode === 'demo' ? demoSnapshot() : await api('/api/integrations/github/sync', {projectId: connection.externalProjectId})
+      const result = applyImport(app.s, snapshot, connection.mapping)
+      save()
+      return result
+    } catch (error) {
+      markSyncFailure(app.s, p, error)
+      save()
+      throw error
+    } finally { running.delete(p) }
+  })()
+  running.set(p, work)
+  return work
+}
 async function resync() {
-  const connection = app.s.connections.find(c => c.p === app.p)
-  connection.status = 'Sincronizando'; refresh()
+  if (running.has(app.p)) return toast('Já há uma sincronização em andamento.')
+  toast('Sincronizando…')
   try {
-    const snapshot = connection.mode === 'demo' ? demoSnapshot() : await api('/api/integrations/github/sync', {projectId: connection.externalProjectId})
-    const r = applyImport(app.s, snapshot, connection.mapping)
+    const r = await resyncProject(app.p)
     commit((r.complete ? 'Sincronização concluída: ' : 'Sincronização parcial: ') + r.added + ' novos, ' + r.updated + ' atualizados')
-  } catch (error) {
-    markSyncFailure(app.s, app.p, error)
-    commit(error.message)
-  }
+  } catch (error) { commit(error.message) }
+}
+
+// Não redesenha com diálogo aberto ou digitação em andamento, para não interromper quem usa.
+const repaint = () => { if (!$('#dialog').open && !document.activeElement?.matches?.('input, textarea, select')) refresh() }
+const auto = createAutoSync({
+  isOnline: () => navigator.onLine !== false,
+  onChange: status => { app.view.autoStatus = status },
+  run: async () => { for (const c of app.s.connections) await resyncProject(c.p).finally(repaint) }
+})
+function configureAutoSync() {
+  const pref = app.pref.autoSync || {enabled: false, minutes: 5}
+  auto.configure(pref)
 }
 
 function simulatedCheck(source) {
@@ -149,6 +198,12 @@ async function copy(selector) {
 }
 
 const actions = {
+  skip: () => $('#conteudo').focus(),
+  panel: () => { app.pref.panelHidden = !app.pref.panelHidden; savePref(); refresh() },
+  drawer: () => { const open = document.body.classList.toggle('drawer'); document.querySelector('.drawerbtn')?.setAttribute('aria-expanded', open); document.querySelector(open ? '.drawerclose' : '.drawerbtn')?.focus() },
+  'new-form': v => openForm(v, nodeOf(app.id) ? app.id : null),
+  'link-remove': v => modal('Remover vínculo', '<p>O vínculo sai da lista. O registro continua no histórico.</p>' + button('link-remove-confirm', 'Remover', 'primary', data('val', v))),
+  'link-remove-confirm': v => { removeLink(app.s, v); closeModal(); commit('Vínculo removido') },
   quick: v => quickSummary(v), close: () => closeModal(),
   menu: () => { mobile = !mobile; render() },
   collapse: () => { app.pref.mini = !app.pref.mini; mobile = false; commit() },
@@ -185,7 +240,7 @@ const actions = {
   'wizard-confirm': () => { const r = applyImport(app.s, wizard.snapshot, wizard.mapping); wizard = null; save(); closeModal(); location.hash = url('overview', '', r.projectId); toast('Projeto importado localmente') },
   backup: () => download('atlas-backup-' + new Date().toISOString().slice(0, 10) + '.json', store.exportBackup(app.s), 'application/json'),
   reset: () => modal('Restaurar demonstração', '<p>Isso substitui todo o estado deste navegador, inclusive projetos importados e decisões registradas. Exporte um backup antes, se precisar.</p>' + button('reset-confirm', 'Restaurar e descartar o estado atual', 'primary') + ' ' + button('close', 'Cancelar')),
-  'reset-confirm': () => { app.s = store.reset(); app.view = {}; app.trail = []; closeModal(); location.hash = '#/atlas/portfolio'; render(); toast('Demonstração restaurada') }
+  'reset-confirm': () => { app.s = store.reset(); app.view = {}; app.trail = []; for (const k of ['lastNode', 'lastRoute', 'trail', 'expanded', 'tree', 'autoSync']) delete app.pref[k]; savePref(); configureAutoSync(); closeModal(); location.hash = '#/atlas/portfolio'; render(); toast('Demonstração restaurada') }
 }
 
 document.addEventListener('click', e => {
@@ -204,6 +259,10 @@ document.addEventListener('submit', e => {
     if (form.id === 'ownerform') return guarded(async () => { wizard.owner = values.get('owner').trim(); wizard.ownerType = values.get('type'); const r = await api('/api/integrations/github/projects?' + new URLSearchParams({...(wizard.owner ? {owner: wizard.owner} : {}), type: wizard.ownerType})); wizard.projects = r.projects; wizard.step = 2 })
     if (form.id === 'editform' && !submitEdit(form, values)) return
     if (form.id === 'reviewform') decideApproval(app.s, form.dataset.request, form.dataset.val, values.get('reason'))
+    if (form.id === 'newform') {
+      const input = {...Object.fromEntries(values), p: app.p, gate: values.has('gate')}
+      ;({approval: createApproval, decision: createDecision, link: createLink})[form.dataset.kind](app.s, input)
+    }
     if (form.id === 'evidenceform') { const n = nodeOf(form.dataset.node); addEvidence(app.s, {p: n.p, node: n.id, type: values.get('type'), title: values.get('title'), ref: values.get('ref').trim(), criterion: values.get('criterion') || null, author: 'Diretor'}) }
     closeModal(); commit('Alteração salva neste navegador')
   } catch (error) { toast(error.message) }
@@ -226,6 +285,11 @@ document.addEventListener('change', e => {
   if (d.ctxDoc) { c.exclude = toggle(c.exclude, d.ctxDoc, !t.checked); return refresh() }
   if (d.ctxExtra) { c.include = toggle(c.include, d.ctxExtra, t.checked); c.exclude = toggle(c.exclude, d.ctxExtra, false); return refresh() }
   if (d.ctxNode) { c.selected = toggle(c.selected, d.ctxNode, t.checked); return refresh() }
+  if (d.fieldmap !== undefined) { if (d.fieldmap === 'progressScale') wizard.mapping.progressScale = Number(v); else wizard.mapping.fields[d.fieldmap] = v || null; updatePreview(); return paint() }
+  if (t.id === 'autosync-on' || t.id === 'autosync-minutes') {
+    app.pref.autoSync = {enabled: $('#autosync-on').checked, minutes: Math.max(1, Math.min(120, Number($('#autosync-minutes').value) || 5))}
+    savePref(); configureAutoSync(); return refresh()
+  }
   if (d.mapping !== undefined) { if (v) wizard.mapping.statuses[d.mapping] = v; else delete wizard.mapping.statuses[d.mapping]; updatePreview(); return paint() }
   if (t.id === 'importfile' && t.files[0]) {
     t.files[0].text().then(text => {
@@ -239,7 +303,7 @@ document.addEventListener('change', e => {
 
 let previous = null
 window.addEventListener('hashchange', () => {
-  closeModal(); mobile = false; app.view.tab = undefined; app.view.reading = false
+  closeModal(); mobile = false; document.body.classList.remove('drawer'); app.view.tab = undefined; app.view.reading = false
   // Histórico de navegação contextual, usado em "voltar ao último ponto".
   if (previous) app.trail = [...app.trail, previous].slice(-30)
   render(); remember(); window.scrollTo(0, 0)
@@ -248,8 +312,20 @@ function remember() { previous = ['road', 'focus'].includes(app.area) ? {p: app.
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && mobile) { mobile = false; render() }
+  if (e.key === 'Escape' && document.body.classList.contains('drawer')) actions.drawer()
   if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('g[data-act]')) { e.preventDefault(); const g = e.target.closest('g[data-act]'); actions[g.dataset.act](g.dataset.val) }
 })
+
+// Ramos da árvore abertos são lembrados; o conteúdo só é desenhado quando o ramo abre.
+document.addEventListener('toggle', e => {
+  const id = e.target.dataset?.tree
+  if (!id) return
+  const set = new Set(app.pref.tree?.[app.p] || [])
+  if (e.target.open) set.add(id); else set.delete(id)
+  ;(app.pref.tree ??= {})[app.p] = [...set]
+  savePref()
+  if (e.target.open && e.target.querySelector(':scope > [data-lazy]')) refresh()
+}, true)
 
 // Arrasto do mapa com mouse; no toque, a rolagem nativa cuida do deslocamento.
 let drag = null
@@ -257,6 +333,9 @@ document.addEventListener('pointerdown', e => { const g = e.target.closest('.gra
 document.addEventListener('pointermove', e => { if (drag) { const [g, x, y, left, top] = drag; g.scrollLeft = left + x - e.clientX; g.scrollTop = top + y - e.clientY } })
 document.addEventListener('pointerup', () => { drag = null })
 
+restorePreferences()
+if (!location.hash && app.pref.lastRoute) history.replaceState(null, '', app.pref.lastRoute)
 render(); remember()
+configureAutoSync()
 if (app.loadStatus === 'migrated') { save(); toast('Dados da versão anterior migrados. A cópia original foi mantida.') }
 if (app.loadStatus === 'recovered') toast('O estado salvo estava corrompido. Uma cópia foi guardada e a demonstração carregada.')
