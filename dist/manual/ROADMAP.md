@@ -5,8 +5,11 @@
 - Aparelhos físicos, leitor de tela e auditoria de acessibilidade.
 - Persistência fora do `localStorage` (necessária antes do Notion e dos agentes).
 
-## v0.3 — Knowledge Integration
-Notion real; sincronização documental; vínculos reais entre Issues e páginas; Context Builder conectado.
+## v0.3.0 — entregue
+Atlas Memory (vault Markdown local) e Branch Intelligence (comparação Git somente leitura), integrados à estabilização 0.2.1.
+
+## Pendências do plano original da v0.3 (Knowledge Integration)
+Notion real; sincronização documental; vínculos reais entre Issues e páginas; Context Builder conectado a fontes reais além do vault local.
 
 ## v0.4 — Operational Integration
 Escrita controlada no GitHub; aprovações vinculadas a operações; webhooks; resolução de conflitos; histórico persistente.
