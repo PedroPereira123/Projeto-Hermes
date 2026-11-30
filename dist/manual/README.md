@@ -6,7 +6,7 @@ Versão 0.2. Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon
 
 ## Executar
 
-Requer Node.js 20.6 ou superior. Não há dependências para instalar.
+Requer Node.js 20.6 ou superior. Instale as dependências com npm ci.
 
 ```sh
 npm start        # http://127.0.0.1:8000, modo demo
@@ -32,6 +32,10 @@ Para ler Projects reais, siga [GITHUB_INTEGRATION.md](GITHUB_INTEGRATION.md) e u
 3. Em Aprovações, decida com justificativa e confira a Linha do tempo.
 4. No Context Builder, troque de perfil e reduza o limite para ver o que é omitido.
 5. Em Integrações, abra o assistente, use a demonstração e importe. Repita: nada é duplicado.
+
+## Vault local e comparação Git
+
+Veja [Atlas Memory e Branch Intelligence](vault/00%20-%20Overview/ATLAS_MEMORY_V03.md) para autorizar o vault e consultar revisões.
 
 ## Limitações
 
