@@ -19,6 +19,9 @@ As regras ficam em `dist/domain/` porque navegador e servidor podem importar os 
 - `memory.mjs`, `context.mjs`: documentos contextuais, linhagem e compilador.
 - `validate.mjs`, `store.mjs`: integridade, versão, migração e backup.
 - `sync.mjs`: normalização e reconciliação do GitHub.
+- `autosync.mjs`: agendador opcional, com uma execução por vez e recuo após falha.
+
+Na interface, `ui/panel.mjs` reúne painel contextual, dados do GitHub, vínculos e formulários locais.
 
 ## ADR-001 · Evoluir sem trocar de stack (aceita em 30/11/2026)
 
@@ -38,6 +41,18 @@ As regras ficam em `dist/domain/` porque navegador e servidor podem importar os 
 
 **Consequências.** Sem verificação estática de tipos. A interface monta HTML como texto, então todo valor externo precisa passar por `esc`. A estrutura de monorepo não foi adotada.
 
+## ADR-002 · Uma consulta GraphQL em vez de chamadas por Issue (aceita em 30/11/2026)
+
+**Contexto.** A v0.2 fazia duas chamadas REST por Issue. **Evidência.** A introspecção do esquema oficial mostrou `parent`, `blockedBy`, `subIssuesSummary` e `timelineItems` em `Issue`, e uma consulta real com `read:project` respondeu sem erros, com custo 2.
+
+**Decisão.** Trazer tudo na consulta paginada de itens (50 por página, em série). REST só quando uma Issue tem mais de 20 bloqueadores. Outras listas que passam do limite são sinalizadas como incompletas, sem paginação própria.
+
+**Consequências.** Menos requisições e relações com estado. Campos novos do esquema podem exigir ajuste da consulta inteira.
+
+## ADR-003 · Playwright com navegador instalado
+
+`@playwright/test` como única dependência de desenvolvimento, usando Edge ou Chrome já presentes. Evita baixar navegadores; em contrapartida, a versão do navegador não é fixada.
+
 ## Rotas
 
 `#/projeto/area/id`. As áreas da v0.1 permanecem; foram acrescentadas `context` e `focus`. Há teste de estabilidade dos IDs da v0.1.
@@ -54,4 +69,4 @@ Chave `atlas-v2`; preferências em `atlas-ui`. A chave `atlas-v1` é migrada e m
 
 ## Desempenho
 
-O progresso é recalculado a cada tela. Não houve medição com árvores grandes.
+O progresso é recalculado a cada tela. Medições com 100, 500 e 1.000 nós sintéticos estão em docs/V021_RELEASE_REPORT.md. O limite mais próximo é o espaço do `localStorage`.

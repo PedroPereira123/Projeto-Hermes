@@ -23,6 +23,30 @@
 
 **Ainda não são entidades próprias:** FieldMapping fica em `connection.mapping`; ContextPackage é gerado sob demanda e não é salvo; SyncConflict e SyncCheckpoint não existem; ExternalReference segue embutida no nó (`external`).
 
+## Fonte da verdade por campo (itens do GitHub)
+
+| Pertence a | Campos |
+|---|---|
+| GitHub (sobrescritos a cada leitura) | title, description, kind, execution, progress, hierarquia (parent, parentOutside, childrenOutside), external, fields, labels, assignees, pullRequests, commits, dependências com source `github`, bloqueio com source `github`, dados do marco |
+| GitHub quando mapeados | priority, due, estimate, progress percentual |
+| Atlas (preservados) | id, weight, priority e due sem mapeamento, agent, review, approval, requiresReview, criteria, acceptanceHistory, reviewStale, aprovação local do marco, vínculos, decisões, solicitações, evidências manuais e verificação |
+| Notion (futuro) | conteúdo, revisões e metadados de páginas |
+| Derivados (nunca gravados) | percentuais agregados, situação operacional, próximas ações, estado dos agentes |
+
+Exceção explícita: `review` e `approval` são do Atlas, mas o aceite é **invalidado** (com registro em `acceptanceHistory`) quando a Issue é reaberta, o título ou a descrição mudam, ou a execução deixa de ser "executada". Evidência nova só sinaliza. O status "In review" da origem apenas inicia a revisão quando nenhuma foi solicitada.
+
+## Estados de sincronização
+
+Nó: `current` (atualizado), `stale` (desatualizado, com motivo `partial`, `credential`, `forbidden`, `not_found`, `temporary` ou `error`), `archived` e `removed` (não encontrado em consulta completa). Conexão: Conectado, Sincronização parcial, Credencial expirada ou revogada (o GitHub responde 401 aos dois casos), Sem autorização, Não encontrado, Erro temporário e Erro.
+
+## Itens fora do progresso ativo
+
+Arquivados, não encontrados e Pull Requests colocados direto no Project são referências: não contam no progresso nem viram ação. Rascunhos contam como itens preliminares.
+
+## Acréscimos da v0.2.1
+
+No nó: kind, description, labels, assignees, fields (lista com fieldId, name, type, value, optionId ou iterationId), commits, estimate, parentOutside, childrenOutside, acceptanceHistory, reviewStale. Na dependência externa: resolution, state, title, url, checkedAt. No marco: externalState, externalProgress, availability. Em vínculos: url, note, notionContent, removedAt. A versão do estado continua 2: os campos novos são opcionais e preenchidos na próxima sincronização.
+
 ## Integridade
 
 `validate()` devolve `duplicate-id`, `hierarchy-cycle`, `dependency-cycle`, `missing-ref`, `cross-project`, `invalid-weight`, `invalid-state` e `duplicate-external`. Na carga do estado, `duplicate-id`, `hierarchy-cycle`, `cross-project` e identificadores inseguros fazem a recusa.

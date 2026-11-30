@@ -12,7 +12,7 @@
 
 | Item | Situação |
 |---|---|
-| GitHub, leitura | Implementada; homologação real parcial (GITHUB_INTEGRATION.md) |
+| GitHub, leitura | Implementada; homologada nos casos do Project de teste (GITHUB_INTEGRATION.md) |
 | GitHub, escrita e webhooks | Só contrato e projeto |
 | GitHub App | Não implementada |
 | Notion | Contrato e simulação (NOTION_INTEGRATION.md) |

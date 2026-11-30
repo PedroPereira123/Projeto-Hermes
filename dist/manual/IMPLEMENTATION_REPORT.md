@@ -1,5 +1,7 @@
 # Relatório de implementação · v0.2
 
+> Registro histórico da v0.2. A situação atual está em [docs/V021_RELEASE_REPORT.md](docs/V021_RELEASE_REPORT.md): vários itens parciais abaixo foram resolvidos.
+
 ## Critérios de aceitação
 
 | # | Critério | Situação |

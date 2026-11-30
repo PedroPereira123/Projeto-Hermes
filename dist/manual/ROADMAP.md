@@ -1,10 +1,9 @@
 # Roadmap
 
-## Pendências da v0.2
-- Homologar a leitura com conta real e um Project de teste.
-- Testes de navegador automatizados, aparelhos físicos, contraste e leitor de tela.
-- Campos numéricos, de iteração e de progresso do Project.
-- Criação de vínculos e de solicitações de aprovação pela interface.
+## Pendências após a v0.2.1
+- Homologar com dados reais: corpo de Issue, PRs, commits, campos numéricos e de iteração, vários repositórios, mais de 50 itens, organização e token fine-grained.
+- Aparelhos físicos, leitor de tela e auditoria de acessibilidade.
+- Persistência fora do `localStorage` (necessária antes do Notion e dos agentes).
 
 ## v0.3 — Knowledge Integration
 Notion real; sincronização documental; vínculos reais entre Issues e páginas; Context Builder conectado.

@@ -106,3 +106,9 @@ test('descrição importada aparece uma vez, renderizada', () => {
   assert.ok(!html.includes('## Objetivo'), 'Markdown cru visível')
   assert.equal(html.split('Dar visão do andamento').length - 1, 1)
 })
+
+test('cópias em dist/manual acompanham a documentação da raiz', async () => {
+  const {readFile, readdir} = await import('node:fs/promises')
+  const text = async f => (await readFile(new URL(f, import.meta.url), 'utf8')).replace(/\r\n/g, '\n')
+  for (const name of await readdir(new URL('../dist/manual/', import.meta.url))) assert.equal(await text('../dist/manual/' + name), await text('../' + name), name)
+})
