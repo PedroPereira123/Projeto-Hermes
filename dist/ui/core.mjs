@@ -1,7 +1,7 @@
 // Estado compartilhado da interface e pequenos componentes.
 import {seed, agents} from '../model.mjs'
 import {createStore} from '../domain/store.mjs'
-import {progressOf, childIndex} from '../domain/progress.mjs'
+import {progressOf, childIndex, progressText} from '../domain/progress.mjs'
 import {statusLabel} from '../domain/states.mjs'
 import {icon as I} from '../icons.mjs'
 import {esc} from './markdown.mjs'
@@ -18,8 +18,15 @@ try { savedPref = JSON.parse(storage.getItem('atlas-ui')) || {} } catch {}
 
 export const app = {s: loaded.state, loadStatus: loaded.status, pref: savedPref, p: null, project: null, area: 'portfolio', id: '', view: {}, trail: []}
 
+export function savePref() {
+  try { storage.setItem('atlas-ui', JSON.stringify(app.pref)) } catch {}
+}
+
 export function save() {
-  try { store.save(app.s); storage.setItem('atlas-ui', JSON.stringify(app.pref)) } catch { toast('Armazenamento local indisponível ou cheio') }
+  try {
+    store.save(app.s)
+    savePref()
+  } catch { toast('Não foi possível salvar: armazenamento local cheio ou indisponível. Exporte um backup.') }
 }
 
 let toastTimer
@@ -32,7 +39,8 @@ export function toast(text) {
 
 export function modal(title, body) {
   const d = document.querySelector('#dialog')
-  d.innerHTML = '<div class="row"><h2>' + esc(title) + '</h2>' + button('close', I('close'), 'icon', 'aria-label="Fechar"') + '</div>' + body
+  d.setAttribute('aria-labelledby', 'dialogtitle')
+  d.innerHTML = '<div class="row"><h2 id="dialogtitle">' + esc(title) + '</h2>' + button('close', I('close'), 'icon', 'aria-label="Fechar"') + '</div>' + body
   if (!d.open) d.showModal()
 }
 export const closeModal = () => { const d = document.querySelector('#dialog'); if (d.open) d.close() }
@@ -88,10 +96,10 @@ export const docRows = list => list.map(d => row('docs', d.title, d.category + '
 export const decisionRows = list => list.map(d => row('decisions', d.title, d.status + ' · ' + d.category, d.id, d.p)).join('') || empty('Nenhuma decisão associada.')
 
 // Cada segmento é um filho imediato; a largura preenchida é a execução derivada.
-export function segments(id, {path = new Set(), running = new Set(), here = ''} = {}) {
+export function segments(id, {path = new Set(), running = new Set(), here = '', waiting = new Set()} = {}) {
   return '<div class="segments">' + kids(id).map(n => {
-    const m = metric(n.id), text = n.title + ' · ' + pct(m.execution) + '% executado · ' + label(n) + (running.has(n.id) ? ' · execução de agente registrada' : '')
-    const cls = [m.blocked ? 'blocked' : '', m.state === 'cancelled' ? 'cancelled' : '', m.complete ? 'done' : '', path.has(n.id) ? 'onpath' : '', n.id === here ? 'here' : '', running.has(n.id) ? 'running' : ''].join(' ')
+    const m = metric(n.id), text = n.title + ' · ' + progressText(m) + ' · ' + label(n) + (running.has(n.id) ? ' · execução de agente registrada' : '') + (waiting.has(n.id) ? ' · aguardando decisão' : '')
+    const cls = [m.blocked ? 'blocked' : '', m.state === 'cancelled' ? 'cancelled' : '', m.complete ? 'done' : '', path.has(n.id) ? 'onpath' : '', n.id === here ? 'here' : '', running.has(n.id) ? 'running' : '', waiting.has(n.id) ? 'waiting' : ''].join(' ')
     return '<a aria-label="' + esc(text) + '" title="' + esc(text) + '"' + (path.has(n.id) ? ' aria-current="location"' : '') + ' href="' + url('road', n.id, n.p) + '" class="' + cls + '"><i style="width:' + pct(m.execution) + '%"></i></a>'
   }).join('') + '</div>'
 }

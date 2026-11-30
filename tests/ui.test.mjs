@@ -99,3 +99,10 @@ test('item importado mostra espera por dependência, rascunho e status do GitHub
   const children = open(project, 'road', find('Painel de acompanhamento').id, {mode: 'segments', tab: 'Subetapas'})
   assert.match(children, /Aguardando dependências/)
 })
+
+test('descrição importada aparece uma vez, renderizada', () => {
+  const node = app.s.nodes.find(n => n.external?.connectionId && n.description.includes('## Objetivo'))
+  const html = open(app.s.projects.find(p => p.id === node.p), 'road', node.id, {mode: 'segments', tab: 'Visão geral'})
+  assert.ok(!html.includes('## Objetivo'), 'Markdown cru visível')
+  assert.equal(html.split('Dar visão do andamento').length - 1, 1)
+})
