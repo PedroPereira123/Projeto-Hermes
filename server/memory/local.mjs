@@ -1,7 +1,7 @@
 import {readdir, realpath, lstat, open} from 'node:fs/promises'
 import {constants} from 'node:fs'
 import path from 'node:path'
-import {failure, inside, isMarkdown, limit, safePath} from './paths.mjs'
+import {excluded, failure, inside, isMarkdown, limit, safePath} from './paths.mjs'
 import {parseNote, relate, searchNotes} from './document.mjs'
 
 const maximum = 1000
@@ -12,7 +12,7 @@ export async function createLocalVault(directory, roots, {exclude = [], git, inc
   const root = await realpath(directory)
   if (!Array.isArray(roots) || !roots.length || roots.some(item => !safePath(item)) || !Array.isArray(exclude) || exclude.some(item => !safePath(item))) throw failure('Raiz documental ou exclusão inválida.')
   const allowed = file => safePath(file) && roots.some(dir => file.startsWith(dir + '/')) &&
-    !exclude.some(item => file === item || file.startsWith(item + '/'))
+    !excluded(file, exclude)
   async function verified(file) {
     const candidate = path.join(root, file)
     const resolved = await realpath(candidate)
@@ -78,7 +78,22 @@ export async function createLocalVault(directory, roots, {exclude = [], git, inc
       }
     }
     for (const dir of roots) await walk(dir)
-    for (const {path: file, code} of status) if (allowed(file) && isMarkdown(file) && ['!!', ' D', 'D ', 'DD'].includes(code)) unavailable.push({path: file, state: code === '!!' ? 'ignored' : 'removed'})
+    // No modo commitado, notas removidas apenas do worktree continuam no snapshot de HEAD, lidas do objeto Git.
+    const recovered = new Set()
+    if (objects) for (const [file, entry] of [...objects].sort((a, b) => sort(a[0], b[0]))) {
+      if (replacement.has(file) || !allowed(file) || !isMarkdown(file) || ![' D', 'D ', 'DD'].includes(local.get(file))) continue
+      if (replacement.size >= maximum || bytes + entry.size > budget) { truncated = true; break }
+      try {
+        if (entry.size > limit) throw failure('Documento indisponível.')
+        bytes += entry.size
+        const fingerprint = ['git', entry.object, head, 'removed'].join(':')
+        const cached = cache.get(file)
+        if (!force && cached?.fingerprint === fingerprint) replacement.set(file, cached)
+        else { replacement.set(file, {fingerprint, note: parseNote(file, await git.readBlob(entry), {state: 'removed', modified: null, source: 'git', commit: head})}); parsed++ }
+        recovered.add(file)
+      } catch { unavailable.push({path: file, state: 'unavailable'}) }
+    }
+    for (const {path: file, code} of status) if (allowed(file) && isMarkdown(file) && !recovered.has(file) && ['!!', ' D', 'D ', 'DD'].includes(code)) unavailable.push({path: file, state: code === '!!' ? 'ignored' : 'removed'})
     cache = replacement
     index = relate([...cache.values()].map(entry => entry.note))
     return {documents: index, parsed, unavailable, truncated}

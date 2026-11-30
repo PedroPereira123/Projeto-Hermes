@@ -18,7 +18,8 @@ export async function createGitProvider(directory) {
   let filterOverrides = []
   const git = async (args, {allowMissing = false, maxBuffer = 8 * 1024 * 1024, encoding = 'utf8'} = {}) => {
     try {
-      const {stdout} = await exec('git', ['--no-pager', '--literal-pathspecs', '-c', 'core.fsmonitor=false', ...filterOverrides, '-C', root, ...args],
+      // Configurações do repositório que acionariam programas externos ficam neutralizadas nas consultas.
+      const {stdout} = await exec('git', ['--no-pager', '--literal-pathspecs', '-c', 'core.fsmonitor=false', '-c', 'log.showSignature=false', ...filterOverrides, '-C', root, ...args],
         {env, timeout: 8000, maxBuffer, windowsHide: true, encoding})
       return stdout
     } catch (error) {
@@ -31,9 +32,13 @@ export async function createGitProvider(directory) {
   if (path.relative(root, top)) throw failure('Autorize a raiz do repositório Git.')
 
   // Repositórios podem declarar filtros externos. Consultas do Atlas não os executam.
-  const filters = await git(['config', '--null', '--name-only', '--get-regexp', '^filter\\..*\\.(process|clean|smudge|required)$'], {allowMissing: true})
-  filterOverrides = [...new Set(records(filters || ''))].flatMap(key =>
-    ['-c', key + (key.endsWith('.required') ? '=false' : '=')])
+  // A lista é relida antes de cada leitura do worktree, pois a configuração pode mudar depois da criação do provedor.
+  async function neutralizeFilters() {
+    const filters = await git(['config', '--null', '--name-only', '--get-regexp', '^filter\\..*\\.(process|clean|smudge|required)$'], {allowMissing: true})
+    filterOverrides = [...new Set(records(filters || ''))].flatMap(key =>
+      ['-c', key + (key.endsWith('.required') ? '=false' : '=')])
+  }
+  await neutralizeFilters()
 
   async function resolve(ref) {
     if (!validRef(ref)) throw failure('Referência Git inválida.')
@@ -42,6 +47,7 @@ export async function createGitProvider(directory) {
     return commit
   }
   async function status() {
+    await neutralizeFilters()
     const rows = records(await git(['status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignored=matching', '--ignore-submodules=all']))
     const result = []
     for (let i = 0; i < rows.length; i++) {
@@ -54,7 +60,7 @@ export async function createGitProvider(directory) {
   async function history(ref = 'HEAD', file) {
     if (file && !safePath(file)) throw failure('Caminho Git inválido.')
     const commit = await resolve(ref)
-    const text = await git(['log', '-n', '50', '--topo-order', '--format=%H%x09%P%x09%cI%x09%D%x09%s', commit, '--', ...(file ? [file] : [])])
+    const text = await git(['log', '--no-show-signature', '-n', '50', '--topo-order', '--format=%H%x09%P%x09%cI%x09%D%x09%s', commit, '--', ...(file ? [file] : [])])
     return text.trimEnd().split('\n').filter(Boolean).map(line => {
       const [commit, parents, date, refs, ...subject] = line.split('\t')
       return {commit, parents: parents.split(' ').filter(Boolean), date, refs, subject: subject.join('\t')}
@@ -65,18 +71,24 @@ export async function createGitProvider(directory) {
       resolve('HEAD'), git(['symbolic-ref', '--quiet', 'HEAD'], {allowMissing: true}),
       git(['symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD'], {allowMissing: true}),
       git(['for-each-ref', '--count=500', '--format=%(refname)%09%(objectname)%09%(committerdate:iso-strict)', 'refs/heads', 'refs/remotes', 'refs/tags']),
-      git(['worktree', 'list', '--porcelain', '-z']), status(), history()
+      worktreeList(), status(), history()
     ])
     const references = refs.trimEnd().split('\n').filter(Boolean).map(line => {
       const [ref, object, date] = line.trimEnd().split('\t')
       return {ref, object, date, kind: ref.split('/')[1]}
     })
-    const trees = worktrees.split('\0\0').filter(Boolean).map(entry => {
-      const fields = Object.fromEntries(records(entry).map(line => [line.split(' ')[0], line.slice(line.indexOf(' ') + 1)]))
+    const trees = worktrees.map(entry => {
+      const fields = Object.fromEntries(entry.map(line => [line.split(' ')[0], line.slice(line.indexOf(' ') + 1)]))
       return {name: path.basename(fields.worktree || ''), commit: fields.HEAD, branch: fields.branch || null, active: fields.worktree && !path.relative(root, fields.worktree)}
     })
     return {commit, current: current?.trim() || null, primary: primary?.trim() || references.find(x => ['refs/heads/main', 'refs/heads/master'].includes(x.ref))?.ref || null,
       references, worktrees: trees, status: changes, commits}
+  }
+  // "worktree list -z" exige Git 2.36. Versões anteriores usam o formato por linhas.
+  async function worktreeList() {
+    const nul = await git(['worktree', 'list', '--porcelain', '-z']).catch(() => null)
+    if (nul !== null) return nul.split('\0\0').filter(Boolean).map(records)
+    return (await git(['worktree', 'list', '--porcelain'])).split(/\n\n+/).filter(Boolean).map(entry => entry.split('\n').filter(Boolean))
   }
   async function tree(ref, paths) {
     const commit = await resolve(ref)
@@ -112,13 +124,14 @@ export async function createGitProvider(directory) {
     const mergeBases = common?.trim().split('\n').filter(Boolean) || []
     const [behind, ahead] = count.trim().split(/\s+/).map(Number)
     const from = mode === 'contribution' ? mergeBases.length === 1 ? mergeBases[0] : null : left
-    if (!from) return {left, right, from, mode, behind, ahead, mergeBases, changes: []}
+    if (!from) return {left, right, from, mode, behind, ahead, mergeBases, changes: [], restricted: 0}
     const args = ['diff', '--no-ext-diff', '--no-textconv', '--find-renames', '-l200', '--ignore-submodules=all']
     const [names, stats] = await Promise.all([
       git([...args, '--name-status', '-z', from, right, '--']),
       git([...args, '--numstat', '-z', from, right, '--'])
     ])
     const rows = records(names), changes = [], numbers = stats.split('\0'), byPath = new Map()
+    let restricted = 0
     for (let i = 0; i < numbers.length && numbers[i]; i++) {
       const [added, removed, first] = numbers[i].split('\t', 3)
       const file = first === '' ? numbers[i += 2] : first
@@ -127,10 +140,10 @@ export async function createGitProvider(directory) {
     for (let i = 0; i < rows.length;) {
       const change = rows[i++], first = rows[i++], renamed = /^[RC]/.test(change)
       const file = renamed ? rows[i++] : first
-      if (!safePath(file) || !safePath(first)) continue
+      if (!safePath(file) || !safePath(first)) { restricted++; continue }
       changes.push({path: file, previousPath: renamed ? first : null, change, ...byPath.get(file)})
     }
-    return {left, right, from, mode, behind, ahead, mergeBases, changes}
+    return {left, right, from, mode, behind, ahead, mergeBases, changes, restricted}
   }
   async function patch(from, to, file, previousPath) {
     if (![file, ...(previousPath ? [previousPath] : [])].every(safePath)) throw failure('Caminho Git inválido.')
