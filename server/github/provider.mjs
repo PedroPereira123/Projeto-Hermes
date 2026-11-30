@@ -113,7 +113,9 @@ export function restrictRepositories(snapshot, allowed) {
     const linked = list => (list || []).filter(x => ok(repositoryOf(x.url)))
     return {...i, parent, parentNodeId: parent ? i.parentNodeId : null, parentHidden: !!i.parent && !parent, pullRequests: linked(i.pullRequests), commits: linked(i.commits), blockedBy, hiddenBlockers: (i.hiddenBlockers || 0) + (i.blockedBy || []).length - blockedBy.length}
   })
-  return {...snapshot, items}
+  // Diagnósticos livres podem citar o que o filtro excluiu: a falha continua visível, sem identificadores.
+  const errors = snapshot.errors?.length ? ['A consulta contém falhas ou listas incompletas; detalhes omitidos pelo filtro de repositórios.'] : []
+  return {...snapshot, items, errors}
 }
 
 export class RealGitHubProvider extends ReadOnlyProvider {
