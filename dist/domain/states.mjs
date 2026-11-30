@@ -48,7 +48,11 @@ export function reopen(n) {
 }
 
 // O GitHub é a fonte do estado operacional: em itens importados, o Atlas edita só o que é dele.
-export const editableFields = node => ['weight', 'priority', 'due', 'review', 'approval', 'requiresReview', 'criteria', ...(node.external?.connectionId ? [] : ['execution', 'progress', 'blocked'])]
+// Campos mapeados de um campo do GitHub também passam a ser da origem.
+export const editableFields = node => ['weight', 'priority', 'due', 'review', 'approval', 'requiresReview', 'criteria', ...(node.external?.connectionId ? [] : ['execution', 'progress', 'blocked'])].filter(f => !node.external?.ownedFields?.includes(f))
+
+// Itens arquivados, removidos na origem e PRs soltos são referência: não contam como trabalho ativo.
+export const isActive = node => !['removed', 'archived'].includes(node.sync?.state) && node.kind !== 'pull_request'
 
 // Rótulo curto para listagens; os quatro eixos continuam visíveis no detalhe.
 export function statusLabel(node) {

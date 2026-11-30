@@ -1,8 +1,16 @@
-import {normalizeNode, isComplete} from './states.mjs'
+import {normalizeNode, isComplete, isActive} from './states.mjs'
 import {childIndex, progressOf, ancestors, descendants} from './progress.mjs'
 
 export const GROUPS = {ready: 'Prontas para execução', in_progress: 'Em andamento', waiting_deps: 'Aguardando dependências', waiting_human: 'Aguardando decisão humana', waiting_review: 'Aguardando revisão', blocked: 'Bloqueadas'}
 const DAY = 864e5
+
+function dependencyText(d, byId) {
+  if (!d.external) {
+    const from = byId.get(d.from)
+    return (from?.title || d.from) + (from && normalizeNode(from).execution === 'cancelled' ? ' (cancelada: revise a dependência)' : from && !isActive(from) ? ' (fora do trabalho ativo)' : '')
+  }
+  return (d.title ? d.title + ' · ' : '') + d.from.replace(/^ext:/, '') + (d.resolution === 'pending' ? ' (externa, pendente)' : ' (externa, situação desconhecida)')
+}
 
 // Classifica cada atividade terminal aberta e explica a recomendação.
 // Não calcula caminho crítico: os dados não têm durações.
@@ -23,7 +31,7 @@ export function nextActions(s, p, now = new Date()) {
   for (const raw of s.nodes) {
     if (raw.p !== p || index.has(raw.id)) continue
     const node = normalizeNode(raw), chain = ancestors(s, node.id)
-    if (isComplete(node) || chain.some(a => normalizeNode(a).execution === 'cancelled')) continue
+    if (!isActive(node) || isComplete(node) || chain.some(a => normalizeNode(a).execution === 'cancelled')) continue
     const scope = chain.map(a => a.id)
     // Dependências do próprio nó e as herdadas dos grupos acima dele.
     const unmet = edges.filter(d => scope.includes(d.to) && !satisfied(d))
@@ -34,7 +42,7 @@ export function nextActions(s, p, now = new Date()) {
     const reasons = []
     let group
     if (blockedUp) { group = 'blocked'; reasons.push('Bloqueio: ' + (blockedUp.blocked.reason || 'sem motivo registrado')) }
-    else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + unmet.map(d => byId.get(d.from)?.title || d.from).join(', ')) }
+    else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + unmet.map(d => dependencyText(d, byId)).join(', ')) }
     else if (pending.length) { group = 'waiting_human'; reasons.push('Decisão pendente: ' + pending[0].title) }
     else if (node.review === 'changes_requested' || node.approval === 'rejected') { group = 'ready'; reasons.push('Correções solicitadas') }
     else if (node.execution === 'executed') {
