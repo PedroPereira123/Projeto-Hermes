@@ -9,5 +9,6 @@ Siga o [protocolo de gestão para agentes](PROJECT_MANAGEMENT.md). Execute o ser
 3. Atualize decisão, solicitação e evento no mesmo fluxo (`dist/domain/ops.mjs`). Preserve eventos anteriores.
 4. Escape texto editável ou externo antes de inserir HTML. Use formulários nativos e controles acessíveis por teclado.
 5. Em itens do GitHub, o Atlas não edita estado operacional. Escrita externa permanece desabilitada e exige autorização explícita.
-6. Escreva o teste antes da correção. Rode `npm test` e percorra um caminho profundo, uma aprovação, uma recarga e o menu móvel.
-7. Depois de editar um `.md` da raiz, copie-o para `dist/manual/` (usado pela hospedagem estática).
+6. Escreva o teste antes da correção. Rode `npm test` e `npm run test:browser`.
+7. Para retomar a release, comece por docs/EXECUTION_CHECKPOINT.md.
+8. Depois de editar um `.md` da raiz, copie-o para `dist/manual/` (usado pela hospedagem estática).

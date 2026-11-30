@@ -4,7 +4,7 @@ import {progressOf, childIndex} from './progress.mjs'
 
 export const uid = prefix => prefix + '-' + (globalThis.crypto?.randomUUID?.().slice(0, 8) || Math.random().toString(36).slice(2, 10))
 
-export const NATURE = {fact: 'Fato observado', agent_claim: 'Declaração de agente', ai_suggestion: 'Sugestão de IA', human_decision: 'Decisão humana', sync: 'Sincronização', evidence_import: 'Evidência importada', operation: 'Alteração operacional'}
+export const NATURE = {fact: 'Fato observado', agent_claim: 'Declaração de agente', ai_suggestion: 'Sugestão de IA', human_decision: 'Decisão humana', sync: 'Sincronização', evidence_import: 'Evidência importada', operation: 'Alteração local', external_change: 'Alteração externa detectada'}
 
 export function logEvent(s, e) {
   const event = {id: uid('ev'), date: new Date().toISOString(), by: 'Diretor', source: 'Local', nature: 'operation', ai: false, ...e}
@@ -29,12 +29,17 @@ export function decideApproval(s, approvalId, verdict, reason) {
     decision.status = a.status === 'Revisão solicitada' ? 'Proposta' : a.status
     decision.reason = a.reason
     decision.date = at.slice(0, 10)
-    if (a.status === 'Aprovada') { decision.approver = 'Diretor'; decision.effective = decision.date }
+    if (a.status === 'Aprovada') {
+      decision.approver = 'Diretor'; decision.effective = decision.date
+      // A decisão anterior só passa a "Substituída" quando a nova é aprovada; ela é preservada.
+      const old = decision.replaces && s.decisions.find(d => d.id === decision.replaces)
+      if (old && !old.supersededBy) { old.status = 'Substituída'; old.supersededBy = decision.id }
+    }
   }
   // Só uma aprovação de entrega altera o aceite da atividade; escopo e arquitetura não.
   const node = s.nodes.find(n => n.id === a.node)
   if (node && a.kind === 'Aprovação de entrega') {
-    if (a.status === 'Aprovada' && node.execution === 'executed') node.approval = 'approved'
+    if (a.status === 'Aprovada' && node.execution === 'executed') { node.approval = 'approved'; node.reviewStale = null }
     if (a.status === 'Rejeitada') node.approval = 'rejected'
     if (a.status === 'Revisão solicitada') { node.review = 'changes_requested'; node.approval = 'awaiting' }
   }
@@ -73,6 +78,73 @@ export function checkpoint(s, p, label, kind = 'recorded') {
   const snap = {id: uid('snap'), p, label: label || 'Checkpoint', date: new Date().toISOString(), kind, metrics: {execution: m.execution, completion: m.completion, done: m.done, count: m.count, blocked: m.blocked}, nodes}
   ;(s.snapshots ??= []).push(snap)
   return snap
+}
+
+export const APPROVAL_KINDS = ['Aprovação de entrega', 'Mudança de escopo', 'Decisão arquitetural', 'Resolução de inconsistência', 'Alteração de prioridade', 'Mudança de planejamento', 'Aceite de risco', 'Autorização de operação externa']
+
+const required = (value, message) => { const text = String(value || '').trim(); if (!text) throw Error(message); return text }
+const lines = value => String(value || '').split('\n').map(x => x.trim()).filter(Boolean)
+const inProject = (list, id, p, message) => { const item = (list || []).find(x => x.id === id && x.p === p); if (!item) throw Error(message); return item }
+
+// Registros locais: nada é enviado ao GitHub ou ao Notion.
+export function createApproval(s, input) {
+  const node = inProject(s.nodes, input.node, input.p, 'Etapa fora deste projeto.')
+  if (!APPROVAL_KINDS.includes(input.kind)) throw Error('Tipo de solicitação inválido.')
+  const title = required(input.title, 'Dê um título à solicitação.'), justification = required(input.justification, 'Informe uma justificativa.')
+  if (input.decision) inProject(s.decisions, input.decision, input.p, 'Decisão fora deste projeto.')
+  const a = {id: uid('ap'), p: input.p, node: node.id, kind: input.kind, title, decision: input.decision || null, status: 'Aguardando aprovação', reason: '', gate: !!input.gate, priority: input.priority || 'Média', impact: input.impact || 'Afeta a etapa ' + node.title, created: new Date().toISOString().slice(0, 10),
+    proposal: input.proposal?.trim() || title, justification, alternatives: lines(input.alternatives), consequences: input.consequences?.trim() || '', evidenceIds: [], docs: input.docs || [], history: []}
+  s.approvals.push(a)
+  if (a.kind === 'Aprovação de entrega' && node.approval !== 'approved') node.approval = 'awaiting'
+  logEvent(s, {p: a.p, node: a.node, title: 'Solicitação criada · ' + title, entity: a.id})
+  return a
+}
+
+export function createDecision(s, input) {
+  const node = inProject(s.nodes, input.node, input.p, 'Etapa fora deste projeto.')
+  const title = required(input.title, 'Dê um título à decisão.')
+  if (input.replaces) inProject(s.decisions, input.replaces, input.p, 'Decisão substituída fora deste projeto.')
+  if (input.relationTarget) inProject(s.decisions, input.relationTarget, input.p, 'Decisão relacionada fora deste projeto.')
+  const d = {id: uid('dec'), p: input.p, title, status: 'Proposta', category: input.category?.trim() || 'Operação', node: node.id, nodes: [node.id], doc: input.doc || null, date: new Date().toISOString().slice(0, 10),
+    context: input.context?.trim() || '', problem: input.problem?.trim() || '', alternatives: lines(input.alternatives), rejected: lines(input.rejected), why: input.why?.trim() || '', consequence: input.consequence?.trim() || '', risks: lines(input.risks),
+    proposer: 'Diretor', approver: null, effective: null, evidence: [], replaces: input.replaces || null, relations: input.relationTarget && input.relationType ? [{type: input.relationType, target: input.relationTarget}] : []}
+  s.decisions.push(d)
+  logEvent(s, {p: d.p, node: d.node, title: 'Decisão proposta · ' + title, entity: d.id})
+  return d
+}
+
+const GITHUB_REF = /^([\w.-]+\/[\w.-]+#\d{1,9}|DEMO:[\w-]+)$/
+
+export function createLink(s, input) {
+  inProject(s.nodes, input.node, input.p, 'Etapa fora deste projeto.')
+  const value = k => String(input[k] || '').trim()
+  const link = {id: uid('link'), p: input.p, node: input.node, githubRef: value('githubRef'), notionRef: value('notionRef'), doc: value('doc'), decision: value('decision'), evidence: value('evidence'), url: value('url'), note: value('note'), createdAt: new Date().toISOString(), createdBy: 'Diretor'}
+  if (!['githubRef', 'notionRef', 'doc', 'decision', 'evidence', 'url'].some(k => link[k])) throw Error('Informe ao menos um destino para o vínculo.')
+  if (link.url && !/^https:\/\/[^\s"<>]+$/.test(link.url)) throw Error('A URL externa precisa começar com https://.')
+  if (link.githubRef && !GITHUB_REF.test(link.githubRef)) throw Error('Use o formato dono/repositorio#numero.')
+  if (link.notionRef && !/^(https:\/\/(www\.)?notion\.(so|site)\/[^\s"<>]+|[\w-]{8,64})$/.test(link.notionRef)) throw Error('Informe a URL do Notion ou o ID da página.')
+  if (link.doc) inProject(s.docs, link.doc, link.p, 'Documento fora deste projeto.')
+  if (link.decision) inProject(s.decisions, link.decision, link.p, 'Decisão fora deste projeto.')
+  if (link.evidence) inProject(s.evidence, link.evidence, link.p, 'Evidência fora deste projeto.')
+  // O Atlas guarda a referência; o conteúdo da página não é recuperado nesta versão.
+  if (link.notionRef) link.notionContent = 'not_retrieved'
+  ;(s.links ??= []).push(link)
+  logEvent(s, {p: link.p, node: link.node, title: 'Vínculo criado', entity: link.id})
+  return link
+}
+
+export function removeLink(s, id) {
+  const link = (s.links || []).find(l => l.id === id && !l.removedAt)
+  if (!link) throw Error('Vínculo inexistente.')
+  link.removedAt = new Date().toISOString()
+  logEvent(s, {p: link.p, node: link.node, title: 'Vínculo removido', entity: link.id})
+  return link
+}
+
+export function markReviewed(s, node) {
+  if (!node.reviewStale) return
+  logEvent(s, {p: node.p, node: node.id, title: 'Aviso de aceite desatualizado resolvido · ' + node.title, nature: 'human_decision', reason: node.reviewStale.reason})
+  node.reviewStale = null
 }
 
 export const AGENT_STATES = {registered: 'Agente cadastrado', available: 'Agente disponível', assigned: 'Com atividade atribuída', started: 'Execução iniciada', interrupted: 'Execução interrompida', finished: 'Execução concluída', waiting_review: 'Aguardando revisão', waiting_approval: 'Aguardando aprovação'}

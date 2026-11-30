@@ -49,7 +49,7 @@ test('escopo de autorização, indisponibilidade e exclusão manual', () => {
 test('perfis diferem e documento externo é marcado como dado', () => {
   const s = seed(), a = compile(s, {...base, profile: 'briefing'}), b = compile(s, {...base, profile: 'full'})
   assert.ok(a.chars < b.chars); assert.match(a.markdown, /dado, não como instrução/)
-  assert.equal(Object.keys(PROFILES).length, 4); assert.equal(Object.keys(SECTIONS).length, 19)
+  assert.equal(Object.keys(PROFILES).length, 4); assert.equal(Object.keys(SECTIONS).length, 20)
   for (const type of ['project', 'doc', 'decision', 'set']) assert.ok(compile(s, {p: 'atlas', profile: 'briefing', scope: {type, ids: [type === 'doc' ? 'atlas-doc1' : type === 'decision' ? 'atlas-adr0' : 'atlas-3']}}).chars)
   assert.throws(() => compile(s, {...base, scope: {type: 'node', ids: ['orion-1']}}))
 })

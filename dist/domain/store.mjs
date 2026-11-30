@@ -31,17 +31,25 @@ export function migrate(input, seed) {
 }
 
 // Identificadores vão para atributos e rotas, então só aceitam caracteres inertes.
-const SAFE_ID = /^[\w.:#\/-]{1,200}$/
+const SAFE_ID = /^(?:ext:[\w.:#\/?-]{1,200}|[\w.:#\/-]{1,200})$/
 const REFERENCES = ['id', 'p', 'parent', 'node', 'doc', 'decision', 'from', 'to', 'target', 'replaces', 'supersededBy']
-function assertSafe(value) {
-  if (Array.isArray(value)) return value.forEach(assertSafe)
-  if (!value || typeof value !== 'object') return
-  for (const [key, v] of Object.entries(value)) {
-    if (key === 'history') continue // guarda nomes de status em from/to, não identificadores
-    // Dependências externas guardam "ext:dono/repo#1", também coberto pelo padrão.
-    if (REFERENCES.includes(key) && typeof v === 'string' && v && !SAFE_ID.test(v)) throw Error('Identificador inseguro em ' + key)
-    assertSafe(v)
+// Só os identificadores do próprio modelo são checados. Metadados externos (campos, histórico,
+// labels) têm chaves e valores livres e são sempre escapados na exibição.
+function assertRecord(record) {
+  if (!record || typeof record !== 'object') return
+  for (const key of REFERENCES) {
+    const v = record[key]
+    // Dependências externas guardam "ext:dono/repo#1".
+    if (typeof v === 'string' && v && !SAFE_ID.test(v)) throw Error('Identificador inseguro em ' + key)
   }
+  for (const key of ['nodes', 'members', 'evidenceIds', 'docs', 'refs']) for (const v of Array.isArray(record[key]) ? record[key] : []) {
+    if (typeof v !== 'string') assertRecord(v)
+    else if (!SAFE_ID.test(v)) throw Error('Identificador inseguro em ' + key)
+  }
+  for (const key of ['criteria', 'relations']) for (const v of Array.isArray(record[key]) ? record[key] : []) assertRecord(v)
+}
+function assertSafe(state) {
+  for (const key of [...COLLECTIONS, ...EXTRA]) for (const record of Array.isArray(state[key]) ? state[key] : []) assertRecord(record)
 }
 
 export function createStore(storage, seed) {

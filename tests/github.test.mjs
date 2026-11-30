@@ -69,10 +69,10 @@ test('sincronização percorre todas as páginas e normaliza vários repositóri
   const snap = await provider().syncProject('PVT_1')
   assert.equal(snap.complete, true); assert.equal(snap.items.length, 4)
   assert.deepEqual([...new Set(snap.items.map(i => i.repository).filter(Boolean))].sort(), ['acme/api', 'acme/web'])
-  assert.equal(snap.items[1].parentNodeId, 'I_1'); assert.deepEqual(snap.items[2].blockedBy, [{nodeId: 'I_2', ref: 'acme/api#2'}])
+  assert.equal(snap.items[1].parentNodeId, 'I_1'); assert.deepEqual(snap.items[2].blockedBy.map(b => [b.nodeId, b.ref, b.state]), [['I_2', 'acme/api#2', 'CLOSED']])
 })
 test('falha em uma relação marca a sincronização como parcial', async () => {
-  const snap = await provider({fail: '/issues/2/sub_issues'}).syncProject('PVT_1')
+  const snap = await provider({fail: '/issues/3/dependencies/blocked_by'}).syncProject('PVT_1')
   assert.equal(snap.complete, false); assert.ok(snap.errors.length)
 })
 test('mapeamento: fechada não é aprovada e marco não vira pai', async () => {

@@ -2,16 +2,18 @@
 
 Gestão de projetos para trabalho conduzido por agentes de IA: o humano dirige, supervisiona e decide. A interface é em português brasileiro. O objetivo do repositório continua sendo rastrear e documentar outros projetos.
 
-Versão 0.2. Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
+Versão 0.2.1. Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
 
 ## Executar
 
-Requer Node.js 20.6 ou superior. Instale as dependências com npm ci.
+Requer Node.js 20.6 ou superior. Instale as dependências com npm ci; o Playwright é só de desenvolvimento.
 
 ```sh
 npm start        # http://127.0.0.1:8000, modo demo
 npm test
 ```
+
+Para os testes de navegador: `npm install` e `npm run test:browser` (usa o Edge instalado; `ATLAS_BROWSER=chrome` troca). `npm run bench` mede com dados sintéticos.
 
 Só para a demonstração, um servidor estático também funciona: `python -m http.server 8000 --directory dist`. Sem o servidor Node não há conexão com o GitHub.
 
@@ -22,6 +24,7 @@ Para ler Projects reais, siga [GITHUB_INTEGRATION.md](GITHUB_INTEGRATION.md) e u
 - **Navegação:** minimapa hierárquico, anterior/próxima/pai, roadmap segmentado, árvore, dependências, mapa geral e modo Focus.
 - **Operações:** execução, revisão, aprovação e bloqueio independentes; próximas ações explicadas; evidências declaradas, importadas ou verificadas; central de aprovações.
 - **Memória:** 96 documentos fictícios, biblioteca com filtros, modo de leitura, linhagem de decisões, linha do tempo e checkpoints.
+- **Registros locais:** solicitações, decisões, vínculos, critérios e evidências, sem escrever em sistemas externos.
 - **Contexto:** Context Builder com quatro perfis e exportação em Markdown, JSON, manifesto e ZIP.
 - **Integrações:** importação do GitHub em somente leitura, com modo demonstrativo. Notion apenas simulado.
 

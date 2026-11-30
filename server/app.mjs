@@ -6,13 +6,15 @@ import {fileURLToPath} from 'node:url'
 import path from 'node:path'
 import {createMemoryApi, parseMemoryBindings} from './memory/api.mjs'
 import {GitHubClient, GitHubError} from './github/client.mjs'
-import {RealGitHubProvider, MockGitHubProvider} from './github/provider.mjs'
+import {RealGitHubProvider, MockGitHubProvider, restrictRepositories} from './github/provider.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(ROOT, 'dist')
 const LOOPBACK = ['127.0.0.1', '::1', 'localhost']
 const TYPES = {'.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css', '.md': 'text/markdown', '.json': 'application/json', '.svg': 'image/svg+xml'}
 const DOCS = ['README', 'ARCHITECTURE', 'DESIGN_SYSTEM', 'INTEGRATION_PLAN', 'CHANGELOG', 'AGENTS', 'PROJECT_MANAGEMENT', 'GITHUB_INTEGRATION', 'NOTION_INTEGRATION', 'DATA_MODEL', 'SECURITY', 'TEST_REPORT', 'IMPLEMENTATION_REPORT', 'ROADMAP']
 const SESSION_MS = 8 * 3600e3
+
+const list = text => (text || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean)
 
 export function readConfig(env = process.env) {
   const mode = env.ATLAS_GITHUB_MODE || 'demo', host = env.ATLAS_HOST || '127.0.0.1'
@@ -29,7 +31,7 @@ export function readConfig(env = process.env) {
   const generated = !env.ATLAS_ACCESS_KEY
   return {mode, host, memoryBindings, port: Number(env.ATLAS_PORT || 8000), token: env.GITHUB_TOKEN || null, generated,
     accessKey: env.ATLAS_ACCESS_KEY || randomBytes(18).toString('base64url'),
-    allowedOwners: (env.ATLAS_GITHUB_ALLOWED_OWNERS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean)}
+    allowedOwners: list(env.ATLAS_GITHUB_ALLOWED_OWNERS), allowedRepos: list(env.ATLAS_GITHUB_ALLOWED_REPOS)}
 }
 
 const digest = x => createHash('sha256').update(String(x)).digest()
@@ -67,7 +69,7 @@ export function createApp(config, {fetch} = {}) {
 
   async function api(req, res, url) {
     const port = req.socket.localPort, hosts = LOOPBACK.map(h => (h === '::1' ? '[::1]' : h) + ':' + port)
-    if ((config.mode === 'readonly' || config.memoryBindings) && !hosts.includes(req.headers.host)) return error(res, 403, 'forbidden_host', 'Host não permitido.')
+    if ((config.mode === 'readonly' || config.memoryBindings || LOOPBACK.includes(config.host)) && !hosts.includes(req.headers.host)) return error(res, 403, 'forbidden_host', 'Host não permitido.')
     const origin = req.headers.origin
     if (origin && origin !== 'http://' + req.headers.host) return error(res, 403, 'forbidden_origin', 'Origem não permitida.')
     // Cabeçalho próprio impede requisições simples disparadas por outros sites.
@@ -102,7 +104,7 @@ export function createApp(config, {fetch} = {}) {
     if (req.method === 'GET' && rest === 'capabilities') return send(res, 200, await provider.getCapabilities(options))
     if (req.method === 'GET' && rest === 'repositories') {
       const r = await provider.listRepositories(options)
-      return send(res, 200, {...r, repositories: r.repositories.filter(x => allowOwner(x.name.split('/')[0]))})
+      return send(res, 200, {...r, repositories: r.repositories.filter(x => allowOwner(x.name.split('/')[0]) && (!config.allowedRepos.length || config.allowedRepos.includes(x.name.toLowerCase())))})
     }
     if (req.method === 'GET' && rest === 'projects') {
       const owner = url.searchParams.get('owner') || undefined, ownerType = url.searchParams.get('type') || 'user'
@@ -120,7 +122,7 @@ export function createApp(config, {fetch} = {}) {
       const {projectId} = await readBody(req)
       if (!validId(projectId)) return error(res, 400, 'invalid_id', 'Identificador inválido.')
       if (config.mode === 'readonly' && config.allowedOwners.length && !allowOwner(ownerOf((await provider.getProject(projectId, options)).url))) denyOwner()
-      return send(res, 200, await provider.syncProject(projectId, options))
+      return send(res, 200, restrictRepositories(await provider.syncProject(projectId, options), config.allowedRepos))
     }
     return error(res, 404, 'not_found', 'Rota inexistente.')
   }

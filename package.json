@@ -1,6 +1,6 @@
 {
   "name": "project-atlas",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,9 +9,14 @@
   "scripts": {
     "start": "node server/index.mjs",
     "start:env": "node --env-file=.env server/index.mjs",
-    "test": "node --test test.mjs tests/*.test.mjs"
+    "test": "node --test test.mjs tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "bench": "node --expose-gc scripts/benchmark.mjs"
   },
   "dependencies": {
     "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
   }
 }

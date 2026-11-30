@@ -6,6 +6,9 @@ import {nextActions} from '../domain/actions.mjs'
 import {descendants} from '../domain/progress.mjs'
 import {TARGETS, DEFAULT_MAPPING} from '../domain/sync.mjs'
 import {actionsPanel, progressPanel, minimap} from './navigation.mjs'
+import {contextLayout, lastNode} from './panel.mjs'
+import {progressText} from '../domain/progress.mjs'
+import {FIELD_TARGETS} from '../domain/sync.mjs'
 import {eventCard} from './memory.mjs'
 
 export const ORIGIN = {demo: 'Fictício', 'github-demo': 'Importação simulada', github: 'GitHub conectado', local: 'Local'}
@@ -25,7 +28,7 @@ const color = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#9fb4c8'
 
 function card(project) {
   const i = ART.indexOf(project.id), m = metric(project.id), last = lastEvent(project.id)
-  return '<article class="project" style="--accent:' + color(project.color) + '"><div class="visual v' + Math.max(i, 0) + '"><span class="code">' + esc(ORIGIN[project.origin] || project.origin) + '</span><span class="target">+</span><a aria-label="Abrir ' + esc(project.name) + '" href="' + url('overview', '', project.id) + '">' + (i >= 0 ? art(i) : terrain()) + '</a></div><div class="cardbody"><div class="row"><small class="eyebrow">' + esc(project.type) + '</small>' + tag(projectStatus(project)) + '</div><h3><a href="' + url('overview', '', project.id) + '">' + esc(project.name) + '</a></h3><p>' + esc(project.description) + '</p><div class="row progresslabel"><span>Execução · efetiva ' + pct(m.completion) + '%</span><b>' + pct(m.execution) + '%</b></div>' + segments(project.id) +
+  return '<article class="project" style="--accent:' + color(project.color) + '"><div class="visual v' + Math.max(i, 0) + '"><span class="code">' + esc(ORIGIN[project.origin] || project.origin) + '</span><span class="target">+</span><a aria-label="Abrir ' + esc(project.name) + '" href="' + url('overview', '', project.id) + '">' + (i >= 0 ? art(i) : terrain()) + '</a></div><div class="cardbody"><div class="row"><small class="eyebrow">' + esc(project.type) + '</small>' + tag(projectStatus(project)) + '</div><h3><a href="' + url('overview', '', project.id) + '">' + esc(project.name) + '</a></h3><p>' + esc(project.description) + '</p><div class="row progresslabel"><span>Execução · efetiva ' + pct(m.completion) + '%</span><b>' + progressText(m) + '</b></div>' + segments(project.id) +
     '<p class="cardmeta">' + m.blocked + ' bloqueio(s) · ' + openApprovals(project.id).length + ' aprovação(ões) · atividade ' + date(last?.date) + '</p><div class="cardfoot">' + button('quick', I('layers', 15) + ' ' + esc(phaseName(project.id)) + I('down', 12), 'phase', data('val', project.id) + ' aria-label="Resumo de ' + esc(project.name) + '"') + team(project.team || []) + '</div></div></article>'
 }
 
@@ -85,26 +88,46 @@ export function approvals() {
   }
   const groups = {}
   for (const a of pending.sort((a, b) => age(b) - age(a))) (groups[key(a)] ??= []).push(a)
-  return head(f.all ? 'Todos os projetos' : app.project.name, 'Central de aprovações', 'Decisões ficam registradas no Atlas. Nenhuma altera GitHub ou Notion.') +
+  const focused = list.find(a => a.id === app.id)
+  const context = focused && focused.p === app.p ? focused.node : lastNode()
+  return contextLayout(head(f.all ? 'Todos os projetos' : app.project.name, 'Central de aprovações', 'Decisões ficam registradas no Atlas. Nenhuma altera GitHub ou Notion.') + button('new-form', 'Nova solicitação', 'btn', 'data-val="approval"') +
     '<div class="toolbar"><label>Agrupar por <select data-approval="group">' + options(['Projeto', 'Prioridade', 'Tipo', 'Impacto', 'Antiguidade', 'Dependências afetadas'], f.group) + '</select></label><label>Escopo <select data-approval="all">' + options([['', 'Projeto atual'], ['1', 'Todos os projetos']], f.all) + '</select></label></div>' +
-    (Object.entries(groups).map(([k, v]) => '<h2 class="grouptitle">' + esc(k) + ' (' + v.length + ')</h2>' + v.map(item).join('')).join('') || empty('Nenhuma solicitação aguardando decisão.')) + (decided.length ? '<h2 class="grouptitle">Decididas</h2>' + decided.map(item).join('') : '')
+    (Object.entries(groups).map(([k, v]) => '<h2 class="grouptitle">' + esc(k) + ' (' + v.length + ')</h2>' + v.map(item).join('')).join('') || empty('Nenhuma solicitação aguardando decisão.')) + (decided.length ? '<h2 class="grouptitle">Decididas</h2>' + decided.map(item).join('') : ''), context, context ? minimap(context, true) : '')
 }
 
 const DOCS = ['README', 'ARCHITECTURE', 'DATA_MODEL', 'SECURITY', 'GITHUB_INTEGRATION', 'NOTION_INTEGRATION', 'INTEGRATION_PLAN', 'PROJECT_MANAGEMENT', 'DESIGN_SYSTEM', 'TEST_REPORT', 'IMPLEMENTATION_REPORT', 'ROADMAP', 'CHANGELOG', 'AGENTS']
 
+const AUTO = {off: 'Desligada', waiting: 'Ligada, aguardando o próximo intervalo', running: 'Consultando agora', offline: 'Suspensa: sem conexão', backoff: 'Falhou; intervalo ampliado', stopped: 'Parada por falta de credencial ou acesso'}
+function autoSyncPanel() {
+  const auto = app.pref.autoSync || {enabled: false, minutes: 5}
+  return '<p class="muted">Funciona só enquanto esta página está aberta e o servidor local está rodando. Não há webhooks nem processo em segundo plano. A sincronização manual continua disponível.</p>' +
+    '<label class="inline"><input type="checkbox" id="autosync-on"' + (auto.enabled ? ' checked' : '') + '> Atualizar automaticamente os projetos importados</label> <label>Intervalo em minutos (mínimo 1) <input type="number" id="autosync-minutes" min="1" max="120" value="' + esc(auto.minutes) + '"></label>' +
+    '<p role="status">Situação: ' + esc(AUTO[app.view.autoStatus || 'off']) + '</p>'
+}
+
 export function settings() {
   const server = app.view.server, connection = app.s.connections.find(c => c.p === app.p), demo = app.project.origin === 'demo'
   const runs = own('syncRuns').slice(-5).reverse()
-  const github = connection ? fields([['Modo de operação', connection.mode === 'demo' ? 'Demonstração' : 'Conectado · somente leitura'], ['Estado', tag(connection.status)], ['Escopo autorizado', esc(connection.scope || 'Importação simulada')], ['Última tentativa', dateTime(connection.lastAttempt)], ['Último sucesso', dateTime(connection.lastSuccess)], ['Itens consultados', esc(connection.counts?.items ?? '—')], ['Fora do escopo (ocultos)', esc(connection.counts?.redacted ?? 0)], ['Dados desatualizados', own('nodes').filter(n => n.sync && n.sync.state !== 'current').length], ['Erros', bullets(connection.errors)], ['Permissões', 'Somente leitura. Escrita desabilitada.']]) + button('resync', 'Sincronizar agora')
+  const github = connection ? fields([['Modo de operação', connection.mode === 'demo' ? 'Demonstração' : 'Conectado · somente leitura'], ['Estado', tag(connection.status)], ['Escopo autorizado', esc(connection.scope || 'Importação simulada')], ['Última tentativa', dateTime(connection.lastAttempt)], ['Último sucesso', dateTime(connection.lastSuccess)], ['Itens consultados', esc(connection.counts?.items ?? '—')], ['Fora do escopo (ocultos)', esc(connection.counts?.redacted ?? 0)], ['Dados desatualizados', own('nodes').filter(n => n.sync && n.sync.state !== 'current').length], ['Hierarquia parcial', esc(connection.counts?.hierarchyOutside ?? 0)], ['Dependências', esc(connection.counts?.dependencies ?? 0)], ['Project na origem', connection.projectClosed ? 'Encerrado' : 'Aberto'], ['Repositórios autorizados', 'A lista de proprietários não isola repositórios. Use ATLAS_GITHUB_ALLOWED_REPOS no servidor.'], ['Erros', bullets(connection.errors)], ['Permissões', 'Somente leitura. Escrita desabilitada.']]) + button('resync', 'Sincronizar agora')
     : fields([['Modo de operação', 'Demonstração'], ['Estado', tag('Simulada')], ['Escopo autorizado', 'Nenhum acesso externo'], ['Última simulação', dateTime(own('integrations').find(i => i.source === 'GitHub')?.time)], ['Permissões', 'Nenhuma']]) + (demo ? button('sync', 'Verificar dados simulados', 'btn', 'data-val="GitHub"') : '')
   const notion = fields([['Modo de operação', 'Demonstração (integração real prevista para a v0.3)'], ['Estado', tag(demo ? 'Simulada' : 'Não configurado')], ['Documentos no escopo', own('docs').length], ['Última simulação', dateTime(own('integrations').find(i => i.source === 'Notion')?.time)], ['Limitações', 'Nenhuma página do Notion é consultada.']]) + (demo ? button('sync', 'Verificar dados simulados', 'btn', 'data-val="Notion"') : '')
   return head(app.project.name, 'Central de integrações', 'Indicadores verdes aparecem somente para conexões reais.') +
     panel('Conectar e importar um Project do GitHub', '<p>O assistente só lê. Nada é criado, alterado ou excluído no GitHub.</p><p>' + (server ? 'Servidor local: modo ' + esc(server.mode) : 'Servidor do Atlas ainda não verificado.') + '</p>' + button('wizard', 'Abrir assistente', 'primary')) +
     '<div class="columns">' + panel('GitHub', github) + panel('Notion', notion) + '</div>' +
+    panel('Atualização automática', autoSyncPanel()) +
     panel('Execuções de sincronização', runs.map(r => '<p>' + dateTime(r.at) + ' · ' + (r.complete ? 'completa' : 'parcial') + ' · ' + esc(r.summary || r.added + ' novos, ' + r.updated + ' atualizados') + '</p>' + (r.errors?.length ? bullets(r.errors) : '')).join('') || empty('Nenhuma execução neste navegador.')) +
     panel('Projetos conectados', app.s.connections.map(c => row('settings', projectOf(c.p)?.name || c.p, c.status, '', c.p)).join('') || empty('Nenhum projeto importado.')) +
     panel('Dados deste navegador', '<p>O estado demonstrativo fica só neste perfil. Backups contêm tudo o que foi importado: guarde-os com cuidado se houver dados privados.</p><div class="toolbar">' + button('backup', 'Exportar backup') + '<label class="btn">Importar backup<input type="file" id="importfile" accept="application/json" hidden></label>' + button('reset', 'Restaurar demonstração') + '</div>') +
     panel('Documentação', DOCS.map(d => '<a class="item" href="./manual/' + d + '.md" download>' + d + '.md ↓</a>').join(''))
+}
+
+function fieldMapping(w, v) {
+  const rows = Object.entries(FIELD_TARGETS).map(([target, info]) => {
+    const names = info.types.flatMap(type => v.available[type] || [])
+    return '<label>' + esc(info.label) + '<select data-fieldmap="' + target + '">' + options([['', 'Não mapear'], ...names], w.mapping.fields?.[target] || '') + '</select></label>'
+  }).join('')
+  return '<h3>Mapeamento de campos (opcional)</h3><p class="muted">Nenhum campo é interpretado sem a sua escolha. Os não mapeados são mantidos como metadados. Valores mapeados passam a ser editados só no GitHub.</p>' + rows +
+    '<label>Escala do percentual<select data-fieldmap="progressScale">' + options([['100', '0 a 100'], ['1', '0 a 1']], String(w.mapping.progressScale || 100)) + '</select></label>'
 }
 
 export function wizardHtml(w) {
@@ -119,6 +142,6 @@ export function wizardHtml(w) {
   const v = w.preview
   if (!v) return header
   const statuses = v.statuses.map(s => '<label>Status “' + esc(s) + '”<select data-mapping="' + esc(s.toLowerCase()) + '">' + options([['', 'Sem correspondência (progresso desconhecido)'], ...Object.entries(TARGETS)], w.mapping.statuses[s.toLowerCase()] || '') + '</select></label>').join('')
-  return header + fields([['Project', esc(w.snapshot.project.title)], ['Elementos', v.nodes], ['Raízes da hierarquia', v.roots], ['Repositórios', esc(v.repositories.join(', ') || '—')], ['Rascunhos', v.drafts], ['Itens ocultos', v.redacted], ['Consulta', v.complete ? 'Completa' : 'Parcial: ausências não serão tratadas como remoção'], ['Hierarquia e integridade', v.issues.length ? bullets(v.issues.map(i => i.message)) : 'Sem problemas']]) + (v.errors.length ? bullets(v.errors) : '') +
-    '<h3>Mapeamento de estados</h3><p><small>Issue fechada não significa revisada nem aprovada. O fechamento prevalece sobre o campo de status.</small></p>' + (statuses || empty('Nenhum campo "' + DEFAULT_MAPPING.statusField + '" nos itens.')) + button('wizard-confirm', 'Confirmar importação local', 'primary')
+  return header + fields([['Project', esc(w.snapshot.project.title)], ['Elementos', v.nodes], ['Raízes da hierarquia', v.roots], ['Repositórios', esc(v.repositories.join(', ') || '—')], ['Rascunhos', v.drafts], ['Pull Requests no Project', v.pullRequestItems], ['Itens com hierarquia parcial', v.hierarchyOutside], ['Itens ocultos', v.redacted], ['Consulta', v.complete ? 'Completa' : 'Parcial: ausências não serão tratadas como remoção'], ['Hierarquia e integridade', v.issues.length ? bullets(v.issues.map(i => i.message)) : 'Sem problemas']]) + (v.errors.length ? bullets(v.errors) : '') +
+    '<h3>Mapeamento de estados</h3><p><small>Issue fechada não significa revisada nem aprovada. O fechamento prevalece sobre o campo de status.</small></p>' + (statuses || empty('Nenhum campo "' + DEFAULT_MAPPING.statusField + '" nos itens.')) + fieldMapping(w, v) + button('wizard-confirm', 'Confirmar importação local', 'primary')
 }
