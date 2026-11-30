@@ -1,0 +1,97 @@
+// Estado compartilhado da interface e pequenos componentes.
+import {seed, agents} from '../model.mjs'
+import {createStore} from '../domain/store.mjs'
+import {progressOf, childIndex} from '../domain/progress.mjs'
+import {statusLabel} from '../domain/states.mjs'
+import {icon as I} from '../icons.mjs'
+import {esc} from './markdown.mjs'
+export {esc, I, agents}
+
+const memory = new Map()
+let storage
+try { storage = window.localStorage; storage.getItem('atlas-ui') } catch { storage = {getItem: k => memory.get(k) ?? null, setItem: (k, v) => memory.set(k, v), removeItem: k => memory.delete(k)} }
+
+export const store = createStore(storage, seed)
+const loaded = store.load()
+let savedPref = {}
+try { savedPref = JSON.parse(storage.getItem('atlas-ui')) || {} } catch {}
+
+export const app = {s: loaded.state, loadStatus: loaded.status, pref: savedPref, p: null, project: null, area: 'portfolio', id: '', view: {}, trail: []}
+
+export function save() {
+  try { store.save(app.s); storage.setItem('atlas-ui', JSON.stringify(app.pref)) } catch { toast('Armazenamento local indisponível ou cheio') }
+}
+
+let toastTimer
+export function toast(text) {
+  const el = document.querySelector('#toast')
+  el.textContent = text; el.classList.add('show')
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3500)
+}
+
+export function modal(title, body) {
+  const d = document.querySelector('#dialog')
+  d.innerHTML = '<div class="row"><h2>' + esc(title) + '</h2>' + button('close', I('close'), 'icon', 'aria-label="Fechar"') + '</div>' + body
+  if (!d.open) d.showModal()
+}
+export const closeModal = () => { const d = document.querySelector('#dialog'); if (d.open) d.close() }
+
+export function download(name, content, type = 'text/plain') {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([content], {type}))
+  a.href = url; a.download = name; a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+export const url = (area, id = '', pid = app.p) => '#/' + encodeURIComponent(pid) + '/' + area + (id ? '/' + encodeURIComponent(id) : '')
+export const link = (area, html, id = '', cls = '', pid) => '<a class="' + cls + '" href="' + url(area, id, pid) + '">' + html + '</a>'
+export const safeHref = u => /^(https:\/\/|#\/)/.test(u || '') ? esc(u) : null
+export const button = (act, html, cls = 'btn', extra = '') => '<button type="button" class="' + cls + '" data-act="' + act + '" ' + extra + '>' + html + '</button>'
+export const data = (name, value) => 'data-' + name + '="' + esc(value) + '"'
+
+export const options = (entries, selected) => entries.map(e => { const [v, label] = Array.isArray(e) ? e : [e, e]; return '<option value="' + esc(v) + '"' + (String(v) === String(selected ?? '') ? ' selected' : '') + '>' + esc(label) + '</option>' }).join('')
+export const select = (key, label, entries, selected) => '<label>' + esc(label) + ' <select data-view="' + key + '">' + options(entries, selected) + '</select></label>'
+
+const TONE = {Bloqueada: 'orange', Rejeitada: 'orange', 'Correções necessárias': 'orange', 'Revisão solicitada': 'orange', 'Aguardando revisão': 'purple', 'Aguardando aprovação': 'purple', 'Em revisão': 'purple', 'Não iniciada': 'neutral', Cancelada: 'neutral', Simulada: 'neutral', 'Modo demonstração': 'neutral', 'Não configurado': 'neutral', Desconectado: 'neutral', 'Sincronização parcial': 'orange', Erro: 'orange', 'Acesso insuficiente': 'orange', 'Credencial expirada ou revogada': 'orange', Proposta: 'neutral', Substituída: 'neutral', 'Em análise': 'purple'}
+export const tag = text => '<span class="tag ' + (TONE[text] || '') + '"><i></i>' + esc(text) + '</span>'
+
+export const panel = (title, body, cls = '') => '<section class="panel ' + cls + '"><h2>' + title + '</h2>' + body + '</section>'
+export const head = (label, title, desc = '') => '<div class="pagehead"><small class="eyebrow">' + esc(label) + '</small><h1>' + esc(title) + '</h1>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div>'
+export const empty = text => '<p class="empty">' + esc(text) + '</p>'
+export const row = (area, title, meta, id, pid) => link(area, '<span>' + esc(title) + '<small>' + esc(meta) + '</small></span>' + I('chev', 16), id, 'item', pid)
+export const fields = pairs => '<dl class="fields">' + pairs.filter(Boolean).map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>').join('') + '</dl>'
+export const bullets = xs => xs?.length ? '<ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '—'
+
+export const date = t => t ? new Date(t.length === 10 ? t + 'T12:00:00' : t).toLocaleDateString('pt-BR', {day: '2-digit', month: 'short'}) : '—'
+export const dateTime = t => t ? new Date(t).toLocaleString('pt-BR') : '—'
+
+export const projectOf = id => app.s.projects.find(p => p.id === id)
+export const nodeOf = id => app.s.nodes.find(n => n.id === id)
+export const own = key => (app.s[key] || []).filter(x => x.p === app.p)
+export const nodeTitle = id => nodeOf(id)?.title || projectOf(id)?.name || String(id).replace(/^ext:/, 'Externa: ')
+export const nodeLink = id => nodeOf(id) ? link('road', esc(nodeTitle(id)), id, 'textlink', nodeOf(id).p) : id === app.p ? link('road', esc(app.project.name), '', 'textlink') : '<span>' + esc(nodeTitle(id)) + '</span>'
+export const kids = id => app.s.nodes.filter(n => n.parent === id)
+export const metric = id => progressOf(app.s, id)
+export const pct = n => Math.round(n)
+export const leafIds = () => { const index = childIndex(app.s.nodes); return app.s.nodes.filter(n => !index.has(n.id)) }
+// Grupos não têm estado próprio de execução: o rótulo vem dos filhos.
+export const label = n => {
+  if (!kids(n.id).length || n.blocked || n.execution === 'cancelled') return statusLabel(n)
+  const m = metric(n.id)
+  return m.complete ? 'Concluída' : m.state === 'empty' ? 'Sem tarefas' : m.state === 'cancelled' ? 'Cancelada' : m.execution >= 100 ? 'Aguardando aceite' : m.execution > 0 ? 'Em andamento' : 'Não iniciada'
+}
+export const agentName = i => agents[i]?.[0] || 'Sem agente'
+
+export const team = list => '<span class="team">' + list.filter(i => agents[i]).map(i => '<i title="' + agents[i][0] + ' · ' + agents[i][1] + '" style="--avatar:' + ['#7ce0b2', '#afaff5', '#eab281', '#8cd4e8', '#eaa5c3'][i] + '">' + agents[i][0][0] + '</i>').join('') + '</span>'
+
+export const docRows = list => list.map(d => row('docs', d.title, d.category + ' · ' + d.source + (d.origin === 'demo' ? ' simulado' : '') + ' · v' + d.version, d.id, d.p)).join('') || empty('Nenhum documento associado.')
+export const decisionRows = list => list.map(d => row('decisions', d.title, d.status + ' · ' + d.category, d.id, d.p)).join('') || empty('Nenhuma decisão associada.')
+
+// Cada segmento é um filho imediato; a largura preenchida é a execução derivada.
+export function segments(id, {path = new Set(), running = new Set(), here = ''} = {}) {
+  return '<div class="segments">' + kids(id).map(n => {
+    const m = metric(n.id), text = n.title + ' · ' + pct(m.execution) + '% executado · ' + label(n) + (running.has(n.id) ? ' · execução de agente registrada' : '')
+    const cls = [m.blocked ? 'blocked' : '', m.state === 'cancelled' ? 'cancelled' : '', m.complete ? 'done' : '', path.has(n.id) ? 'onpath' : '', n.id === here ? 'here' : '', running.has(n.id) ? 'running' : ''].join(' ')
+    return '<a aria-label="' + esc(text) + '" title="' + esc(text) + '"' + (path.has(n.id) ? ' aria-current="location"' : '') + ' href="' + url('road', n.id, n.p) + '" class="' + cls + '"><i style="width:' + pct(m.execution) + '%"></i></a>'
+  }).join('') + '</div>'
+}

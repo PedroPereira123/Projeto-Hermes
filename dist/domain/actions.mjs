@@ -1,0 +1,69 @@
+import {normalizeNode, isComplete} from './states.mjs'
+import {childIndex, progressOf, ancestors, descendants} from './progress.mjs'
+
+export const GROUPS = {ready: 'Prontas para execução', in_progress: 'Em andamento', waiting_deps: 'Aguardando dependências', waiting_human: 'Aguardando decisão humana', waiting_review: 'Aguardando revisão', blocked: 'Bloqueadas'}
+const DAY = 864e5
+
+// Classifica cada atividade terminal aberta e explica a recomendação.
+// Não calcula caminho crítico: os dados não têm durações.
+export function nextActions(s, p, now = new Date()) {
+  const index = childIndex(s.nodes), byId = new Map(s.nodes.map(n => [n.id, n]))
+  const edges = s.dependencies || []
+  const groups = Object.fromEntries(Object.keys(GROUPS).map(k => [k, []]))
+  const satisfied = d => d.external ? d.resolved === true : byId.has(d.from) && (index.has(d.from)
+    ? progressOf(s, d.from, index, byId).complete : isComplete(byId.get(d.from)))
+  const impact = ids => {
+    const seen = new Set(), queue = [...ids]
+    while (queue.length) {
+      const from = queue.pop()
+      for (const d of edges) if (d.from === from && !seen.has(d.to)) { seen.add(d.to); queue.push(d.to) }
+    }
+    return seen.size
+  }
+  for (const raw of s.nodes) {
+    if (raw.p !== p || index.has(raw.id)) continue
+    const node = normalizeNode(raw), chain = ancestors(s, node.id)
+    if (isComplete(node) || chain.some(a => normalizeNode(a).execution === 'cancelled')) continue
+    const scope = chain.map(a => a.id)
+    // Dependências do próprio nó e as herdadas dos grupos acima dele.
+    const unmet = edges.filter(d => scope.includes(d.to) && !satisfied(d))
+    const missingDocs = (node.requires || []).filter(id => !(s.docs || []).some(d => d.id === id && d.available !== false))
+    const pending = (s.approvals || []).filter(a => a.node === node.id && a.gate && a.status === 'Aguardando aprovação')
+    const blockedUp = chain.find(a => a.blocked)
+    const unblocks = impact(scope)
+    const reasons = []
+    let group
+    if (blockedUp) { group = 'blocked'; reasons.push('Bloqueio: ' + (blockedUp.blocked.reason || 'sem motivo registrado')) }
+    else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + unmet.map(d => byId.get(d.from)?.title || d.from).join(', ')) }
+    else if (pending.length) { group = 'waiting_human'; reasons.push('Decisão pendente: ' + pending[0].title) }
+    else if (node.review === 'changes_requested' || node.approval === 'rejected') { group = 'ready'; reasons.push('Correções solicitadas') }
+    else if (node.execution === 'executed') {
+      if (['awaiting', 'in_review'].includes(node.review) || (node.requiresReview && node.review !== 'approved')) { group = 'waiting_review'; reasons.push('Execução entregue; falta revisão') }
+      else if (node.approval === 'awaiting') { group = 'waiting_human'; reasons.push('Execução entregue; falta aprovação humana') }
+      else { group = 'ready'; reasons.push('Faltam critérios de aceite') }
+    } else if (missingDocs.length) { group = 'waiting_deps'; reasons.push('Requisito indisponível: ' + missingDocs.join(', ')) }
+    else if (node.execution === 'in_progress') { group = 'in_progress'; reasons.push('Execução já iniciada') }
+    else { group = 'ready'; reasons.push('Sem dependências ou bloqueios registrados') }
+
+    const priority = node.priority || 3
+    let score = (5 - priority) * 10 + unblocks * 3 + (group === 'in_progress' ? 8 : 0)
+    if (priority < 3) reasons.push('Prioridade ' + priority)
+    if (node.due) {
+      const days = Math.ceil((new Date(node.due) - now) / DAY)
+      score += days < 0 ? 30 : Math.max(0, 14 - days)
+      reasons.push(days < 0 ? 'Prazo vencido em ' + node.due : 'Prazo em ' + node.due)
+    }
+    if (unblocks) reasons.push('Libera ' + unblocks + (unblocks === 1 ? ' atividade' : ' atividades'))
+    const busy = (s.agentRuns || []).find(r => r.agent === node.agent && !r.end && r.node !== node.id && r.state === 'started')
+    if (busy) { score -= 2; reasons.push('Agente com outra execução aberta') }
+    groups[group].push({node: raw, group, score, reasons, unblocks})
+  }
+  for (const list of Object.values(groups)) list.sort((a, b) => b.score - a.score)
+  const recommended = [...groups.in_progress, ...groups.ready].sort((a, b) => b.score - a.score)
+  return {groups, recommended}
+}
+
+export const scopedActions = (s, p, id) => {
+  const ids = new Set([id, ...descendants(s, id).map(n => n.id)]), r = nextActions(s, p)
+  return id === p ? r.recommended : r.recommended.filter(i => ids.has(i.node.id))
+}

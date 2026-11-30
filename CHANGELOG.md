@@ -1,5 +1,18 @@
 # Registro de alterações
 
+## 0.2.0 · 30 de novembro de 2026
+
+- Quatro eixos de estado e regra explícita de conclusão; execução e conclusão efetiva separadas.
+- Motor de próximas ações com grupos e justificativas.
+- Minimapa hierárquico, navegação entre irmãos, mapa geral e modo Focus.
+- Evidências estruturadas, aprovações com histórico, AgentRun e estados derivados.
+- 96 documentos fictícios, leitor Markdown, linhagem de decisões, naturezas de evento e checkpoints.
+- Context Builder com quatro perfis, limite, omissões declaradas e exportações.
+- Persistência versionada, migração da v0.1, recuperação e backup.
+- Servidor local, cliente GitHub somente leitura, importação idempotente e assistente.
+- Contrato e simulação do Notion.
+- Removido o link quebrado para `project-atlas.zip`, que não existia no pacote.
+
 ## 0.1.0 · 30 de novembro de 2026
 
 - Quatro projetos com portfólio pesquisável, filtros, ordenação e visualização em grade ou lista.

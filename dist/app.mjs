@@ -1,80 +1,262 @@
-import {projects as P,agents as A,seed,children as kids,metrics,adapters,cyclic} from './model.mjs'
-import {art,terrain} from './art.mjs'
-import {icon as I} from './icons.mjs'
-const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-let s;try{s=JSON.parse(localStorage.getItem('atlas-v1'))}catch{}s=s||seed()
-let pref=JSON.parse(localStorage.getItem('atlas-ui')||'{}'),query='',filter='Todos',sort='original',mode='Segmentos',tab='Visão geral',group='Dia',eventFilter='',dStatus='',dCategory='',dDate='',mobile=false,mini=false,zoom=1
-const nav=[['portfolio','Portfólio'],['overview','Visão geral'],['road','Roadmap'],['docs','Documentação'],['decisions','Decisões'],['time','Linha do tempo'],['agents','Agentes de IA'],['approval','Aprovações'],['settings','Integrações']]
-let p,area,id,pr;const nget=id=>s.nodes.find(n=>n.id===id),ms=id=>metrics(s,id),pc=id=>Math.round(ms(id).p),by=(key)=>s[key].filter(x=>x.p===p),url=(a,id='',pid=p)=>'#/'+pid+'/'+a+(id?'/'+id:''),link=(a,title,id='',cl='')=>'<a class="'+cl+'" href="'+url(a,id)+'">'+title+'</a>',button=(action,label,cl='btn',extra='')=>'<button class="'+cl+'" data-act="'+action+'" '+extra+'>'+label+'</button>',opt=(values,selected)=>values.map(v=>'<option '+(v===selected?'selected':'')+'>'+esc(v)+'</option>').join(''),tag=t=>'<span class="tag '+({'Bloqueado':'orange','Em revisão':'purple','Aguardando aprovação':'purple','Rejeitada':'orange','Pendente':'neutral'}[t]||'')+'"><i></i>'+esc(t)+'</span>',num=n=>String(n).padStart(2,'0'),date=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}),empty=t=>'<p class="empty">'+t+'</p>',nodeLink=n=>link('road',esc(nget(n)?.title||pr[1]),n),projOpt=P.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')
-function save(){try{localStorage.setItem('atlas-v1',JSON.stringify(s));localStorage.setItem('atlas-ui',JSON.stringify(pref))}catch{toast('Armazenamento local indisponível')}}
-function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2500)}
-function log(title,node,source='Local'){s.events.unshift({p,title,node,date:new Date().toISOString(),by:'Diretor',source,ai:false});save()}
-function seg(id){return '<div class="segments">'+kids(s,id).map(n=>'<a aria-label="'+esc(n.title)+' '+pc(n.id)+'%" title="'+esc(n.title)+' · '+pc(n.id)+'%" href="'+url('road',n.id,n.p)+'" class="'+(n.status==='Bloqueado'?'blocked':'')+'"><i style="width:'+pc(n.id)+'%"></i></a>').join('')+'</div>'}
-function active(pid){return s.nodes.find(n=>n.p===pid&&!kids(s,n.id).length&&!['Concluído','Cancelado'].includes(n.status))}
-function phase(pid){let n=active(pid);while(n&&n.parent!==pid)n=nget(n.parent);return n?.title||'Finalizado'}
-const team=arr=>'<span class="team">'+arr.map(a=>'<i title="'+A[a][0]+' · '+A[a][1]+'" style="--avatar:'+['#7ce0b2','#afaff5','#eab281','#8cd4e8','#eaa5c3'][a]+'">'+A[a][0][0]+'</i>').join('')+'</span>'
-function projectStatus(project){const pid=project[0];if(s.nodes.some(n=>n.p===pid&&n.status==='Bloqueado'))return 'Bloqueado';if(s.approvals.some(a=>a.p===pid&&a.status==='Aguardando aprovação'&&a.kind==='Aprovação de entrega'))return 'Em revisão';return ms(pid).done===ms(pid).count?'Concluído':'Em andamento'}
-function card(project,i){const [pid,name,type,desc,color,code,status,ag]=project;return '<article class="project" style="--accent:'+color+'"><div class="visual v'+i+'"><span class="code">PRJ / '+num(i+1)+'</span><span class="target">+</span><a aria-label="Abrir '+name+'" href="'+url('overview','',pid)+'">'+art(i)+'</a></div><div class="cardbody"><div class="row"><small class="eyebrow">'+type+'</small>'+tag(projectStatus(project))+'</div><h3><a href="'+url('overview','',pid)+'">'+name+'</a></h3><p>'+desc+'</p><div class="row progresslabel"><span>Progresso geral</span><b>'+pc(pid)+'%</b></div>'+seg(pid)+'<div class="cardfoot">'+button('quick',I('layers',15)+' '+phase(pid)+I('down',12),'phase','data-val="'+pid+'" aria-label="Resumo de '+name+'"')+team(ag)+'</div></div></article>'}
-function portfolio(){let stats=[['folder','Projetos',4,'mint'],['pulse','Em andamento',P.filter(a=>projectStatus(a)==='Em andamento').length,'blue'],['approval','Aprovações pendentes',s.approvals.filter(a=>['Revisão solicitada','Aguardando aprovação'].includes(a.status)).length,'purple'],['block','Bloqueios',s.nodes.filter(n=>n.status==='Bloqueado').length,'orange']]
-return '<div class="hero"><div class="contours">'+terrain()+'</div><div class="heroText"><div class="eyebrow"><i class="dot"></i> VISÃO GLOBAL</div><h1>Portfólio de projetos</h1><p>Acompanhe a evolução dos projetos e a atividade dos agentes.</p></div><span class="heroMark">ATLAS / SYS.01</span></div><section class="stats">'+stats.map(([ic,t,v,c])=>'<div><span class="statIcon '+c+'">'+I(ic,19)+'</span><div><small>'+t+'</small><strong>'+num(v)+'</strong></div></div>').join('')+'</section><section><div class="sectionhead"><h2>Projetos <em>'+num(P.length)+'</em></h2><div class="controls"><label class="search">'+I('search',15)+'<input id="query" placeholder="Buscar projeto..." value="'+esc(query)+'"></label>'+button('filters',I('filter',16)+' Filtros'+(filter!=='Todos'||sort!=='original'?' •':''))+'<div class="toggle">'+button('grid',I('grid',16),pref.list?'':'selected','aria-label="Grade"')+button('list',I('list',16),pref.list?'selected':'','aria-label="Lista"')+'</div></div></div><div id="cards" class="cards '+(pref.list?'listview':'')+'"></div></section>'}
-function drawCards(){let arr=P.filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(query.toLowerCase())&&(filter==='Todos'||projectStatus(x)===filter));if(sort==='Nome')arr.sort((a,b)=>a[1].localeCompare(b[1]));if(sort==='Progresso')arr.sort((a,b)=>pc(b[0])-pc(a[0]));$('#cards').innerHTML=arr.map(x=>card(x,P.indexOf(x))).join('')||empty('Nenhum projeto corresponde à busca.')}
-const head=(label,title,desc='')=>'<div class="pagehead"><small class="eyebrow">'+label+'</small><h1>'+esc(title)+'</h1>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div>',panel=(title,body)=>'<section class="panel"><h2>'+title+'</h2>'+body+'</section>',row=(a,t,meta,id)=>link(a,'<span>'+esc(t)+'<small>'+esc(meta)+'</small></span>'+I('chev',16),id,'item'), docrows=ds=>ds.map(d=>row('docs',d.title,d.cat+' · '+d.source+' simulado · v'+d.version,d.id)).join('')||empty('Nenhum documento associado.'),decrows=ds=>ds.map(d=>row('decisions',d.title,d.status+' · '+d.category,d.id)).join('')||empty('Nenhuma decisão associada.')
-function overview(){const m=ms(p),f=active(p);return head(pr[2],pr[1],pr[3])+'<div class="columns">'+panel('Roadmap do projeto','<strong class="big">'+pc(p)+'%</strong>'+seg(p)+'<p>'+m.done+' de '+m.count+' tarefas terminais concluídas.</p>'+row('road','Explorar roadmap','Etapa atual · '+phase(p),p))+panel('Próxima ação',f?row('road',f.title,f.description,f.id):empty('Todas as entregas concluídas.'))+panel('Supervisão',row('approval','Solicitações',by('approvals').filter(x=>x.status==='Aguardando aprovação').length+' aguardando aprovação','')+by('nodes').filter(n=>n.status==='Bloqueado').map(n=>row('road',n.title,'Bloqueado',n.id)).join(''))+panel('Entregas recentes',by('evidence').slice(-2).map(e=>row('road',e.title,'Evidência registrada',e.node)).join(''))+panel('Documentos recentes',docrows(by('docs').sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,3)))+panel('Atividade dos agentes',events(by('events').slice(0,3)))+panel('Integrações',row('settings','GitHub e Notion','Simulação local',''))+'</div>'}
-function events(es){return es.map(e=>'<div class="event"><small>'+date(e.date)+' · '+esc(e.by)+' · '+e.source+'</small><b>'+esc(e.title)+'</b><span>'+ (e.ai?'Recomendação de IA':'Evento factual')+' · '+nodeLink(e.node)+'</span></div>').join('')||empty('Nenhum evento registrado.')}
-function tree(parent,anc){return kids(s,parent).map(n=>kids(s,n.id).length?'<details '+(anc.includes(n.id)?'open':'')+'><summary>'+nodeLink(n.id)+'</summary>'+tree(n.id,anc)+'</details>':'<div class="leaf">'+nodeLink(n.id)+'</div>').join('')}
-function roadmap(){const n=nget(id),root=n?.id||p,c=kids(s,root),m=ms(root),anc=[];let x=n;while(x){anc.unshift(x.id);x=nget(x.parent)}
- const tabs=['Visão geral','Subetapas','Documentos','Decisões','Dependências','Histórico','Evidências'];let detail=''
- if(tab===tabs[0])detail='<p>'+esc(n?.description||pr[3])+'</p><p>Próxima ação · '+esc((c.find(v=>pc(v.id)<100)||n)?.title||'Revisar entregas')+'</p>'+(n?'<p>Agente responsável · '+A[n.agent][0]+'</p>'+button('edit','Editar etapa'):'')
- if(tab===tabs[1])detail=c.map(k=>row('road',k.title,pc(k.id)+'%',k.id)).join('')||empty('Tarefa terminal.')
- if(tab===tabs[2])detail=docrows(by('docs').filter(d=>!n||d.nodes.includes(root)))
- if(tab===tabs[3])detail=decrows(by('decisions').filter(d=>!n||d.nodes.includes(root)))
- if(tab===tabs[4])detail=s.dependencies.filter(d=>(!n&&nget(d.from)?.p===p)||d.from===root||d.to===root).map(d=>'<p>'+nodeLink(d.from)+' → '+nodeLink(d.to)+'</p>').join('')||empty('Sem dependências registradas.')
- if(tab===tabs[5])detail=events(by('events').filter(e=>!n||e.node===root))
- if(tab===tabs[6])detail=by('evidence').filter(e=>!n||e.node===root).map(e=>row('docs',e.title,'Evidência demonstrativa',e.doc)).join('')||empty('Sem evidências anexadas.')
- return '<div class="roadlayout"><div><div class="crumbtrail">'+link('road',pr[1])+' '+anc.map(a=>' / '+nodeLink(a)).join('')+'</div>'+head('Roadmap hierárquico',n?.title||'Roadmap do projeto')+(n?link('road','← Voltar ao elemento pai',n.parent,'textlink'):'')+'<div class="toolbar">'+['Árvore','Segmentos','Mapa'].map(v=>button('mode',v,mode===v?'btn on':'btn','data-val="'+v+'"')).join('')+'</div>'+ (mode==='Mapa'?graph():mode==='Árvore'?panel('Árvore do projeto',tree(p,anc)):panel('Progresso ponderado','<strong class="big">'+Math.round(m.p)+'%</strong>'+seg(root)+'<p>'+m.done+' / '+m.count+' tarefas concluídas · '+esc(n?.status&& !c.length?n.status:'Execução agregada')+'</p>'+c.map(k=>row('road',k.title,pc(k.id)+'% · '+(kids(s,k.id).length?'Grupo':k.status),k.id)).join('')))+'<div class="panel"><div class="tabs">'+tabs.map(t=>button('tab',t,t===tab?'on':'','data-val="'+t+'"')).join('')+'</div>'+detail+by('approvals').filter(a=>a.node===root).map(a=>'<p>Validação formal · '+a.status+'</p>').join('')+'</div>'+'</div>'+(mode!=='Árvore'?'<details class="panel" open><summary>Árvore do projeto</summary>'+tree(p,anc)+'</details>':'')+'</div>'}
-function graph(){let nodes=by('nodes'),pos={},r=0;function place(parent,depth){let c=kids(s,parent);for(const n of c){pos[n.id]=[depth*210+15,25+r++*47];place(n.id,depth+1)}}place(p,0);let w=Math.max(...Object.values(pos).map(v=>v[0]))+205,h=r*47+25;let edge=(a,b,dep)=>{if(!pos[a]||!pos[b])return '';let [x,y]=pos[a],[u,v]=pos[b];return '<path d="M'+(x+85)+' '+(y+14)+' L'+(u+85)+' '+(v+14)+'" stroke="'+(dep?'#e6ad75':'#607d81')+'" '+(dep?'stroke-dasharray="5 4"':'')+'/>'};return panel('Mapa de relações','<div class="row"><small>Linha contínua · Hierarquia　 Tracejada · Dependência</small><span>'+button('minus','−')+button('plus','+')+'</span></div><div class="graph" tabindex="0"><svg width="'+w*zoom+'" height="'+h*zoom+'" viewBox="0 0 '+w+' '+h+'">'+nodes.map(n=>edge(n.parent,n.id,false)).join('')+s.dependencies.map(d=>edge(d.from,d.to,true)).join('')+nodes.map(n=>'<a href="'+url('road',n.id)+'"><rect x="'+pos[n.id][0]+'" y="'+pos[n.id][1]+'" width="178" height="28" rx="5" fill="#213532" stroke="#518373"/><text x="'+(pos[n.id][0]+7)+'" y="'+(pos[n.id][1]+18)+'" fill="#e6efeb" font-size="12">'+esc(n.title)+'</text></a>').join('')+'</svg></div>')}
-function docs(){let d=by('docs').find(x=>x.id===id);if(!d)return head(pr[1],'Documentação','Explore o acervo documental e suas relações com as etapas.')+'<label class="search">'+I('search',16)+'<input id="docsearch" placeholder="Localizar documento"></label><div class="panel" id="docrows">'+docrows(by('docs'))+'</div>'
-return link('docs','← Biblioteca','','textlink')+head(d.cat,d.title,d.summary)+panel('Ficha documental','<p>'+d.source+' simulado · '+(d.source==='GitHub'?'Markdown':'Página estruturada')+' · v'+d.version+' · '+d.status+'</p><p>'+pr[1]+' · '+A[d.author][0]+' · Criado em '+date(d.created)+' · Atualizado em '+date(d.updated)+'</p>'+link('source','Abrir fonte simulada ↗',d.id,'btn'))+panel('Sumário',['Objetivo','Critérios de validação','Referências'].map((t,i)=>button('scroll',t,'btn','data-val="docsec'+i+'"')).join(' '))+'<article class="panel prose"><h2 id="docsec0">Objetivo</h2><p>'+esc(d.summary)+'. A equipe registra as escolhas de '+d.cat.toLowerCase()+' junto às etapas afetadas, preservando a origem de cada revisão.</p><h2 id="docsec1">Critérios de validação</h2><ul><li>Conferir a cobertura dos requisitos na etapa '+esc(nget(d.nodes[1]).title)+'.</li><li>Registrar a evidência e submeter o resultado ao auditor.</li></ul><h2 id="docsec2">Referências</h2>'+d.nodes.map(n=>'<p>'+nodeLink(n)+'</p>').join('')+decrows(by('decisions').filter(q=>q.doc===d.id))+docrows(by('docs').filter(x=>x.id!==id).slice(0,1))+'</article>'}
-function decisions(){let d=by('decisions').find(x=>x.id===id);if(d)return link('decisions','← Registro de decisões','','textlink')+head(d.id.toUpperCase(),d.title)+panel('Registro',tag(d.status)+[['Contexto',d.context],['Problema','Como reduzir a incerteza na etapa '+nget(d.node).title+'?'],['Alternativas',d.alternatives.join(' / ')],['Decisão',d.status==='Aprovada'?d.title:'Aguardando deliberação · '+d.title],['Justificativa',d.reason||d.why],['Consequências',d.consequence],['Aprovador','Diretor · '+date(d.date)]].map(([a,b])=>'<h4>'+a+'</h4><p>'+esc(b)+'</p>').join('')+d.nodes.map(n=>'<p>'+nodeLink(n)+'</p>').join('')+docrows(by('docs').filter(x=>x.id===d.doc))+ (d.replaces?'<h4>Substitui</h4>'+decrows(by('decisions').filter(x=>x.id===d.replaces)):'')+(d.supersededBy?'<h4>Substituída por</h4>'+decrows(by('decisions').filter(x=>x.id===d.supersededBy)):'')+decrows(by('decisions').filter(x=>x.id!==id)))
-return head(pr[1],'Registro de decisões')+'<div class="toolbar"><label>Status <select id="ds">'+opt(['Todos','Proposta','Em análise','Aprovada','Rejeitada','Substituída'],dStatus)+'</select></label><label>Categoria <select id="dc">'+opt(['Todas','Arquitetura','Operação'],dCategory)+'</select></label><label>Data <input type="date" id="dd" value="'+dDate+'"></label></div>'+panel('Decisões',decrows(by('decisions').filter(d=>(!dStatus||dStatus==='Todos'||d.status===dStatus)&&(!dCategory||dCategory==='Todas'||d.category===dCategory)&&(!dDate||d.date===dDate))))}
-function timeline(){let groups={};by('events').filter(e=>!eventFilter||eventFilter==='Todas'||e.source===eventFilter).sort((a,b)=>b.date.localeCompare(a.date)).forEach(e=>{let day=new Date(e.date);if(group==='Semana')day.setUTCDate(day.getUTCDate()-(day.getUTCDay()+6)%7);let key=group==='Etapa'?nget(e.node)?.title||pr[1]:(group==='Semana'?'Semana de ':'')+date(day);(groups[key]??=[]).push(e)});return head(pr[1],'Linha do tempo')+'<div class="toolbar"><label>Agrupar por <select id="group">'+opt(['Dia','Semana','Etapa'],group)+'</select></label><label>Origem <select id="ef">'+opt(['Todas','Local','GitHub','Notion'],eventFilter)+'</select></label></div>'+Object.entries(groups).map(([k,e])=>panel(esc(k),events(e))).join('')}
-function agents(){return head(pr[1],'Agentes de IA','Supervisão de agentes fictícios e transferência de contexto.')+'<div class="columns">'+pr[7].map(i=>{const a=A[i],ns=by('nodes').filter(n=>n.agent===i&&!kids(s,n.id).length);return panel(team([i])+' '+a[0],tag(ns.some(n=>n.status==='Bloqueado')?'Bloqueado':a[3])+'<p>'+a[1]+' · '+a[2]+'</p><p>Projetos · '+P.filter(x=>x[7].includes(i)).map(x=>x[1]).join(', ')+'</p><p>Permissão simulada · propor alterações e documentar.</p><details><summary>Tarefas e registros de execução</summary>'+ns.map(n=>row('road',n.title,n.status,n.id)).join('')+events(by('events').filter(e=>e.by===a[0]))+'</details><br>'+button('handoff','Preparar handoff →','btn','data-val="'+i+'"'))}).join('')+'</div>'}
-function approvals(){return head(pr[1],'Central de aprovações','Revise as solicitações e registre sua justificativa.')+by('approvals').map(a=>panel(esc(a.title),tag(a.status)+'<p>'+esc(a.kind||'Proposta de decisão')+' · '+nodeLink(a.node)+'</p>'+decrows(by('decisions').filter(d=>d.id===a.decision))+(a.reason?'<p>Justificativa · '+esc(a.reason)+'</p>':'')+(a.status==='Aguardando aprovação'||a.status==='Revisão solicitada'?'<div class="toolbar">'+['Aprovar','Solicitar revisão','Rejeitar'].map(t=>button('review',t,'btn','data-val="'+t+'" data-request="'+a.id+'"')).join('')+'</div>':''))).join('')}
-function settings(){return head(pr[1],'Integrações','Adaptadores demonstrativos com dados mantidos neste navegador.')+'<div class="columns">'+by('integrations').map(it=>panel(it.source,tag('Simulada')+'<p>Projeto · '+pr[1]+'</p><p>Recursos · '+(it.source==='GitHub'?'Issues, marcos, hierarquia e atividade':'Páginas, revisões e referências')+'</p><p>Permissão · leitura simulada</p><p>Última sincronização · '+new Date(it.time).toLocaleString('pt-BR')+'</p><p>Conflitos · '+(cyclic(s.dependencies)?'Dependência circular':'Nenhum')+'</p>'+button('sync','Sincronizar simulação','btn','data-val="'+it.source+'"'))).join('')+'</div>'+panel('Documentação do protótipo',['README','ARCHITECTURE','DESIGN_SYSTEM','INTEGRATION_PLAN','CHANGELOG','AGENTS'].map(d=>'<a class="item" href="./manual/'+d+'.md" download>'+d+'.md ↓</a>').join('')+'<a class="btn" href="./project-atlas.zip" download>Baixar código e documentação</a>')}
-function sourceView(){const d=by('docs').find(x=>x.id===id);if(!d)return docs();const body=d.source==='GitHub'?'<pre>'+esc('# '+d.title+'\n\n'+d.summary+'\n\n## Critério de aceite\n- Anexar evidência à etapa '+nget(d.nodes[1]).title)+'</pre>':'<blockquote>'+esc(d.summary)+'</blockquote><h4>Propriedades da página</h4><p>Autor · '+A[d.author][0]+'<br>Revisão · '+d.version+'<br>Etapa · '+nodeLink(d.nodes[1])+'</p>';return head(d.source+' simulado',d.title)+panel('Prévia da fonte',body+link('docs','Voltar ao documento',id,'btn'))}
-function render(){let route=location.hash.slice(2).split('/');pr=P.find(x=>x[0]===route[0])||P[0];p=pr[0];area=route[1]||'portfolio';id=route[2]||'';let title=nav.find(x=>x[0]===area)?.[1]||'Fonte simulada';document.title=title+' · Project Atlas';document.documentElement.dataset.theme=pref.light?'light':'dark';document.body.className=(mobile?'mobileNav ':'')+(mini?'mini':'')
-let navlink=([key,title])=>'<a title="'+title+'" class="navlink '+(area===key?'active':'')+'" href="'+url(key)+'">'+I(key)+'<span>'+title+'</span>'+(key==='approval'?'<b>'+by('approvals').filter(a=>['Revisão solicitada','Aguardando aprovação'].includes(a.status)).length+'</b>':'')+'</a>'
-$('#app').innerHTML='<aside><a class="brand" href="'+url('portfolio')+'"><svg viewBox="0 0 38 36" width="34" height="34"><path d="M2 30 18 3l5 9-11 18zm15 0 9-15 10 15z" fill="#80e1be"/></svg><strong>Project <b>Atlas</b></strong></a><div class="sidegroup"><small>WORKSPACE</small>'+navlink(nav[0])+'</div><div class="sidegroup"><small>PROJETO · '+pr[1]+'</small>'+nav.slice(1,6).map(navlink).join('')+'</div><div class="sidegroup"><small>OPERAÇÕES</small>'+nav.slice(6).map(navlink).join('')+'</div><div class="sidebottom"><div class="sim"><i class="dot"></i> Ambiente simulado</div><div class="profile"><b>PD</b><span>Pedro<small>Diretor do workspace</small></span>'+button('collapse',I('panel',16),'icon','aria-label="Recolher navegação"')+'</div></div></aside>'+(mobile?button('menu','','veil','aria-label="Fechar navegação"'):'')+'<main><header>'+button('menu',I('menu'),'mobilebutton icon','aria-label="Menu"')+button('collapse',I('panel',17),'desktopbutton icon','aria-label="Alternar navegação"')+'<span class="topcrumb">Workspace <i>/</i> <b>'+title+'</b></span><div class="topright"><label class="switcher">'+I('layers',16)+'<select id="project" aria-label="Selecionar projeto">'+(area==='portfolio'?'<option value="">Todos os projetos</option>':'')+projOpt+'</select></label>'+button('theme',I('sun',18),'icon','aria-label="Alternar tema"')+'</div></header><div class="content">'+({portfolio,overview,road:roadmap,docs,decisions,time:timeline,agents,approval:approvals,settings,source:sourceView}[area]||portfolio)()+'</div></main>';$('#project').value=area==='portfolio'?'':p;if(area==='portfolio')drawCards()}
-function modal(title,body){let d=$('#dialog');d.innerHTML='<div class="row"><h2>'+title+'</h2>'+button('close',I('close'),'icon','aria-label="Fechar"')+'</div>'+body;d.showModal()}
-function handoff(node,agent){let n=nget(node);return '# Handoff · '+pr[1]+'\n\nObjetivo: '+n.description+'\nAgente: '+A[agent][0]+'\nEstado atual: '+pc(node)+'% de execução\nTrabalho realizado: '+ms(node).done+' entregas concluídas\nDecisões: '+(by('decisions').filter(d=>d.nodes.includes(node)).map(d=>d.title).join(', ')||'Nenhuma associada')+'\nPendências: '+(pc(node)<100?n.title:'Revisar evidências')+'\nBloqueios: '+(n.status==='Bloqueado'?n.title:'Nenhum registrado')+'\nDocumentos: '+(by('docs').filter(d=>d.nodes.includes(node)).map(d=>d.title).join(', ')||'Nenhum associado')+'\nIssue: '+n.external.issueId+'\nPróximos passos: verificar '+n.title.toLowerCase()+' com o responsável.\nCritérios de conclusão: evidência registrada e revisão do resultado.'}
-let handAgent=0
-document.addEventListener('click',async e=>{let b=e.target.closest('[data-act]');if(!b)return;let act=b.dataset.act,v=b.dataset.val,d=$('#dialog')
-if(act==='quick'){const project=P.find(x=>x[0]===v),m=ms(v),next=active(v),last=s.events.filter(e=>e.p===v).sort((a,b)=>b.date.localeCompare(a.date))[0];modal(project[1],tag(projectStatus(project))+'<p>Etapa atual · '+phase(v)+'</p><p>Próxima entrega · '+esc(next?.title||'Projeto concluído')+'</p><p>'+m.done+' / '+m.count+' tarefas concluídas · '+(m.count-m.done)+' pendentes</p><p>Bloqueios · '+s.nodes.filter(n=>n.p===v&&n.status==='Bloqueado').length+'</p><p>Última atividade · '+esc(last.title)+' · '+date(last.date)+'</p><p>Agentes · '+project[7].map(i=>A[i][0]).join(', ')+'</p><p>GitHub e Notion · simulados</p><a class="btn" href="'+url('overview','',v)+'">Abrir projeto →</a>');return}
-if(act==='close'){d.close();return}
-if(act==='menu'){mobile=!mobile;render();return}
-if(act==='collapse'){mini=!mini;mobile=false;render();return}
-if(act==='theme'){pref.light=!pref.light;save();render();return}
-if(act==='grid'||act==='list'){pref.list=act==='list';save();render();return}
-if(act==='filters'){modal('Filtros do portfólio','<label>Status<select id="statusFilter">'+opt(['Todos',...new Set(P.map(projectStatus))],filter)+'</select></label><label>Ordenar por<select id="order">'+opt(['original','Nome','Progresso'],sort).replace('>original<',' value="original">Ordem do portfólio<')+'</select></label>'+button('apply','Aplicar filtros','primary'));return}
-if(act==='apply'){filter=$('#statusFilter').value;sort=$('#order').value;d.close();render();return}
-if(act==='mode'||act==='tab'){if(act==='mode')mode=v;else tab=v;render();return}
-if(act==='plus'||act==='minus'){zoom=Math.max(.5,Math.min(2,zoom+(act==='plus'?.25:-.25)));render();return}
-if(act==='scroll'){document.getElementById(v)?.scrollIntoView({behavior:'smooth'});return}
-if(act==='sync'){adapters[v].sync(s,p);log('Sincronização simulada · '+v,p,v);render();toast('Simulação atualizada');return}
-if(act==='edit'){let n=nget(id);modal('Editar '+esc(n.title),'<form id="editform"><label>Peso<input required min=".1" step=".1" type="number" name="weight" value="'+n.weight+'"></label>'+(!kids(s,id).length?'<label>Status<select name="status">'+opt(['Pendente','Em andamento','Concluído','Bloqueado','Cancelado'],n.status)+'</select></label><label>Progresso realizado (%)<input name="progress" required min="0" max="100" type="number" value="'+n.progress+'"></label><label class="inline"><input type="checkbox" name="accept" '+(n.status==='Concluído'?'checked':'')+'> Critérios de aceite verificados</label>':'')+'<button class="primary">Salvar alterações</button></form>');return}
-if(act==='review'){modal(v+' solicitação','<form id="reviewform" data-request="'+b.dataset.request+'" data-val="'+v+'"><label>Justificativa<textarea required name="reason" rows="3"></textarea></label><button class="primary">Confirmar</button></form>');return}
-if(act==='handoff'){handAgent=+v;let ns=by('nodes').filter(n=>n.agent===+v);modal('Handoff de '+A[+v][0],'<label>Etapa<select id="handnode">'+ns.map(n=>'<option value="'+n.id+'">'+esc(n.title)+'</option>').join('')+'</select></label><pre id="md">'+esc(handoff(ns[0].id,+v))+'</pre>'+button('copy','Copiar Markdown','primary'));return}
-if(act==='copy'){try{await navigator.clipboard.writeText($('#md').textContent);toast('Contexto copiado')}catch{let range=document.createRange();range.selectNodeContents($('#md'));getSelection().removeAllRanges();getSelection().addRange(range);toast(document.execCommand('copy')?'Contexto copiado':'Texto selecionado para cópia')}return}})
-document.addEventListener('submit',e=>{e.preventDefault();let f=e.target,data=new FormData(f);if(f.id==='editform'){let n=nget(id),st=data.get('status');if(st==='Concluído'&&!data.get('accept')){toast('Verifique os critérios de aceite antes de concluir.');return}n.weight=+data.get('weight');if(st){n.status=st;n.progress=st==='Concluído'?100:st==='Pendente'?0:+data.get('progress');if(st==='Concluído'&&!s.evidence.some(x=>x.node===id))s.evidence.push({p,node:id,title:'Aceite confirmado · '+n.title,doc:p+'-doc11'})}log('Etapa atualizada · '+n.title,id)}
-if(f.id==='reviewform'){if(!data.get('reason').trim()){toast('Informe uma justificativa.');return}let a=by('approvals').find(x=>x.id===f.dataset.request),dec=by('decisions').find(d=>d.id===a.decision);a.status=({Aprovar:'Aprovada',Rejeitar:'Rejeitada','Solicitar revisão':'Revisão solicitada'})[f.dataset.val];a.reason=data.get('reason').trim();dec.status=a.status==='Revisão solicitada'?'Proposta':a.status;dec.reason=a.reason;dec.date=new Date().toISOString().slice(0,10);log(a.status+' · '+a.title+' · '+a.reason,a.node)}
-$('#dialog').close();render();toast('Alteração salva neste navegador')})
-document.addEventListener('input',e=>{if(e.target.id==='query'){query=e.target.value;drawCards()}if(e.target.id==='docsearch')$('#docrows').innerHTML=docrows(by('docs').filter(d=>(d.title+d.cat).toLowerCase().includes(e.target.value.toLowerCase())))})
-document.addEventListener('change',e=>{const v=e.target.value;switch(e.target.id){case'project':location.hash=url(area==='portfolio'||area==='source'?'overview':area,'',v);return;case'group':group=v;break;case'ef':eventFilter=v;break;case'ds':dStatus=v;break;case'dc':dCategory=v;break;case'dd':dDate=v;break;case'handnode':$('#md').textContent=handoff(v,handAgent);return;default:return}render()})
-window.addEventListener('hashchange',()=>{if($('#dialog').open)$('#dialog').close();mobile=false;tab='Visão geral';render();window.scrollTo(0,0)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile){mobile=false;render()}})
-render()
+// Casca da aplicação: rotas, navegação global e tratamento de eventos.
+import {app, store, save, toast, modal, closeModal, download, esc, url, link, button, data, select, options, nodeOf, nodeTitle, projectOf, kids, own, fields, I} from './ui/core.mjs'
+import {descendants, ancestors} from './domain/progress.mjs'
+import {setExecution, reopen, editableFields, EXECUTION, REVIEW, APPROVAL} from './domain/states.mjs'
+import {decideApproval, addEvidence, verifyEvidence, checkpoint, logEvent, uid, EVIDENCE_TYPES, OPEN_APPROVAL} from './domain/ops.mjs'
+import {validate} from './domain/validate.mjs'
+import {applyImport, previewImport, markSyncFailure, DEFAULT_MAPPING} from './domain/sync.mjs'
+import {PROFILES, PRESETS, compile} from './domain/context.mjs'
+import {demoSnapshot} from './data/github-demo.mjs'
+import {adapters, agents} from './model.mjs'
+import {zip} from './ui/zip.mjs'
+import {roadmap, focus} from './ui/navigation.mjs'
+import {docs, docResults, sourceView, decisions, timeline, contextBuilder, buildContext} from './ui/memory.mjs'
+import {portfolio, cards, overview, quickSummary, agentsPage, approvals, settings, wizardHtml, projectStatus} from './ui/operations.mjs'
 
-let drag=null
-document.addEventListener('pointerdown',e=>{const g=e.target.closest('.graph');if(g&&e.pointerType==='mouse'&&!e.target.closest('a')){drag=[g,e.clientX,e.clientY,g.scrollLeft,g.scrollTop];g.setPointerCapture(e.pointerId)}})
-document.addEventListener('pointermove',e=>{if(drag){const[g,x,y,l,t]=drag;g.scrollLeft=l+x-e.clientX;g.scrollTop=t+y-e.clientY}})
-document.addEventListener('pointerup',()=>drag=null)
+const $ = s => document.querySelector(s)
+const NAV = [['portfolio', 'Portfólio'], ['overview', 'Visão geral'], ['road', 'Roadmap'], ['docs', 'Documentação'], ['decisions', 'Decisões'], ['time', 'Linha do tempo'], ['context', 'Context Builder', 'layers'], ['agents', 'Agentes de IA'], ['approval', 'Aprovações'], ['settings', 'Integrações']]
+const PAGES = {portfolio, overview, road: roadmap, focus, docs, source: sourceView, decisions, time: timeline, context: contextBuilder, agents: agentsPage, approval: approvals, settings}
+let mobile = false
+
+function parseRoute() {
+  const parts = location.hash.slice(2).split('/').map(x => { try { return decodeURIComponent(x) } catch { return '' } })
+  app.project = projectOf(parts[0]) || app.s.projects[0]
+  app.p = app.project.id
+  app.area = PAGES[parts[1]] ? parts[1] : 'portfolio'
+  app.id = parts.slice(2).join('/')
+}
+
+function render() {
+  parseRoute()
+  const title = NAV.find(x => x[0] === app.area)?.[1] || (app.area === 'focus' ? 'Modo Focus' : 'Fonte simulada')
+  document.title = title + ' · Project Atlas'
+  document.documentElement.dataset.theme = app.pref.light ? 'light' : 'dark'
+  document.body.className = [mobile ? 'mobileNav' : '', app.pref.mini ? 'mini' : '', app.area === 'focus' || (app.area === 'docs' && app.view.reading && app.id) ? 'distraction-free' : ''].join(' ')
+  const pending = own('approvals').filter(a => OPEN_APPROVAL.includes(a.status)).length
+  const navlink = ([key, text, icon]) => '<a title="' + text + '" class="navlink ' + (app.area === key ? 'active' : '') + '" ' + (app.area === key ? 'aria-current="page" ' : '') + 'href="' + url(key) + '">' + I(icon || key) + '<span>' + text + '</span>' + (key === 'approval' && pending ? '<b>' + pending + '</b>' : '') + '</a>'
+  const connected = app.s.connections.some(c => c.mode === 'readonly')
+  const keep = document.activeElement?.id, scroll = $('.graph') ? [$('.graph').scrollLeft, $('.graph').scrollTop] : null
+  $('#app').innerHTML = '<aside class="sidebar"><a class="brand" href="' + url('portfolio') + '"><svg viewBox="0 0 38 36" width="34" height="34" aria-hidden="true"><path d="M2 30 18 3l5 9-11 18zm15 0 9-15 10 15z" fill="#80e1be"/></svg><strong>Project <b>Atlas</b></strong></a><div class="sidegroup"><small>WORKSPACE</small>' + navlink(NAV[0]) + '</div><div class="sidegroup"><small>PROJETO · ' + esc(app.project.name) + '</small>' + NAV.slice(1, 7).map(navlink).join('') + '</div><div class="sidegroup"><small>OPERAÇÕES</small>' + NAV.slice(7).map(navlink).join('') + '</div><div class="sidebottom"><div class="sim"><i class="dot ' + (connected ? '' : 'idle') + '"></i> ' + (connected ? 'Com dados importados' : 'Ambiente simulado') + '</div><div class="profile"><b>DI</b><span>Diretor<small>Supervisão do workspace</small></span></div></div></aside>' +
+    (mobile ? button('menu', '', 'veil', 'aria-label="Fechar navegação"') : '') + '<main><header>' + button('menu', I('menu'), 'mobilebutton icon', 'aria-label="Menu"') + button('collapse', I('panel', 17), 'desktopbutton icon', 'aria-label="Recolher navegação"') + '<span class="topcrumb">Workspace <i>/</i> <b>' + title + '</b></span><div class="topright"><a class="btn nextbtn" href="' + url('focus') + '" title="Ir para a próxima ação">◎ <span>Próxima ação</span></a><label class="switcher">' + I('layers', 16) + '<select id="project" aria-label="Selecionar projeto">' + options([...(app.area === 'portfolio' ? [['', 'Todos os projetos']] : []), ...app.s.projects.map(p => [p.id, p.name])], app.area === 'portfolio' ? '' : app.p) + '</select></label>' + button('theme', I('sun', 18), 'icon', 'aria-label="Alternar tema"') + '</div></header><div class="content">' + PAGES[app.area]() + '</div></main>'
+  if (scroll && $('.graph')) { $('.graph').scrollLeft = scroll[0]; $('.graph').scrollTop = scroll[1] }
+  if (keep) document.getElementById(keep)?.focus({preventScroll: true})
+}
+
+// Preserva a rolagem e os blocos abertos ao redesenhar a mesma tela.
+function refresh() {
+  const y = window.scrollY, open = [...document.querySelectorAll('.content details')].map(d => d.open)
+  render()
+  if (app.area === 'context' || app.area === 'time') document.querySelectorAll('.content details').forEach((d, i) => { if (open[i] !== undefined) d.open = open[i] })
+  window.scrollTo(0, y)
+}
+const commit = message => { save(); refresh(); if (message) toast(message) }
+
+function editForm(id) {
+  const n = nodeOf(id), leaf = !kids(id).length
+  const source = editableFields(n).includes('execution')
+  const pick = (name, text, map, value) => '<label>' + text + '<select name="' + name + '">' + options(Object.entries(map), value) + '</select></label>'
+  modal('Editar ' + n.title, '<form id="editform" ' + data('node', id) + '><label>Peso<input required min="0.1" step="0.1" type="number" name="weight" value="' + esc(n.weight) + '"></label><label>Prioridade (1 é a maior)<select name="priority">' + options([1, 2, 3, 4], n.priority || 3) + '</select></label><label>Prazo<input type="date" name="due" value="' + esc(n.due || '') + '"></label>' +
+    (leaf ? (source ? pick('execution', 'Estado de execução', EXECUTION, n.execution) + '<label>Progresso realizado (%) · vazio = desconhecido<input name="progress" min="0" max="100" type="number" value="' + esc(n.progress ?? '') + '"></label>' : '<p>Execução, progresso e bloqueio vêm do GitHub. Altere na origem e sincronize.</p>') + pick('review', 'Estado de revisão', REVIEW, n.review) + pick('approval', 'Estado de aprovação', APPROVAL, n.approval) + '<label class="inline"><input type="checkbox" name="requiresReview"' + (n.requiresReview ? ' checked' : '') + '> Exige revisão para concluir</label>' + (source ? '<label>Motivo do bloqueio · vazio = sem bloqueio<input name="blocked" value="' + esc(n.blocked?.reason || '') + '"></label>' : '') +
+      '<fieldset><legend>Critérios de aceite</legend>' + (n.criteria || []).map(c => '<label class="inline"><input type="checkbox" name="criterion" value="' + esc(c.id) + '"' + (c.met ? ' checked' : '') + '> ' + esc(c.text) + '</label>').join('') + '<label>Novo critério<input name="newCriterion"></label></fieldset>' : '') + '<button class="primary">Salvar alterações</button></form>')
+}
+
+function submitEdit(form, values) {
+  const n = nodeOf(form.dataset.node), before = JSON.stringify([n.execution, n.review, n.approval, !!n.blocked, n.weight])
+  const draft = structuredClone(n)
+  draft.weight = Number(values.get('weight')); draft.priority = Number(values.get('priority')); draft.due = values.get('due') || null
+  if (values.has('review')) {
+    const source = editableFields(n).includes('execution')
+    if (source) setExecution(draft, values.get('execution'), values.get('progress') === '' ? null : values.get('progress'))
+    draft.review = values.get('review'); draft.approval = values.get('approval'); draft.requiresReview = values.has('requiresReview')
+    // Ao sair de "executada", o aceite anterior deixa de valer.
+    if (draft.execution !== 'executed' && draft.execution !== 'cancelled') { if (draft.review === 'approved') draft.review = 'not_requested'; if (draft.approval === 'approved') draft.approval = 'awaiting' }
+    if (source) { const reason = values.get('blocked').trim(); draft.blocked = reason ? {reason} : null }
+    const met = new Set(values.getAll('criterion'))
+    draft.criteria = (draft.criteria || []).map(c => ({...c, met: met.has(c.id)}))
+    if (values.get('newCriterion').trim()) draft.criteria.push({id: uid('crit'), text: values.get('newCriterion').trim(), met: false})
+  }
+  const problems = validate({...app.s, nodes: app.s.nodes.map(x => x.id === n.id ? draft : x)}, app.s.projects.map(p => p.id)).filter(i => i.id === n.id)
+  if (problems.length) { toast(problems[0].message); return false }
+  Object.assign(n, draft)
+  logEvent(app.s, {p: n.p, node: n.id, title: 'Etapa atualizada · ' + n.title, before, after: JSON.stringify([n.execution, n.review, n.approval, !!n.blocked, n.weight])})
+  return true
+}
+
+function evidenceForm(id) {
+  const n = nodeOf(id)
+  modal('Declarar evidência', '<p>Uma declaração não é verificação. Depois de conferir a referência, marque como verificada.</p><form id="evidenceform" ' + data('node', id) + '><label>Tipo<select name="type">' + options(EVIDENCE_TYPES) + '</select></label><label>Descrição<input name="title" required></label><label>Referência externa (link, hash ou caminho)<input name="ref"></label><label>Critério relacionado<select name="criterion">' + options([['', 'Nenhum'], ...(n.criteria || []).map(c => [c.id, c.text])]) + '</select></label><button class="primary">Registrar</button></form>')
+}
+
+/* Assistente de importação */
+let wizard = null
+const paint = () => modal('Importar Project do GitHub', wizardHtml(wizard))
+async function api(path, body) {
+  const res = await fetch(path, {method: body ? 'POST' : 'GET', headers: {'X-Atlas-Request': '1', ...(body ? {'Content-Type': 'application/json'} : {})}, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(120000)})
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json) throw Object.assign(Error(json?.error?.message || 'O servidor do Atlas não está disponível. Inicie com “npm start”.'), {code: json?.error?.code || 'unavailable'})
+  return json
+}
+async function guarded(work) {
+  const current = wizard
+  current.busy = true; current.error = ''; paint()
+  try { await work() } catch (e) { current.error = e.message }
+  current.busy = false
+  if (wizard === current && $('#dialog').open) paint()
+}
+const updatePreview = () => { wizard.preview = previewImport(app.s, wizard.snapshot, wizard.mapping) }
+async function connectReal() {
+  wizard.capabilities = await api('/api/integrations/github/capabilities')
+  wizard.step = 1
+}
+
+async function resync() {
+  const connection = app.s.connections.find(c => c.p === app.p)
+  connection.status = 'Sincronizando'; refresh()
+  try {
+    const snapshot = connection.mode === 'demo' ? demoSnapshot() : await api('/api/integrations/github/sync', {projectId: connection.externalProjectId})
+    const r = applyImport(app.s, snapshot, connection.mapping)
+    commit((r.complete ? 'Sincronização concluída: ' : 'Sincronização parcial: ') + r.added + ' novos, ' + r.updated + ' atualizados')
+  } catch (error) {
+    markSyncFailure(app.s, app.p, error)
+    commit(error.message)
+  }
+}
+
+function simulatedCheck(source) {
+  adapters[source].sync(app.s, app.p)
+  const read = adapters[source].read(app.s, app.p).length
+  const problems = validate(app.s, app.s.projects.map(p => p.id))
+  const summary = source + ' simulado: ' + read + ' elementos locais lidos, ' + problems.length + ' problema(s) de integridade, nenhuma alteração e nenhum acesso externo'
+  app.s.syncRuns.push({id: uid('sync'), p: app.p, at: new Date().toISOString(), complete: true, added: 0, updated: 0, summary, errors: problems.map(i => i.message)})
+  logEvent(app.s, {p: app.p, node: app.p, title: 'Verificação simulada · ' + source, source, nature: 'sync'})
+  commit(summary)
+}
+
+function contextDownload(kind) {
+  const result = buildContext(), base = 'contexto-' + app.p + '-' + app.view.context.profile
+  const json = JSON.stringify(result.json, null, 2), manifest = JSON.stringify({project: app.p, generatedAt: new Date().toISOString(), documents: result.manifest, omitted: result.omitted, warnings: result.warnings}, null, 2)
+  if (kind === 'md') download(base + '.md', result.markdown, 'text/markdown')
+  if (kind === 'json') download(base + '.json', json, 'application/json')
+  if (kind === 'manifest') download(base + '-manifesto.json', manifest, 'application/json')
+  if (kind === 'zip') download(base + '.zip', zip([{name: 'context.md', text: result.markdown}, {name: 'context.json', text: json}, {name: 'manifest.json', text: manifest}, ...result.json.documents.map(d => ({name: 'documents/' + d.id.replace(/[^\w.-]/g, '_') + '.md', text: d.content}))]), 'application/zip')
+}
+
+async function copy(selector) {
+  try { await navigator.clipboard.writeText($(selector).textContent); toast('Contexto copiado') } catch {
+    const range = document.createRange(); range.selectNodeContents($(selector)); getSelection().removeAllRanges(); getSelection().addRange(range)
+    toast('Texto selecionado para cópia')
+  }
+}
+
+const actions = {
+  quick: v => quickSummary(v), close: () => closeModal(),
+  menu: () => { mobile = !mobile; render() },
+  collapse: () => { app.pref.mini = !app.pref.mini; mobile = false; commit() },
+  theme: () => { app.pref.light = !app.pref.light; commit() },
+  grid: () => { app.pref.list = false; commit() }, list: () => { app.pref.list = true; commit() },
+  filters: () => { const f = app.view.portfolio; modal('Filtros do portfólio', '<label>Status<select id="statusFilter">' + options(['Todos', ...new Set(app.s.projects.map(projectStatus))], f.status) + '</select></label><label>Origem<select id="originFilter">' + options([['', 'Todas'], ['demo', 'Fictícios'], ['github-demo', 'Importação simulada'], ['github', 'GitHub conectado']], f.origin) + '</select></label><label>Ordenar por<select id="order">' + options([['original', 'Ordem do portfólio'], 'Nome', 'Progresso', 'Bloqueios', 'Atividade'], f.sort) + '</select></label>' + button('apply', 'Aplicar filtros', 'primary')) },
+  apply: () => { Object.assign(app.view.portfolio, {status: $('#statusFilter').value, origin: $('#originFilter').value, sort: $('#order').value}); closeModal(); refresh() },
+  mode: v => { app.view.mode = v; refresh() }, tab: v => { app.view.tab = v; refresh() },
+  'minimap-compact': () => { app.pref.minimapCompact = !app.pref.minimapCompact; commit() },
+  expand: v => { const set = app.view.expanded[app.p]; if (!set.delete(v)) set.add(v); refresh() },
+  'expand-all': () => { app.view.expanded[app.p] = new Set(own('nodes').filter(n => kids(n.id).length).map(n => n.id)); refresh() },
+  'collapse-all': () => { app.view.expanded[app.p] = new Set(); refresh() },
+  zoom: v => { app.view.zoom = Math.max(.25, Math.min(2, (app.view.zoom || 1) + Number(v) * .2)); refresh() },
+  fit: () => { const g = $('.graph'); app.view.zoom = Math.max(.25, Math.min(1, (g.clientWidth - 8) / Number(g.dataset.width))); refresh() },
+  center: () => { const g = $('.graph'), el = g.querySelector('.mapnode.here') || g.querySelector('.mapnode'); const a = el.getBoundingClientRect(), b = g.getBoundingClientRect(); g.scrollBy({left: a.left - b.left - (b.width - a.width) / 2, top: a.top - b.top - (b.height - a.height) / 2}) },
+  scroll: v => document.getElementById(v)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}),
+  reading: () => { app.view.reading = !app.view.reading; render() },
+  edit: (v, b) => editForm(v || (app.area === 'focus' && !app.id ? b.dataset.val : app.id)),
+  'evidence-new': () => evidenceForm(app.id),
+  verify: v => modal('Confirmar verificação', '<p>Confirme apenas se você conferiu a referência desta evidência.</p>' + button('verify-confirm', 'Conferi a referência', 'primary', data('val', v))),
+  'verify-confirm': v => { verifyEvidence(app.s, v); closeModal(); commit('Evidência verificada') },
+  reopen: () => { const n = nodeOf(app.id), before = n.execution; reopen(n); logEvent(app.s, {p: n.p, node: n.id, title: 'Atividade reaberta · ' + n.title, before, after: n.execution}); commit('Atividade reaberta. Revisão e aprovação precisam ser refeitas.') },
+  review: (v, b) => modal(v + ' solicitação', '<form id="reviewform" ' + data('request', b.dataset.request) + ' ' + data('val', v) + '><label>Justificativa<textarea required name="reason" rows="3"></textarea></label><button class="primary">Confirmar</button></form>'),
+  checkpoint: () => { checkpoint(app.s, app.p, 'Checkpoint de ' + new Date().toLocaleString('pt-BR')); commit('Checkpoint registrado') },
+  profile: v => { Object.assign(app.view.context, {profile: v, sections: [...PROFILES[v].sections], preset: ''}); refresh() },
+  'ctx-copy': () => copy('#md'), 'ctx-download': v => contextDownload(v),
+  handoff: (v, b) => { const preset = PRESETS[b.dataset.agent]; const result = compile(app.s, {p: app.p, scope: {type: 'node', ids: [v]}, profile: preset?.profile || 'execution', maxChars: preset?.maxChars || 40000}); modal('Handoff · ' + nodeTitle(v), '<p>' + result.chars + ' caracteres · ≈ ' + result.tokensApprox + ' tokens (aproximado)</p><pre id="handoffmd" class="preview">' + esc(result.markdown) + '</pre>' + button('handoff-copy', 'Copiar Markdown', 'primary') + ' <a class="btn" href="' + url('context', v) + '">Ajustar no Context Builder</a>') },
+  'handoff-copy': () => copy('#handoffmd'),
+  sync: v => simulatedCheck(v), resync: () => resync(),
+  wizard: () => { wizard = {step: 0, mapping: structuredClone(DEFAULT_MAPPING)}; paint() },
+  'wizard-demo': () => guarded(async () => { Object.assign(wizard, {demo: true, capabilities: {login: 'demonstração', scopes: null, readProjects: true, excessive: []}, projects: [demoSnapshot().project], step: 2}) }),
+  'wizard-check': () => guarded(async () => { wizard.status = app.view.server = await api('/api/integrations/github/status'); if (wizard.status.mode === 'readonly' && wizard.status.authenticated) await connectReal() }),
+  'wizard-project': v => guarded(async () => { wizard.snapshot = wizard.demo ? demoSnapshot() : await api('/api/integrations/github/sync', {projectId: v}); wizard.mapping = structuredClone(app.s.connections.find(c => c.externalProjectId === v)?.mapping || DEFAULT_MAPPING); updatePreview(); wizard.step = 3 }),
+  'wizard-confirm': () => { const r = applyImport(app.s, wizard.snapshot, wizard.mapping); wizard = null; save(); closeModal(); location.hash = url('overview', '', r.projectId); toast('Projeto importado localmente') },
+  backup: () => download('atlas-backup-' + new Date().toISOString().slice(0, 10) + '.json', store.exportBackup(app.s), 'application/json'),
+  reset: () => modal('Restaurar demonstração', '<p>Isso substitui todo o estado deste navegador, inclusive projetos importados e decisões registradas. Exporte um backup antes, se precisar.</p>' + button('reset-confirm', 'Restaurar e descartar o estado atual', 'primary') + ' ' + button('close', 'Cancelar')),
+  'reset-confirm': () => { app.s = store.reset(); app.view = {}; app.trail = []; closeModal(); location.hash = '#/atlas/portfolio'; render(); toast('Demonstração restaurada') }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]')
+  if (!b) return
+  if (b.dataset.act === 'minimap') { app.pref.minimapClosed = b.parentElement.open; save(); return }
+  e.preventDefault()
+  try { actions[b.dataset.act]?.(b.dataset.val, b) } catch (error) { toast(error.message) }
+})
+
+document.addEventListener('submit', e => {
+  e.preventDefault()
+  const form = e.target, values = new FormData(form)
+  try {
+    if (form.id === 'sessionform') return guarded(async () => { await api('/api/session', {key: values.get('key')}); wizard.status = await api('/api/integrations/github/status'); await connectReal() })
+    if (form.id === 'ownerform') return guarded(async () => { wizard.owner = values.get('owner').trim(); wizard.ownerType = values.get('type'); const r = await api('/api/integrations/github/projects?' + new URLSearchParams({...(wizard.owner ? {owner: wizard.owner} : {}), type: wizard.ownerType})); wizard.projects = r.projects; wizard.step = 2 })
+    if (form.id === 'editform' && !submitEdit(form, values)) return
+    if (form.id === 'reviewform') decideApproval(app.s, form.dataset.request, form.dataset.val, values.get('reason'))
+    if (form.id === 'evidenceform') { const n = nodeOf(form.dataset.node); addEvidence(app.s, {p: n.p, node: n.id, type: values.get('type'), title: values.get('title'), ref: values.get('ref').trim(), criterion: values.get('criterion') || null, author: 'Diretor'}) }
+    closeModal(); commit('Alteração salva neste navegador')
+  } catch (error) { toast(error.message) }
+})
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'query') { app.view.portfolio.query = e.target.value; $('#cards').innerHTML = cards() }
+  if (e.target.id === 'docsearch') { app.view.doc.text = e.target.value; $('#docrows').innerHTML = docResults() }
+})
+
+const toggle = (list, value, on) => on ? [...new Set([...list, value])] : list.filter(x => x !== value)
+document.addEventListener('change', e => {
+  const t = e.target, v = t.value, c = app.view.context, d = t.dataset
+  if (t.id === 'project') { if (v) location.hash = url(['portfolio', 'source', 'focus'].includes(app.area) ? 'overview' : app.area, '', v); return }
+  for (const [attr, key] of [['doc', 'doc'], ['decision', 'decision'], ['time', 'time'], ['approval', 'approval']]) if (d[attr] !== undefined) { app.view[key][d[attr]] = v; return refresh() }
+  if (t.id === 'ctxscope') { c.selected = []; location.hash = url('context', v); return }
+  if (t.id === 'ctxlimit') { c.maxChars = Math.max(2000, Math.min(500000, Number(v) || 40000)); return refresh() }
+  if (t.id === 'ctxpreset') { c.preset = v; if (PRESETS[v]) Object.assign(c, PRESETS[v], {sections: [...PROFILES[PRESETS[v].profile].sections]}); return refresh() }
+  if (d.ctxSection) { c.sections = toggle(c.sections, d.ctxSection, t.checked); return refresh() }
+  if (d.ctxDoc) { c.exclude = toggle(c.exclude, d.ctxDoc, !t.checked); return refresh() }
+  if (d.ctxExtra) { c.include = toggle(c.include, d.ctxExtra, t.checked); c.exclude = toggle(c.exclude, d.ctxExtra, false); return refresh() }
+  if (d.ctxNode) { c.selected = toggle(c.selected, d.ctxNode, t.checked); return refresh() }
+  if (d.mapping !== undefined) { if (v) wizard.mapping.statuses[d.mapping] = v; else delete wizard.mapping.statuses[d.mapping]; updatePreview(); return paint() }
+  if (t.id === 'importfile' && t.files[0]) {
+    t.files[0].text().then(text => {
+      const next = store.importBackup(text)
+      modal('Importar backup', '<p>' + next.projects.length + ' projeto(s) e ' + next.nodes.length + ' elementos. O estado atual será substituído.</p>' + button('import-confirm', 'Substituir estado', 'primary'))
+      actions['import-confirm'] = () => { app.s = next; app.view = {}; app.trail = []; closeModal(); location.hash = '#/atlas/portfolio'; commit('Backup importado') }
+    }).catch(error => toast('Backup recusado: ' + error.message))
+    t.value = ''
+  }
+})
+
+let previous = null
+window.addEventListener('hashchange', () => {
+  closeModal(); mobile = false; app.view.tab = undefined; app.view.reading = false
+  // Histórico de navegação contextual, usado em "voltar ao último ponto".
+  if (previous) app.trail = [...app.trail, previous].slice(-30)
+  render(); remember(); window.scrollTo(0, 0)
+})
+function remember() { previous = ['road', 'focus'].includes(app.area) ? {p: app.p, id: nodeOf(app.id) ? app.id : app.p} : previous }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobile) { mobile = false; render() }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('g[data-act]')) { e.preventDefault(); const g = e.target.closest('g[data-act]'); actions[g.dataset.act](g.dataset.val) }
+})
+
+// Arrasto do mapa com mouse; no toque, a rolagem nativa cuida do deslocamento.
+let drag = null
+document.addEventListener('pointerdown', e => { const g = e.target.closest('.graph'); if (g && e.pointerType === 'mouse' && !e.target.closest('a,[data-act]')) { drag = [g, e.clientX, e.clientY, g.scrollLeft, g.scrollTop]; g.setPointerCapture(e.pointerId) } })
+document.addEventListener('pointermove', e => { if (drag) { const [g, x, y, left, top] = drag; g.scrollLeft = left + x - e.clientX; g.scrollTop = top + y - e.clientY } })
+document.addEventListener('pointerup', () => { drag = null })
+
+render(); remember()
+if (app.loadStatus === 'migrated') { save(); toast('Dados da versão anterior migrados. A cópia original foi mantida.') }
+if (app.loadStatus === 'recovered') toast('O estado salvo estava corrompido. Uma cópia foi guardada e a demonstração carregada.')

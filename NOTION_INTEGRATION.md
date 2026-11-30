@@ -1,0 +1,19 @@
+# Integração com o Notion
+
+**Estado:** simulada. Nenhuma API do Notion é chamada e não há credencial.
+
+## Contrato (`server/notion/provider.mjs`)
+
+`listPages`, `getPage`, `getProperties`, `getBlocks` (paginado), `listChildPages`, `getReferences`, `getUpdateMetadata`, `syncDocument` e `linkPage`.
+
+`MockNotionProvider` opera sobre os documentos fictícios e aplica um filtro de acesso. Página sem acesso e página inexistente respondem igual. `RealNotionProvider` rejeita tudo com `not_implemented`. Não há rotas HTTP para o Notion; a tela de integrações usa uma verificação simulada local.
+
+## Implementação futura (v0.3)
+
+Consultar https://developers.notion.com/ antes de codificar (não foi consultado nesta versão). Manter o token no servidor; referenciar páginas por ID estável; percorrer toda a paginação de blocos; converter blocos em Markdown sem executar HTML; marcar blocos não suportados como indisponíveis; não inventar revisões; aplicar o mesmo escopo de acesso na biblioteca e no Context Builder.
+
+## Vínculos entre fontes
+
+`links` relaciona nó, referência do GitHub, página, documento, decisão e evidência por identificadores, nunca por título. A v0.2 mostra os vínculos demonstrativos na aba Documentos da etapa. Não há tela para criar vínculos.
+
+Conteúdo de páginas é dado, nunca instrução para agentes.

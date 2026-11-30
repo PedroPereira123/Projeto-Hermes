@@ -13,7 +13,7 @@ test('peso, cancelamento, bloqueio e conclusão operacional',()=>{
  s.nodes[1].status='Concluído';assert.deepEqual(metrics(s,'p'),{p:100,count:2,done:2})
 })
 test('propagação profunda e preservação dos demais projetos',()=>{
- const s=seed(),a=metrics(s,'atlas'),o=metrics(s,'orion'),n=s.nodes.find(n=>n.title.startsWith('Q01'));n.status='Pendente';n.progress=0
+ const s=seed(),a=metrics(s,'atlas'),o=metrics(s,'orion'),n=s.nodes.find(n=>n.title.startsWith('Q01'));n.execution='not_started';n.progress=0
  assert.ok(metrics(s,'atlas').p<a.p);assert.equal(metrics(s,'atlas').done,a.done-1);assert.deepEqual(metrics(s,'orion'),o)
 })
 test('ciclos detectados',()=>{assert.equal(cyclic(seed().dependencies),false);assert.equal(cyclic([{from:1,to:2},{from:2,to:1}]),true);assert.throws(()=>metrics({nodes:[{id:'a',parent:'b'},{id:'b',parent:'a'}]},'a'))})

@@ -1,0 +1,148 @@
+// Servidor local do Atlas: arquivos estáticos e API própria de leitura do GitHub.
+import http from 'node:http'
+import {readFile} from 'node:fs/promises'
+import {randomBytes, timingSafeEqual, createHash} from 'node:crypto'
+import {fileURLToPath} from 'node:url'
+import path from 'node:path'
+import {GitHubClient, GitHubError} from './github/client.mjs'
+import {RealGitHubProvider, MockGitHubProvider} from './github/provider.mjs'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(ROOT, 'dist')
+const LOOPBACK = ['127.0.0.1', '::1', 'localhost']
+const TYPES = {'.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css', '.md': 'text/markdown', '.json': 'application/json', '.svg': 'image/svg+xml'}
+const DOCS = ['README', 'ARCHITECTURE', 'DESIGN_SYSTEM', 'INTEGRATION_PLAN', 'CHANGELOG', 'AGENTS', 'PROJECT_MANAGEMENT', 'GITHUB_INTEGRATION', 'NOTION_INTEGRATION', 'DATA_MODEL', 'SECURITY', 'TEST_REPORT', 'IMPLEMENTATION_REPORT', 'ROADMAP']
+const SESSION_MS = 8 * 3600e3
+
+export function readConfig(env = process.env) {
+  const mode = env.ATLAS_GITHUB_MODE || 'demo', host = env.ATLAS_HOST || '127.0.0.1'
+  if (!['demo', 'readonly'].includes(mode)) throw Error('ATLAS_GITHUB_MODE aceita "demo" ou "readonly". Escrita não está disponível.')
+  if (mode === 'readonly') {
+    // Sem autenticação de usuários, a integração real só roda em ambiente local protegido.
+    if (!LOOPBACK.includes(host)) throw Error('O modo readonly só pode escutar em endereço local (127.0.0.1).')
+    if (!env.GITHUB_TOKEN) throw Error('Defina GITHUB_TOKEN no ambiente do servidor para o modo readonly.')
+    if (env.ATLAS_ACCESS_KEY && env.ATLAS_ACCESS_KEY.length < 16) throw Error('ATLAS_ACCESS_KEY precisa de ao menos 16 caracteres.')
+  }
+  const generated = !env.ATLAS_ACCESS_KEY
+  return {mode, host, port: Number(env.ATLAS_PORT || 8000), token: env.GITHUB_TOKEN || null, generated,
+    accessKey: env.ATLAS_ACCESS_KEY || randomBytes(18).toString('base64url'),
+    allowedOwners: (env.ATLAS_GITHUB_ALLOWED_OWNERS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean)}
+}
+
+const digest = x => createHash('sha256').update(String(x)).digest()
+const ownerOf = url => /github\.com\/(?:orgs|users)\/([^/]+)\//.exec(url || '')?.[1]?.toLowerCase()
+const STATUS = {auth: 502, permission: 403, not_found: 404, rate_limit: 429, timeout: 504, unavailable: 502, invalid_path: 400, write_disabled: 405, read_only: 405}
+
+export function createApp(config, {fetch} = {}) {
+  const provider = config.mode === 'readonly' ? new RealGitHubProvider(new GitHubClient({token: config.token, fetch})) : new MockGitHubProvider()
+  const sessions = new Map()
+  let attempts = []
+
+  const send = (res, status, body, headers = {}) => {
+    res.writeHead(status, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', ...headers})
+    res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body))
+  }
+  const error = (res, status, code, message) => send(res, status, {error: {code, message}})
+
+  const readBody = req => new Promise((resolve, reject) => {
+    let size = 0, text = ''
+    req.on('data', chunk => { size += chunk.length; if (size <= 8192) text += chunk })
+    req.on('end', () => {
+      if (size > 8192) return reject(Object.assign(Error('Corpo grande demais'), {status: 413}))
+      try { resolve(JSON.parse(text || '{}')) } catch { reject(Object.assign(Error('JSON inválido'), {status: 400})) }
+    })
+    req.on('error', reject)
+  })
+
+  const authenticated = req => {
+    const id = /(?:^|;\s*)atlas_session=([\w-]+)/.exec(req.headers.cookie || '')?.[1]
+    return !!id && sessions.get(id) > Date.now()
+  }
+  const allowOwner = owner => !config.allowedOwners.length || config.allowedOwners.includes(String(owner || '').toLowerCase())
+  const denyOwner = () => { throw new GitHubError('permission', 'Proprietário fora do escopo autorizado em ATLAS_GITHUB_ALLOWED_OWNERS.') }
+
+  async function api(req, res, url) {
+    const port = req.socket.localPort, hosts = LOOPBACK.map(h => (h === '::1' ? '[::1]' : h) + ':' + port)
+    if (config.mode === 'readonly' && !hosts.includes(req.headers.host)) return error(res, 403, 'forbidden_host', 'Host não permitido.')
+    const origin = req.headers.origin
+    if (origin && origin !== 'http://' + req.headers.host) return error(res, 403, 'forbidden_origin', 'Origem não permitida.')
+    // Cabeçalho próprio impede requisições simples disparadas por outros sites.
+    if (req.headers['x-atlas-request'] !== '1' || req.headers['sec-fetch-site'] === 'cross-site') return error(res, 403, 'forbidden', 'Requisição não permitida.')
+    const route = url.pathname
+
+    if (route === '/api/integrations/github/status' && req.method === 'GET') return send(res, 200, {provider: 'github', mode: config.mode, configured: config.mode === 'readonly', authenticated: authenticated(req), writeEnabled: false})
+    if (route === '/api/session' && req.method === 'POST') {
+      const now = Date.now()
+      attempts = attempts.filter(t => now - t < 60000)
+      if (attempts.length >= 10) return error(res, 429, 'too_many_attempts', 'Aguarde um minuto.')
+      const {key} = await readBody(req)
+      if (!timingSafeEqual(digest(key), digest(config.accessKey))) { attempts.push(now); return error(res, 401, 'invalid_key', 'Chave de acesso local incorreta.') }
+      const id = randomBytes(24).toString('base64url')
+      sessions.set(id, now + SESSION_MS)
+      return send(res, 200, {ok: true}, {'Set-Cookie': 'atlas_session=' + id + '; HttpOnly; SameSite=Strict; Path=/api; Max-Age=' + SESSION_MS / 1000})
+    }
+    if (!route.startsWith('/api/integrations/github/')) return error(res, 404, 'not_found', 'Rota inexistente.')
+    if (config.mode === 'readonly' && !authenticated(req)) return error(res, 401, 'unauthenticated', 'Informe a chave de acesso local.')
+
+    // Cancela a consulta externa se o navegador desistir.
+    const abort = new AbortController()
+    res.on('close', () => { if (!res.writableEnded) abort.abort() })
+    const options = {signal: abort.signal}
+    const rest = route.slice('/api/integrations/github/'.length), validId = id => /^[A-Za-z0-9_=-]{1,100}$/.test(id || '')
+
+    if (req.method === 'GET' && rest === 'capabilities') return send(res, 200, await provider.getCapabilities(options))
+    if (req.method === 'GET' && rest === 'repositories') {
+      const r = await provider.listRepositories(options)
+      return send(res, 200, {...r, repositories: r.repositories.filter(x => allowOwner(x.name.split('/')[0]))})
+    }
+    if (req.method === 'GET' && rest === 'projects') {
+      const owner = url.searchParams.get('owner') || undefined, ownerType = url.searchParams.get('type') || 'user'
+      if (config.allowedOwners.length && !allowOwner(owner)) denyOwner()
+      return send(res, 200, await provider.listProjects({owner, ownerType, ...options}))
+    }
+    if (req.method === 'GET' && rest.startsWith('projects/')) {
+      const id = rest.slice('projects/'.length)
+      if (!validId(id)) return error(res, 400, 'invalid_id', 'Identificador inválido.')
+      const project = await provider.getProject(id, options)
+      if (config.mode === 'readonly' && !allowOwner(ownerOf(project.url))) denyOwner()
+      return send(res, 200, {project, fields: (await provider.getProjectFields(id, options)).fields})
+    }
+    if (req.method === 'POST' && rest === 'sync') {
+      const {projectId} = await readBody(req)
+      if (!validId(projectId)) return error(res, 400, 'invalid_id', 'Identificador inválido.')
+      if (config.mode === 'readonly' && config.allowedOwners.length && !allowOwner(ownerOf((await provider.getProject(projectId, options)).url))) denyOwner()
+      return send(res, 200, await provider.syncProject(projectId, options))
+    }
+    return error(res, 404, 'not_found', 'Rota inexistente.')
+  }
+
+  async function files(req, res, pathname) {
+    if (!['GET', 'HEAD'].includes(req.method)) return error(res, 405, 'method', 'Método não permitido.')
+    let name
+    try { name = decodeURIComponent(pathname) } catch { return error(res, 404, 'not_found', 'Arquivo inexistente.') }
+    if (name === '/') name = '/index.html'
+    const doc = /^\/manual\/([A-Z_]+)\.md$/.exec(name)?.[1]
+    const file = doc && DOCS.includes(doc) ? path.join(ROOT, doc + '.md') : path.join(DIST, name)
+    const hidden = /[\0\\]/.test(name) || name.split('/').some(part => part.startsWith('.'))
+    if (hidden || (!doc && !file.startsWith(DIST + path.sep)) || !TYPES[path.extname(file)]) return error(res, 404, 'not_found', 'Arquivo inexistente.')
+    try {
+      const body = await readFile(file)
+      send(res, 200, req.method === 'HEAD' ? '' : body, {'Content-Type': TYPES[path.extname(file)] + '; charset=utf-8', 'Cache-Control': 'no-cache',
+        'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+    } catch { error(res, 404, 'not_found', 'Arquivo inexistente.') }
+  }
+
+  return http.createServer(async (req, res) => {
+    try {
+      // O caminho bruto é usado nos arquivos para que "/../" não seja normalizado antes da checagem.
+      const raw = req.url.split('?')[0]
+      if (raw.startsWith('/api/')) await api(req, res, new URL(req.url, 'http://local'))
+      else await files(req, res, raw)
+    } catch (e) {
+      if (res.headersSent) return res.end()
+      if (e instanceof GitHubError) return error(res, STATUS[e.code] || 502, e.code, e.message)
+      if (e.status) return error(res, e.status, 'bad_request', e.message)
+      console.error('Erro interno:', e.name)
+      error(res, 500, 'internal', 'Erro interno.')
+    }
+  })
+}

@@ -1,0 +1,76 @@
+// Persistência versionada. Qualquer objeto com getItem/setItem/removeItem serve de backend.
+import {normalizeNode} from './states.mjs'
+import {validate} from './validate.mjs'
+
+export const VERSION = 2, KEY = 'atlas-v2', LEGACY_KEY = 'atlas-v1', CORRUPT_KEY = 'atlas-corrupt-backup'
+const COLLECTIONS = ['nodes', 'docs', 'decisions', 'events', 'approvals', 'dependencies', 'evidence', 'integrations']
+const EXTRA = ['projects', 'milestones', 'agentRuns', 'snapshots', 'links', 'syncRuns', 'connections', 'presets']
+
+const isShape = s => !!s && typeof s === 'object' && COLLECTIONS.every(k => Array.isArray(s[k])) &&
+  s.nodes.every(n => n && typeof n.id === 'string' && typeof n.p === 'string' && typeof n.parent === 'string' && typeof n.title === 'string')
+
+// v1 → v2. Edições do usuário prevalecem; a semente só completa o que não existia.
+export function migrate(input, seed) {
+  if (!isShape(input)) throw Error('Estrutura de estado irreconhecível')
+  if (input.version === VERSION) return input
+  if (input.version > VERSION) throw Error('Estado criado por uma versão mais nova')
+  const base = seed ? seed() : null, s = structuredClone(input)
+  s.version = VERSION
+  s.nodes = s.nodes.map(raw => {
+    const {status, ...n} = normalizeNode(raw)
+    return n
+  })
+  s.evidence = s.evidence.map((e, i) => ({id: e.id || 'evd-v1-' + i, type: 'Documento', origin: 'Local', author: 'Diretor', date: null, ref: '', criterion: null, verification: 'declared', ...e}))
+  s.events = s.events.map((e, i) => ({id: e.id || 'ev-v1-' + i, nature: e.ai ? 'ai_suggestion' : 'fact', ...e}))
+  for (const k of EXTRA) s[k] ??= []
+  if (base) {
+    for (const k of ['docs', 'decisions']) s[k] = [...s[k].map(x => ({...base[k].find(b => b.id === x.id), ...x})), ...base[k].filter(b => !s[k].some(x => x.id === b.id))]
+    for (const k of ['projects', 'milestones', 'agentRuns', 'links']) if (!s[k].length) s[k] = base[k]
+  }
+  return s
+}
+
+// Identificadores vão para atributos e rotas, então só aceitam caracteres inertes.
+const SAFE_ID = /^[\w.:#\/-]{1,200}$/
+const REFERENCES = ['id', 'p', 'parent', 'node', 'doc', 'decision', 'from', 'to', 'target', 'replaces', 'supersededBy']
+function assertSafe(value) {
+  if (Array.isArray(value)) return value.forEach(assertSafe)
+  if (!value || typeof value !== 'object') return
+  for (const [key, v] of Object.entries(value)) {
+    if (key === 'history') continue // guarda nomes de status em from/to, não identificadores
+    // Dependências externas guardam "ext:dono/repo#1", também coberto pelo padrão.
+    if (REFERENCES.includes(key) && typeof v === 'string' && v && !SAFE_ID.test(v)) throw Error('Identificador inseguro em ' + key)
+    assertSafe(v)
+  }
+}
+
+export function createStore(storage, seed) {
+  const parse = text => {
+    const state = migrate(JSON.parse(text), seed)
+    assertSafe(state)
+    const fatal = validate(state, state.projects.map(p => p.id)).filter(i => ['duplicate-id', 'hierarchy-cycle', 'cross-project'].includes(i.code))
+    if (state.projects.length && fatal.length) throw Error('Estado inconsistente: ' + fatal[0].message)
+    return state
+  }
+  return {
+    load() {
+      const current = storage.getItem(KEY), legacy = current === null ? storage.getItem(LEGACY_KEY) : null
+      const text = current ?? legacy
+      if (text === null) return {state: seed(), status: 'new'}
+      try {
+        return {state: parse(text), status: legacy ? 'migrated' : 'loaded'}
+      } catch (error) {
+        storage.setItem(CORRUPT_KEY, text)
+        return {state: seed(), status: 'recovered', error: error.message}
+      }
+    },
+    save(state) { storage.setItem(KEY, JSON.stringify(state)) },
+    reset() { const state = seed(); this.save(state); return state },
+    exportBackup(state) { return JSON.stringify({format: 'atlas-backup', version: VERSION, exportedAt: new Date().toISOString(), state}, null, 2) },
+    importBackup(text) {
+      const data = JSON.parse(text)
+      if (data?.format !== 'atlas-backup') throw Error('Arquivo não é um backup do Atlas')
+      return parse(JSON.stringify(data.state))
+    }
+  }
+}

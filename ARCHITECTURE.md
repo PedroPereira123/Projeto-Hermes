@@ -1,25 +1,57 @@
 # Arquitetura
 
-## Organização
+## Camadas
 
-- `dist/model.mjs` define a semente, as entidades e os cálculos puros.
-- `dist/app.mjs` resolve rotas, apresenta as nove áreas e trata ações sobre um estado compartilhado.
-- `dist/art.mjs` desenha as quatro identidades geométricas e as curvas do portfólio. `dist/icons.mjs` contém os ícones locais.
-- `dist/style.css` define temas, composição e comportamento responsivo.
-- `test.mjs` verifica as invariantes do modelo.
+| Camada | Local |
+|---|---|
+| Apresentação (Navigation, Memory) | `dist/app.mjs`, `dist/ui/` |
+| Domínio e aplicação puros (Core, Operations, Context) | `dist/domain/` |
+| Dados demonstrativos | `dist/model.mjs`, `dist/data/` |
+| Servidor protegido | `server/app.mjs` |
+| Integrações (Connect) | `server/github/`, `server/notion/` |
 
-A aplicação usa módulos ES nativos, DOM, SVG, dialog e Web Storage. Essa escolha mantém a instalação independente de um serviço de pacotes. As rotas usam fragmentos no formato `#/projeto/area/id`, compatível com hospedagem estática e navegação do navegador.
+As regras ficam em `dist/domain/` porque navegador e servidor podem importar os mesmos módulos. Elas não usam DOM nem rede.
 
-## Relações
+- `states.mjs`: quatro eixos de estado e regra de conclusão.
+- `progress.mjs`: agregação ponderada, sempre derivada.
+- `actions.mjs`: motor de próximas ações.
+- `ops.mjs`: aprovações, evidências, checkpoints, eventos e estado dos agentes.
+- `memory.mjs`, `context.mjs`: documentos contextuais, linhagem e compilador.
+- `validate.mjs`, `store.mjs`: integridade, versão, migração e backup.
+- `sync.mjs`: normalização e reconciliação do GitHub.
 
-Project identifica uma árvore e sua equipe. WorkNode referencia projeto, agente, pai, peso e origem externa. Dependency conecta dois IDs independentemente da árvore. Document e Decision referenciam vários nós. Uma decisão substituída conserva seu ID e aponta para sua sucessora. ApprovalRequest referencia decisão e etapa. ActivityEvent registra origem, ator, instante, natureza e nó. Evidence liga uma confirmação à etapa e ao documento. Integration guarda projeto, fonte e instante de simulação. ExternalReference fica embutida no registro de origem. O conjunto inicial contém quatro projetos, 54 nós, 56 documentos e seis solicitações.
+## ADR-001 · Evoluir sem trocar de stack (aceita em 30/11/2026)
 
-## Progresso e aceite
+**Contexto.** A v0.1 usa módulos ES, DOM, SVG e Web Storage. A especificação pede avaliar TypeScript, React, Vite ou Next.js, Octokit, Zod, SQLite, React Flow e Playwright.
 
-Cada filho ativo contribui com seu percentual multiplicado pelo peso. A soma é dividida pela soma dos pesos ativos. A recursão retorna também a quantidade de folhas aplicáveis e concluídas. Uma subárvore inteiramente cancelada é excluída do denominador. A alteração de uma folha recalcula o caminho por derivação na renderização. Um bloqueio mantém o percentual realizado. Uma execução de 100% pode continuar em revisão.
+**Decisão.** Manter módulos ES, sem build e sem dependências. No servidor, usar `http`, `fetch` e `node:test` do próprio Node.
 
-A interface mantém estáveis os vínculos de parentesco. O cálculo identifica a repetição de um ancestral. O detector de dependências circulares usa uma pilha de visitação. As decisões de supervisão atualizam solicitação, decisão e histórico em uma gravação do estado agregado. A confirmação de um aceite de tarefa cria uma evidência local.
+| Alternativa | Por que não agora | Quando reavaliar |
+|---|---|---|
+| React com Vite ou Next.js | Migrar tudo de uma vez arriscaria os recursos existentes. O redesenho por tela atende ao tamanho atual. | Estado concorrente ou milhares de nós visíveis. |
+| TypeScript | Exige build ou etapa extra. | Junto com React, começando por `domain/`. |
+| Octokit | A leitura usa poucas consultas; o cliente próprio é testável. | Ao adotar GitHub App. |
+| Zod | `validate.mjs` cobre regras relacionais que um schema não cobre. | Ao receber webhooks. |
+| React Flow | O mapa em SVG atende à expansão progressiva. | Se houver edição gráfica. |
+| SQLite ou PostgreSQL | Não há usuários nem persistência no servidor. | v0.4. |
+| Playwright | Exige baixar dependências e navegadores. | Antes da v0.4. |
+
+**Consequências.** Sem verificação estática de tipos. A interface monta HTML como texto, então todo valor externo precisa passar por `esc`. A estrutura de monorepo não foi adotada.
+
+## Rotas
+
+`#/projeto/area/id`. As áreas da v0.1 permanecem; foram acrescentadas `context` e `focus`. Há teste de estabilidade dos IDs da v0.1.
+
+## Estados e conclusão
+
+Uma tarefa está concluída somente se: a execução é `executed`; não há bloqueio; a revisão está aprovada, ou não foi solicitada e não é exigida; a aprovação está `approved` ou não é exigida; e os critérios obrigatórios foram atendidos. Um grupo está concluído se tem tarefas, todas concluídas, e não está bloqueado. Árvore vazia ou toda cancelada não é concluída.
+
+A execução pondera os filhos ativos pelo peso. A conclusão efetiva usa os mesmos pesos e conta apenas tarefas concluídas. Peso inválido vale 1 e é sinalizado. Progresso desconhecido conta como 0 e é informado à parte.
 
 ## Persistência
 
-O estado demonstrativo usa a chave atlas-v1. A preferência de tema e apresentação fica em atlas-ui. O armazenamento é local ao perfil e à origem. Para distribuir mudanças incompatíveis no modelo, implemente migração ou versione a chave. O roteamento preserva IDs, e a tela deriva a informação contextual do projeto da URL.
+Chave `atlas-v2`; preferências em `atlas-ui`. A chave `atlas-v1` é migrada e mantida. Estado ilegível é copiado para `atlas-corrupt-backup` antes de carregar a demonstração. `createStore` aceita qualquer objeto com `getItem`, `setItem` e `removeItem`.
+
+## Desempenho
+
+O progresso é recalculado a cada tela. Não houve medição com árvores grandes.
