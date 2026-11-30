@@ -33,7 +33,7 @@ test('CLA-AUD-001: log.showSignature do repositório não executa o verificador 
   write('vault/a.md', '# A\n'); run('add', '.')
   // Assinatura OpenPGP sintética: o conteúdo é irrelevante; a verificação é que acionaria o programa configurado.
   const signer = path.join(root, '..', path.basename(root) + '-signer.sh')
-  writeFileSync(signer, '#!/bin/sh\ncat >/dev/null\necho "[GNUPG:] SIG_CREATED D 1 8 00 1 AB" >&2\nprintf -- "-----BEGIN PGP SIGNATURE-----\\n\\nQUFB\\n-----END PGP SIGNATURE-----\\n"\n', {mode: 0o755})
+  writeFileSync(signer, '#!/bin/sh\ncat >/dev/null\nprintf "\\n[GNUPG:] SIG_CREATED D 1 8 00 1 AB\\n" >&2\nprintf -- "-----BEGIN PGP SIGNATURE-----\\n\\nQUFB\\n-----END PGP SIGNATURE-----\\n"\n', {mode: 0o755})
   t.after(() => rmSync(signer, {force: true}))
   run('-c', 'gpg.format=openpgp', '-c', 'gpg.program=' + signer, 'commit', '-S', '-qm', 'base')
   assert.match(run('cat-file', '-p', 'HEAD'), /^gpgsig /m)
