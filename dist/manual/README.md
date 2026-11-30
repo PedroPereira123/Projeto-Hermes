@@ -2,7 +2,7 @@
 
 Gestão de projetos para trabalho conduzido por agentes de IA: o humano dirige, supervisiona e decide. A interface é em português brasileiro. O objetivo do repositório continua sendo rastrear e documentar outros projetos.
 
-Versão 0.2.1. Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
+Versão 0.3.0. Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
 
 ## Executar
 
@@ -26,6 +26,7 @@ Para ler Projects reais, siga [GITHUB_INTEGRATION.md](GITHUB_INTEGRATION.md) e u
 - **Memória:** 96 documentos fictícios, biblioteca com filtros, modo de leitura, linhagem de decisões, linha do tempo e checkpoints.
 - **Registros locais:** solicitações, decisões, vínculos, critérios e evidências, sem escrever em sistemas externos.
 - **Contexto:** Context Builder com quatro perfis e exportação em Markdown, JSON, manifesto e ZIP.
+- **Atlas Memory e Branch Intelligence:** vault Markdown local autorizado por projeto, comparação entre referências Git e contexto de revisão com proveniência. Veja a seção abaixo.
 - **Integrações:** importação do GitHub em somente leitura, com modo demonstrativo. Notion apenas simulado.
 
 ## Percurso de demonstração

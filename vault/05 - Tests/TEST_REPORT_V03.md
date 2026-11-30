@@ -18,3 +18,11 @@ Para repetir, execute `npm ci` e `npm test`. O teste de interface reproduzível 
 - Base da main: 74 testes, zero falhas.
 - Suíte da v0.3: 80 testes, zero falhas. A fixture excluiu a junction de diretório e registrou que o symlink de arquivo exigia uma permissão indisponível na conta Windows.
 - Edge headless: sessão, prévia, associação, links, pesquisa histórica, download de contexto, diffs, percurso profundo, aprovação com recarga, troca de projeto, tema e menu móvel.
+
+## Testes conjuntos com a v0.2.1
+
+Executados depois de mesclar a v0.2.1 na branch da v0.3 (`a9fe19f`) e repetidos na `main` depois das duas PRs.
+
+- `npm test`: 120 testes, zero falhas.
+- `npm run test:browser`: 21 testes de navegador da v0.2.1, zero falhas.
+- `scripts/v03-browser-smoke.mjs` com Edge: percurso completo aprovado. A memória lê documentos de commits; numa junção ainda não commitada, as notas novas do vault não aparecem.
