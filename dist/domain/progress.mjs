@@ -43,8 +43,8 @@ export function progressOf(s, id, index = childIndex(s.nodes), byId = new Map(s.
   return out
 }
 
-export function ancestors(s, id) {
-  const byId = new Map(s.nodes.map(n => [n.id, n])), out = [], seen = new Set()
+export function ancestors(s, id, byId = new Map(s.nodes.map(n => [n.id, n]))) {
+  const out = [], seen = new Set()
   let n = byId.get(id)
   while (n && !seen.has(n.id)) { seen.add(n.id); out.unshift(n); n = byId.get(n.parent) }
   return out

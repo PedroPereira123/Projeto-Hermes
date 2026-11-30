@@ -1,7 +1,7 @@
 // Atlas Navigation: minimapa, navegação transversal, roadmap, mapas e modo Focus.
 import {app, esc, url, link, button, data, tag, panel, head, empty, row, fields, bullets, date, dateTime, nodeOf, nodeTitle, nodeLink, own, kids, metric, pct, label, agentName, segments, docRows, decisionRows, I} from './core.mjs'
-import {ancestors, descendants, milestonesApproved} from '../domain/progress.mjs'
-import {EXECUTION, REVIEW, APPROVAL, isComplete} from '../domain/states.mjs'
+import {ancestors, descendants, milestonesApproved, childIndex, progressOf} from '../domain/progress.mjs'
+import {EXECUTION, REVIEW, APPROVAL, isComplete, statusLabel} from '../domain/states.mjs'
 import {nextActions, GROUPS} from '../domain/actions.mjs'
 import {contextualDocs} from '../domain/memory.mjs'
 import {VERIFICATION} from '../domain/ops.mjs'
@@ -68,10 +68,15 @@ export function actionsPanel(scope = app.p, limit = 4) {
   return (recommended.slice(0, limit).map(actionItem).join('') || empty('Nenhuma atividade executável agora. Veja os grupos abaixo.')) + rest + '<p><small>Ordem por prioridade, prazo e atividades liberadas. Sem durações, o caminho crítico não é calculado.</small></p>'
 }
 
-function tree(parent, open, waits = situations()) {
-  return kids(parent).map(n => kids(n.id).length
-    ? '<details ' + (open.has(n.id) ? 'open' : '') + '><summary>' + nodeLink(n.id) + ' <small>' + pct(metric(n.id).execution) + '%</small></summary>' + tree(n.id, open, waits) + '</details>'
-    : '<div class="leaf">' + nodeLink(n.id) + ' <small>' + esc(itemMeta(n, waits)) + '</small></div>').join('')
+// Índices montados uma vez por desenho; sem eles a árvore custa nós × nós.
+function tree(root, open, waits = situations()) {
+  const index = childIndex(app.s.nodes), byId = new Map(app.s.nodes.map(n => [n.id, n]))
+  const walk = parent => (index.get(parent) || []).map(n => {
+    const title = link('road', esc(n.title), n.id, 'textlink')
+    if (index.has(n.id)) return '<details data-tree="' + esc(n.id) + '" ' + (open.has(n.id) ? 'open' : '') + '><summary>' + title + ' <small>' + pct(progressOf(app.s, n.id, index, byId).execution) + '%</small></summary>' + (open.has(n.id) ? walk(n.id) : '<div data-lazy></div>') + '</details>'
+    return '<div class="leaf">' + title + ' <small>' + esc(itemMeta(n, waits, true)) + '</small></div>'
+  }).join('')
+  return walk(root)
 }
 
 function dependencyView(root) {
@@ -126,8 +131,8 @@ function situations() {
 }
 
 // Resumo de um item nas listas: estado, espera por dependência, rascunho e status da origem.
-function itemMeta(n, map) {
-  return [kids(n.id).length ? 'Grupo' : label(n), map.get(n.id)?.group === 'waiting_deps' ? GROUPS.waiting_deps : '', n.preliminary ? 'Rascunho' : '', n.external?.status ? 'GitHub: ' + n.external.status : ''].filter(Boolean).join(' · ')
+function itemMeta(n, map, leaf = !kids(n.id).length) {
+  return [leaf ? statusLabel(n) : 'Grupo', map.get(n.id)?.group === 'waiting_deps' ? GROUPS.waiting_deps : '', n.preliminary ? 'Rascunho' : '', n.external?.status ? 'GitHub: ' + n.external.status : ''].filter(Boolean).join(' · ')
 }
 
 function githubStatus(node) {
@@ -165,7 +170,7 @@ export function roadmap() {
   }
   const views = {
     segments: () => panel('Progresso ponderado', progressPanel(root) + segments(root) + kids(root).map(k => row('road', k.title, pct(metric(k.id).execution) + '% executado · ' + itemMeta(k, waits), k.id)).join('')),
-    tree: () => panel('Árvore do projeto', tree(app.p, new Set(ancestors(app.s, root).map(n => n.id)))),
+    tree: () => panel('Árvore do projeto', tree(app.p, new Set([...ancestors(app.s, root).map(n => n.id), ...(app.pref.tree?.[app.p] || [])]))),
     deps: () => dependencyView(root),
     map: () => mapView(root)
   }
