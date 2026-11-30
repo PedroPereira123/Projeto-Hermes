@@ -38,7 +38,6 @@ export function mountV03() {
     if (!associated()) throw Error('Associe a fonte documental primeiro.')
     return req(route, {body: {roots: state.binding.roots, exclude: state.binding.exclude, ref: state.catalog?.commit || state.ref || null, ...body}})
   }
-  let abortListener
   function render(focus) {
     if (!root.isConnected) return
     const action = focus?.dataset?.v03
@@ -66,8 +65,8 @@ export function mountV03() {
       else state.error = error.message
     } finally {
       state.busy = false
-      if (state.changed) state.changed()
       if (root.isConnected) render(focus)
+      else state.changed?.()
     }
   }
   state.changed = () => { if (root.isConnected) render() }
@@ -102,6 +101,7 @@ export function mountV03() {
     reading: () => { state.reading = !state.reading },
     'clear-issue': () => { state.issue = null; location.hash = linkHash(project, 'memory') },
     history: async () => { state.history = (await withVault('history', {path: state.note.path})).commits },
+    checkpoint: async commit => { state.checkpoint = await req('checkpoint', {params: {commit}}) },
     historical: async ref => { const file = state.note.path; state.ref = ref; state.note = null; await loadCatalog(); await openNote(file) },
     tab: tab => { state.tab = tab; state.detail = null; state.filter = ''; state.commitDetails = null },
     'pick-ref': target => { state.target = target },
@@ -113,6 +113,12 @@ export function mountV03() {
       const comparison = state.comparison
       state.detail = await req('change', {params: {base: comparison.left, target: comparison.right, mode: comparison.mode, path}})
       state.diffPart = 'patch'
+    },
+    'context-target': ref => {
+      state.ref = ref
+      state.query = ''
+      state.catalog = state.note = null
+      location.hash = linkHash(project, 'memory')
     },
     'diff-part': part => { state.diffPart = part }
   }
@@ -175,7 +181,8 @@ export function mountV03() {
         if (loaded > 2 * 1024 * 1024) throw Error('A seleção excede 2 MB. Reduza a quantidade de documentos.')
       }
       const result = branchPackage({project, repository: source().repository, ref: state.ref, commit,
-        profile: values.get('profile'), documents, comparison: state.comparison, maxChars: limit})
+        profile: values.get('profile'), documents, comparison: state.comparison, includeCommits: values.has('commits'),
+        selectedDiff: values.has('diff') ? state.detail : null, maxChars: limit})
       const base = 'atlas-contexto-' + commit.slice(0, 12)
       const json = JSON.stringify(result.json, null, 2), manifest = JSON.stringify(result.manifest, null, 2)
       switch (values.get('format')) {
@@ -203,6 +210,7 @@ export function mountV03() {
     void run(() => handle(values, event.submitter), form.querySelector('input, select, button'))
   })
   root.addEventListener('change', event => {
+    if (state.busy) return
     if (!event.target.matches('[data-v03-form="source"] select[name="source"]')) return
     state.source = event.target.value
     state.roots = associated() ? state.binding.roots : undefined

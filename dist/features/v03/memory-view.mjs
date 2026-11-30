@@ -80,10 +80,16 @@ function renderNote(note, state, nodes) {
     ['Tags', esc(note.tags.join(', ') || '—')], ['Origem', esc(sourceNames[note.source] || note.source)], ['Estado', esc(states[note.state] || '—')],
     ['Commit', esc(note.commit || 'Indisponível')], ['Modificação no disco', esc(note.modified || '—')], ['Hash do conteúdo', esc(note.hash)]])
   const history = state.history?.map(entry => '<li>' + control('historical', entry.commit, entry.commit.slice(0, 12)) + ' ' + esc(entry.subject) + '</li>').join('')
+  const recovery = note.type === 'checkpoint' && typeof note.metadata.recoverable_commit === 'string' ?
+    '<details open><summary>Recuperação do checkpoint</summary><p>Commit declarado <code>' + esc(note.metadata.recoverable_commit) +
+    '</code></p>' + control('checkpoint', note.metadata.recoverable_commit, 'Verificar referências Git') +
+    (state.checkpoint?.commit === note.metadata.recoverable_commit ? '<p>' +
+      (state.checkpoint.remoteTracking ? 'Contido em referência remota conhecida localmente.' : 'Commit verificado no repositório local.') +
+      '</p><ul>' + state.checkpoint.refs.map(ref => '<li>' + esc(ref) + '</li>').join('') + '</ul>' : '') + '</details>' : ''
   return '<div class="v03-note"><article class="panel prose">' + (state.reading ? control('reading', '', 'Voltar ao explorador') : control('reading', '', 'Modo de leitura')) +
     (note.warnings.length ? '<p role="status">' + esc(note.warnings.join(' ')) + '</p>' : '') +
     renderMarkdown(note.body, 'v03-note').html + '</article>' +
-    (state.reading ? '' : '<aside class="panel"><h3>Contexto da nota</h3>' + metadata +
+    (state.reading ? '' : '<aside class="panel"><h3>Contexto da nota</h3>' + metadata + recovery +
       '<details><summary>Frontmatter</summary><pre class="v03-pre">' + esc(JSON.stringify(note.metadata, null, 2)) + '</pre></details>' +
       '<details open><summary>Relações e backlinks</summary><ul>' + edges + backs + '</ul></details>' +
       '<details open><summary>Issues relacionadas</summary><ul>' + linkIssues(note, nodes) + '</ul></details>' +
@@ -113,17 +119,20 @@ export function memoryView(state, nodes) {
     catalog.unavailable.map(item => '<li>' + esc(item.path + ' · ' + (states[item.state] || 'Indisponível')) + '</li>').join('') + '</ul></details>' : ''
   const issue = state.issue ? '<p>Issue ' + esc(state.issue.repository + '#' + state.issue.number) + ' ' + control('clear-issue', '', 'Limpar filtro') + '</p>' : ''
   if (state.reading && state.note) return renderNote(state.note, state, nodes)
-  const packages = catalog.commit ? contextForm(notes) : '<p class="muted">Selecione uma revisão Git para exportar contexto recuperável.</p>'
+  const packages = catalog.commit ? contextForm(notes, state) : '<p class="muted">Selecione uma revisão Git para exportar contexto recuperável.</p>'
   return panel('Biblioteca local', controls + issue + summary + unavailable +
     '<div class="v03-library"><nav aria-label="Documentos do vault">' + tree + '</nav>' +
     (state.note ? renderNote(state.note, state, nodes) : '<p>Selecione uma nota para ler o conteúdo.</p>') + '</div>' + packages)
 }
 
-function contextForm(notes) {
+function contextForm(notes, state) {
+  const fromComparison = state.comparison?.from && state.comparison.right === state.catalog.commit
+  const extras = fromComparison ? checkbox('commits', 'yes', 'Incluir commits candidatos disponíveis') +
+    (state.detail?.patch ? checkbox('diff', 'yes', 'Incluir diff de ' + state.detail.change.path) : '') : ''
   return '<details><summary>Exportar contexto da revisão</summary><form class="v03-form" data-v03-form="export"><label>Perfil<select name="profile">' +
     options(Object.entries(contextProfiles), 'handoff') + '</select></label><label>Limite de caracteres<input name="maxChars" type="number" min="1000" max="200000" value="40000" required></label>' +
     '<label>Formato<select name="format">' + options([['md', 'Markdown'], ['json', 'JSON'], ['manifest', 'Manifesto JSON'], ['zip', 'ZIP']], 'md') + '</select></label>' +
     '<fieldset class="v03-export"><legend>Selecione até 20 documentos autorizados para exportação</legend>' +
     notes.map(note => checkbox('document', note.path, note.title + ' · ' + note.path)).join('') +
-    '</fieldset>' + checkbox('ack', 'yes', 'Revisei os documentos selecionados para exportação') + '<button class="primary">Exportar</button></form></details>'
+    '</fieldset>' + extras + checkbox('ack', 'yes', 'Revisei os documentos selecionados para exportação') + '<button class="primary">Exportar</button></form></details>'
 }

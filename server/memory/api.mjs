@@ -63,6 +63,26 @@ export function createMemoryApi(bindings = new Map()) {
     for (const category of categories) await mkdir(path.join(folder, category))
     return {root: binding.initialize}
   }
+  async function documentTypes(result, git, binding, allowedCode) {
+    if (!result.from) return
+    const inVault = file => isMarkdown(file || '') && allowedCode(file) && binding.roots.some(root => file.startsWith(root + '/'))
+    const changes = result.changes.filter(change => inVault(change.path) || inVault(change.previousPath))
+    if (!changes.length) return
+    result.classificationsLimited = changes.length > 40
+    const tree = async commit => new Map((await git.tree(commit, binding.roots)).map(entry => [entry.path, entry]))
+    const [before, after] = await Promise.all([tree(result.from), tree(result.right)])
+    async function type(entries, file) {
+      if (!inVault(file)) return null
+      const entry = entries.get(file)
+      if (!entry || entry.size > 64 * 1024) return null
+      const content = await git.readBlob(entry).catch(() => null)
+      return content ? parseNote(file, content).type : null
+    }
+    for (const change of changes.slice(0, 40)) {
+      const values = await Promise.all([type(before, change.previousPath || change.path), type(after, change.path)])
+      change.documentTypes = [...new Set(values.filter(Boolean))]
+    }
+  }
   return async function memory(route, method, params, readBody) {
     const project = params.get('project'), source = params.get('source')
     if (!id.test(project || '')) throw failure('Projeto inválido.')
@@ -78,12 +98,13 @@ export function createMemoryApi(bindings = new Map()) {
       result.status = result.status.filter(item => allowedCode(item.path))
       return result
     }
+    if (route === 'checkpoint' && method === 'GET') return git.checkpoint(params.get('commit'))
     if (route === 'commits' && method === 'GET') return {commits: await git.history(params.get('ref') || 'HEAD')}
     if (route === 'initialize' && method === 'POST') return init(binding)
     if (route === 'compare' && method === 'GET') {
       const result = await git.compare(params.get('base'), params.get('target'), params.get('mode') || undefined)
       result.changes = result.changes.filter(item => allowedCode(item.path) && (!item.previousPath || allowedCode(item.previousPath)))
-      const [before, after] = await Promise.all([git.history(result.left), git.history(result.right)])
+      const [before, after] = await Promise.all([git.history(result.left), git.history(result.right), documentTypes(result, git, binding, allowedCode)])
       return {...result, before, after}
     }
     if (route === 'change' && method === 'GET') {
