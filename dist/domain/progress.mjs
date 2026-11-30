@@ -56,4 +56,11 @@ export function descendants(s, id, index = childIndex(s.nodes), seen = new Set()
   return out
 }
 
+// Ausência de informação não é apresentada como zero confirmado.
+export function progressText(m) {
+  if (!m.count) return m.state === 'cancelled' ? 'cancelado' : 'sem tarefas'
+  if (m.unknown === m.count) return 'desconhecido'
+  return Math.round(m.execution) + '%' + (m.unknown ? ' · parcial' : '')
+}
+
 export const milestonesApproved = (s, p) => (s.milestones || []).filter(m => m.p === p && m.approval === 'approved').length

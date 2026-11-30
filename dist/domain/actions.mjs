@@ -36,7 +36,9 @@ export function nextActions(s, p, now = new Date()) {
     }
     return seen.size
   }
-  for (const raw of s.nodes) {
+  // Project encerrado na origem não gera recomendações.
+  const closed = (s.projects || []).some(x => x.id === p && x.closed)
+  for (const raw of closed ? [] : s.nodes) {
     if (raw.p !== p || index.has(raw.id)) continue
     const node = normalizeNode(raw), chain = ancestors(s, node.id, byId)
     if (!isActive(node) || isComplete(node) || chain.some(a => normalizeNode(a).execution === 'cancelled')) continue
