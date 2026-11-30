@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises'
 import {randomBytes, timingSafeEqual, createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
+import {createMemoryApi, parseMemoryBindings} from './memory/api.mjs'
 import {GitHubClient, GitHubError} from './github/client.mjs'
 import {RealGitHubProvider, MockGitHubProvider, restrictRepositories} from './github/provider.mjs'
 
@@ -24,8 +25,11 @@ export function readConfig(env = process.env) {
     if (!env.GITHUB_TOKEN) throw Error('Defina GITHUB_TOKEN no ambiente do servidor para o modo readonly.')
     if (env.ATLAS_ACCESS_KEY && env.ATLAS_ACCESS_KEY.length < 16) throw Error('ATLAS_ACCESS_KEY precisa de ao menos 16 caracteres.')
   }
+  const memoryBindings = parseMemoryBindings(env.ATLAS_MEMORY_BINDINGS)
+  if (memoryBindings && !LOOPBACK.includes(host)) throw Error('A memória só pode escutar em endereço local.')
+  if (memoryBindings && env.ATLAS_ACCESS_KEY && env.ATLAS_ACCESS_KEY.length < 16) throw Error('ATLAS_ACCESS_KEY precisa de ao menos 16 caracteres.')
   const generated = !env.ATLAS_ACCESS_KEY
-  return {mode, host, port: Number(env.ATLAS_PORT || 8000), token: env.GITHUB_TOKEN || null, generated,
+  return {mode, host, memoryBindings, port: Number(env.ATLAS_PORT || 8000), token: env.GITHUB_TOKEN || null, generated,
     accessKey: env.ATLAS_ACCESS_KEY || randomBytes(18).toString('base64url'),
     allowedOwners: list(env.ATLAS_GITHUB_ALLOWED_OWNERS), allowedRepos: list(env.ATLAS_GITHUB_ALLOWED_REPOS)}
 }
@@ -37,6 +41,7 @@ const STATUS = {auth: 502, permission: 403, not_found: 404, rate_limit: 429, tim
 export function createApp(config, {fetch} = {}) {
   const provider = config.mode === 'readonly' ? new RealGitHubProvider(new GitHubClient({token: config.token, fetch})) : new MockGitHubProvider()
   const sessions = new Map()
+  const memory = createMemoryApi(config.memoryBindings || undefined)
   let attempts = []
 
   const send = (res, status, body, headers = {}) => {
@@ -64,7 +69,7 @@ export function createApp(config, {fetch} = {}) {
 
   async function api(req, res, url) {
     const port = req.socket.localPort, hosts = LOOPBACK.map(h => (h === '::1' ? '[::1]' : h) + ':' + port)
-    if ((config.mode === 'readonly' || LOOPBACK.includes(config.host)) && !hosts.includes(req.headers.host)) return error(res, 403, 'forbidden_host', 'Host não permitido.')
+    if ((config.mode === 'readonly' || config.memoryBindings || LOOPBACK.includes(config.host)) && !hosts.includes(req.headers.host)) return error(res, 403, 'forbidden_host', 'Host não permitido.')
     const origin = req.headers.origin
     if (origin && origin !== 'http://' + req.headers.host) return error(res, 403, 'forbidden_origin', 'Origem não permitida.')
     // Cabeçalho próprio impede requisições simples disparadas por outros sites.
@@ -81,6 +86,11 @@ export function createApp(config, {fetch} = {}) {
       const id = randomBytes(24).toString('base64url')
       sessions.set(id, now + SESSION_MS)
       return send(res, 200, {ok: true}, {'Set-Cookie': 'atlas_session=' + id + '; HttpOnly; SameSite=Strict; Path=/api; Max-Age=' + SESSION_MS / 1000})
+    }
+    if (route.startsWith('/api/memory/')) {
+      if (!config.memoryBindings) return error(res, 404, 'memory_disabled', 'Memória local desabilitada.')
+      if (!authenticated(req)) return error(res, 401, 'unauthenticated', 'Informe a chave de acesso local.')
+      return send(res, 200, await memory(route.slice('/api/memory/'.length), req.method, url.searchParams, () => readBody(req)))
     }
     if (!route.startsWith('/api/integrations/github/')) return error(res, 404, 'not_found', 'Rota inexistente.')
     if (config.mode === 'readonly' && !authenticated(req)) return error(res, 401, 'unauthenticated', 'Informe a chave de acesso local.')

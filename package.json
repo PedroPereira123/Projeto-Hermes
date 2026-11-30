@@ -13,6 +13,9 @@
     "test:browser": "playwright test",
     "bench": "node --expose-gc scripts/benchmark.mjs"
   },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
   "devDependencies": {
     "@playwright/test": "^1.65.1"
   }
