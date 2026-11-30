@@ -35,4 +35,4 @@ Para ler Projects reais, siga [GITHUB_INTEGRATION.md](GITHUB_INTEGRATION.md) e u
 
 ## Limitações
 
-O estado fica no navegador, sem colaboração entre dispositivos. A integração real foi testada só com respostas simuladas e aguarda homologação com credenciais. Veja [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) e [TEST_REPORT.md](TEST_REPORT.md).
+O estado fica no navegador, sem colaboração entre dispositivos. A leitura real do GitHub foi homologada só em parte. Veja [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) e [TEST_REPORT.md](TEST_REPORT.md).

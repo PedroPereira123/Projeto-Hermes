@@ -76,3 +76,26 @@ test('vínculos entre fontes aparecem na etapa, marcados como fictícios', () =>
   const html = open(app.s.projects[0], 'road', link.node, {mode: 'segments', tab: 'Documentos'})
   assert.match(html, /Vínculos entre fontes/); assert.ok(html.includes(link.notionRef)); assert.match(html, /referência fictícia/)
 })
+
+test('item importado mostra espera por dependência, rascunho e status do GitHub', async () => {
+  const {applyImport} = await import('../dist/domain/sync.mjs'), {demoSnapshot} = await import('../dist/data/github-demo.mjs')
+  const {projectId} = applyImport(app.s, demoSnapshot()), project = app.s.projects.find(p => p.id === projectId)
+  const find = title => app.s.nodes.find(n => n.p === projectId && n.title === title)
+  const view = (title, tab = 'Visão geral') => open(project, 'road', find(title).id, {mode: 'segments', tab})
+
+  const waiting = view('Tela de resumo')
+  assert.match(waiting, /<dt>Situação operacional<\/dt><dd>(?:(?!<\/dd>).)*Aguardando dependências(?:(?!<\/dd>).)*Depende de Contrato de leitura/)
+  assert.match(waiting, /<dt>Bloqueio<\/dt><dd>Sem bloqueio/, 'dependência não vira bloqueio')
+
+  assert.match(view('Ideia ainda sem Issue'), /Preliminar · rascunho do GitHub/)
+  assert.doesNotMatch(waiting, /Preliminar · rascunho/)
+
+  assert.match(view('Revisar limites'), /<dt>Status no GitHub<\/dt><dd>Triagem · sem correspondência no Atlas/)
+  assert.match(waiting, /<dt>Status no GitHub<\/dt><dd>Todo<\/dd>/)
+
+  // As listas do nível acima também precisam mostrar os três sinais.
+  const list = open(project, 'road', '', {mode: 'segments', tab: 'Subetapas'})
+  assert.match(list, /Rascunho/)
+  const children = open(project, 'road', find('Painel de acompanhamento').id, {mode: 'segments', tab: 'Subetapas'})
+  assert.match(children, /Aguardando dependências/)
+})

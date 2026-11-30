@@ -68,10 +68,10 @@ export function actionsPanel(scope = app.p, limit = 4) {
   return (recommended.slice(0, limit).map(actionItem).join('') || empty('Nenhuma atividade executável agora. Veja os grupos abaixo.')) + rest + '<p><small>Ordem por prioridade, prazo e atividades liberadas. Sem durações, o caminho crítico não é calculado.</small></p>'
 }
 
-function tree(parent, open) {
+function tree(parent, open, waits = situations()) {
   return kids(parent).map(n => kids(n.id).length
-    ? '<details ' + (open.has(n.id) ? 'open' : '') + '><summary>' + nodeLink(n.id) + ' <small>' + pct(metric(n.id).execution) + '%</small></summary>' + tree(n.id, open) + '</details>'
-    : '<div class="leaf">' + nodeLink(n.id) + ' <small>' + esc(label(n)) + '</small></div>').join('')
+    ? '<details ' + (open.has(n.id) ? 'open' : '') + '><summary>' + nodeLink(n.id) + ' <small>' + pct(metric(n.id).execution) + '%</small></summary>' + tree(n.id, open, waits) + '</details>'
+    : '<div class="leaf">' + nodeLink(n.id) + ' <small>' + esc(itemMeta(n, waits)) + '</small></div>').join('')
 }
 
 function dependencyView(root) {
@@ -118,8 +118,27 @@ export function evidenceList(id) {
   return list.map(e => '<div class="evidence"><b>' + esc(e.title) + '</b><small>' + esc(e.id + ' · ' + e.type + ' · ' + e.origin + ' · ' + e.author) + ' · ' + date(e.date) + '</small>' + fields([['Verificação', tag(VERIFICATION[e.verification] || e.verification)], ['Etapa', nodeLink(e.node)], ['Critério', esc(nodeOf(e.node)?.criteria?.find(c => c.id === e.criterion)?.text || 'Não vinculado')], e.ref ? ['Referência', /^https:\/\//.test(e.ref) ? '<a class="textlink" target="_blank" rel="noopener noreferrer" href="' + esc(e.ref) + '">' + esc(e.ref) + '</a>' : esc(e.ref)] : null, e.doc ? ['Documento', link('docs', 'Abrir', e.doc, 'textlink')] : null]) + (e.verification !== 'verified' ? button('verify', 'Marcar como verificada', 'btn small', data('val', e.id)) : '<small>Verificada por ' + esc(e.verifiedBy) + '</small>') + '</div>').join('') || empty('Sem evidências registradas.')
 }
 
+// Situação calculada pelo motor de próximas ações. Dependência pendente não é bloqueio.
+function situations() {
+  const map = new Map()
+  for (const list of Object.values(nextActions(app.s, app.p).groups)) for (const i of list) map.set(i.node.id, i)
+  return map
+}
+
+// Resumo de um item nas listas: estado, espera por dependência, rascunho e status da origem.
+function itemMeta(n, map) {
+  return [kids(n.id).length ? 'Grupo' : label(n), map.get(n.id)?.group === 'waiting_deps' ? GROUPS.waiting_deps : '', n.preliminary ? 'Rascunho' : '', n.external?.status ? 'GitHub: ' + n.external.status : ''].filter(Boolean).join(' · ')
+}
+
+function githubStatus(node) {
+  if (!node.external?.connectionId) return null
+  const status = node.external.status, mapping = app.s.connections.find(c => c.id === node.external.connectionId)?.mapping
+  return ['Status no GitHub', status ? esc(status) + (mapping?.statuses[status.toLowerCase()] ? '' : ' · sem correspondência no Atlas') : 'Sem valor']
+}
+
 function statesBlock(node) {
-  return fields([['Execução', tag(EXECUTION[node.execution])], ['Revisão', tag(REVIEW[node.review])], ['Aprovação', tag(APPROVAL[node.approval])], ['Bloqueio', node.blocked ? tag('Bloqueada') + ' ' + esc(node.blocked.reason) : 'Sem bloqueio'], ['Conclusão efetiva', isComplete(node) ? 'Sim' : 'Não']])
+  const now = situations().get(node.id)
+  return fields([now ? ['Situação operacional', tag(GROUPS[now.group]) + ' ' + esc(now.reasons[0])] : null, ['Execução', tag(EXECUTION[node.execution])], ['Revisão', tag(REVIEW[node.review])], ['Aprovação', tag(APPROVAL[node.approval])], ['Bloqueio', node.blocked ? tag('Bloqueada') + ' ' + esc(node.blocked.reason) : 'Sem bloqueio'], ['Conclusão efetiva', isComplete(node) ? 'Sim' : 'Não']])
 }
 const criteriaBlock = node => node.criteria?.length ? '<ul class="criteria">' + node.criteria.map(c => '<li>' + (c.met ? '☑' : '☐') + ' ' + esc(c.text) + '</li>').join('') + '</ul>' : empty('Nenhum critério de aceite cadastrado.')
 
@@ -134,9 +153,10 @@ export function roadmap() {
   const mode = app.view.mode || 'segments', tab = app.view.tab || TABS[0], leaf = node && !kids(root).length
   const inside = new Set([root, ...descendants(app.s, root).map(n => n.id)])
   const docs = node ? contextualDocs(app.s, app.p, root) : null
+  const waits = situations()
   const detail = {
-    'Visão geral': () => '<p>' + esc(node ? node.description || 'Sem descrição.' : app.project.description) + '</p>' + (node && leaf ? statesBlock(node) + '<h3>Critérios de conclusão</h3>' + criteriaBlock(node) : '') + (node ? fields([['Agente responsável', esc(agentName(node.agent))], ['Prioridade', esc(node.priority || 3)], ['Prazo', node.due ? date(node.due) : 'Não definido'], node.external?.url ? ['Origem', '<a class="textlink" target="_blank" rel="noopener noreferrer" href="' + esc(node.external.url) + '">Issue #' + esc(node.external.issueNumber) + '</a>'] : ['Origem', esc(node.external?.issueId || 'Rascunho')], node.sync ? ['Sincronização', esc({current: 'Atual', stale: 'Desatualizado', archived: 'Arquivado na origem', removed: 'Não encontrado na última consulta completa'}[node.sync.state])] : null]) + button('edit', 'Editar etapa') + ' ' + button('evidence-new', 'Declarar evidência') + (node.execution === 'executed' && !node.external?.connectionId ? ' ' + button('reopen', 'Reabrir') : '') : '') + '<h3>Próximas ações</h3>' + actionsPanel(root, 3),
-    Subetapas: () => kids(root).map(k => row('road', k.title, pct(metric(k.id).execution) + '% executado · ' + (kids(k.id).length ? 'Grupo' : label(k)), k.id)).join('') || empty('Tarefa terminal.'),
+    'Visão geral': () => '<p>' + esc(node ? node.description || 'Sem descrição.' : app.project.description) + '</p>' + (node?.preliminary ? '<p>' + tag('Preliminar · rascunho do GitHub') + '</p>' : '') + (node && leaf ? statesBlock(node) + '<h3>Critérios de conclusão</h3>' + criteriaBlock(node) : '') + (node ? fields([githubStatus(node), ['Agente responsável', esc(agentName(node.agent))], ['Prioridade', esc(node.priority || 3)], ['Prazo', node.due ? date(node.due) : 'Não definido'], node.external?.url ? ['Origem', '<a class="textlink" target="_blank" rel="noopener noreferrer" href="' + esc(node.external.url) + '">Issue #' + esc(node.external.issueNumber) + '</a>'] : ['Origem', esc(node.external?.issueId || 'Rascunho')], node.sync ? ['Sincronização', esc({current: 'Atual', stale: 'Desatualizado', archived: 'Arquivado na origem', removed: 'Não encontrado na última consulta completa'}[node.sync.state])] : null]) + button('edit', 'Editar etapa') + ' ' + button('evidence-new', 'Declarar evidência') + (node.execution === 'executed' && !node.external?.connectionId ? ' ' + button('reopen', 'Reabrir') : '') : '') + '<h3>Próximas ações</h3>' + actionsPanel(root, 3),
+    Subetapas: () => kids(root).map(k => row('road', k.title, pct(metric(k.id).execution) + '% executado · ' + itemMeta(k, waits), k.id)).join('') || empty('Tarefa terminal.'),
     Documentos: () => node ? [['direct', 'Diretamente associados'], ['inherited', 'Herdados das etapas superiores'], ['children', 'Produzidos pelas subetapas'], ['references', 'Referências complementares']].map(([k, t]) => '<h3>' + t + ' (' + docs[k].length + ')</h3>' + docRows(docs[k])).join('') + sourceLinks(root) : '<p>' + link('docs', 'Abrir a biblioteca do projeto', '', 'textlink') + '</p>',
     Decisões: () => decisionRows(own('decisions').filter(d => !node || d.nodes.some(n => inside.has(n)))),
     Dependências: () => dependencyView(root),
@@ -144,7 +164,7 @@ export function roadmap() {
     Evidências: () => evidenceList(root)
   }
   const views = {
-    segments: () => panel('Progresso ponderado', progressPanel(root) + segments(root) + kids(root).map(k => row('road', k.title, pct(metric(k.id).execution) + '% executado · ' + (kids(k.id).length ? 'Grupo' : label(k)), k.id)).join('')),
+    segments: () => panel('Progresso ponderado', progressPanel(root) + segments(root) + kids(root).map(k => row('road', k.title, pct(metric(k.id).execution) + '% executado · ' + itemMeta(k, waits), k.id)).join('')),
     tree: () => panel('Árvore do projeto', tree(app.p, new Set(ancestors(app.s, root).map(n => n.id)))),
     deps: () => dependencyView(root),
     map: () => mapView(root)

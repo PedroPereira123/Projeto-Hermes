@@ -1,6 +1,6 @@
 # Integração com o GitHub (somente leitura)
 
-**Estado:** implementada e testada com respostas simuladas. **Pendente de homologação com conta real**: nenhuma chamada autenticada ao GitHub foi feita.
+**Estado:** implementada, testada com respostas simuladas e **homologada só em parte** com conta real (ver TEST_REPORT.md). A interface em modo `readonly` ainda não teve verificação observada.
 
 ## Modos
 

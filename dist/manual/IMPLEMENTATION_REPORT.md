@@ -8,7 +8,7 @@
 | 11–13 | Contexto, handoffs e registros de agentes | Atendidos na demonstração |
 | 14 | Desktop e celular | Verificado por largura de tela; não em aparelho |
 | 15 | Demo sem credenciais | Atendido |
-| 16–20 | Conexão, consulta, importação, idempotência e metadados | Validados com fixtures; **homologação real pendente** |
+| 16–20 | Conexão, consulta, importação, idempotência e metadados | Validados com fixtures; **homologação real parcial** |
 | 21–22 | Falhas visíveis e sem mutações | Atendidos nos testes |
 
 ## Problemas da v0.1 corrigidos
@@ -18,7 +18,7 @@ Status único; grupo vazio ou cancelado que podia contar como concluído; "prime
 ADR-001 em ARCHITECTURE.md. Além dele: regras compartilhadas em `dist/domain/`; checkpoint registrado, nunca reconstruído; estado operacional do GitHub editado só na origem.
 
 ## Estado da integração GitHub
-Cliente, provedores real e simulado, servidor, assistente e reconciliação implementados. Nunca executados contra o GitHub real. A primeira conexão está descrita em GITHUB_INTEGRATION.md.
+Cliente, provedores real e simulado, servidor, assistente e reconciliação implementados. Cliente, provedor e reconciliação foram executados em parte contra o GitHub real (ver TEST_REPORT.md); servidor e assistente, não. A primeira conexão está descrita em GITHUB_INTEGRATION.md.
 
 ## Limitações e itens parciais
 - Sem GitHub App, webhooks, escrita, fila de conflitos, autenticação de usuários ou banco.
