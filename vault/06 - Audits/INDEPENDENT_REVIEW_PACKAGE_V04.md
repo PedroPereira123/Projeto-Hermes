@@ -15,7 +15,7 @@ Destinado a quem **não** participou da implementação. Tudo o que está aqui f
 ## Escopo
 
 - PR #10, branch `feature/v0.4-infrastructure`, base homologada `9e12b6c` (`main`, v0.3.2).
-- Commits relevantes: v0.4 de `67ae15e` a `4424c6d` (ver `git log 9e12b6c..4424c6d`); operação V04-REMEDIATION de `c4c61c6` em diante (um commit por bloco do checkpoint).
+- Commits relevantes: v0.4 de `67ae15e` a `4424c6d` (ver `git log 9e12b6c..4424c6d`); operação V04-REMEDIATION de `c4c61c6` a `5432f79` (código) e o commit de documentação seguinte (um commit por bloco do checkpoint). **Commit a auditar: o topo da branch no momento da revisão; o último CI integralmente aprovado de código é o de `5432f79`.**
 - Fora do escopo: v0.5, implantação pública, PostgreSQL, escrita no GitHub.
 
 ## Alterações arquiteturais a revisar
@@ -42,7 +42,7 @@ ADR-V04-001 a 009 em `vault/03 - Decisions/`. Em resumo: SQLite embutido (`node:
 | Evidência | Onde | Natureza |
 |---|---|---|
 | Registro por bloco | [[CP-V04-REMEDIATION]] | declarado pelo autor |
-| Execuções do CI | runs 46559650542, 46563931373, 46566130879 (duas tentativas) e as seguintes do PR #10 | **remoto, verificável** |
+| Execuções do CI | runs 46559650542, 46563931373, 46566130879 (duas tentativas) e as seguintes do PR #10; **falhas relevantes:** 46655231942 (`undefined` no SQLite em Node 22/24) e 46657705002 (REM-001 com EBUSY visível); **aprovado:** 46661136797 (`5432f79`, duas tentativas, 6/6) | **remoto, verificável** |
 | Mutações antes e depois | `docs/evidence/v04-remediation/*.tsv` | local, reproduzível |
 | Testes de ataque | `tests/v04-security.test.mjs`, `tests/v04-remediation.test.mjs`, `tests/v04-bridge.test.mjs` | local e CI |
 | Contrato GraphQL | `tests/helpers/graphql-contract.mjs` | simulado; **não** é validação de esquema |
@@ -65,7 +65,8 @@ node scripts/meta-audit/vault-links.mjs vault
 
 - `npm test` com `CI=1` acrescenta o reporter de progresso e o diagnóstico de processo vivo.
 - No Windows, CLA-AUD-001 e 002 são pulados; rode também em Linux.
-- Para o Node mínimo: instale 22.13.0 (por exemplo com `fnm`) e rode `node scripts/test.mjs` com esse executável.
+- Para o Node mínimo: instale 22.13.0 (por exemplo com `fnm`, ou o zip oficial de nodejs.org) e rode `node scripts/test.mjs` com esse executável. Rode também o 24: o Node 26 aceita parâmetros que o 22 e o 24 recusam (run 46655231942).
+- Gravações por consulta (REM-014), com uma credencial de leitura: `node --env-file=.env scripts/sandbox/write-amplification.mjs --repeat 3 --out <arquivo>`; para comparar com a versão anterior, `--root <árvore extraída de 5bff398>`.
 - O harness de mutação reescreve e restaura arquivos de `server/` e `dist/`: rode com o worktree limpo.
 
 ## Pendências que o auditor deve conhecer

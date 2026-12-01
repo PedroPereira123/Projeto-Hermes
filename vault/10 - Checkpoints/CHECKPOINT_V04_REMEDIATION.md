@@ -292,4 +292,12 @@ A importação inicial grava o mesmo nos dois casos (145 linhas, 61 nós). Evid�
 
 **Validação local depois das correções:** Node 22.13.0 em modo CI, 287 testes, 285 aprovados, 0 falhas, 2 pulados; teste de coexistência aprovado em 22.13.0, 24.23.0 e 26.13.1.
 
-**Próximo passo:** publicar, CI completo (com reexecução para amostrar REM-001) e pacote definitivo para a auditoria independente.
+**CI de `5432f79` (run 46661136797):** tentativa 1 e tentativa 2 (reexecução sem mudança de código), **6/6 jobs aprovados em cada**, inclusive Windows · Node 22.13.0 e 24 e "Navegador e smoke · Chrome". Nos quatro logs Windows: coexistência aprovada (0,8 a 1,4 s), 287 testes, 285 aprovados, 0 falhas; nenhum `EBUSY`, nenhum `[processo-vivo]`, nenhum arquivo acima de 60 s. Histórico do Windows desde o início da operação: travou em `4424c6d`, `abbc5b0`, `78f47a3`; passou em `26ccd02` (×2) e `5432f79` (×2). Duas execuções limpas não provam a correção: REM-001 continua aberto.
+
+**Pacote definitivo para a auditoria independente:** [[REVIEW-PACKAGE-V04]] atualizado (commits, runs, reprodução em Node 22/24, medição de gravações); [[REAUDIT-V04]] com REM-001 e REM-014 atualizados e GATE 1 aprovado em `5432f79`; `TEST_REPORT_V04` com as contagens atuais.
+
+**Limpeza:** árvore de `5bff398` e Node portáteis apagados da pasta temporária da sessão (o `node_modules` do worktree, ligado à árvore antiga por junção, foi desligado antes e conferido); bancos temporários da medição removidos.
+
+**Pendências:** GATE 4 (auditoria independente) e GATE 6 (aprovação do merge), do responsável. Riscos abertos: REM-001 (aguarda mais execuções), REM-004 (sem causa), REM-013 (não bloqueante). Sem merge, sem tag, sem v0.5.
+
+**Próximo passo:** auditoria independente a partir de [[REVIEW-PACKAGE-V04]].

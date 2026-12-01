@@ -20,6 +20,8 @@ Ambiente local: Windows 11 Pro 10.0.26200, Node 26.13.1, Git 2.56.0, AMD Ryzen 5
 | `npm run test:browser` | 28 | 37 |
 | Smoke da v0.3 | aprovado | aprovado |
 
+Depois da reauditoria (V04-REMEDIATION, commit `5432f79`): `npm test` 287 testes, 285 aprovados, 2 pulados, em Node 22.13.0, 24.23.0 e 26.13.1 (Windows 10 local) e no CI (Ubuntu ×3, Windows ×2); navegador 37. Ver [[CP-V04-REMEDIATION]].
+
 Os 2 pulados são CLA-AUD-001 e 002, desativados no Windows pelo próprio teste; no Linux do CI eles rodam.
 
 | Arquivo | Cobre |

@@ -137,7 +137,7 @@ Resultados por mutação em `docs/evidence/v04-remediation/`; harness reproduzí
 
 | Gate | Estado |
 |---|---|
-| 1 · CI integralmente aprovado | **aprovado em `26ccd02`**; ver o checkpoint para o commit final. REM-001 é intermitente e segue sem causa |
+| 1 · CI integralmente aprovado | **aprovado em `5432f79`** (run 46661136797, duas tentativas, 6/6 jobs em cada, Chrome incluído). REM-001: causa provável corrigida; aberto até mais execuções repetidas |
 | 2 · Sem regressões bloqueantes conhecidas | atendido, **com REM-001 em aberto**: decisão de risco do responsável |
 | 3 · Homologação real do GitHub | **atendido** (2026-12-01): leitura e sandbox real com 20 cenários; limites documentados (responsáveis > 20, campos > 50, iteração, organização, fine-grained) |
 | 4 · Auditoria independente | **aberto**: pacote pronto |
