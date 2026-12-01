@@ -65,7 +65,7 @@ test('invariante ADR: agente só declara eventos e evidências, e só age nas pr
 test('invariante ADR: o que já foi aceito (aprovado, decidido, verificado, encerrado) só muda por quem aprova', () => {
   const sealed = golden.cases.filter(c => c.op === 'update' && (
     /^approvals\.estado:status.*@fechada$/.test(c.id) || /^decisions\.estado:status:(Aprovada|Rejeitada|Substituída)>/.test(c.id) ||
-    /^evidence\.estado:verification:verified>/.test(c.id) || (/^agentRuns\.(campo|limpar)/.test(c.id) && /@(encerrada|comFim)$/.test(c.id)) || /^agentRuns\.estado:state:finished>/.test(c.id)))
+    /^evidence\.estado:verification:(verified|imported)>/.test(c.id) || (/^agentRuns\.(campo|limpar)/.test(c.id) && /@(encerrada|comFim)$/.test(c.id)) || /^agentRuns\.estado:state:finished>/.test(c.id)))
   assert.ok(sealed.length > 20, 'casos selados: ' + sealed.length)
   for (const c of sealed) {
     assert.notEqual(c.expected[COLLAB], 'A', c.id + ' (colaborador)')

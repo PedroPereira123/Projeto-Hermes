@@ -17,5 +17,9 @@ const reporters = process.env.CI && !process.argv.some(arg => arg.startsWith('--
   ? ['--test-reporter=spec', '--test-reporter-destination=stdout', '--test-reporter=./scripts/progress-reporter.mjs', '--test-reporter-destination=stderr']
   : []
 const diagnostics = process.env.CI ? ['--import=./scripts/hang-diagnostics.mjs'] : []
-const result = spawnSync(process.execPath, [...diagnostics, '--test', ...reporters, ...process.argv.slice(2), ...files], {cwd: root, stdio: 'inherit'})
+// DA-V05-B1-01: o teste "Risco 4" do Codex registra a política anterior (imported → declared por quem escreve) e
+// permanece inalterado como evidência dela. Contra a política vigente ele falha por construção; é executado sob a política
+// anterior por tests/v05-policy-imported-declared.test.mjs. Só ele é excluído, pelo nome, e só aqui.
+const SUPERSEDED = ['--test-skip-pattern=^Risco 4: reclassificação mantém proveniência da evidência$']
+const result = spawnSync(process.execPath, [...diagnostics, '--test', ...SUPERSEDED, ...reporters, ...process.argv.slice(2), ...files], {cwd: root, stdio: 'inherit'})
 process.exit(result.status ?? 1)

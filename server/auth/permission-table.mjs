@@ -96,7 +96,7 @@ export const PERMISSIONS = {
       verification: {transitions: pairs(VERIF, (from, to) => to === 'imported' ? NONE
         : to === 'verified' ? A
         : from === null ? WA                          // declarar (to = declared)
-        : from === 'verified' ? A : W)},              // rebaixar o verificado é de quem verifica
+        : from === 'verified' || from === 'imported' ? A : W)},   // rebaixar o verificado ou o importado é de quem verifica (DA-V05-B1-01)
       verifiedBy: 'stamp', verifiedAt: 'stamp', verifiedAccount: 'stamp', account: 'stamp'
     },
     locks: [

@@ -36,7 +36,7 @@ const GROUPS = [
   {name: 'E1-matriz', args: ['tests/v05-authorization-expectations.test.mjs']},
   {name: 'golden-campo-papel', args: ['tests/v05-authorization-golden.test.mjs']},
   {name: 'ingestao', args: ['tests/v05-ingestion-integrity.test.mjs'], onlyIfSurvived: true},
-  {name: 'independentes-codex', args: ['docs/evidence/independent-audit-v05-b1/contratos.test.mjs', 'docs/evidence/independent-audit-v05-b1/sensibilidade.test.mjs'], onlyIfSurvived: true},
+  {name: 'independentes-codex', args: ['--test-skip-pattern=^Risco 4: reclassificação mantém proveniência da evidência$', 'docs/evidence/independent-audit-v05-b1/contratos.test.mjs', 'docs/evidence/independent-audit-v05-b1/sensibilidade.test.mjs'], onlyIfSurvived: true},
   {name: 'E1-E3-http', args: ['tests/v05-authorization-behavior.test.mjs', 'tests/v05-trust-boundary.test.mjs'], onlyIfSurvived: true},
   {name: 'regressao-v04', args: ['tests/v04-auth.test.mjs', 'tests/v04-independent-defenses.test.mjs', 'tests/v04-independent-audit.test.mjs'], onlyIfSurvived: true}
 ]

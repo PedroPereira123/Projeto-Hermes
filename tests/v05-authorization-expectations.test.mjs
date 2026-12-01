@@ -101,7 +101,8 @@ test('regra · evidência: declarar é de quem escreve e do agente; verificar é
   only(NOBODY, 'evidence', EVD, {...EVD, verification: 'imported'}, 'declarada → importada')
   only(NOBODY, 'evidence', {...EVD, verification: 'verified'}, {...EVD, verification: 'imported'}, 'verificada → importada')
   only(APPROVERS, 'evidence', {...EVD, verification: 'verified'}, {...EVD, verification: 'declared'}, 'verificada → declarada')
-  only(WRITERS, 'evidence', {...EVD, verification: 'imported'}, {...EVD, verification: 'declared'}, 'importada → declarada (comportamento da v0.4)')
+  // DA-V05-B1-01 (decisão do proprietário, opção A): rebaixar a importada é de quem aprova. Antes (v0.4): quem escreve.
+  only(APPROVERS, 'evidence', {...EVD, verification: 'imported'}, {...EVD, verification: 'declared'}, 'importada → declarada (DA-V05-B1-01)')
 })
 
 test('regra · eventos só recebem acréscimos; natureza do servidor nunca vem de cliente; decisão humana é de quem aprova', () => {

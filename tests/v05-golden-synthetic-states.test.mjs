@@ -1,0 +1,44 @@
+// Os seis "estados sintéticos" da matriz golden em que o AGENTE tem decisão A: registros SEM o campo de estado
+// (enum ausente) e a transição "ausente → valor" na alteração, que a tabela enumera de propósito.
+//   events.nature: null>agent_claim, null>operation        evidence.verification: null>declared
+//   agentRuns.state: null>started, null>interrupted, null>finished
+// Caracterização do comportamento vigente para revisão independente (não é uma decisão de política):
+// 2 não são alcançáveis (eventos só recebem acréscimos), 4 são alcançáveis e não elevam privilégio.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {authorizeChange} from '../server/auth/permissions.mjs'
+import {validate} from '../dist/domain/validate.mjs'
+import {temporaryRepository} from './helpers/v04.mjs'
+
+const golden = JSON.parse(readFileSync(new URL('./fixtures/v05-authorization-golden.json', import.meta.url), 'utf8'))
+
+test('a matriz tem exatamente seis estados sintéticos permitidos ao agente', () => {
+  assert.deepEqual(golden.cases.filter(c => /@sem-/.test(c.id) && c.expected[4] === 'A').map(c => c.id).sort(), [
+    'agentRuns.estado:state:null>finished@sem-state', 'agentRuns.estado:state:null>interrupted@sem-state', 'agentRuns.estado:state:null>started@sem-state',
+    'events.estado:nature:null>agent_claim@sem-nature', 'events.estado:nature:null>operation@sem-nature', 'evidence.estado:verification:null>declared@sem-verification'])
+})
+
+test('alcançabilidade: eventos não (só acréscimos); evidência e sessão sem estado, sim — sem escalada nem inconsistência de domínio', async t => {
+  const {repo} = await temporaryRepository(t)
+  const state = repo.loadState().state, node = state.nodes[0], p = node.p
+  const agent = authorizeChange({userId: 'ag', kind: 'agent', name: 'Agente'}, project => project === p ? 'agent' : null)
+  const apply = (collection, type, key, extra) => { try { return repo.applyChanges({opId: 'sint-' + Math.random(), epoch: repo.epoch(), userId: 'ag', origin: 'agent', authorize: agent, ops: [{type, collection, project: p, key, ...extra}]}) } catch (error) { return {status: 'negado', http: error.status} } }
+  const base = (collection, key) => repo.record(collection, p, key).version
+
+  // Eventos: o repositório recusa qualquer alteração antes do verificador.
+  const event = state.events.find(e => e.p === p)
+  assert.equal(apply('events', 'update', event.id, {base: base('events', event.id), fields: {nature: {before: event.nature, after: 'agent_claim'}}}).status, 'invalid')
+
+  // Evidência sem `verification`: o agente cria e depois declara; verificar continua negado.
+  assert.equal(apply('evidence', 'create', 'ev-sint', {record: {id: 'ev-sint', p, node: node.id, title: 'Sem estado', type: 'Documento', origin: 'Local', author: 'Agente'}}).status, 'applied')
+  assert.equal(apply('evidence', 'update', 'ev-sint', {base: base('evidence', 'ev-sint'), fields: {verification: {before: undefined, after: 'declared'}}}).status, 'applied')
+  assert.equal(apply('evidence', 'update', 'ev-sint', {base: base('evidence', 'ev-sint'), fields: {verification: {before: 'declared', after: 'verified'}}}).http, 403)
+
+  // Sessão própria sem `state`: o agente a inicia; a de outra conta continua fora do seu alcance.
+  assert.equal(apply('agentRuns', 'create', 'run-sint', {record: {id: 'run-sint', p, node: node.id, agent: 'ag', start: '2026-01-01'}}).status, 'applied')
+  assert.equal(apply('agentRuns', 'update', 'run-sint', {base: base('agentRuns', 'run-sint'), fields: {state: {before: undefined, after: 'started'}}}).status, 'applied')
+
+  const after = repo.loadState().state
+  assert.deepEqual(validate(after, after.projects.map(x => x.id)).filter(issue => /ev-sint|run-sint/.test(JSON.stringify(issue))), [])
+})
