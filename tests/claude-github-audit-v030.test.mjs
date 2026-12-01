@@ -86,7 +86,8 @@ test('CLA-AUD-011: sessões expiradas são descartadas e o total de sessões é 
 })
 
 test('coexistência: GitHub readonly e Atlas Memory no mesmo servidor e na mesma sessão local', async t => {
-  const {mkdtempSync, mkdirSync, writeFileSync, rmSync} = await import('node:fs')
+  const {mkdtempSync, mkdirSync, writeFileSync} = await import('node:fs')
+  const {rm} = await import('node:fs/promises')
   const {execFileSync} = await import('node:child_process')
   const {tmpdir} = await import('node:os')
   const path = await import('node:path')
@@ -95,10 +96,15 @@ test('coexistência: GitHub readonly e Atlas Memory no mesmo servidor e na mesma
   // REM-001: os hooks "after" rodam na ordem de registro. Remover a pasta antes de fechar o servidor falhava
   // no Windows (EBUSY: o repositório ainda em uso), o hook lançava, o servidor ficava escutando e o processo
   // do arquivo não terminava até o limite do CI. Agora: fecha o servidor, depois remove com novas tentativas.
+  // IND-V04-012: no Node 22.13 do Windows o rmSync ignora maxRetries em EBUSY (falha em milissegundos); a
+  // remoção assíncrona repete de fato. A causa (processo Git vivo depois da leitura) foi corrigida no produto;
+  // a falha da remoção continua lançando.
   let app = null
   t.after(async () => {
     if (app) await new Promise(resolve => app.close(resolve))
-    rmSync(root, {recursive: true, force: true, maxRetries: 50, retryDelay: 100})
+    const started = Date.now()
+    await rm(root, {recursive: true, force: true, maxRetries: 50, retryDelay: 100})
+    if (Date.now() - started > 1000) console.log('[limpeza] pasta da coexistência liberada em ' + (Date.now() - started) + ' ms')
   })
   const git = (...args) => execFileSync('git', ['-C', root, ...args], {env: {...process.env, GIT_CONFIG_GLOBAL: '/dev/null'}})
   git('init', '-q', '-b', 'main'); git('config', 'user.email', 'a@example.test'); git('config', 'user.name', 'Auditoria'); git('config', 'commit.gpgsign', 'false')

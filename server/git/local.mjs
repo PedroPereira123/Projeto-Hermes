@@ -31,7 +31,7 @@ export async function createGitProvider(directory, {strict = false} = {}) {
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key)))
   Object.assign(env, {GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0', GIT_NO_LAZY_FETCH: '1', GIT_NO_REPLACE_OBJECTS: '1', GIT_CONFIG_NOSYSTEM: '1'})
   let filterOverrides = []
-  const counters = {processes: 0}
+  const counters = {processes: 0, live: 0}
   // Configurações do repositório que acionariam programas externos ficam neutralizadas nas consultas.
   const command = args => ['--no-pager', '--literal-pathspecs', '-c', 'core.fsmonitor=false', '-c', 'log.showSignature=false', ...filterOverrides, '-C', root, ...args]
   const git = async (args, {allowMissing = false, maxBuffer = 8 * 1024 * 1024, encoding = 'utf8', signal} = {}) => {
@@ -181,13 +181,22 @@ export async function createGitProvider(directory, {strict = false} = {}) {
     await new Promise((resolve, reject) => {
       counters.processes++
       const child = spawn('git', command(['cat-file', '--batch']), {env, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore']})
+      // Processos ainda vivos: o diretório de trabalho deles é a raiz do repositório (REM-001).
+      counters.live++
+      child.once('close', () => { counters.live-- })
       let chunks = [], buffered = 0, need = null, next = 0, done = false
       const finish = error => {
         if (done) return
         done = true
         clearTimeout(timer)
         signal?.removeEventListener('abort', cancel)
-        if (error) { child.kill(); reject(error) } else resolve()
+        if (error) child.kill()
+        // IND-V04-012 (REM-001): o resultado só sai depois que o processo saiu; vivo, ele mantém a raiz do
+        // repositório como diretório de trabalho. A espera é limitada para nunca prender a consulta.
+        const settle = () => { clearTimeout(guard); if (error) reject(error); else resolve() }
+        const exited = child.pid === undefined || child.exitCode !== null || child.signalCode !== null
+        const guard = exited ? null : setTimeout(() => { child.kill(); settle() }, 5000)
+        if (exited) settle(); else child.once('close', settle)
       }
       const timer = setTimeout(() => finish(expired()), remaining)
       const cancel = () => finish(interrupted())

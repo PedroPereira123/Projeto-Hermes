@@ -5,10 +5,15 @@ type: handoff
 status: active
 authors: [claude]
 created: 2026-11-30
-related_documents: [REPORT-V04, SEC-REVIEW-V04, AUTH-ARCH, CONCURRENCY-ARCH, REAUDIT-V04]
+related_documents: [REPORT-V04, SEC-REVIEW-V04, AUTH-ARCH, CONCURRENCY-ARCH, REAUDIT-V04, ADR-V05-001, RISKS-V04]
 ---
 
 # Handoff para a v0.5
+
+## Requisitos obrigatórios (auditoria independente, 2026-12-01)
+
+1. **Default Deny** ([[ADR-V05-001]]): autorização por tabela explícita de (coleção, campo, transição) e papel, com teste de completude e mutações. **Credenciais reais de agentes não são habilitadas antes disso.**
+2. **Riscos residuais** ([[RISKS-V04]]): hardlinks, autoria de eventos e históricos, replay da ponte após reinício, chaves em claro, limites de taxa e os demais itens marcados "bloqueia" são tratados, com teste, antes de qualquer exposição remota.
 
 ## Antes de começar
 

@@ -44,6 +44,7 @@ Gravidade: **Alta** impede uso local seguro do controle afetado; **Média** comp
 | IND-V04-009 | Baixa | `reset-password` reativa conta desativada sem aviso | registrado |
 | IND-V04-010 | Informativo | eventos com natureza de servidor (`sync`, `external_change`) criáveis pela interface | risco residual já declarado (autoria dentro do registro) |
 | IND-V04-011 | Baixa | alterar item excluído em paralelo devolve 403 ao colaborador em vez de conflito | registrado |
+| IND-V04-012 | **Média** | vazamento de processo: `readBlobs` terminava com o `git cat-file --batch` ainda vivo, prendendo a raiz do repositório no Windows (causa do REM-001) | **corrigido e verificado** |
 
 ### IND-V04-001 · Colaborador apaga a rejeição de um item e o conclui sem aceite
 
@@ -88,6 +89,17 @@ Gravidade: **Alta** impede uso local seguro do controle afetado; **Média** comp
 ### IND-V04-005 · Identidades de agente não autenticam por HTTP (informativo)
 
 `login` exige `kind === 'human'` e não há emissão de token para `kind: 'agent'`. Logo, `guardAgent` e o resíduo de REM-010 (agente altera sessão em andamento de outro agente) só são alcançáveis por chamada direta a `authorizeChange` nos testes. Não é defeito; é capacidade ainda inexistente. Quando houver credencial de agente, a regra `agentRuns && next → permitido` precisa amarrar a sessão à identidade que a criou.
+
+### IND-V04-012 · Processo Git vivo depois da leitura em lote (causa do REM-001)
+
+- **Gravidade:** Média (estabilidade; sem impacto de segurança). **Local:** `server/git/local.mjs`, `readBlobs`.
+- **Pré-condições:** Windows; leitura do vault com objetos Git (`/api/memory/catalog`); carga concorrente na máquina.
+- **Reprodução:** sonda que repete o fluxo do teste de coexistência, fecha o servidor e tenta remover a pasta, com a suíte completa rodando em paralelo no Node 22.13.0.
+- **Observado:** a promessa resolvia ao terminar de **ler** a saída do `git cat-file --batch`, antes de o processo **sair**. O processo roda com `-C <raiz>`, isto é, com o diretório de trabalho dentro do repositório; enquanto vivo, o Windows recusa remover a pasta (`EBUSY`). Sob carga, a saída demorava 1 a 4 s.
+- **Evidência:** com o servidor, **13/25** rodadas encontraram a pasta ocupada (liberada em 1,3 a 3,9 s); controle sem servidor, mesmas operações de repositório e arquivo: **0/25**; com a correção, mesma carga: **0/25**. Teste de regressão vermelho antes (`stats().live` = 1 ao resolver), verde depois.
+- **Correção:** `finish` só resolve ou rejeita depois do `close` do processo, com espera limitada a 5 s (o processo é encerrado se não sair). Contador `live` em `stats()` para o teste.
+- **Regressão:** `tests/v04-independent-audit.test.mjs` › IND-V04-012.
+- **Risco residual:** leituras de um único objeto e demais comandos usam `execFile`, que já só devolve depois do fechamento; nenhum outro processo de longa duração foi encontrado.
 
 ### IND-V04-007 · Harness de mutação contava tempo esgotado como morte
 
@@ -176,7 +188,12 @@ Arquivos: `safePath` recusa nomes sensíveis e reservados; leitura confere `real
 
 ## REM-001 e REM-004
 
-- **REM-001 (travamento do CI no Windows): aberto, mitigado.** Causa provável (servidor de teste não fechado por `EBUSY` no hook) corrigida no teste. Evidência posterior: 3 execuções 6/6 (`5432f79` ×2, `5a43d5a` ×1) e 2 execuções locais completas no Windows (Node 26) sem travar. Antes da correção o Windows já alternava sucesso e travamento (4 sucessos, 3 travamentos), então 3 sucessos seguidos não distinguem correção de sorte. O processo que mantém a pasta em uso não foi identificado.
+- **REM-001 (CI do Windows: travamento e depois `EBUSY`).** Depois da integração, o CI [46678414268](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46678414268) falhou em Windows · Node 22.13.0 com `EBUSY` no teste de coexistência (o Node 24 passou). Investigação direcionada:
+  - **Causa confirmada (por intervenção e controle):** processo `git cat-file --batch` ainda vivo depois da leitura, com o diretório de trabalho na pasta (IND-V04-012). Não foi observado diretamente por uma ferramenta de handles: a listagem de processos leva cerca de 1 s e o processo já tinha saído; a atribuição vem do controle sem servidor (0/25) e do efeito da correção (13/25 → 0/25).
+  - **Causa confirmada do sintoma rápido:** no Node 22.13.0 do Windows, `rmSync` **ignora `maxRetries`** em `EBUSY` e falha em 3 ms; `fs/promises.rm` com as mesmas opções repete e remove em cerca de 2,9 s; no Node 26 os dois repetem (sonda com processo filho cujo diretório de trabalho está na pasta). Por isso o teste falhava em 1,1 s só no 22.13.
+  - **Mitigação no teste:** a limpeza da coexistência passou a `await rm(..., {maxRetries: 50, retryDelay: 100})`, instrumentada (registra quando passa de 1 s) e sem suprimir erro.
+  - **Hipótese não confirmada:** os travamentos antigos (antes de `5432f79`) eram o mesmo `EBUSY` com o hook lançando antes de fechar o servidor, como já sugeria a reauditoria; não há log para confirmar todos.
+  - **Estado:** causa corrigida e verificada localmente (Node 22.13.0: coexistência 20/20 isolada e 20/20 sob carga, sem nenhuma limpeza acima de 1 s); classificação final no CI, ver [[CP-IND-AUDIT-V04]]. Não é declarado resolvido pela ausência de recorrência, e sim pela causa confirmada e corrigida, sujeito às execuções do CI.
 - **REM-004 (falha intermitente do primeiro acesso): aberto, não reproduzido.** Ver [[IND-AUDIT-TESTS-V04]]. Sem causa identificada; a instrumentação existente captura a próxima ocorrência.
 
 ## GitHub

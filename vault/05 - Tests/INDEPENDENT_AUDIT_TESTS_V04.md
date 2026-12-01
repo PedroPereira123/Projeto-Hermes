@@ -26,6 +26,22 @@ Ambiente: Windows 10, Node 26.13.1, Playwright com Chrome. Todos os servidores e
 
 Nenhuma asserção existente foi alterada, nenhum teste foi desativado e nenhum tempo limite foi mudado.
 
+## REM-001 · investigação no Node 22.13.0 (Windows)
+
+Node 22.13.0 oficial (`node-v22.13.0-win-x64.zip`, SHA-256 `b0feb09e…8429`, conferido com o `SHASUMS256.txt` de nodejs.org), fora do repositório.
+
+| Experimento | Resultado |
+|---|---|
+| teste de coexistência isolado, `5a43d5a`+auditoria | 20/20 aprovados (não reproduz isolado) |
+| `rmSync` × `rm` com `maxRetries: 50, retryDelay: 100`, pasta presa por processo filho (3 s) | **22.13: `rmSync` EBUSY em 3 ms; `rm` ok em 2 924 ms**; 26: ambos ok em cerca de 2,9 s |
+| idem, pasta com arquivo aberto | ambos ok (Windows abre com compartilhamento de exclusão) |
+| sonda do fluxo de coexistência, isolada (8×) | 0 ocupações; nenhum processo com a pasta no comando |
+| sonda sob carga (suíte completa em paralelo, 25×) | **13/25 ocupadas**, liberadas em 1,3 a 3,9 s; nenhum processo com a pasta no comando quando listado |
+| controle sem servidor, mesma carga (25×) | **0/25** |
+| teste IND-V04-012 antes da correção | `stats().live` = 1 ao resolver (vermelho) |
+| sonda sob carga com a correção (25×) | **0/25** |
+| coexistência com a correção: isolada 20× / sob carga 20× | **20/20 / 20/20**, nenhuma limpeza acima de 1 s |
+
 ## Sondas de ataque (HTTP, servidor temporário)
 
 | Sonda | Resultado em `5a43d5a` |

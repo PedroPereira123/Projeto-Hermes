@@ -51,6 +51,7 @@ type: index
 - [[CP-HERMES-V04|Checkpoint da v0.4]]
 - [[REPORT-V04|Relatório da v0.4]]
 - [[IND-AUDIT-V04|Auditoria independente final]] · [[IND-AUDIT-TESTS-V04|testes]] · [[CP-IND-AUDIT-V04|checkpoint]] · [[HANDOFF-IND-AUDIT-V04|handoff]]
+- [[ADR-V05-001|Default Deny: requisito obrigatório da v0.5]] · [[RISKS-V04|Riscos residuais antes de exposição remota]]
 
 A Frente A foi executada pelo Claude em substituição ao Codex; os nomes `CODEX_*` e `COD-*` identificam a frente, não a autoria.
 

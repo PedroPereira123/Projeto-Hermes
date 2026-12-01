@@ -93,3 +93,26 @@ test('IND-V04-004: banco do esquema 3 com dados migra para o 4 com cópia prévi
   const copy = new DatabaseSync(path.join(directory, 'backups', copies[0]), {readOnly: true})
   try { assert.equal(copy.prepare('PRAGMA user_version').get().user_version, 3) } finally { copy.close() }
 })
+
+// IND-V04-012 (REM-001): readBlobs resolvia ao terminar de ler a saída do "git cat-file --batch", antes de o
+// processo sair. O processo roda com a raiz do repositório como diretório de trabalho; no Windows isso
+// impede remover a pasta (EBUSY) por alguns segundos depois de o servidor fechar, sob carga.
+test('IND-V04-012: a leitura em lote só termina depois que o processo Git saiu', async t => {
+  const {execFileSync} = await import('node:child_process')
+  const {mkdtemp: temp, writeFile, mkdir} = await import('node:fs/promises')
+  const {createGitProvider} = await import('../server/git/local.mjs')
+  const root = await temp(path.join(os.tmpdir(), 'hermes-ind012-'))
+  t.after(() => rm(root, {recursive: true, force: true, maxRetries: 20, retryDelay: 100}))
+  const run = (...args) => execFileSync('git', ['-C', root, ...args], {stdio: ['ignore', 'pipe', 'pipe']})
+  run('init', '-q', '-b', 'main'); run('config', 'user.email', 'fixture@example.test'); run('config', 'user.name', 'Fixture'); run('config', 'commit.gpgsign', 'false')
+  await mkdir(path.join(root, 'vault'))
+  for (let i = 0; i < 5; i++) await writeFile(path.join(root, 'vault', 'nota-' + i + '.md'), '# Nota ' + i + '\n')
+  run('add', '.'); run('commit', '-q', '-m', 'Base')
+  const git = await createGitProvider(root)
+  const entries = await git.tree('HEAD', ['vault'])
+  for (let round = 0; round < 5; round++) {
+    const results = await git.readBlobs(entries)
+    assert.equal(results.size, 5)
+    assert.equal(git.stats().live, 0, 'processo Git ainda vivo quando a leitura terminou (rodada ' + round + ')')
+  }
+})
