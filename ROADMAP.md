@@ -12,7 +12,7 @@ Vault Markdown por projeto (compatível com o Obsidian) como memória técnica p
 Consolidação das duas auditorias da v0.3.0 e duas correções de homologação. Falta: integrar pela PR, verificar a `main` após o merge e só então criar a tag.
 
 ## Defeitos abertos (correção antes de ampliar a integração)
-HOM-031-003 a 010 no [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md): reconciliação em resposta parcial, preservação de bloqueio manual e de dependências locais, e sincronização em andamento durante restauração.
+HOM-031-003, 004, 005, 007, 008 e 009 no [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md): reconciliação em resposta parcial, status e percentual desconhecidos, preservação de dependências locais e recuperação com armazenamento cheio. HOM-031-006 e 010 foram corrigidos depois da 0.3.1.
 
 ## v0.3.0 — entregue
 Atlas Memory (vault Markdown local) e Branch Intelligence (comparação Git somente leitura), integrados à estabilização 0.2.1.

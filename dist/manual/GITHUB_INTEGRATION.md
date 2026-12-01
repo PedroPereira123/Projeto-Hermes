@@ -97,6 +97,8 @@ Issue fechada como concluída vira "executada"; como não planejada ou duplicada
 ## Reconciliação e atualização
 
 - Repetir não duplica e preserva IDs internos.
+- O Status "Blocked" cria um bloqueio com origem no GitHub, e só ele é removido quando o Status muda. Um bloqueio que já exista sem essa origem é mantido.
+- A resposta de uma sincronização pedida antes de "Restaurar demonstração" ou de importar um backup é descartada.
 - Um item consultado por inteiro atualiza suas próprias relações. Itens ausentes só viram "não encontrados" em consulta completa e sem itens ocultos; em consulta parcial ficam desatualizados. Nada é apagado.
 - Marco sem itens fica como "sem vínculo" ou "indisponível": isso não prova que foi excluído.
 - Atualização automática: desligada por padrão, intervalo mínimo de 1 minuto, uma consulta por vez, recuo após falha temporária e parada após falha de credencial ou acesso. A falha de um Project não impede os demais no mesmo ciclo; a falha mais grave decide o próximo passo.
@@ -110,7 +112,7 @@ Issue fechada como concluída vira "executada"; como não planejada ou duplicada
 - Campos de outros tipos (usuários, repositório, revisores) não são lidos como valor.
 - Sem fila de conflitos. Issue transferida não foi testada.
 - `ATLAS_GITHUB_ALLOWED_REPOS` filtra no servidor **depois** da consulta; para restringir o acesso em si, restrinja o token. Com o filtro ativo, os diagnósticos viram um aviso genérico. Rascunhos não são filtrados.
-- Há defeitos de reconciliação abertos (listas truncadas, resposta parcial, bloqueio manual): ver HOM-031-003 a 010 no relatório da 0.3.1.
+- Há defeitos de reconciliação abertos (listas truncadas, resposta parcial, status e percentual): ver HOM-031-003, 004, 005, 007 e 008 no relatório da 0.3.1.
 
 ## Webhooks (preparação; não implementados nem registrados)
 

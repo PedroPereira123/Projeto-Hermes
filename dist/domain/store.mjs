@@ -52,6 +52,10 @@ function assertSafe(state) {
   for (const key of [...COLLECTIONS, ...EXTRA]) for (const record of Array.isArray(state[key]) ? state[key] : []) assertRecord(record)
 }
 
+// Identidade do estado: muda quando ele é substituído por inteiro (restauração ou importação).
+// Respostas pedidas a um estado anterior são descartadas. Ausente em estados nunca substituídos.
+const replacing = state => ({...state, epoch: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)})
+
 export function createStore(storage, seed) {
   const parse = text => {
     const state = migrate(JSON.parse(text), seed)
@@ -73,12 +77,12 @@ export function createStore(storage, seed) {
       }
     },
     save(state) { storage.setItem(KEY, JSON.stringify(state)) },
-    reset() { const state = seed(); this.save(state); return state },
+    reset() { const state = replacing(seed()); this.save(state); return state },
     exportBackup(state) { return JSON.stringify({format: 'atlas-backup', version: VERSION, exportedAt: new Date().toISOString(), state}, null, 2) },
     importBackup(text) {
       const data = JSON.parse(text)
       if (data?.format !== 'atlas-backup') throw Error('Arquivo não é um backup do Atlas')
-      return parse(JSON.stringify(data.state))
+      return replacing(parse(JSON.stringify(data.state)))
     }
   }
 }
