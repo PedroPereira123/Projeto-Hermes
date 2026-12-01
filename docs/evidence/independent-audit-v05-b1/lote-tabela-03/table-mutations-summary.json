@@ -1,0 +1,30 @@
+{
+ "total": 30,
+ "byStatus": {
+  "MORTA": 30
+ },
+ "byKind": {
+  "servidor-para-cliente": {
+   "MORTA": 17
+  },
+  "remocao-linha": {
+   "MORTA": 2
+  },
+  "ampliacao-agente": {
+   "MORTA": 2
+  },
+  "autoria": {
+   "MORTA": 9
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 14,
+  "E1Matriz": 15,
+  "ambos": 1,
+  "outros": 0
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}
