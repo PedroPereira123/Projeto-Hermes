@@ -19,12 +19,15 @@ related_documents: [REVIEW-PACKAGE-V04, REAUDIT-V04, SEC-REVIEW-V04, CP-V04-REME
 
 ## Parecer
 
-**Apto para integração local com ressalvas.**
+**Apto para integração local com ressalvas** (parecer definitivo sobre o PR #10, commit `631874e`, 2026-12-01).
+
+- CI da matriz completa (Ubuntu 22.13/24/26, Windows 22.13/24, Chrome) **aprovado 6/6 em três execuções** do mesmo commit: [46684534610, tentativas 1, 2 e 3](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46684534610). A execução anterior, [46678414268](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46678414268) sobre `411aa21`, falhou no Windows · Node 22.13.0 (REM-001), o que levou à investigação e à correção IND-V04-012.
+- Os 16 testes novos da auditoria passaram em todos os jobs, inclusive Linux e Node 22.13.0 e 24.
 
 - Encontrado e corrigido **um defeito alto** de autorização (IND-V04-001: colaborador apagava a rejeição de um item e o concluía sem aceite) e **um médio** (IND-V04-002: colaborador forjava entradas no histórico de decisões e de aceite). Ambos são da mesma classe de REM-009/REM-010: transições e campos não classificados na lista de regras por coleção.
 - As mutações independentes mostraram defesas essenciais sem teste (IND-V04-006, média); 11 testes acrescentados, sem mudança de comportamento.
 - Não foi encontrada escalada de privilégio entre papéis de gestão (criar usuários, definir papéis, parear ponte, importar, restaurar), acesso entre projetos, corrupção ou perda de dados, nem regressão funcional nas suítes.
-- As ressalvas estão em [Condições para o merge](#condições-para-o-merge) e em [Riscos aceitos](#riscos-aceitos): REM-001 e REM-004 continuam abertos; as correções desta auditoria não passaram pelo CI (Linux e Node 22.13/24) porque o workflow só roda em PRs para a `main`.
+- Ressalvas: REM-004 continua aberto; riscos residuais em [[RISKS-V04]]; Default Deny exigido antes de credenciais de agente ([[ADR-V05-001]]); aprovação humana do merge pendente.
 - **Não** há prontidão para implantação pública: sem TLS, segundo fator, cifragem em repouso, limites de tentativa persistentes nem proteção contra repetição após reinício na ponte.
 
 ## Achados
@@ -193,8 +196,8 @@ Arquivos: `safePath` recusa nomes sensíveis e reservados; leitura confere `real
   - **Causa confirmada do sintoma rápido:** no Node 22.13.0 do Windows, `rmSync` **ignora `maxRetries`** em `EBUSY` e falha em 3 ms; `fs/promises.rm` com as mesmas opções repete e remove em cerca de 2,9 s; no Node 26 os dois repetem (sonda com processo filho cujo diretório de trabalho está na pasta). Por isso o teste falhava em 1,1 s só no 22.13.
   - **Mitigação no teste:** a limpeza da coexistência passou a `await rm(..., {maxRetries: 50, retryDelay: 100})`, instrumentada (registra quando passa de 1 s) e sem suprimir erro.
   - **Hipótese não confirmada:** os travamentos antigos (antes de `5432f79`) eram o mesmo `EBUSY` com o hook lançando antes de fechar o servidor, como já sugeria a reauditoria; não há log para confirmar todos.
-  - **Estado:** causa corrigida e verificada localmente (Node 22.13.0: coexistência 20/20 isolada e 20/20 sob carga, sem nenhuma limpeza acima de 1 s); classificação final no CI, ver [[CP-IND-AUDIT-V04]]. Não é declarado resolvido pela ausência de recorrência, e sim pela causa confirmada e corrigida, sujeito às execuções do CI.
-- **REM-004 (falha intermitente do primeiro acesso): aberto, não reproduzido.** Ver [[IND-AUDIT-TESTS-V04]]. Sem causa identificada; a instrumentação existente captura a próxima ocorrência.
+  - **Estado: corrigido, com causa confirmada.** Local (Node 22.13.0): coexistência 20/20 isolada e 20/20 sob carga, nenhuma limpeza acima de 1 s. CI sobre `631874e`: três execuções 6/6; nos seis jobs Windows, coexistência entre 0,76 e 1,30 s, nenhum `EBUSY`, nenhuma limpeza acima de 1 s. A classificação se apoia na causa confirmada por intervenção, não só na ausência de recorrência; o acompanhamento continua (a limpeza instrumentada registra qualquer demora).
+- **REM-004 (falha intermitente do primeiro acesso): aberto.** Sem causa identificada; não reproduzido em 1 execução local e 3 do CI (37/37 cada). A ausência de recorrência não o resolve; a instrumentação existente captura a próxima ocorrência.
 
 ## GitHub
 
@@ -202,11 +205,12 @@ Os 20 cenários da sandbox têm evidência real versionada, sem token nem login.
 
 ## Riscos aceitos
 
-Os da tabela de segurança documental para uso local; REM-001 e REM-004 abertos; REM-013; IND-V04-005, 008 a 011; padrão "permitir para quem escreve" com lista de regras por coleção.
+Os da tabela de segurança documental para uso local, consolidados em [[RISKS-V04]]; REM-004 aberto; REM-013; IND-V04-005, 008 a 011; padrão "permitir para quem escreve" com lista de regras por coleção.
 
 ## Condições para o merge
 
-1. Aprovação explícita do responsável (GATE 6).
-2. Abrir as correções desta branch no PR #10 (ou PR sobre a branch da v0.4) para que o CI rode a matriz completa (Ubuntu 22.13/24/26, Windows 22.13/24, Chrome) **sobre `a7479ef` em diante**; aqui só houve Windows · Node 26.
-3. Aceitar explicitamente REM-001 e REM-004 como riscos abertos, ou reexecutar o CI do Windows algumas vezes antes do merge.
-4. Manter a orientação de não expor o servidor nem a ponte fora do loopback.
+1. Levar as correções ao PR #10 e obter o CI completo: **cumprido** (`631874e`, três execuções 6/6).
+2. Aprovação explícita do responsável (GATE 6). Sem merge automático e sem tag.
+3. Aceitar REM-004 como risco aberto, não bloqueante.
+4. Manter a orientação de não expor o servidor nem a ponte fora do loopback ([[RISKS-V04]]).
+5. Na v0.5, cumprir [[ADR-V05-001]] antes de habilitar credenciais reais de agentes.

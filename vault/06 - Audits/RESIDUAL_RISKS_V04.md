@@ -29,7 +29,7 @@ related_documents: [IND-AUDIT-V04, SEC-REVIEW-V04, REAUDIT-V04, ADR-V05-001, HAN
 | R-13 | Agente sem credencial HTTP; resíduo de REM-010 (agente altera sessão em andamento de outro) | IND-V04-005 | sem efeito hoje | **bloqueia credenciais de agente** | [[ADR-V05-001]] item 4 |
 | R-14 | Item arquivado indistinguível de removido | REM-013 | aceito | aceito | — |
 | R-15 | Cobertura GitHub não homologada: responsáveis > 20, campos > 50, iteração, Project de organização, fine-grained em privado | REM-005 | aceito | revisar | homologar antes de uso com esses dados |
-| R-16 | **REM-001** CI do Windows (travamento/`EBUSY`) | REAUDIT-V04, IND-V04-012 | causa confirmada e corrigida; estado final em [[CP-IND-AUDIT-V04]] | — | acompanhar o CI; `rmSync` do Node 22.13 não repete em `EBUSY` |
+| R-16 | **REM-001** CI do Windows (travamento/`EBUSY`) | REAUDIT-V04, IND-V04-012 | corrigido com causa confirmada; CI 6/6 em três execuções de `631874e` | — | acompanhar o CI; `rmSync` do Node 22.13 não repete em `EBUSY` |
 | R-17 | **REM-004** falha intermitente do primeiro acesso no navegador | REAUDIT-V04 | **aberto** | — | analisar a próxima ocorrência instrumentada |
 
 REM-001 e REM-004 **não** são declarados resolvidos pela ausência de recorrência; ver [[CP-IND-AUDIT-V04]] para as execuções observadas.

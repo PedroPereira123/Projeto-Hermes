@@ -20,16 +20,16 @@ related_documents: [IND-AUDIT-V04, IND-AUDIT-TESTS-V04, CP-IND-AUDIT-V04, HANDOF
 |---|---|
 | `a7479ef` | `server/auth/permissions.mjs`: IND-V04-001 (dispensar aprovação exige quem aprova), IND-V04-002 (histórico de decisão e de aceite só por quem aprova), IND-V04-003 (`syncRuns` só recebe acréscimos); `tests/v04-independent-audit.test.mjs` (4 testes, inclusive migração 3 → 4) |
 | `f229d88` | `scripts/meta-audit/mutate.mjs` (tempo esgotado à parte; `MUTATIONS`/`MUTATION_TESTS`), `scripts/meta-audit/mutations-independent.json`, evidência `docs/evidence/v04-independent-audit/rem014-writes-independent.json` |
-| seguintes | `tests/v04-independent-defenses.test.mjs` (IND-V04-006), evidências das mutações; documentação (estas quatro notas, índice) e resultados das mutações |
+| `3d23a93` | `tests/v04-independent-defenses.test.mjs` (IND-V04-006) e evidências das mutações |
+| `411aa21` | documentação da auditoria e índice |
+| `631874e` | IND-V04-012 (REM-001): `readBlobs` espera o processo Git sair; limpeza assíncrona instrumentada na coexistência; ADR-V05-001 (Default Deny) e RISKS-V04 |
+| seguinte | consolidação do parecer definitivo |
 
-Nenhuma rota, ID, forma persistida ou migração foi alterada.
+Nenhuma rota, ID, forma persistida ou migração foi alterada. A única mudança de comportamento fora da autorização é IND-V04-012: a leitura em lote só termina depois que o processo Git sai.
 
-## Para integrar
+## Estado da integração
 
-1. Levar os commits ao PR #10 (por exemplo `git cherry-pick a7479ef f229d88` e os de documentação na `feature/v0.4-infrastructure`), ou abrir um PR da branch de auditoria contra a branch da v0.4.
-2. Confirmar o CI completo (Ubuntu 22.13/24/26, Windows 22.13/24, Chrome). Aqui só rodou Windows · Node 26.
-3. Decidir REM-001 e REM-004 como riscos aceitos ou repetir o CI do Windows.
-4. Aprovação explícita do responsável (GATE 6). Sem merge automático, sem tag.
+Integrado ao PR #10 por fast-forward (autorizado em 2026-12-01). CI completo aprovado 6/6 em três execuções de `631874e`. Falta só a aprovação explícita do merge (GATE 6); sem merge automático, sem tag.
 
 ## Para a v0.5 (não iniciado)
 
@@ -41,5 +41,6 @@ Nenhuma rota, ID, forma persistida ou migração foi alterada.
 ## Ambiente deixado
 
 - `F:/Projetos/Projeto-Hermes-v04-audit`: worktree da branch `audit/v0.4-independent-review`.
-- `F:/Projetos/Projeto-Hermes-v04-audit-mut`: worktree destacado auxiliar, descartável (`git worktree remove`).
+- `F:/Projetos/Projeto-Hermes-v04-audit-mut`: worktree destacado auxiliar, descartável (preservado nesta operação).
+- `F:/Projetos/Projeto-Hermes-v04`: worktree da `feature/v0.4-infrastructure` de outro usuário do Windows; a ref local dele continua em `5a43d5a` até um `git pull` nele.
 - Logs locais fora do repositório: `F:/Projetos/audit-*.log`, `F:/Projetos/audit-mut-*.tsv`.

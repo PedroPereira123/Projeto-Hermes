@@ -37,14 +37,20 @@ Restrições respeitadas: sem merge, sem tag, sem alteração da `main`, sem v0.
 | 9 | Navegador | 37/37 aprovados | — |
 | 10 | Mutações (autor e independentes) | autor 31/31; independentes 21/38 → 35/38 com 11 testes novos (IND-V04-006) | documentação |
 | 11 | CI do PR (leitura) e REM-001/004 | classificados abertos | documentação |
-| 12 | Documentação e publicação da branch | quatro notas, índice | documentação |
+| 12 | Documentação e publicação da branch | quatro notas, índice | `411aa21` |
+| 13 | Integração autorizada ao PR #10 | ancestralidade confirmada; fast-forward `5a43d5a..411aa21` publicado direto no remoto (o worktree `Projeto-Hermes-v04` pertence a outro usuário do Windows e não foi tocado) | `411aa21` |
+| 14 | CI [46678414268](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46678414268) | **falhou** só em Windows · Node 22.13.0: `EBUSY` na limpeza da coexistência (REM-001); demais 4 jobs aprovados, Chrome pulado | — |
+| 15 | Investigação do REM-001 (Node 22.13.0 oficial, SHA-256 conferido) | `rmSync` ignora `maxRetries` em `EBUSY` no 22.13; sob carga 13/25 ocupadas, controle sem servidor 0/25; causa: `git cat-file --batch` vivo depois de `readBlobs` (IND-V04-012); com a correção 0/25; coexistência 20/20 isolada e 20/20 sob carga; suítes completas 22.13.0 e 26: 303, 301 aprovados, 0 falhas | `631874e` |
+| 16 | CI [46684534610](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46684534610), tentativas 1, 2, 3 | **6/6 nas três**, Chrome incluído; 16 testes novos em todos os jobs; Windows sem `EBUSY` nem limpeza acima de 1 s | `631874e` |
+| 17 | Default Deny e riscos residuais | [[ADR-V05-001]], [[RISKS-V04]], requisitos no [[HANDOFF-V05]] | `631874e` |
+| 18 | Consolidação | parecer definitivo, checkpoint, testes, handoff | commit de consolidação |
 
 ## Pendências
 
-- CI da matriz completa sobre as correções (o workflow só roda em PR/push para a `main`).
-- GATE 6: aprovação do responsável.
-- REM-001 e REM-004 abertos.
+- GATE 6: aprovação do responsável para o merge.
+- REM-004 aberto (sem causa; não reproduzido).
+- REM-001: corrigido com causa confirmada (IND-V04-012); acompanhamento pela limpeza instrumentada.
 
 ## Próximo passo
 
-Decisão do responsável: levar `a7479ef` e `f229d88` ao PR #10 (cherry-pick ou merge da branch de auditoria na branch da v0.4), observar o CI e decidir o merge.
+Decisão do responsável sobre o merge do PR #10. Nenhum merge, tag ou alteração da `main` foi feito; a v0.5 não foi iniciada; branches e worktrees preservados.

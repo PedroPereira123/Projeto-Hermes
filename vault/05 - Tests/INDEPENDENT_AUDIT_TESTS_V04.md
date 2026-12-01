@@ -11,7 +11,7 @@ related_documents: [IND-AUDIT-V04, CP-IND-AUDIT-V04, TEST-V04, REAUDIT-V04]
 
 # Testes da auditoria independente da v0.4
 
-Ambiente: Windows 10, Node 26.13.1, Playwright com Chrome. Todos os servidores em pastas temporárias com dados e contas fictícios; nenhum uso do `~/.hermes`. **Não executado localmente:** Linux e Node 22.13/24 (indisponíveis nesta máquina); para esses, só o CI do PR #10 sobre `5a43d5a` (Ubuntu 22.13/24/26 e Windows 22.13/24 aprovados, run 46662334006), que **não** inclui as correções desta auditoria.
+Ambiente: Windows 10, Node 26.13.1, Playwright com Chrome. Todos os servidores em pastas temporárias com dados e contas fictícios; nenhum uso do `~/.hermes`. Linux e Node 24 só no CI do PR #10 (seção abaixo); Node 22.13.0 também localmente.
 
 ## Execuções
 
@@ -22,9 +22,19 @@ Ambiente: Windows 10, Node 26.13.1, Playwright com Chrome. Todos os servidores e
 | `npm test` com a correção | `a7479ef` | 291: 289 aprovados, 2 pulados, 0 falhas |
 | `npm run test:browser` | `a7479ef` | **37/37 aprovados** (3,6 min, em paralelo com mutações) |
 | `npm test` final | com `tests/v04-independent-defenses.test.mjs` | **302: 300 aprovados, 2 pulados, 0 falhas** |
+| `scripts/test.mjs` com IND-V04-012, Node 22.13.0 e 26 (Windows) | `631874e` | **303: 301 aprovados, 2 pulados, 0 falhas** em ambos |
 | REM-014 na sandbox real, somente leitura | `f229d88` | importação 61 nós; 3 consultas sem mudança: 0 linhas em `changes`, 0 nós regravados, 0 eventos, revisão +0; 24 pedidos ao GitHub, nenhum de escrita (`docs/evidence/v04-independent-audit/rem014-writes-independent.json`) |
 
 Nenhuma asserção existente foi alterada, nenhum teste foi desativado e nenhum tempo limite foi mudado.
+
+## CI do PR #10
+
+| Execução | Commit | Resultado |
+|---|---|---|
+| [46678414268](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46678414268) | `411aa21` | **falhou**: Windows · Node 22.13.0, `EBUSY` na coexistência (1 falha em 302); Windows 24 e Ubuntu 22.13/24/26 aprovados; Chrome pulado |
+| [46684534610](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46684534610), tentativa 1 | `631874e` | 6/6; Ubuntu 303/303, Windows 301/303 (2 pulados); 16 testes novos em todos os jobs |
+| 46684534610, tentativa 2 | `631874e` | 6/6; Windows: coexistência 0,96 e 1,20 s, sem `EBUSY` |
+| 46684534610, tentativa 3 | `631874e` | 6/6; Windows: coexistência 1,26 e 0,76 s, sem `EBUSY` |
 
 ## REM-001 · investigação no Node 22.13.0 (Windows)
 
@@ -99,6 +109,5 @@ A afirmação "30/30 mutações mortas" da reauditoria é verdadeira para o conj
 
 ## Não verificado
 
-- Linux e Node 22.13/24 com as correções desta branch (depende do CI do PR).
 - CLA-AUD-001/002 (pulados no Windows; aprovados no Ubuntu do CI de `5a43d5a`).
-- REM-004: uma execução do navegador, sem falha; não reproduzido, não resolvido.
+- REM-004: uma execução local e três do CI do navegador, sem falha; não reproduzido, não resolvido.
