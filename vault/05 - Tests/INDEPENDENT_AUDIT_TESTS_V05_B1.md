@@ -1,5 +1,7 @@
 # Testes da auditoria independente v0.5 B1
 
+> A seção inicial registra a rodada publicada em `fab2e56`. A seção **Continuação** traz a avaliação vigente.
+
 ## Execução registrada
 
 Ambiente: Linux Cloud, Node 24.22.3, npm 11.19.1, commit auditado `727e36f7671686939da66ea6a02844ab5049bcd7`.
@@ -23,3 +25,20 @@ Ambiente: Linux Cloud, Node 24.22.3, npm 11.19.1, commit auditado `727e36f767168
 - Testar cada sessão: própria/alheia, started/interrupted/finished, legado sem proprietário; conferir concorrência e reload após carimbo.
 - Gerar mutações independentes de ampliação de papel por campo, remoção de condições de propriedade, selo, autoria e isolamento.
 - Validar individualmente as 21 equivalências; tempo esgotado nunca é detecção.
+
+## Continuação em 2026-12-01
+
+A implementação permaneceu em `727e36f7671686939da66ea6a02844ab5049bcd7`. Confira `docs/evidence/independent-audit-v05-b1/ambiente.txt` para as versões desta execução.
+
+| Verificação local | Resultado |
+|---|---|
+| `npm ci --cache /tmp/hermes-npm-cache` | Aprovada |
+| `npm run test:browser -- --config docs/evidence/independent-audit-v05-b1/playwright.chromium.config.mjs` | 37/37. Configuração importou a original e trocou o canal pelo caminho do Chromium local. |
+| `ATLAS_BROWSER_EXECUTABLE=/usr/bin/chromium node scripts/v03-browser-smoke.mjs` | Aprovado |
+| `node --test docs/evidence/independent-audit-v05-b1/contratos.test.mjs` | 8/8. Inclui entrada interna com vínculo divergente, isolamento, propriedade, selo, transição, autoria e recarga concorrente. |
+| `node --test docs/evidence/independent-audit-v05-b1/sensibilidade.test.mjs` | 4/4. O controle passa e cada ampliação em um campo faz a asserção correspondente falhar. As três falhas foram injetadas somente no processo de teste e desfeitas. |
+| Campanha do executor existente, consolidada | 834 detectadas e 21 equivalentes segundo o executor. Sem timeout, inválida ou sobrevivente classificada. Uma equivalência foi contestada na revisão. |
+
+A cobertura de A-02 nesta rodada é a rejeição atômica de incoerência de vínculo ao gravar internamente. Enums e metadados aninhados nas três entradas privilegiadas ainda precisam de evidência independente. A-03 tem expectativas derivadas de decisões e aplicadas individualmente aos casos selecionados.
+
+O `npm test` de `fab2e56` registrou 352 aprovados no Linux. CLA-AUD-001 e CLA-AUD-002 são condicionados a skip no Windows em `tests/claude-audit-v030.test.mjs`, explicando a distribuição 350/2 do implementador. O CI externo está documentado separadamente em `ci-46740260960.json`.

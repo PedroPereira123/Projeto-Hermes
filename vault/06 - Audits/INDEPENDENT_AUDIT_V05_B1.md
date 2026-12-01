@@ -1,5 +1,7 @@
 # Auditoria independente v0.5 / B1 — Default Deny
 
+> A seção inicial registra a rodada publicada em `fab2e56`. A seção **Continuação** traz a avaliação vigente.
+
 **Estado:** parcial/inconclusivo; **parecer: NÃO APTO nesta execução** para o G1 parcial: núcleo. Este parecer não declara defeito confirmado nem aprova o G1 integral. A campanha autoral inteira e os testes browser obrigatórios não puderam ser concluídos neste ambiente; resultado positivo seria prematuro.
 
 ## Resumo e baseline
@@ -60,3 +62,40 @@ R-02, R-04 a R-10 continuam bloqueios conforme registro; R-13 depende da proprie
 2. Reexecutar todas as 855 mutações em diretório novo, manter logs e resumo; revisar individualmente cada equivalente com caso concreto.
 3. Acrescentar mutações por campo para observer/agent e casos de API contra ingestão privilegiada malformada, autoria, selos, propriedade e cross-project.
 4. Aguardar parecer de reauditoria antes de habilitar credenciais reais.
+
+## Continuação em 2026-12-01
+
+**Parecer vigente para o G1 parcial: núcleo — NÃO APTO.** A-01 está encerrado quanto à execução do navegador e à cobertura dos 855 IDs. A prova exigida pelo ADR-V05-001, item 6, ainda depende da resolução de uma equivalência contestada. A-02 continua como lacuna de evidência para a validação integral de ingestões internas. A-03 foi reduzido com oito testes de contrato independentes e três mutações pontuais detectadas. A evidência segue limitada aos campos e fluxos testados.
+
+| Fonte | Evidência |
+|---|---|
+| Checkpoint `fab2e56` | 352 aprovados no Linux, smoke Chromium aprovado, 662 IDs de mutação aproveitáveis. |
+| Continuação local, implementação `727e36f` | 37 E2E e smoke aprovados com Chromium. Oito contratos próprios aprovados. Três ampliações individuais detectadas, com controle positivo. |
+| CI do PR #13, run `46740260960` | Metadados do GitHub confirmam 7/7 jobs e SHA de origem `727e36f7671686939da66ea6a02844ab5049bcd7`. Inclui Chrome e smoke, matriz Linux/Windows e mutações. Os logs detalhados retornaram Forbidden no download. A verificação do CI está limitada aos metadados do run e dos jobs. |
+| Campanha consolidada local | 855 IDs distintos, dos quais 834 detectados, 21 rotulados equivalentes pelo executor, zero sobreviventes classificados, zero timeouts e zero inválidas. Foram reexecutados 203 IDs na continuação, com 10 já presentes no checkpoint para completar a rodada das equivalências. |
+
+A diferença entre 352 e 350/2 é compatível com o código. `tests/claude-audit-v030.test.mjs:31,49` marca CLA-AUD-001 e CLA-AUD-002 com `skip: process.platform === 'win32'`. Esses dois testes executam no Linux e são ignorados no Windows, ambiente registrado pelo implementador. O resultado do CI no Windows é evidência complementar da matriz, sem homologação física.
+
+### Onze riscos do pacote
+
+| Nº | Resolução nesta rodada |
+|---|---|
+| 1 | Confirmado com teste do cliente e transporte simulado. Com edição pendente, o resumo é salvo e a autoria provisória permanece na UI até leitura explícita. O teste de integração do repositório confirmou carimbo e preservação de uma gravação independente. Risco de exibição residual. |
+| 2 | Confirmado no verificador. Agente não altera sessão legada sem proprietário. Humanos com escrita continuam regidos pelos selos e permissões comuns. |
+| 3 | Confirmado em teste. Agente titular edita sessão interrompida sem `end`. Encerrada é selada. A distinção está prevista no ADR, nota de aplicação 5. |
+| 4 | Confirmado. Colaborador reclassifica `imported → declared`. O teste preserva origem e título. O papel dessa reclassificação continua decisão de política. |
+| 5 | Confirmado. O repositório rejeita exclusão direta de projeto mesmo com autoridade interna. A mensagem direciona à substituição explícita. |
+| 6 | Confirmado. `CONDITIONS` contém a semântica executável das travas. As mutações desses predicados foram detectadas pelo executor. |
+| 7 | Confirmado por inspeção. `checkRecord` valida identidade e projeto no caminho incremental. O teste confirmou recusa atômica com projeto divergente. `insertRecords` recebe o estado preparado por substituição e importação, sem aplicar o verificador de permissões. A validação de enum e estrutura aninhada para todas as origens privilegiadas segue sem demonstração. |
+| 8 | Confirmado. As ampliações do executor por coleção não medem toda ampliação unitária. A auditoria detectou três alterações independentes para observador em `docs`. |
+| 9 | Confirmado. No executor, HTTP e regressões adicionais são condicionais à ausência de detecção pelos grupos iniciais. |
+| 10 | Confirmado quanto à autoria do E1 original. Os novos contratos derivam expectativas do ADR e do pacote, sem usar a tabela como oráculo. A tabela é usada apenas para injetar falhas no experimento de sensibilidade. |
+| 11 | REM-004 continua aberto. A passagem do E2E nesta rodada não estabelece resolução de uma falha intermitente. |
+
+### Achados vigentes e remediação
+
+- **A-02, médio, lacuna de evidência.** O ADR distingue a confiança na origem da aplicação da tabela. `server/persistence/repository.mjs:152` e `:301` usam caminhos diferentes para gravar. O contrato independente de vínculo diverge dos casos de enum e estrutura aninhada, que seguem sem cobertura suficiente. Opus deve inventariar as validações de normalização, restauração e migração separadamente e verificar rejeição atômica das formas inválidas em cada entrada. Nenhuma vulnerabilidade de ingestão foi confirmada.
+- **A-03, médio, cobertura parcial.** A autoria dos testes passou a ser independente para oito contratos. O oráculo de leitura detectou ampliações em `docs.title`, `docs.summary` e `docs.version`. Opus deve estender essa análise a outros campos e papéis, inclusive aos campos que dependem de travas e à identidade vinculada a credencial quando a integração correspondente estiver disponível.
+- **A-04, médio, equivalência contestada.** A justificativa de `codigo:11:completude` depende de `dist/domain/schema.mjs:89` e da guarda em `server/auth/permissions.mjs` na criação. A comparação textual dos caminhos não demonstra equivalência de estrutura ou do contrato de recusa. A mutação sobreviveu à suíte existente e recebeu o rótulo predefinido de equivalente. Esta é uma diferença potencial na variante, identificada por inspeção, sem vulnerabilidade confirmada no produto. Opus deve demonstrar a equivalência ou ampliar a cobertura para detectar a retirada da guarda. A revisão individual dos 21 casos está em `docs/evidence/independent-audit-v05-b1/equivalencias.md`.
+
+As condições do G1 integral seguem dependentes de B2/B3, incluindo identidade e propriedade persistidas por credencial, isolamento e autoria no transporte, ausência de escrita livre pelas rotas de agentes e repetição das mutações com o esquema ampliado. Continuam abertos os riscos de exposição remota e as homologações físicas já enumeradas.
