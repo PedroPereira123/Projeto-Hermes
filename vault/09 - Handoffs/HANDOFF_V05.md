@@ -46,3 +46,10 @@ A v0.4 está **concluída e publicada** (tag `v0.4.0`, `cdbff56`, 2026-12-01): r
 7. Revisar o mínimo de Node antes de abril de 2027.
 
 Há uma conversa de desenho pausada sobre acesso de agentes por MCP (HANDOFF_V03.md).
+
+## Atualização (2026-12-01): especificação recebida e auditada
+
+- A especificação da v0.5 foi entregue pelo responsável, auditada e revisada: [[PRD-V05]], [[ACCEPT-V05]], [[AGENT-INT-ARCH]], [[ADRS-V05]], [[PLAN-V05]], [[DOC-AUDIT-V05]].
+- O ponto de partida da implementação passa a ser [[HANDOFF-IMPL-V05]]. Este handoff permanece como registro do estado da v0.4.
+- "Servidor MCP somente leitura primeiro" virou a fase de leitura do B3. "Credencial de agente" virou o ADR-V05-003 (uma identidade, várias credenciais por máquina). A conversa de desenho pausada do HANDOFF_V03 foi resolvida pelo [[ADR-V05-002]].
+- A dívida 1 (autorização por lista de campos permitidos) é o B1 ([[PLAN-V05-B1]]).

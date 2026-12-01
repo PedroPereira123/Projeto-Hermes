@@ -2,9 +2,17 @@
 
 **Estado:** simulada. Nenhuma API do Notion é chamada e não há credencial.
 
-**Estratégia (Local First, Cloud Optional):** o Notion é a memória estratégica; o vault guarda apenas referências por link, sem sincronização de conteúdo. A API do Notion só será considerada depois de persistência central e autenticação (preparadas na v0.4, ainda não homologadas para uso remoto; nenhuma integração com o Notion foi acrescentada).
+**Estratégia a partir da v0.5 (2026-12-01, `vault/03 - Decisions/ADR-V05-004-SOURCES-OF-TRUTH.md`):**
+- o Notion é a fonte primária da documentação formal dos projetos;
+- os agentes o consultam e editam com os próprios conectores autorizados;
+- o Hermes guarda só referências, observações declaradas e evidências;
+- o Hermes **não** terá cliente Notion.
+
+**Até a v0.4 (Local First, Cloud Optional):** o Notion é a memória estratégica; o vault guarda apenas referências por link, sem sincronização de conteúdo. A API do Notion só será considerada depois de persistência central e autenticação (preparadas na v0.4, ainda não homologadas para uso remoto; nenhuma integração com o Notion foi acrescentada).
 
 ## Contrato (`server/notion/provider.mjs`)
+
+**Obsoleto a partir da v0.5:** o `RealNotionProvider` não será implementado, e `syncDocument` (cópia de conteúdo) contraria o ADR-V05-004. O mock permanece como demonstração até o B4. O texto abaixo é preservado como histórico.
 
 `listPages`, `getPage`, `getProperties`, `getBlocks` (paginado), `listChildPages`, `getReferences`, `getUpdateMetadata`, `syncDocument` e `linkPage`.
 

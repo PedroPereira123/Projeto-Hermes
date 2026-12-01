@@ -29,6 +29,8 @@ ponte local ── conexão que ela abre ──┘  (vault e Git de onde a ponte
 | Estado operacional do Hermes, contas, permissões, histórico de alterações | banco do Hermes |
 | Índice documental | derivado e reconstruível; não é gravado no banco |
 
+Nota de 2026-12-01: na v0.5, o Notion passa a ser a fonte primária da documentação formal dos projetos, e o vault a memória operacional ([[ADR-V05-004]]). Esta tabela descreve a v0.4.
+
 ## Os dois modos
 
 | | Central (padrão do `npm start`) | Navegador (`ATLAS_PERSISTENCE=off` ou servidor estático) |

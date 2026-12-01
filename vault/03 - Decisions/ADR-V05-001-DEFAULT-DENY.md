@@ -34,3 +34,14 @@ related_documents: [IND-AUDIT-V04, ADR-V04-002, AUTH-ARCH, HANDOFF-V05, RISKS-V0
 ## Critério de aceite na v0.5
 
 Credenciais reais de agente só são habilitadas quando: (a) a tabela cobre 100% dos campos da semente e das coleções; (b) o teste de completude e o de pares permitido/negado passam no CI da matriz completa; (c) as mutações das regras são todas detectadas; (d) há revisão independente da tabela.
+
+## Nota de aplicação (2026-12-01, não altera a decisão)
+
+**Registro:** 2026-12-01, a partir de DA-03 e dos achados A-06, A-15 e A-16 da auditoria. Este texto entra no ADR-V05-001 como seção datada. Ele **restringe** a forma de cumprir o ADR e não relaxa nenhum item.
+
+1. **Sem exceção por origem.** A exceção "autoridade do servidor (sincronização, importação, restauração)" do item 1 é implementada como lista fechada de origens internas, que nunca são alcançáveis por requisição HTTP de cliente. Hoje `if (origin !== 'ui') return` em `server/auth/permissions.mjs` libera qualquer origem diferente de `ui`. Isso é substituído, e um teste chama a API de agentes com outras origens. A remoção da lista entra no conjunto de mutações.
+2. **Completude por esquema declarado.** O teste do item 5 percorre um esquema declarado de todas as coleções de `COLLECTIONS`, além da semente. Medição S3: `syncRuns`, `connections` e `presets` estão vazias na semente, de modo que um teste baseado só nela passaria em vão. São 149 campos de primeiro nível na semente, e 71 deles não são citados nas regras atuais.
+3. **Transições a partir dos enums do domínio** (`dist/domain/states.mjs` e equivalentes), não dos valores observados na semente, que mostra só 49 valores.
+4. **"Credencial real"** é qualquer credencial de agente emitida em instância que contenha dados não fictícios. Antes do G1 são permitidas: instância de sandbox com `ATLAS_DATA_DIR` isolado, só dados da semente demonstrativa ou sintéticos, e tokens descartáveis. Clientes reais (Claude Code, Codex) podem ser usados contra essa sandbox.
+5. **Propriedade de AgentRun.** O item 4 implica: (a) `agent` derivado da conta autenticada; (b) selo apenas na sessão encerrada; (c) registros de supervisão como registros próprios, nunca edição da sessão alheia.
+6. **Bloqueadores do G1 (DA-03):** R-01, R-03 e R-13, fechados com teste. R-02 bloqueia o piloto com escrita no vault. R-10 bloqueia o uso de dados reais por agentes e é tratado antes dele (DA-10).

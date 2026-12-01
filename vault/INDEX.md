@@ -33,7 +33,7 @@ type: index
 - [[REVIEW-CODEX-V032|Revisão do trabalho recuperado do Codex]]
 - [[REPORT-V032|Relatório da v0.3.2]]
 - [[CP-HERMES-V032|Checkpoint da v0.3.2]]
-- [[STRATEGIC-POLICY|Referências estratégicas]]
+- [[STRATEGIC-POLICY|Referências estratégicas]] (superada por [[ADR-V05-004]])
 
 ## v0.4 · Infraestrutura
 
@@ -52,6 +52,15 @@ type: index
 - [[REPORT-V04|Relatório da v0.4]]
 - [[IND-AUDIT-V04|Auditoria independente final]] · [[IND-AUDIT-TESTS-V04|testes]] · [[CP-IND-AUDIT-V04|checkpoint]] · [[HANDOFF-IND-AUDIT-V04|handoff]]
 - [[ADR-V05-001|Default Deny: requisito obrigatório da v0.5]] · [[RISKS-V04|Riscos residuais antes de exposição remota]]
+
+## v0.5 · Agent Integration (especificação auditada; implementação não iniciada)
+
+- [[PRD-V05|PRD]] (com matriz de rastreabilidade) · [[INTERVIEW_V05|Entrevista Q01–Q66 e decisões DA-01–DA-10]]
+- [[ACCEPT-V05|Critérios de aceite e gates]] · [[AGENT-INT-ARCH|Arquitetura de integração de agentes]]
+- [[ADRS-V05|Decisões da v0.5]]: [[ADR-V05-002]] · [[ADR-V05-003]] · [[ADR-V05-004]] · [[ADR-V05-005]]
+- [[PLAN-V05|Plano definitivo]] · [[BACKLOG-V05|Backlog por bloco]] · [[PLAN-V05-B1|Plano de execução do B1]]
+- [[DOC-AUDIT-V05|Parecer da auditoria documental]] · [[SPIKES-V05|Testes de viabilidade]] · [[HOMOLOG-V05|Situação de homologação]]
+- [[HANDOFF-IMPL-V05|Handoff de implementação]] · [[CP-V05-B0|Checkpoint do B0]]
 
 A Frente A foi executada pelo Claude em substituição ao Codex; os nomes `CODEX_*` e `COD-*` identificam a frente, não a autoria.
 

@@ -8,6 +8,14 @@
 ## Estratégia: Local First, Cloud Optional
 Vault Markdown por projeto (compatível com o Obsidian) como memória técnica primária. Notion como memória estratégica, restrito a referências por link, sem sincronização de conteúdo. A API do Notion só entra depois de persistência central e autenticação.
 
+**Atualizada pela especificação da v0.5 (2026-12-01, [ADR-V05-004](vault/03%20-%20Decisions/ADR-V05-004-SOURCES-OF-TRUTH.md)):**
+- Notion: documentação formal;
+- vault: memória operacional;
+- repositório: código e contratos;
+- Hermes: estado e referências.
+
+O Hermes não terá cliente Notion. O Local First do núcleo continua.
+
 ## v0.3.1 — entregue
 Consolidação das duas auditorias da v0.3.0 e duas correções de homologação. Integrada pelo PR #5, verificada na `main` e marcada com a tag `v0.3.1`.
 
@@ -26,7 +34,17 @@ Substitui o plano anterior "Operational Integration": persistência central, mig
 Ficaram fora, para versões futuras: escrita controlada no GitHub, aprovações vinculadas a operações externas, webhooks, GitHub App, acesso remoto (TLS, segundo fator, implantação) e adaptador PostgreSQL.
 
 ## v0.5 — Agent Integration
-Ponto de partida em [HANDOFF_V05](vault/09%20-%20Handoffs/HANDOFF_V05.md). Aguarda especificação do responsável. Requisito obrigatório antes de credenciais reais de agentes: [autorização Default Deny](vault/03%20-%20Decisions/ADR-V05-001-DEFAULT-DENY.md).
+Especificação recebida, auditada e revisada em 2026-12-01:
+- [PRD](vault/01%20-%20Requirements/PRD_V05.md);
+- [critérios de aceite](vault/01%20-%20Requirements/V05_ACCEPTANCE_CRITERIA.md);
+- [plano definitivo](vault/04%20-%20Development/V05_IMPLEMENTATION_PLAN.md), com os blocos B0 a B7 e os gates G0 a G4;
+- [parecer da auditoria](vault/06%20-%20Audits/PARECER_AUDITORIA_V05.md).
+
+O B0 (documental) está em revisão. Os demais blocos aguardam autorização.
+
+Requisito obrigatório antes de credenciais reais de agentes: [autorização Default Deny](vault/03%20-%20Decisions/ADR-V05-001-DEFAULT-DENY.md).
+
+O ponto de partida anterior, [HANDOFF_V05](vault/09%20-%20Handoffs/HANDOFF_V05.md), foi preservado como registro.
 Servidores MCP; sessões e eventos reais de agentes; handoffs automatizados; protocolos de execução; supervisão operacional.
 
 ## v1.0 — Production

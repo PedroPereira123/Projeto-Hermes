@@ -63,6 +63,13 @@ Na interface, `ui/panel.mjs` reúne painel contextual, dados do GitHub, vínculo
 
 O vault Markdown de cada projeto é a memória técnica primária, e o Notion é a memória estratégica, ligado por referências. Registro completo em `vault/03 - Decisions/ADR-LOCAL-FIRST-001.md`.
 
+**Substituída em parte em 2026-12-01** por `vault/03 - Decisions/ADR-V05-004-SOURCES-OF-TRUTH.md`:
+- o Notion passa a ser a fonte primária da documentação formal;
+- o vault passa a ser a memória operacional;
+- o Hermes não terá cliente Notion.
+
+O Local First do núcleo continua vigente.
+
 ## ADR-005 · CI econômico no GitHub Actions (aceita na 0.3.2)
 
 Unitários em matriz de Node e um único job de navegador, que só roda se eles passarem. Usa o Chrome já instalado no runner, sem baixar navegador nem publicar artefatos, e cancela execuções superadas. Roda em Pull Requests e na `main`.

@@ -1,5 +1,17 @@
 # Registro de alterações
 
+## Não publicado · v0.5 em preparação
+
+### Documentação (B0, branch `docs/v0.5-especificacao`; sem código funcional)
+- Especificação auditada da v0.5 no vault:
+  - PRD com matriz de rastreabilidade Q01–Q66 e DA-01–DA-10;
+  - entrevista original preservada;
+  - critérios de aceite, arquitetura, plano definitivo, backlog (uma Issue por bloco, ainda não criadas) e plano de execução do B1;
+  - parecer da auditoria, testes de viabilidade e situação de homologação.
+- ADR-V05-002 a 005 propostos. Nota de aplicação ao ADR-V05-001, sem alterar a decisão. ADR-LOCAL-FIRST-001 substituído em parte pelo ADR-V05-004.
+- Notas de substituição, com o histórico preservado, em: política de memória estratégica, NOTION_INTEGRATION, HANDOFF_V03, HANDOFF_V05, DATA_MODEL, ROADMAP, README e ARCHITECTURE.
+- Protocolo de gestão versionado (`hermes-protocol/1`). Classificação dos riscos residuais para agentes (DA-03, DA-10).
+
 ## 0.4.0 · 1 de dezembro de 2026
 
 Infraestrutura, persistência e conectividade. Local First, Cloud Optional.

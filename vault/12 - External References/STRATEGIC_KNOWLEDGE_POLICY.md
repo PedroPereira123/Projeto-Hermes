@@ -2,9 +2,13 @@
 id: STRATEGIC-POLICY
 title: Política de memória estratégica
 type: policy
+status: superseded
+superseded_by: [ADR-V05-004]
 ---
 
 # Política de memória estratégica
+
+> **Superada por [[ADR-V05-004]] (2026-12-01).** O Notion passou a ser a fonte primária da documentação formal dos projetos, e o vault a memória operacional. O campo `strategic_references` continua aceito pelo índice e serve para referências a documentos formais no Notion, até o B4 da v0.5 revisar o nome. O texto abaixo é preservado como histórico.
 
 A estratégia é Local First, Cloud Optional ([[ADR-LOCAL-FIRST-001]]): o vault Markdown, compatível com o Obsidian, é a memória técnica primária, e o Notion é a memória estratégica.
 

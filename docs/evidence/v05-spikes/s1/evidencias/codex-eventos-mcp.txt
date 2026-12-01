@@ -1,0 +1,12 @@
+mcp: hermes_spike/hermes_status started
+mcp: hermes_spike/hermes_status (failed)
+MCP tool call requires approval, but approval policy is never
+mcp: hermes_spike/hermes_listar_projetos started
+mcp: hermes_spike/hermes_listar_projetos (failed)
+MCP tool call requires approval, but approval policy is never
+mcp: hermes_spike/hermes_contexto started
+mcp: hermes_spike/hermes_contexto (failed)
+MCP tool call requires approval, but approval policy is never
+mcp: hermes_spike/hermes_registrar_dificuldade started
+mcp: hermes_spike/hermes_registrar_dificuldade (failed)
+MCP tool call requires approval, but approval policy is never
