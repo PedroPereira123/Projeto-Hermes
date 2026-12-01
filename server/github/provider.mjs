@@ -218,7 +218,10 @@ export class RealGitHubProvider extends ReadOnlyProvider {
     }
     for (const item of base.items) {
       const cut = (item.truncated || []).filter(k => k !== 'blockedBy')
-      if (cut.length) errors.push('lista incompleta em ' + (item.repository || 'rascunho') + '#' + (item.number ?? '-') + ': ' + cut.join(', '))
+      if (cut.length) {
+        complete = false
+        errors.push('lista incompleta em ' + (item.repository || 'rascunho') + '#' + (item.number ?? '-') + ': ' + cut.join(', '))
+      }
     }
     return {source: 'github', origin: 'github', project: base.project, items: base.items, complete, errors, fetchedAt: new Date().toISOString()}
   }

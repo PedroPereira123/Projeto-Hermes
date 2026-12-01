@@ -1,0 +1,70 @@
+// Regressões de HOM-031-003, 004, 005, 007, 008 e 009. Vários cenários partem dos testes não
+// commitados do Codex, preservados em recovery/codex-audit-v030, revisados e adaptados.
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {GitHubClient} from '../server/github/client.mjs'
+import {RealGitHubProvider} from '../server/github/provider.mjs'
+import {richFetch} from './fixtures/github-rich.mjs'
+import {response} from './fixtures/github.mjs'
+import {seed} from '../dist/model.mjs'
+import {applyImport, DEFAULT_MAPPING} from '../dist/domain/sync.mjs'
+import {progressOf, progressText} from '../dist/domain/progress.mjs'
+import {nextActions, GROUPS} from '../dist/domain/actions.mjs'
+import {createStore, KEY, CORRUPT_KEY} from '../dist/domain/store.mjs'
+
+const status = value => ({fieldId: 'STATUS', name: 'Status', type: 'single_select', value})
+const snapshot = () => ({origin: 'github', complete: true, fetchedAt: '2026-11-30T12:00:00Z', errors: [],
+  project: {nodeId: 'PVT_HOM', title: 'Projeto sintético', closed: false},
+  items: [1, 2].map(number => ({nodeId: 'ISSUE_HOM_' + number, itemId: 'ITEM_HOM_' + number, type: 'ISSUE', number,
+    title: 'Item ' + number, body: 'Requisito sintético', state: 'OPEN', repository: 'fixture/hom', relationsComplete: true,
+    parentNodeId: null, blockedBy: [], fields: [status('Todo')], milestone: number === 1 ? {id: 'M_HOM', title: 'Marco', state: 'OPEN'} : null}))})
+function setup(change = () => {}, mapping = DEFAULT_MAPPING) {
+  const s = seed(), snap = snapshot()
+  change(snap)
+  const {projectId: p} = applyImport(s, snap, mapping)
+  const node = number => s.nodes.find(n => n.p === p && n.external?.nodeId === 'ISSUE_HOM_' + number)
+  const actions = () => nextActions(s, p)
+  const groupOf = number => Object.entries(actions().groups).find(([, list]) => list.some(i => i.node.id === node(number).id))?.[0]
+  return {s, snap, p, node, actions, groupOf, again: () => applyImport(s, snap, mapping)}
+}
+
+// HOM-031-003
+for (const field of ['labels', 'assignees', 'closedByPullRequestsReferences', 'timelineItems', 'fieldValues']) {
+  test('HOM-031-003: lista truncada de ' + field + ' torna a consulta parcial', async () => {
+    const source = richFetch()
+    const provider = new RealGitHubProvider(new GitHubClient({fetch: async (url, init) => {
+      const body = await (await source(url, init)).json()
+      const first = body.data.node.items.nodes[0]
+      const connection = field === 'fieldValues' ? first.fieldValues : first.content[field]
+      if (connection) connection.pageInfo.hasNextPage = true
+      return response(body)
+    }}))
+    const result = await provider.syncProject('PVT_1')
+    assert.equal(result.complete, false)
+    const s = seed(), applied = applyImport(s, result)
+    assert.equal(applied.complete, false)
+    assert.equal(s.connections.find(c => c.p === applied.projectId).lastSuccess, null)
+  })
+}
+
+test('HOM-031-003: bloqueadores paginados com sucesso continuam completos', async () => {
+  const result = await new RealGitHubProvider(new GitHubClient({fetch: richFetch({manyBlockers: true})})).syncProject('PVT_1')
+  assert.equal(result.complete, true)
+})
+
+test('HOM-031-003: Status cortado da resposta não rebaixa o estado conhecido', () => {
+  const c = setup(s => { s.items[0].fields = [status('In Progress')] })
+  assert.equal(c.node(1).execution, 'in_progress')
+  c.snap.complete = false; c.snap.items[0].fields = []; c.snap.items[0].truncated = ['fieldValues']
+  c.again()
+  assert.equal(c.node(1).execution, 'in_progress')
+  assert.equal(c.node(1).external.status, 'In Progress')
+})
+
+test('HOM-031-003: fechamento da Issue vale mesmo com os campos cortados', () => {
+  const c = setup(s => { s.items[0].fields = [status('In Progress')] })
+  Object.assign(c.snap.items[0], {state: 'CLOSED', stateReason: 'COMPLETED', fields: [], truncated: ['fieldValues']})
+  c.again()
+  assert.equal(c.node(1).execution, 'executed')
+})
+

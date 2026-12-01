@@ -148,7 +148,11 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     const body = String(item.body ?? '')
     node.description = body.slice(0, BODY_LIMIT)
     node.descriptionTruncated = body.length > BODY_LIMIT
-    const state = mapState(item, mapping)
+    // Com os campos cortados, a falta do Status não informa nada: o estado conhecido é mantido.
+    const keepState = !fresh && !!item.truncated?.includes('fieldValues') && statusOf(item, mapping) === null &&
+      !['CLOSED', 'MERGED'].includes(item.state) && (wasState || null) === (item.state || null)
+    const known = {execution: node.external.mappedExecution, status: node.external.status}
+    const state = keepState ? {execution: known.execution, blocked: false} : mapState(item, mapping)
     if (fresh || node.external.mappedExecution !== state.execution) {
       setExecution(node, state.execution, null)
       if (state.execution === 'not_started') node.progress = state.unknown ? null : 0
@@ -156,7 +160,7 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     }
     const owned = applyFields(node, item, mapping)
     // Só o bloqueio vindo do GitHub segue a origem; um bloqueio sem essa marca é preservado.
-    if (!node.blocked || node.blocked.source === 'github') node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : null
+    if (!keepState && (!node.blocked || node.blocked.source === 'github')) node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : null
 
     const parentId = ids.get(item.parentNodeId)
     if (parentId) { node.parent = parentId; node.parentOutside = null }
@@ -166,7 +170,7 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     else if (whole || fresh) { node.parent = p; node.parentOutside = null }
 
     const print = fingerprint(node.title, body)
-    node.external = {nodeId: item.nodeId, projectId: snap.project.nodeId, projectItemId: item.itemId, repositoryId: item.repositoryId || null, repository: item.repository || null, issueId: item.databaseId ?? null, issueNumber: item.number ?? null, milestoneId: item.milestone?.id || null, parentIssueId: item.parentNodeId || null, url: safeUrl(item.url), createdAt: item.createdAt || null, updatedAt: item.updatedAt, connectionId: 'conn-' + p, type: item.type, state: item.state || null, stateReason: item.stateReason || null, status: statusOf(item, mapping), mappedExecution: state.execution, ownedFields: owned, fingerprint: print, subIssuesTotal: item.subIssuesTotal || 0}
+    node.external = {nodeId: item.nodeId, projectId: snap.project.nodeId, projectItemId: item.itemId, repositoryId: item.repositoryId || null, repository: item.repository || null, issueId: item.databaseId ?? null, issueNumber: item.number ?? null, milestoneId: item.milestone?.id || null, parentIssueId: item.parentNodeId || null, url: safeUrl(item.url), createdAt: item.createdAt || null, updatedAt: item.updatedAt, connectionId: 'conn-' + p, type: item.type, state: item.state || null, stateReason: item.stateReason || null, status: keepState ? known.status : statusOf(item, mapping), mappedExecution: state.execution, ownedFields: owned, fingerprint: print, subIssuesTotal: item.subIssuesTotal || 0}
     node.fields = structuredClone(fieldList(item.fields))
     node.labels = structuredClone(item.labels || [])
     node.assignees = [...(item.assignees || [])]
