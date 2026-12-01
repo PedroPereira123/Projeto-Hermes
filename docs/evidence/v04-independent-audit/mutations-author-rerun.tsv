@@ -1,0 +1,31 @@
+M01	MORTA	14s	Q_ITEMS desequilibrada (chave removida)	sincronização percorre todas as páginas e normaliza vários repositórios | falha em uma relação marca a sincronização como parcial | mapeamento: fechada não é aprovada e marco não vira pai
+M02	MORTA	11s	Q_ITEMS sem endCursor (paginação quebra na API real)	sincronização percorre todas as páginas e normaliza vários repositórios | falha em uma relação marca a sincronização como parcial | mapeamento: fechada não é aprovada e marco não vira pai
+M03	MORTA	10s	Q_ITEMS declara $cursor sem usar (erro de validação na API real)	sincronização percorre todas as páginas e normaliza vários repositórios | falha em uma relação marca a sincronização como parcial | mapeamento: fechada não é aprovada e marco não vira pai
+M04	MORTA	55s	ponte aceita nonce repetido	o núcleo recusa requisições sem assinatura válida, antigas ou repetidas
+M05	MORTA	48s	ponte autentica dispositivo revogado	REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação
+M06	MORTA	31s	ponte ignora relógio (assinatura antiga aceita)	o núcleo recusa requisições sem assinatura válida, antigas ou repetidas
+M07	MORTA	51s	ponte aceita método diferente do da operação	REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação
+M08	MORTA	38s	cliente da ponte aceita job sem assinatura válida	o executor recusa pedidos fora do protocolo, mesmo assinados
+M09	MORTA	40s	núcleo aceita requisição sem assinatura válida	o núcleo recusa requisições sem assinatura válida, antigas ou repetidas
+M10	MORTA	13s	sem papel no projeto vira administrador	um usuário não enxerga nem altera projetos sem associação
+M11	MORTA	13s	históricos podem ser reescritos	colaborador não exclui o que registra decisão, aceite ou verificação | o histórico de uma solicitação só cresce, para qualquer papel
+M12	MORTA	15s	autoridade do GitHub desligada	a autoridade do GitHub é preservada mesmo para o proprietário
+M13	MORTA	15s	aprovação não exigida	papéis: observador lê, colaborador opera, só administrador aprova e verifica | REM-009: administrador não reaplica com a própria autoridade o conflito enviado por um colaborador | REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova
+M14	MORTA	16s	registro de outro projeto aceito	nenhum registro fica sem projeto ou com o projeto retirado
+M15	MORTA	11s	sessão revogada continua válida	logout, revogação individual e troca de senha encerram sessões
+M16	MORTA	11s	sessão ociosa não expira	sessões expiram por inatividade e por prazo absoluto
+M17	MORTA	150s	commits exclusivos por diferença simétrica	CLA-AUD-009: commits exclusivos saem da ancestralidade, mesmo além de 50 commits
+M18	MORTA	160s	exclusões sensíveis a caixa	CLA-AUD-004: exclusões valem sem distinção de caixa em leitura atual, histórica e diffs
+M19	MORTA	130s	arquivo .key deixa de ser sensível	CLA-AUD-003: diff de chave privada ou arquivo .env fora do vault não é exposto nem exportável
+M20	MORTA	131s	troca de arquivo entre verificação e abertura aceita	REM-002: a troca do arquivo entre a verificação e a abertura continua rejeitada
+M21	MORTA	4s	REM-009 desfeito	REM-009: administrador não reaplica com a própria autoridade o conflito enviado por um colaborador
+M22	MORTA	15s	conflito visível com acesso a um só projeto do envio	REM-011/M22: conflito com envio em vários projetos não aparece a quem escreve em só um deles
+M23	MORTA	142s	segredo AWS não é ocultado	REM-011/M23: cada padrão conhecido de segredo é ocultado
+M24	MORTA	137s	chave privada não é ocultada	CLA-AUD-003: padrões conhecidos de segredo são ocultados e o texto comum é preservado | a exportação da revisão oculta segredos em todos os formatos e informa a contagem
+M25	MORTA	135s	proveniência commitada marcada como worktree (CLA-AUD-013)	CLA-AUD-006: snapshot commitado inclui nota removida só no worktree e ignora nota local | CLA-AUD-013: origem do documento e estado do worktree são separados, com datas da revisão
+M26	MORTA	132s	documento ilegível some em silêncio (CLA-AUD-014)	REM-011/M26: documento do worktree que não pode ser lido aparece como indisponível, não some
+M27	MORTA	5s	filtro de repositórios desligado (COD-AUD-006)	COD-AUD-002: pai fora dos repositórios autorizados fica sinalizado, sem expor título nem referência
+M28	MORTA	5s	concorrência otimista ignora versão base	aceite não se aplica a um trabalho que mudou em paralelo (campos acoplados)
+M29	MORTA	16s	opId de outra conta tratado como duplicado	REM-011/M29: o identificador de envio de outra conta não faz a alteração sumir como duplicada
+M30	MORTA	6s	REM-010 desfeito	REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova
+M31	MORTA	9s	truncamento pela presença de pageInfo (REM-012)	sincronização percorre todas as páginas e normaliza vários repositórios | REM-012: resposta com a forma real do GitHub é normalizada sem continuações nem truncamento falso | as listas truncadas são paginadas até o fim e a consulta fica completa
