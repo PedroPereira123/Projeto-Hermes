@@ -5,7 +5,11 @@ import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const files = ['test.mjs', ...readdirSync(new URL('../tests', import.meta.url)).filter(name => name.endsWith('.test.mjs')).sort().map(name => 'tests/' + name)]
+// Testes independentes da auditoria do Codex (B1): executados onde foram entregues, sem cópia nem reescrita,
+// para preservar autoria e expectativas originais (docs/evidence/independent-audit-v05-b1/).
+const INDEPENDENT = 'docs/evidence/independent-audit-v05-b1'
+const independent = readdirSync(new URL('../' + INDEPENDENT, import.meta.url)).filter(name => name.endsWith('.test.mjs')).sort().map(name => INDEPENDENT + '/' + name)
+const files = ['test.mjs', ...readdirSync(new URL('../tests', import.meta.url)).filter(name => name.endsWith('.test.mjs')).sort().map(name => 'tests/' + name), ...independent]
 // No CI, um segundo reporter aponta em tempo real o arquivo ou teste que não termina, e cada arquivo
 // de teste imprime os recursos ativos se continuar vivo depois de 90 s (REM-001).
 // Nenhum dos dois altera tempo limite, repete testes ou encerra processos.

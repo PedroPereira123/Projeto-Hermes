@@ -1,0 +1,105 @@
+// B1 · remediação A-03: autorização por campo, transição, contexto de trava e papel, com expectativas FIXAS.
+// - tests/fixtures/v05-authorization-golden.json guarda a decisão esperada (A efetivo, S aceito sem efeito,
+//   N negado) para cada papel, em mais de 1.200 casos enumerados a partir do ESQUEMA declarado e dos enums do domínio.
+//   O arquivo é uma fotografia revisada: a lista de casos NÃO vem da tabela de permissões, então ampliar ou
+//   estreitar um papel num campo, transição ou trava muda o resultado sem mudar o caso e é detectado.
+// - As invariantes abaixo são escritas à mão a partir do ADR-V05-001 e não leem a tabela nem a fotografia
+//   como oráculo de "o que deveria ser": se a fotografia for regenerada com um erro, elas falham.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {cases, decide, ROLES} from '../scripts/meta-audit/golden-authorization.mjs'
+
+const golden = JSON.parse(readFileSync(new URL('./fixtures/v05-authorization-golden.json', import.meta.url), 'utf8'))
+const [OWNER, ADMIN, COLLAB, OBSERVER, AGENT] = [0, 1, 2, 3, 4]
+const op = (collection, type) => ({type, collection, project: 'p1', key: 'k'})
+const parts = c => { const [collection, rest] = c.id.split('@')[0].split(/\.(.+)/); return {collection, kind: rest.split(':')[0], name: rest.split(':').slice(1).join(':')} }
+
+test('golden: o conjunto de casos acompanha o esquema declarado (campo novo exige nova linha revisada)', () => {
+  assert.deepEqual(cases().map(c => c.id), golden.cases.map(c => c.id))
+  assert.deepEqual(golden.roles, ROLES)
+})
+
+test('golden: cada decisão, por papel, é a fotografia revisada', () => {
+  let decisions = 0
+  for (const c of golden.cases) {
+    const current = c.current === null ? null : structuredClone(c.current)
+    const next = c.next === null ? null : structuredClone(c.next)
+    ROLES.forEach((role, i) => {
+      // JSON descarta chaves undefined; o caso "limpar" depende delas só para esvaziar o campo.
+      assert.equal(decide(role, op(c.collection, c.op), current && structuredClone(current), next && structuredClone(next)), c.expected[i], `${c.id} por ${role}`)
+      decisions++
+    })
+  }
+  assert.equal(decisions, golden.cases.length * ROLES.length)
+  assert.ok(decisions > 6000)
+})
+
+test('invariante ADR: observador nunca escreve, em nenhum campo, transição ou contexto', () => {
+  const written = golden.cases.filter(c => c.expected[OBSERVER] === 'A')
+  assert.deepEqual(written.map(c => c.id), [])
+})
+
+test('invariante ADR: agente só declara eventos e evidências, e só age nas próprias sessões ativas', () => {
+  const allowed = golden.cases.filter(c => c.expected[AGENT] === 'A')
+  assert.deepEqual([...new Set(allowed.map(c => parts(c).collection))].sort(), ['agentRuns', 'events', 'evidence'])
+  for (const c of allowed) {
+    const {collection, kind} = parts(c)
+    if (collection === 'events' || collection === 'evidence') assert.equal(kind, 'criar', c.id)
+    // A evidência de base já é "declared"; criada como verificada ou importada, o agente não pode.
+    if (collection === 'evidence') assert.match(c.id, /^evidence\.criar@base$|verification=declared/, c.id)
+    // Criar sessão é sempre da conta autenticada (ownerAccount é carimbo); alterar só a própria, não encerrada.
+    if (collection === 'agentRuns' && kind !== 'criar') assert.match(c.id, /@(base|interrompida)$/, 'sessão encerrada ou alheia: ' + c.id)
+  }
+  // Sessão alheia, legada (sem proprietário) ou encerrada: nenhuma alteração do agente.
+  for (const c of golden.cases.filter(c => c.collection === 'agentRuns' && /@(alheia|legada|encerrada|comFim)$/.test(c.id) && c.op === 'update')) {
+    assert.notEqual(c.expected[AGENT], 'A', c.id)
+  }
+  // Evidência verificada ou importada e verificação "verified" nunca são do agente.
+  for (const c of golden.cases.filter(c => c.collection === 'evidence' && /verification=(verified|imported)|@(verificada|importada)/.test(c.id))) assert.notEqual(c.expected[AGENT], 'A', c.id)
+})
+
+test('invariante ADR: o que já foi aceito (aprovado, decidido, verificado, encerrado) só muda por quem aprova', () => {
+  const sealed = golden.cases.filter(c => c.op === 'update' && (
+    /^approvals\.estado:status.*@fechada$/.test(c.id) || /^decisions\.estado:status:(Aprovada|Rejeitada|Substituída)>/.test(c.id) ||
+    /^evidence\.estado:verification:verified>/.test(c.id) || (/^agentRuns\.(campo|limpar)/.test(c.id) && /@(encerrada|comFim)$/.test(c.id)) || /^agentRuns\.estado:state:finished>/.test(c.id)))
+  assert.ok(sealed.length > 20, 'casos selados: ' + sealed.length)
+  for (const c of sealed) {
+    assert.notEqual(c.expected[COLLAB], 'A', c.id + ' (colaborador)')
+    assert.notEqual(c.expected[AGENT], 'A', c.id + ' (agente)')
+    assert.notEqual(c.expected[OBSERVER], 'A', c.id + ' (observador)')
+  }
+  const decided = golden.cases.filter(c => /^decisions\.estado:status:Aprovada>Rejeitada@/.test(c.id))
+  assert.ok(decided.every(c => c.expected[ADMIN] === 'A' && c.expected[OWNER] === 'A'), 'quem aprova consegue decidir')
+})
+
+test('invariante ADR: identificador, projeto e campos do servidor não mudam pelo cliente, nem para o proprietário', () => {
+  for (const c of golden.cases.filter(c => c.op === 'update' && /^[a-zA-Z]+\.campo:(id|p)@/.test(c.id) && parts(c).collection !== 'dependencies' && parts(c).collection !== 'integrations')) {
+    assert.deepEqual([...c.expected], ['N', 'N', 'N', 'N', 'N'], c.id)
+  }
+  // Checkpoints e execuções de sincronização: quem escreve cria; alterar ou excluir é de quem aprova; agente e observador nunca.
+  for (const c of golden.cases.filter(c => ['syncRuns', 'snapshots'].includes(c.collection))) {
+    assert.notEqual(c.expected[OBSERVER], 'A', c.id)
+    assert.notEqual(c.expected[AGENT], 'A', c.id)
+    if (c.op !== 'create') assert.notEqual(c.expected[COLLAB], 'A', c.id)
+  }
+  // Conexões são do servidor: ninguém as cria, altera ou exclui pelo cliente.
+  for (const c of golden.cases.filter(c => c.collection === 'connections')) assert.ok(!c.expected.includes('A'), c.id)
+})
+
+test('invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo cliente nunca tem efeito', () => {
+  const stamps = ['account', 'approverAccount', 'verifiedAccount', 'verifiedBy', 'verifiedAt', 'createdBy', 'proposer']
+  for (const c of golden.cases.filter(c => c.op === 'update' && new RegExp('\\.campo:(' + stamps.join('|') + ')@').test(c.id) && !/^agentRuns/.test(c.id))) {
+    ROLES.forEach((role, i) => assert.notEqual(c.expected[i], 'A', c.id + ' por ' + role))
+  }
+})
+
+test('invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz', () => {
+  const effective = x => x === 'A' || x === 'S'
+  for (const c of golden.cases) {
+    const [owner, admin, collab, , agent] = c.expected
+    if (effective(admin)) assert.ok(effective(owner), c.id + ' admin > owner')
+    if (effective(collab)) assert.ok(effective(admin), c.id + ' colaborador > admin')
+    if (effective(agent)) assert.ok(effective(collab), c.id + ' agente > colaborador')
+  }
+})

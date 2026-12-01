@@ -5,6 +5,7 @@ import path from 'node:path'
 import {randomUUID, randomBytes} from 'node:crypto'
 import {COLLECTIONS, APPEND_ONLY, PREPENDED, keyOf, recordId, flatten, mergeRecord, same} from '../../dist/domain/changes.mjs'
 import {validate} from '../../dist/domain/validate.mjs'
+import {schemaIssues} from '../../dist/domain/schema.mjs'
 import {assertRecord, VERSION} from '../../dist/domain/store.mjs'
 import {MIGRATIONS, SCHEMA_VERSION, RECORD_COLLECTIONS, REFERENCES, table} from './schema.mjs'
 
@@ -149,8 +150,12 @@ export function openRepository(file, {now = Date.now} = {}) {
     const names = Object.keys((op.type === 'create' ? op.record : op.fields) || {})
     if (names.some(name => ['__proto__', 'constructor', 'prototype'].includes(name))) bad('Nome de campo não permitido.')
   }
-  function checkRecord(op, record) {
+  // "fields" restringe a conferência estrutural aos campos que a operação toca (um registro antigo e já gravado
+  // não impede uma alteração em outro campo); na criação confere o registro inteiro.
+  function checkRecord(op, record, fields) {
     try { assertRecord(record) } catch (error) { throw new Rejected(error.message) }
+    const [issue] = schemaIssues(op.collection, fields ? Object.fromEntries(fields.filter(f => f in record).map(f => [f, record[f]])) : record)
+    if (issue) throw new Rejected('Registro inválido: ' + issue.message)
     const base = keyOf(op.collection, record)
     if (op.key !== base && !(op.key.startsWith(base + '#') && /^\d+$/.test(op.key.slice(base.length + 1)))) throw new Rejected('O identificador de um registro não muda.')
     const owner = op.collection === 'projects' ? record.id : record.p
@@ -214,7 +219,7 @@ export function openRepository(file, {now = Date.now} = {}) {
               continue
             }
             const merged = mergeRecord(op.collection, current, op.fields, row.version === op.base ? [] : concurrentFields(op, current))
-            checkRecord(op, merged.record)
+            checkRecord(op, merged.record, Object.keys(op.fields))
             const record = decide(op, current, merged.record)
             if (record !== merged.record) {
               merged.record = record
@@ -298,7 +303,13 @@ export function openRepository(file, {now = Date.now} = {}) {
     return applyChanges({opId: 'resolve-' + randomUUID(), epoch, ops, userId, origin: 'conflict-resolution', authorize, authority, after: () => close('reapplied')})
   }
 
+  // Última barreira de toda gravação em bloco (restauração, importação, semente): o esquema declarado vale
+  // mesmo para quem chega com a autoridade do servidor. Lança dentro da transação, que desfaz tudo (A-02).
   function insertRecords(items, {userId, origin, opId}) {
+    for (const {collection, record} of items) {
+      const [issue] = schemaIssues(collection, record)
+      if (issue) throw Object.assign(Error('Registro inválido em ' + collection + ': ' + issue.message), {status: 422, code: 'invalid_state'})
+    }
     for (const {collection, project, key, record} of items) {
       const version = lastVersion(collection, project, key) + 1
       write(collection, project, key, record, version, userId, false)

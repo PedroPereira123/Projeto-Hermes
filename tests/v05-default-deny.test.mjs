@@ -96,6 +96,43 @@ test('Default Deny: coleção, campo e campo aninhado desconhecidos são negados
   }
 })
 
+// A-04 (remediação da auditoria independente): a guarda de criação "campo sem linha na tabela" não é redundante
+// com undeclaredPaths. Um campo declarado no esquema e ausente da tabela precisa ser recusado com 403
+// ("Campo não autorizado"), não com TypeError nem aceito em silêncio quando o valor é undefined.
+test('Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração', () => {
+  let cases = 0
+  for (const collection of COLLECTIONS) {
+    for (const field of Object.keys(SCHEMA[collection])) {
+      if (field === 'id' || field === 'p') continue
+      const saved = PERMISSIONS[collection].fields[field]
+      delete PERMISSIONS[collection].fields[field]
+      try {
+        for (const role of ROLES) {
+          for (const value of ['x', undefined]) {
+            const next = {...BASE[collection], [field]: value}
+            const label = `${role} ${collection}.${field}=${value}`
+            // Papel sem permissão e travas de criação recusam antes de chegar ao campo (também 403, outra mensagem).
+            assert.throws(() => checker(role)(op(collection, 'create'), null, next), {status: 403}, label + ' criação')
+            cases++
+          }
+          if (BASE[collection] && !(field in BASE[collection])) {
+            assert.throws(() => checker(role)(op(collection, 'update'), BASE[collection], {...BASE[collection], [field]: 'x'}), error => error.status === 403 || error.status === 404, `${role} ${collection}.${field} alteração`)
+            cases++
+          }
+        }
+      } finally { PERMISSIONS[collection].fields[field] = saved }
+    }
+  }
+  assert.ok(cases > 500, 'casos: ' + cases)
+  // Caso sem trava que se antecipe: a recusa vem da guarda de campo e diz isso.
+  const saved = PERMISSIONS.docs.fields.summary
+  delete PERMISSIONS.docs.fields.summary
+  try {
+    assert.throws(() => checker('collaborator')(op('docs', 'create'), null, {...BASE.docs, summary: 'x'}), {status: 403, message: 'Campo não autorizado: docs.summary.'})
+    assert.throws(() => checker('collaborator')(op('docs', 'create'), null, {...BASE.docs, summary: undefined}), {status: 403, message: 'Campo não autorizado: docs.summary.'})
+  } finally { PERMISSIONS.docs.fields.summary = saved }
+})
+
 test('pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista', () => {
   let cases = 0
   for (const c of COLLECTIONS) for (const [field, spec] of Object.entries(PERMISSIONS[c].fields)) {

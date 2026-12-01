@@ -6,6 +6,8 @@ import {NATURE, VERIFICATION} from './ops.mjs'
 
 const v = {type: 'value'}                         // escalar (texto, número, booleano ou nulo)
 const map = {type: 'map'}                         // mapa aberto, chaves livres (só gravado pelo servidor)
+const mapOrText = {type: 'map', scalar: true}     // item que é texto (mensagem de falha) ou mapa
+const mapOrList = {type: 'map', list: true}       // mapa aberto legado ou lista de mapas (campos do GitHub: ver fieldList em sync.mjs)
 const obj = shape => ({type: 'object', shape})    // objeto com chaves declaradas
 const arr = items => ({type: 'array', items})     // lista; itens escalares ou objetos declarados
 const en = values => ({type: 'enum', values})     // valor de estado; transições são autorizadas uma a uma
@@ -37,7 +39,7 @@ export const SCHEMA = {
     external: obj({connectionId: v, createdAt: v, fingerprint: v, githubProjectId: v, issueId: v, issueNumber: v, mappedExecution: v, milestoneId: v, nodeId: v,
       ownedFields: scalars, parentIssueId: v, projectId: v, projectItemId: v, repository: v, repositoryId: v, state: v, stateReason: v, status: v, subIssuesTotal: v,
       type: v, updatedAt: v, url: v, previousIdentities: arr(map)}),
-    fields: map, labels: arr(obj({name: v, color: v})), assignees: scalars, pullRequests: arr(map), commits: arr(map),
+    fields: mapOrList, labels: arr(obj({name: v, color: v})), assignees: scalars, pullRequests: arr(map), commits: arr(map),
     sync: obj({state: v, reason: v, lastSeen: v}), preliminary: v, parentOutside: v, childrenOutside: v
   },
   docs: {id: v, p: v, title: v, category: v, cat: v, source: v, version: v, status: v, author: v, available: v, stale: v, content: v, created: v, updated: v, origin: v, summary: v,
@@ -55,13 +57,13 @@ export const SCHEMA = {
   integrations: {p: v, source: v, time: v},
   milestones: {id: v, p: v, node: v, title: v, approval: en(STATE_VALUES.approval), members: scalars, availability: v, checkedAt: v, closedAt: v, description: v, due: v,
     externalId: v, externalProgress: v, externalState: v, url: v},
-  agentRuns: {id: v, p: v, agent: v, node: v, start: v, end: v, state: en(STATE_VALUES.runState), objective: v, context: v, actions: scalars, artifacts: scalars,
+  agentRuns: {id: v, p: v, agent: v, node: v, start: v, end: v, state: en(STATE_VALUES.runState), objective: v, context: scalars, actions: scalars, artifacts: scalars,
     errors: scalars, evidence: scalars, handoff: v, demo: v, ownerAccount: v},
   snapshots: {id: v, p: v, label: v, date: v, kind: v, metrics: obj({execution: v, completion: v, done: v, count: v, blocked: v}), nodes: arr(snapshotNode)},
   links: {id: v, p: v, node: v, githubRef: v, notionRef: v, notionContent: v, doc: v, decision: v, evidence: v, url: v, note: v, createdAt: v, createdBy: v, removedAt: v, demo: v, account: v},
-  syncRuns: {id: v, p: v, at: v, complete: v, added: v, updated: v, redacted: v, errors: scalars, changes: arr(map), changed: v, summary: v},
+  syncRuns: {id: v, p: v, at: v, complete: v, added: v, updated: v, redacted: v, errors: scalars, changes: scalars, changed: v, summary: v},
   connections: {id: v, p: v, provider: v, mode: v, status: v, externalProjectId: v, scope: v, mapping: map, available: map,
-    counts: obj({dependencies: v, hierarchyOutside: v, items: v, outOfScope: v, redacted: v}), errors: arr(map), failure: v, lastAttempt: v, lastObservedAt: v, lastSuccess: v, projectClosed: v},
+    counts: obj({dependencies: v, hierarchyOutside: v, items: v, outOfScope: v, redacted: v}), errors: arr(mapOrText), failure: v, lastAttempt: v, lastObservedAt: v, lastSuccess: v, projectClosed: v},
   // Nenhum fluxo grava "presets": a coleção existe vazia e fica negada até ser declarada.
   presets: {id: v, p: v}
 }
@@ -104,3 +106,48 @@ export function undeclaredPaths(collection, record) {
   const declared = declaredPaths(collection)
   return [...valuePaths(collection, record)].filter(path => !declared.has(path))
 }
+
+// Validade estrutural de um registro inteiro contra o esquema declarado: campo desconhecido (inclusive
+// "__proto__" como chave própria), caminho aninhado não declarado, valor de enum fora do domínio e tipo
+// incompatível com a forma declarada. NÃO decide permissão: é a integridade que toda entrada de dados,
+// inclusive as da autoridade do servidor (sincronização, importação, restauração), precisa cumprir.
+// Valores ausentes (undefined/null) são aceitos; a obrigatoriedade é regra do domínio (validate), não do esquema.
+const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value)
+const scalar = value => ['string', 'number', 'boolean'].includes(typeof value)
+const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key)
+
+export function schemaIssues(collection, record) {
+  const issues = []
+  const add = (path, code, message) => issues.push({path, code, message: message + ' (' + collection + '.' + path + ')'})
+  if (!SCHEMA[collection]) return [{path: '', code: 'collection', message: 'Coleção desconhecida (' + collection + ').'}]
+  if (!plain(record)) return [{path: '', code: 'type', message: 'O registro precisa ser um objeto (' + collection + ').'}]
+  const walk = (spec, value, path) => {
+    if (value === undefined || value === null) return
+    if (spec.type === 'value') { if (!scalar(value)) add(path, 'type', 'Esperado um valor simples'); return }
+    if (spec.type === 'enum') { if (!spec.values.includes(value)) add(path, 'enum', 'Valor fora do domínio'); return }
+    if (spec.type === 'map') {
+      const fits = plain(value) || (spec.scalar && scalar(value)) || (spec.list && Array.isArray(value) && value.every(plain))
+      if (!fits) add(path, 'type', spec.list ? 'Esperado um mapa ou uma lista de mapas' : 'Esperado um mapa')
+      return
+    }
+    if (spec.type === 'object') {
+      if (!plain(value)) { add(path, 'type', 'Esperado um objeto'); return }
+      for (const [key, inner] of Object.entries(value)) {
+        if (!own(spec.shape, key)) add(path + '.' + key, 'unknown', 'Campo não declarado')
+        else walk(spec.shape[key], inner, path + '.' + key)
+      }
+      return
+    }
+    if (spec.type === 'array') {
+      if (!Array.isArray(value)) { add(path, 'type', 'Esperada uma lista'); return }
+      value.forEach(item => { if (item === undefined || item === null) add(path + '[]', 'type', 'Item ausente'); else walk(spec.items, item, path + '[]') })
+    }
+  }
+  for (const [field, value] of Object.entries(record)) {
+    if (!own(SCHEMA[collection], field)) add(field, 'unknown', 'Campo não declarado')
+    else walk(SCHEMA[collection][field], value, field)
+  }
+  return issues
+}
+
+export const describeIssues = issues => issues[0]?.message || ''

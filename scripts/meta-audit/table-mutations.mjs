@@ -33,6 +33,9 @@ const clone = () => structuredClone({PERMISSIONS, AUTHORSHIP})
 const GROUPS = [
   {name: 'gerados', args: ['--test-name-pattern=^(completude: toda|completude: cada|Default Deny|pares gerados)', 'tests/v05-default-deny.test.mjs']},
   {name: 'E1-matriz', args: ['tests/v05-authorization-expectations.test.mjs']},
+  {name: 'golden-campo-papel', args: ['tests/v05-authorization-golden.test.mjs']},
+  {name: 'ingestao', args: ['tests/v05-ingestion-integrity.test.mjs'], onlyIfSurvived: true},
+  {name: 'independentes-codex', args: ['docs/evidence/independent-audit-v05-b1/contratos.test.mjs', 'docs/evidence/independent-audit-v05-b1/sensibilidade.test.mjs'], onlyIfSurvived: true},
   {name: 'E1-E3-http', args: ['tests/v05-authorization-behavior.test.mjs', 'tests/v05-trust-boundary.test.mjs'], onlyIfSurvived: true},
   {name: 'regressao-v04', args: ['tests/v04-auth.test.mjs', 'tests/v04-independent-defenses.test.mjs', 'tests/v04-independent-audit.test.mjs'], onlyIfSurvived: true}
 ]
@@ -97,6 +100,30 @@ for (const [c, rules] of Object.entries(PERMISSIONS)) {
   // Selos e travas: papéis da trava ampliados a quem escreve.
   ;(rules.locks || []).forEach((lock, i) => { if (!sameSet(lock.roles, W)) add('remocao-selo', `abre-trava:${c}:${lock.when}:${lock.acts.join('+')}`, `trava ${lock.when} de ${c} passa a aceitar quem escreve`, t => { t.PERMISSIONS[c].locks[i].roles = [...W] }) })
 }
+// ---- A-03: ampliação e estreitamento por campo INDIVIDUAL e por PAPEL (um papel por mutação) ----
+// Cada mutação acrescenta, ou retira, um único papel de uma única linha: campo, preenchimento, histórico, transição,
+// criação, exclusão e papéis/campos de trava. O oráculo é a matriz de comportamento fixa (golden), não a tabela.
+const swap = (list, role) => list.includes(role) ? list.filter(r => r !== role) : [...list, role]
+const flip = (id, what, role, list, assign) => add('campo-papel', id, what, t => assign(t, swap(list, role)))
+for (const [c, rules] of Object.entries(PERMISSIONS)) {
+  for (const act of ['create', 'delete']) for (const role of ROLES) {
+    const verb = rules[act].includes(role) ? 'perde' : 'ganha'
+    flip(`fp:${c}.${act}:${role}`, `${role} ${verb} ${act} em ${c}`, role, rules[act], (t, list) => { t.PERMISSIONS[c][act] = list })
+  }
+  for (const [field, spec] of Object.entries(rules.fields)) {
+    const place = (id, what, list, assign) => ROLES.forEach(role => flip(`${id}:${role}`, `${role} ${list.includes(role) ? 'perde' : 'ganha'} ${what}`, role, list, assign))
+    if (Array.isArray(spec)) place(`fp:${c}.${field}`, `${c}.${field}`, spec, (t, list) => { t.PERMISSIONS[c].fields[field] = list })
+    if (spec.set) place(`fp:${c}.${field}:preencher`, `preencher ${c}.${field}`, spec.set, (t, list) => { t.PERMISSIONS[c].fields[field].set = list })
+    if (spec.clear) place(`fp:${c}.${field}:esvaziar`, `esvaziar ${c}.${field}`, spec.clear, (t, list) => { t.PERMISSIONS[c].fields[field].clear = list })
+    if (spec.history) place(`fp:${c}.${field}:historico`, `acrescentar a ${c}.${field}`, spec.history, (t, list) => { t.PERMISSIONS[c].fields[field].history = list })
+    if (spec.transitions) spec.transitions.forEach(([from, to, roles], i) => place(`fp:${c}.${field}:${from}>${to}`, `${c}.${field} ${from} → ${to}`, roles, (t, list) => { t.PERMISSIONS[c].fields[field].transitions[i][2] = list }))
+  }
+  ;(rules.locks || []).forEach((lock, i) => {
+    const tag = `${c}:${lock.when}:${lock.acts.join('+')}`
+    ROLES.forEach(role => flip(`fp-trava:${tag}:${role}`, `${role} ${lock.roles.includes(role) ? 'perde' : 'ganha'} a trava ${tag}`, role, lock.roles, (t, list) => { t.PERMISSIONS[c].locks[i].roles = list }))
+    if (Array.isArray(lock.fields)) lock.fields.forEach(field => add('campo-papel', `fp-trava-campo:${tag}:${field}`, `trava ${tag} deixa de proteger ${field}`, t => { t.PERMISSIONS[c].locks[i].fields = lock.fields.filter(f => f !== field) }))
+  })
+}
 for (const [c, map] of Object.entries(AUTHORSHIP)) for (const [trigger, value] of Object.entries(map))
   add('autoria', `autoria:${c}.${trigger}`, `remove a autoria do servidor ${c} (${trigger})`, t => { delete t.AUTHORSHIP[c][trigger] })
 
@@ -151,7 +178,8 @@ const EQUIVALENT = {
   'agente:connections.create': 'A trava always e os campos do servidor continuam negando a criação.',
   'abre:connections.delete': 'A trava always (exclusão) continua negando.',
   'agente:connections.delete': 'A trava always (exclusão) continua negando.',
-  'codigo:11:completude': 'O campo desconhecido também é negado pela checagem de caminhos não declarados (undeclaredPaths).',
+  // 'codigo:11:completude' deixou de ser equivalente (A-04): sem a guarda, campo do esquema sem linha na tabela dá TypeError ou é aceito
+  // em silêncio (valor undefined). Detectada por tests/v05-default-deny.test.mjs ("campo declarado no esquema mas sem linha na tabela").
   'codigo:15:papel': 'A tabela já restringe a criação de projetos ao proprietário (projects.create).',
   'codigo:23:servidor': 'Sem o desvio, identificador e campo fixo caem em "Campo sem regra" e continuam negados.'
 }
@@ -159,6 +187,8 @@ const EQUIVALENT = {
 // ---- Execução ----
 const wanted = only?.includes(',') ? new Set(only.split(',')) : null
 const selected = mutations.filter(m => !only || (wanted ? wanted.has(m.id) : m.kind === only || m.id.startsWith(only)))
+// MUTATION_LIST=1 só lista os identificadores selecionados (nada é alterado nem executado).
+if (process.env.MUTATION_LIST) { for (const m of selected) console.log(m.id + '\t' + m.kind); process.exit(0) }
 const results = []
 const tsv = path.join(out, 'table-mutations.tsv')
 writeFileSync(tsv, 'id\ttipo\tresultado\tdetectada_por\tsegundos\tdescricao\ttestes\n')
