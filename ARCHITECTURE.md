@@ -58,6 +58,10 @@ Na interface, `ui/panel.mjs` reúne painel contextual, dados do GitHub, vínculo
 
 O vault Markdown de cada projeto é a memória técnica primária, e o Notion é a memória estratégica, ligado por referências. Registro completo em `vault/03 - Decisions/ADR-LOCAL-FIRST-001.md`.
 
+## ADR-005 · CI econômico no GitHub Actions (aceita na 0.3.2)
+
+Unitários em matriz de Node e um único job de navegador, que só roda se eles passarem. Usa o Chrome já instalado no runner, sem baixar navegador nem publicar artefatos, e cancela execuções superadas. Roda em Pull Requests e na `main`.
+
 ## Rotas
 
 `#/projeto/area/id`. As áreas da v0.1 permanecem; foram acrescentadas `context` e `focus`. Há teste de estabilidade dos IDs da v0.1.
@@ -70,7 +74,7 @@ A execução pondera os filhos ativos pelo peso. A conclusão efetiva usa os mes
 
 ## Persistência
 
-Chave `atlas-v2`; preferências em `atlas-ui`. Ao receber o evento `storage`, a aba adota o estado gravado por outra aba; não há controle de versão por registro, então vale a última gravação. A chave `atlas-v1` é migrada e mantida. Estado ilegível é copiado para `atlas-corrupt-backup` antes de carregar a demonstração. `createStore` aceita qualquer objeto com `getItem`, `setItem` e `removeItem`.
+Chave `atlas-v2`; preferências em `atlas-ui`. Ao receber o evento `storage`, a aba adota o estado gravado por outra aba; não há controle de versão por registro, então vale a última gravação. A chave `atlas-v1` é migrada e mantida. Estado ilegível é copiado para `atlas-corrupt-backup` antes de carregar a demonstração. Se a cópia não couber, `save` fica suspenso, com o erro `unrecovered`, até restaurar a demonstração ou importar um backup; o original pode ser baixado em Integrações, e o que for feito nesse intervalo se perde na recarga. `createStore` aceita qualquer objeto com `getItem`, `setItem` e `removeItem`.
 
 ## Desempenho
 

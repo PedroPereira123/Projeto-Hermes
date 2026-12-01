@@ -30,6 +30,9 @@ type: index
 - [[CP-CLA-AUDIT|Checkpoint da auditoria — Frente B]]
 - [[REPORT-V031|Relatório consolidado da v0.3.1]]
 - [[CP-HERMES-V031|Checkpoint da v0.3.1]]
+- [[REVIEW-CODEX-V032|Revisão do trabalho recuperado do Codex]]
+- [[REPORT-V032|Relatório da v0.3.2]]
+- [[CP-HERMES-V032|Checkpoint da v0.3.2]]
 - [[STRATEGIC-POLICY|Referências estratégicas]]
 
 A Frente A foi executada pelo Claude em substituição ao Codex; os nomes `CODEX_*` e `COD-*` identificam a frente, não a autoria.

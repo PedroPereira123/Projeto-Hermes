@@ -16,7 +16,7 @@ const loaded = store.load()
 let savedPref = {}
 try { savedPref = JSON.parse(storage.getItem('atlas-ui')) || {} } catch {}
 
-export const app = {s: loaded.state, loadStatus: loaded.status, pref: savedPref, p: null, project: null, area: 'portfolio', id: '', view: {}, trail: []}
+export const app = {s: loaded.state, loadStatus: loaded.status, backupSaved: loaded.backupSaved, pref: savedPref, p: null, project: null, area: 'portfolio', id: '', view: {}, trail: []}
 
 export function savePref() {
   try { storage.setItem('atlas-ui', JSON.stringify(app.pref)) } catch {}
@@ -26,7 +26,11 @@ export function save() {
   try {
     store.save(app.s)
     savePref()
-  } catch { toast('Não foi possível salvar: armazenamento local cheio ou indisponível. Exporte um backup.') }
+  } catch (error) {
+    if (error.code !== 'unrecovered') return toast('Não foi possível salvar: armazenamento local cheio ou indisponível. Exporte um backup.')
+    savePref()
+    toast('Gravação suspensa para preservar o estado original. Baixe-o em Integrações → Dados deste navegador.')
+  }
 }
 
 let toastTimer

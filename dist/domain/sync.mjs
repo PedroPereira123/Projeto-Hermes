@@ -45,7 +45,7 @@ function mapState(item, mapping) {
 }
 
 // Valores mapeados passam a pertencer ao GitHub; sem valor, o campo continua do Atlas.
-function applyFields(node, item, mapping) {
+function applyFields(node, item, mapping, whole) {
   const owned = [], read = target => fieldOf(item, mapping.fields[target])
   const priority = read('priority')
   if (priority) {
@@ -61,6 +61,8 @@ function applyFields(node, item, mapping) {
   const estimate = read('estimate')
   node.estimate = estimate?.type === 'number' ? estimate.value : null
   const progress = read('progress')
+  // Em item do GitHub o percentual só vem da origem: uma leitura completa não conserva o anterior.
+  if (whole && !item.truncated?.includes('fieldValues') && node.execution === 'in_progress') node.progress = null
   if (progress?.type === 'number' && node.execution === 'in_progress') {
     const percent = progress.value * (mapping.progressScale === 1 ? 100 : 1)
     // Fora da escala escolhida, o valor fica só como metadado.
@@ -148,15 +150,20 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     const body = String(item.body ?? '')
     node.description = body.slice(0, BODY_LIMIT)
     node.descriptionTruncated = body.length > BODY_LIMIT
-    const state = mapState(item, mapping)
+    // Com os campos cortados, a falta do Status não informa nada: o estado conhecido é mantido.
+    const keepState = !fresh && !!item.truncated?.includes('fieldValues') && statusOf(item, mapping) === null &&
+      !['CLOSED', 'MERGED'].includes(item.state) && (wasState || null) === (item.state || null)
+    const known = {execution: node.external.mappedExecution, status: node.external.status}
+    const state = keepState ? {execution: known.execution, blocked: false} : mapState(item, mapping)
     if (fresh || node.external.mappedExecution !== state.execution) {
       setExecution(node, state.execution, null)
-      if (state.execution === 'not_started') node.progress = state.unknown ? null : 0
       if (state.review && node.review === 'not_requested') node.review = state.review
     }
-    const owned = applyFields(node, item, mapping)
+    // Aplicado a cada leitura: o Status pode deixar de ter correspondência sem mudar a execução.
+    if (!keepState && state.execution === 'not_started') node.progress = state.unknown ? null : 0
+    const owned = applyFields(node, item, mapping, whole)
     // Só o bloqueio vindo do GitHub segue a origem; um bloqueio sem essa marca é preservado.
-    if (!node.blocked || node.blocked.source === 'github') node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : null
+    if (!keepState && (!node.blocked || node.blocked.source === 'github')) node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : null
 
     const parentId = ids.get(item.parentNodeId)
     if (parentId) { node.parent = parentId; node.parentOutside = null }
@@ -166,7 +173,10 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     else if (whole || fresh) { node.parent = p; node.parentOutside = null }
 
     const print = fingerprint(node.title, body)
-    node.external = {nodeId: item.nodeId, projectId: snap.project.nodeId, projectItemId: item.itemId, repositoryId: item.repositoryId || null, repository: item.repository || null, issueId: item.databaseId ?? null, issueNumber: item.number ?? null, milestoneId: item.milestone?.id || null, parentIssueId: item.parentNodeId || null, url: safeUrl(item.url), createdAt: item.createdAt || null, updatedAt: item.updatedAt, connectionId: 'conn-' + p, type: item.type, state: item.state || null, stateReason: item.stateReason || null, status: statusOf(item, mapping), mappedExecution: state.execution, ownedFields: owned, fingerprint: print, subIssuesTotal: item.subIssuesTotal || 0}
+    const previousMilestone = node.external.milestoneId
+    node.external = {nodeId: item.nodeId, projectId: snap.project.nodeId, projectItemId: item.itemId, repositoryId: item.repositoryId || null, repository: item.repository || null, issueId: item.databaseId ?? null, issueNumber: item.number ?? null, milestoneId: item.milestone?.id || null, parentIssueId: item.parentNodeId || null, url: safeUrl(item.url), createdAt: item.createdAt || null, updatedAt: item.updatedAt, connectionId: 'conn-' + p, type: item.type, state: item.state || null, stateReason: item.stateReason || null, status: keepState ? known.status : statusOf(item, mapping), mappedExecution: state.execution, ownedFields: owned, fingerprint: print, subIssuesTotal: item.subIssuesTotal || 0}
+    // Resposta incompleta sem marco não prova que ele foi removido.
+    if (!whole && !item.milestone) node.external.milestoneId = previousMilestone || null
     node.fields = structuredClone(fieldList(item.fields))
     node.labels = structuredClone(item.labels || [])
     node.assignees = [...(item.assignees || [])]
@@ -208,7 +218,7 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
   }
 
   reconcileDependencies(s, snap, p, visible, ids, conclusive, now)
-  reconcileMilestones(s, p, visible, ids, byId, conclusive, now)
+  reconcileMilestones(s, snap, p, visible, ids, byId, conclusive, now)
 
   const complete = snap.complete === true
   const demo = snap.origin === 'demo'
@@ -241,16 +251,18 @@ function reconcileDependencies(s, snap, p, visible, ids, conclusive, now) {
   // Um item consultado por inteiro tem a lista autoritativa; itens ausentes só são limpos em consulta conclusiva.
   s.dependencies = s.dependencies.filter(d => !(d.source === 'github' && d.p === p && (conclusive || replace.has(d.to))))
   for (const d of incoming) {
-    const i = s.dependencies.findIndex(x => x.from === d.from && x.to === d.to)
+    // Dependências de origens diferentes coexistem, mesmo ligando os mesmos itens.
+    const i = s.dependencies.findIndex(x => x.from === d.from && x.to === d.to && x.source === d.source && x.p === d.p)
     if (i < 0) s.dependencies.push(d)
     else s.dependencies[i] = d
   }
 }
 
-function reconcileMilestones(s, p, visible, ids, byId, conclusive, now) {
+function reconcileMilestones(s, snap, p, visible, ids, byId, conclusive, now) {
   const marks = () => s.milestones.filter(m => m.p === p)
   // A Issue consultada informa o marco atual: sai de todos e entra no que a origem indica.
-  const seen = new Set(visible.map(i => ids.get(i.nodeId)))
+  // Sem marco na resposta, só um item consultado por inteiro perde a associação.
+  const seen = new Set(visible.filter(i => i.milestone || (i.relationsComplete ?? snap.complete === true)).map(i => ids.get(i.nodeId)))
   for (const m of marks()) m.members = (m.members || []).filter(id => !seen.has(id))
   for (const item of visible) {
     if (!item.milestone) continue

@@ -64,20 +64,29 @@ export function createStore(storage, seed) {
     if (state.projects.length && fatal.length) throw Error('Estado inconsistente: ' + fatal[0].message)
     return state
   }
+  // Estado ilegível cuja cópia não coube: gravar por cima apagaria o único original.
+  let held = null
   return {
+    unrecovered: () => held,
+    discardUnrecovered() { held = null },
     load() {
       const current = storage.getItem(KEY), legacy = current === null ? storage.getItem(LEGACY_KEY) : null
       const text = current ?? legacy
-      if (text === null) return {state: seed(), status: 'new'}
+      if (text === null) { held = null; return {state: seed(), status: 'new'} }
       try {
-        return {state: parse(text), status: legacy ? 'migrated' : 'loaded'}
+        const state = parse(text)
+        held = null
+        return {state, status: legacy ? 'migrated' : 'loaded'}
       } catch (error) {
-        storage.setItem(CORRUPT_KEY, text)
-        return {state: seed(), status: 'recovered', error: error.message}
+        try { storage.setItem(CORRUPT_KEY, text); held = null } catch { held = text }
+        return {state: seed(), status: 'recovered', backupSaved: held === null, error: error.message}
       }
     },
-    save(state) { storage.setItem(KEY, JSON.stringify(state)) },
-    reset() { const state = replacing(seed()); this.save(state); return state },
+    save(state) {
+      if (held !== null) throw Object.assign(Error('Gravação suspensa para preservar o estado original'), {code: 'unrecovered'})
+      storage.setItem(KEY, JSON.stringify(state))
+    },
+    reset() { held = null; const state = replacing(seed()); this.save(state); return state },
     exportBackup(state) { return JSON.stringify({format: 'atlas-backup', version: VERSION, exportedAt: new Date().toISOString(), state}, null, 2) },
     importBackup(text) {
       const data = JSON.parse(text)

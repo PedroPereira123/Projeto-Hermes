@@ -1,7 +1,7 @@
 import {normalizeNode, isComplete, isActive} from './states.mjs'
 import {childIndex, progressOf, ancestors, descendants} from './progress.mjs'
 
-export const GROUPS = {ready: 'Prontas para execução', in_progress: 'Em andamento', waiting_deps: 'Aguardando dependências', waiting_human: 'Aguardando decisão humana', waiting_review: 'Aguardando revisão', blocked: 'Bloqueadas'}
+export const GROUPS = {ready: 'Prontas para execução', in_progress: 'Em andamento', waiting_deps: 'Aguardando dependências', waiting_human: 'Aguardando decisão humana', waiting_review: 'Aguardando revisão', needs_data: 'Aguardando dados da origem', blocked: 'Bloqueadas'}
 const DAY = 864e5
 
 function dependencyText(d, byId) {
@@ -48,12 +48,15 @@ export function nextActions(s, p, now = new Date()) {
     const missingDocs = (node.requires || []).filter(id => !(s.docs || []).some(d => d.id === id && d.available !== false))
     const pending = (s.approvals || []).filter(a => a.node === node.id && a.gate && a.status === 'Aguardando aprovação')
     const blockedUp = chain.find(a => a.blocked)
+    // Dado desatualizado ou Status sem correspondência não sustenta uma recomendação.
+    const missingData = chain.some(a => a.sync?.state === 'stale') || (!!node.external?.connectionId && node.execution === 'not_started' && !Number.isFinite(node.progress))
     const unblocks = impact(scope)
     const reasons = []
     let group
     if (blockedUp) { group = 'blocked'; reasons.push('Bloqueio: ' + (blockedUp.blocked.reason || 'sem motivo registrado')) }
-    else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + unmet.map(d => dependencyText(d, byId)).join(', ')) }
+    else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + [...new Set(unmet.map(d => dependencyText(d, byId)))].join(', ')) }
     else if (pending.length) { group = 'waiting_human'; reasons.push('Decisão pendente: ' + pending[0].title) }
+    else if (missingData) { group = 'needs_data'; reasons.push('Dados incompletos ou desatualizados: sincronize e confira o mapeamento de status') }
     else if (node.review === 'changes_requested' || node.approval === 'rejected') { group = 'ready'; reasons.push('Correções solicitadas') }
     else if (node.execution === 'executed') {
       if (['awaiting', 'in_review'].includes(node.review) || (node.requiresReview && node.review !== 'approved')) { group = 'waiting_review'; reasons.push('Execução entregue; falta revisão') }

@@ -121,7 +121,7 @@ export function compile(s, {p, scope, profile = 'execution', sections, include =
       .concat(leaves.length <= 12 ? leaves.map(raw => { const n = normalizeNode(raw); return '  - ' + n.title + ': ' + EXECUTION[n.execution] + ' · ' + REVIEW[n.review] + ' · ' + APPROVAL[n.approval] + (n.blocked ? ' · Bloqueada: ' + n.blocked.reason : '') }) : []),
     acceptance: () => bullet(leaves.flatMap(n => (n.criteria || []).map(c => '[' + (c.met ? 'x' : ' ') + '] ' + c.text + ' (`' + c.id + '`)'))),
     next: () => bullet(scoped(actions.recommended).slice(0, 8).map(i => i.node.title + ' — ' + i.reasons.join('; '))),
-    pending: () => bullet(['blocked', 'waiting_deps', 'waiting_human', 'waiting_review'].flatMap(k => scoped(actions.groups[k]).map(i => i.node.title + ' — ' + i.reasons[0]))),
+    pending: () => bullet(['blocked', 'needs_data', 'waiting_deps', 'waiting_human', 'waiting_review'].flatMap(k => scoped(actions.groups[k]).map(i => i.node.title + ' — ' + i.reasons[0]))),
     dependencies: () => bullet(dependencies.map(d => (d.external ? (d.title ? d.title + ' · ' : '') + d.from.replace(/^ext:/, '') : title(d.from)) + ' → ' + title(d.to) + (d.external ? ' (externa, ' + ({resolved: 'resolvida', pending: 'pendente'}[d.resolution] || 'situação desconhecida') + (d.checkedAt ? ', consultada em ' + d.checkedAt : '') + ')' : ''))),
     approved: () => bullet(decisions.filter(d => d.status === 'Aprovada').map(decisionLine)),
     superseded: () => bullet(decisions.filter(d => d.status === 'Substituída').map(decisionLine)),

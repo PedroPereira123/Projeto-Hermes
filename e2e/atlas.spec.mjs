@@ -417,3 +417,30 @@ test('HOM-031-010: restauração feita em outra aba também descarta a resposta 
   expect(after.projects.some(x => x.id === p)).toBe(false)
   expect(after).toEqual(restored)
 })
+
+test('HOM-031-009: sem espaço para o backup, o estado original não é sobrescrito e pode ser baixado', async ({page}) => {
+  await page.addInitScript(() => {
+    const set = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'atlas-corrupt-backup') throw new DOMException('cheio', 'QuotaExceededError')
+      return set.call(this, key, value)
+    }
+  })
+  await page.goto('/')
+  await page.evaluate(() => localStorage.setItem('atlas-v2', '{estado original quebrado'))
+  await page.reload()
+  await expect(page.locator('#toast')).toContainText('Gravação suspensa')
+  const raw = () => page.evaluate(() => localStorage.getItem('atlas-v2'))
+  await go(page, 'atlas/road/atlas-16')
+  await act(page, 'new-form', 'decision').click()
+  await page.fill('#newform [name="title"]', 'Decisão que não pode sobrescrever')
+  await page.locator('#newform button.primary').click()
+  expect(await raw()).toBe('{estado original quebrado')
+  await go(page, 'atlas/settings')
+  const [download] = await Promise.all([page.waitForEvent('download'), act(page, 'download-original').click()])
+  expect((await readFile(await download.path())).toString()).toBe('{estado original quebrado')
+  await act(page, 'reset').click(); await act(page, 'reset-confirm').click()
+  expect((await state(page)).version).toBe(2)
+  await go(page, 'atlas/settings')
+  await expect(page.locator('[data-act="download-original"]')).toHaveCount(0)
+})
