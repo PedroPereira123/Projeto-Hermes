@@ -166,3 +166,63 @@ test('HOM-031-008: dependência local sobrevive à inclusão e remoção da mesm
   assert.deepEqual(c.s.dependencies.filter(d => d.p === c.p), [local])
 })
 
+// HOM-031-009
+function fullStorage(original) {
+  const values = new Map([[KEY, original]])
+  let full = true
+  return {values, free: () => { full = false },
+    getItem: k => values.get(k) ?? null, removeItem: k => values.delete(k),
+    setItem: (k, v) => { if (full && k === CORRUPT_KEY) throw Error('QuotaExceededError'); values.set(k, v) }}
+}
+
+test('HOM-031-009: sem espaço para o backup, a recuperação abre e o original não é sobrescrito', () => {
+  const storage = fullStorage('{quebrado'), store = createStore(storage, seed)
+  const result = store.load()
+  assert.equal(result.status, 'recovered')
+  assert.equal(result.backupSaved, false)
+  assert.ok(result.state.nodes.length)
+  assert.throws(() => store.save(result.state), {code: 'unrecovered'})
+  assert.equal(storage.values.get(KEY), '{quebrado')
+  assert.equal(store.unrecovered(), '{quebrado')
+})
+
+test('HOM-031-009: uma substituição explícita libera a gravação', () => {
+  for (const release of [store => store.reset(), store => store.discardUnrecovered()]) {
+    const storage = fullStorage('{quebrado'), store = createStore(storage, seed)
+    const {state} = store.load()
+    release(store)
+    store.save(state)
+    assert.equal(store.unrecovered(), null)
+    assert.notEqual(storage.values.get(KEY), '{quebrado')
+  }
+})
+
+test('HOM-031-009: com o backup gravado, nada é suspenso', () => {
+  const storage = fullStorage('{quebrado'); storage.free()
+  const store = createStore(storage, seed), result = store.load()
+  assert.equal(result.backupSaved, true)
+  assert.equal(storage.values.get(CORRUPT_KEY), '{quebrado')
+  store.save(result.state)
+  assert.equal(store.unrecovered(), null)
+})
+
+test('HOM-031-009: carregar um estado válido depois encerra a suspensão', () => {
+  const storage = fullStorage('{quebrado'), store = createStore(storage, seed)
+  store.load()
+  storage.values.set(KEY, JSON.stringify(seed()))
+  assert.equal(store.load().status, 'loaded')
+  assert.equal(store.unrecovered(), null)
+})
+
+test('HOM-031-004/008: o estado reconciliado recarrega sem perder vínculos', () => {
+  const c = setup()
+  c.s.dependencies.push({p: c.p, from: c.node(1).id, to: c.node(2).id, source: 'local'})
+  c.snap.items[1].blockedBy = [{nodeId: 'ISSUE_HOM_1', state: 'OPEN'}]; c.again()
+  c.snap.complete = false; c.snap.items[0].relationsComplete = false; c.snap.items[0].milestone = null; c.again()
+  const values = new Map(), store = createStore({getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, v), removeItem: k => values.delete(k)}, seed)
+  store.save(c.s)
+  const {state, status: loaded} = store.load()
+  assert.equal(loaded, 'loaded')
+  assert.equal(state.dependencies.filter(d => d.p === c.p).length, 2)
+  assert.deepEqual(state.milestones.find(m => m.p === c.p).members, [c.node(1).id])
+})

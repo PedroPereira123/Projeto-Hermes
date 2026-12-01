@@ -1,5 +1,5 @@
 // Portfólio, visão geral, agentes, aprovações e central de integrações.
-import {app, esc, url, link, button, data, tag, panel, head, empty, row, fields, bullets, options, date, dateTime, modal, team, nodeOf, nodeTitle, nodeLink, own, kids, metric, pct, label, agentName, agents, segments, docRows, decisionRows, projectOf, I} from './core.mjs'
+import {store, app, esc, url, link, button, data, tag, panel, head, empty, row, fields, bullets, options, date, dateTime, modal, team, nodeOf, nodeTitle, nodeLink, own, kids, metric, pct, label, agentName, agents, segments, docRows, decisionRows, projectOf, I} from './core.mjs'
 import {art, terrain} from '../art.mjs'
 import {OPEN_APPROVAL, agentState} from '../domain/ops.mjs'
 import {nextActions} from '../domain/actions.mjs'
@@ -117,7 +117,7 @@ export function settings() {
     panel('Atualização automática', autoSyncPanel()) +
     panel('Execuções de sincronização', runs.map(r => '<p>' + dateTime(r.at) + ' · ' + (r.complete ? 'completa' : 'parcial') + ' · ' + esc(r.summary || r.added + ' novos, ' + r.updated + ' atualizados') + '</p>' + (r.errors?.length ? bullets(r.errors) : '')).join('') || empty('Nenhuma execução neste navegador.')) +
     panel('Projetos conectados', app.s.connections.map(c => row('settings', projectOf(c.p)?.name || c.p, c.status, '', c.p)).join('') || empty('Nenhum projeto importado.')) +
-    panel('Dados deste navegador', '<p>O estado demonstrativo fica só neste perfil. Backups contêm tudo o que foi importado: guarde-os com cuidado se houver dados privados.</p><div class="toolbar">' + button('backup', 'Exportar backup') + '<label class="btn">Importar backup<input type="file" id="importfile" accept="application/json" hidden></label>' + button('reset', 'Restaurar demonstração') + '</div>') +
+    panel('Dados deste navegador', (store.unrecovered() === null ? '' : '<p role="alert">Gravação suspensa: o estado salvo está ilegível e não coube em uma cópia. Baixe o original antes de restaurar a demonstração ou importar um backup.</p><p>' + button('download-original', 'Baixar estado original') + '</p>') + '<p>O estado demonstrativo fica só neste perfil. Backups contêm tudo o que foi importado: guarde-os com cuidado se houver dados privados.</p><div class="toolbar">' + button('backup', 'Exportar backup') + '<label class="btn">Importar backup<input type="file" id="importfile" accept="application/json" hidden></label>' + button('reset', 'Restaurar demonstração') + '</div>') +
     panel('Documentação', DOCS.map(d => '<a class="item" href="./manual/' + d + '.md" download>' + d + '.md ↓</a>').join(''))
 }
 

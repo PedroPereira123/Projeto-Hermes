@@ -249,6 +249,7 @@ const actions = {
   'wizard-check': () => guarded(async () => { wizard.status = app.view.server = await api('/api/integrations/github/status'); if (wizard.status.mode === 'readonly' && wizard.status.authenticated) await connectReal() }),
   'wizard-project': v => guarded(async () => { wizard.snapshot = wizard.demo ? demoSnapshot() : await api('/api/integrations/github/sync', {projectId: v}); wizard.mapping = structuredClone(app.s.connections.find(c => c.externalProjectId === v)?.mapping || DEFAULT_MAPPING); updatePreview(); wizard.step = 3 }),
   'wizard-confirm': () => { const r = applyImport(app.s, wizard.snapshot, wizard.mapping); wizard = null; save(); closeModal(); location.hash = url('overview', '', r.projectId); toast('Projeto importado localmente') },
+  'download-original': () => download('atlas-estado-original.txt', store.unrecovered() ?? ''),
   backup: () => download('atlas-backup-' + new Date().toISOString().slice(0, 10) + '.json', store.exportBackup(app.s), 'application/json'),
   reset: () => modal('Restaurar demonstração', '<p>Isso substitui todo o estado deste navegador, inclusive projetos importados e decisões registradas. Exporte um backup antes, se precisar.</p>' + button('reset-confirm', 'Restaurar e descartar o estado atual', 'primary') + ' ' + button('close', 'Cancelar')),
   'reset-confirm': () => { app.s = store.reset(); app.view = {}; app.trail = []; for (const k of ['lastNode', 'lastRoute', 'trail', 'expanded', 'tree', 'autoSync']) delete app.pref[k]; savePref(); configureAutoSync(); closeModal(); location.hash = '#/atlas/portfolio'; render(); toast('Demonstração restaurada') }
@@ -306,7 +307,7 @@ document.addEventListener('change', e => {
     t.files[0].text().then(text => {
       const next = store.importBackup(text)
       modal('Importar backup', '<p>' + next.projects.length + ' projeto(s) e ' + next.nodes.length + ' elementos. O estado atual será substituído.</p>' + button('import-confirm', 'Substituir estado', 'primary'))
-      actions['import-confirm'] = () => { app.s = next; app.view = {}; app.trail = []; closeModal(); location.hash = '#/atlas/portfolio'; commit('Backup importado') }
+      actions['import-confirm'] = () => { store.discardUnrecovered(); app.s = next; app.view = {}; app.trail = []; closeModal(); location.hash = '#/atlas/portfolio'; commit('Backup importado') }
     }).catch(error => toast('Backup recusado: ' + error.message))
     t.value = ''
   }
@@ -360,4 +361,4 @@ if (!location.hash && app.pref.lastRoute) history.replaceState(null, '', app.pre
 render(); remember()
 configureAutoSync()
 if (app.loadStatus === 'migrated') { save(); toast('Dados da versão anterior migrados. A cópia original foi mantida.') }
-if (app.loadStatus === 'recovered') toast('O estado salvo estava corrompido. Uma cópia foi guardada e a demonstração carregada.')
+if (app.loadStatus === 'recovered') toast(app.backupSaved ? 'O estado salvo estava corrompido. Uma cópia foi guardada e a demonstração carregada.' : 'O estado salvo está corrompido e não há espaço para copiá-lo. Gravação suspensa: baixe o original em Integrações.')
