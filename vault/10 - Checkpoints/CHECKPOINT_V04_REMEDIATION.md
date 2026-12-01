@@ -127,3 +127,25 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Limite da meta-auditoria:** as mutações cobrem as defesas escolhidas, não o código inteiro. CLA-AUD-001 e 002 (filtros e assinatura no Git) só rodam fora do Windows e não foram mutadas localmente.
 
 **Próximo passo:** publicar e ler, no job Windows · Node 22.13.0, os recursos ativos impressos pelo diagnóstico.
+
+## Bloco 5 · Falha intermitente do primeiro acesso, CI e roteiro do GitHub (2026-12-01)
+
+**Estado inicial:** `26ccd02` publicado. CI do commit (run 46566130879): **todos os jobs aprovados**, inclusive Windows · Node 22.13.0 e, pela primeira vez na v0.4, "Navegador e smoke · Chrome". Reexecução do mesmo run disparada para amostrar REM-001 sem mudar código.
+
+**REM-001, situação:** 3 execuções do CI no Windows desde o início da operação: `4424c6d` (22.13.0 e 24 travaram), `abbc5b0` (22.13.0 travou, 24 passou), `26ccd02` (ambos passaram). O arquivo preso é `tests/claude-github-audit-v030.test.mjs`, que termina os testes e não encerra o processo. **Causa ainda não identificada.** O diagnóstico de recursos ativos está no CI para a próxima ocorrência. Não foi acrescentado tempo limite, repetição nem `--test-force-exit`.
+
+**REM-004, divergência do relatório:** consultados `TEST_REPORT_V04.md`, `RELEASE_REPORT_V04.md` e a transcrição da sessão que produziu a v0.4. Todos dizem o mesmo: **uma** falha na primeira execução completa da verificação final e **nenhuma** recorrência nas 9 execuções seguintes nem na final ("1 em 10"). Não foi encontrada nos registros disponíveis a passagem segundo a qual a falha teria sido "reproduzida em nove execuções"; se ela existe, está fora dos registros consultados. O rastro da falha original foi sobrescrito (registrado no próprio relatório) e não pode ser recuperado.
+
+**REM-004, investigação:**
+
+- Código: `dist/features/hermes/index.mjs` não tem redesenho periódico na tela de entrada (o `setInterval` de `REVISION_MS` só é criado depois da entrada; `hashchange` e `storage` respeitam `app.gate`). Duas hipóteses de condição de corrida (redesenho que esvazia campos; listener duplicado) foram descartadas pela leitura do código.
+- Servidor: `createOwner` responde 401 antes de qualquer gravação no primeiro envio; o limite de tentativas (30/min global, 5 por usuário em 5 min) não é atingido pelo teste.
+- Repetição sem alterar tempo limite, preservando `test-results/` de cada execução: 15 execuções do spec central e 5 da suíte completa (37 testes, Edge, Windows 11): **0 falhas**. O CI (Chrome, Ubuntu) passou em `26ccd02`.
+- **Instrumentação permanente** no teste: se o passo voltar a falhar, a mensagem inclui as requisições `/api/hermes/*` com tempos, navegações e a validade de cada campo. Validada com uma falha forçada e revertida (mostrou "nenhuma requisição; código vazio e inválido").
+- **Estado:** não reproduzido; causa **não identificada**; **não** considerado resolvido. Risco classificado como aberto e não bloqueante, com coleta de evidência garantida na próxima ocorrência.
+
+**GitHub real:** roteiro em `vault/05 - Tests/GITHUB_HOMOLOGATION_V04.md` e script somente leitura `scripts/github-homologation.mjs` (recusa método diferente de GET e qualquer `mutation` antes do envio; saída sem token nem conteúdo). **Não executado**: depende de autorização. A transferência de Issue exige mutação externa e ficou separada.
+
+**Arquitetura:** o `~/.hermes` real desta máquina não existe e continuou inexistente depois de todas as execuções de teste desta operação (Node e navegador); nenhum teste ou servidor de teste usa o diretório padrão (`ATLAS_PERSISTENCE=off` no servidor antigo, `ATLAS_DATA_DIR` temporário nos demais). Vault: `scripts/meta-audit/vault-links.mjs` confere links e `related_documents` (52 notas, 0 quebrados).
+
+**Próximo passo:** revalidação integral (instalação limpa, Node 22.13.0/24/26, navegador, smoke), relatório consolidado e pacote de revisão.

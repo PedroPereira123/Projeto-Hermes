@@ -45,11 +45,25 @@ test('primeiro acesso cria a conta, migra os dados do navegador com prévia e pr
   await page.getByLabel('Senha (mínimo 12 caracteres)').fill(PASSWORD)
   await page.getByRole('button', {name: 'Criar conta e entrar'}).click()
   await expect(page.getByRole('alert')).toContainText('Código de configuração incorreto')
+  // REM-004: a falha intermitente deste passo não deixou rastro. Se voltar, o erro traz as requisições do
+  // modo central e o estado dos campos, para distinguir "não enviado" de "enviado e sem resposta".
+  const traffic = [], started = Date.now(), at = () => (Date.now() - started) + ' ms'
+  page.on('request', r => { if (r.url().includes('/api/hermes/')) traffic.push(at() + ' → ' + r.method() + ' ' + new URL(r.url()).pathname) })
+  page.on('response', r => { if (r.url().includes('/api/hermes/')) traffic.push(at() + ' ← ' + r.status() + ' ' + new URL(r.url()).pathname) })
+  page.on('requestfailed', r => traffic.push(at() + ' ✕ ' + new URL(r.url()).pathname + ' ' + r.failure()?.errorText))
+  page.on('framenavigated', f => { if (f === page.mainFrame()) traffic.push(at() + ' navegação') })
   await page.getByLabel('Código de configuração').fill(CODE)
   await page.getByLabel('Usuário').fill('dona')
   await page.getByLabel('Senha (mínimo 12 caracteres)').fill(PASSWORD)
   await page.getByRole('button', {name: 'Criar conta e entrar'}).click()
-  await expect(page.getByRole('heading', {name: 'Começar', exact: true})).toBeVisible()
+  traffic.push(at() + ' clique concluído')
+  try {
+    await expect(page.getByRole('heading', {name: 'Começar', exact: true})).toBeVisible()
+  } catch (error) {
+    const fields = await page.evaluate(() => [...document.querySelectorAll('form[data-hz-form] input')].map(i => i.name + ': ' + (i.value ? 'preenchido' : 'vazio') + (i.checkValidity() ? '' : ' (inválido: ' + i.validationMessage + ')'))).catch(e => ['indisponível: ' + e.message])
+    error.message += '\n[REM-004] tráfego: ' + JSON.stringify(traffic) + '\n[REM-004] campos: ' + JSON.stringify(fields)
+    throw error
+  }
   await hz(page, 'migration-browser').click()
   await expect(page.getByText('Nenhum registro incompatível.')).toBeVisible()
   await expect(page.locator('table.datatable tbody tr')).toHaveCount(4)
