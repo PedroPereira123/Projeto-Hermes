@@ -232,3 +232,48 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Commits:** `1f62516` (preparação), `bfcdd35` (homologação e REM-014), seguido do commit de documentação.
 
 **Próximo passo:** CI completo no commit final; decisão do responsável sobre REM-014.
+
+## Bloco 9 · Correção de REM-014: observação separada do versionamento (2026-12-01)
+
+**Autorização:** dada pelo responsável em 2026-12-01, com uma terceira alternativa às duas propostas: separar os metadados de observação e sincronização do versionamento operacional, com a hora da conexão como indicador principal. Sem merge, sem tag, sem v0.5.
+
+**Estado inicial:** `5bff398` publicado, CI aprovado. O worktree mudou de letra de unidade (`E:` → `F:`, disco vindo de outra máquina): o vínculo do worktree foi refeito com `git worktree repair`; como o dono dos arquivos é de outra conta do Windows, os comandos usam `-c safe.directory=*` no próprio comando, sem alterar a configuração global do Git.
+
+**Três conceitos, onde vivem:**
+
+| Conceito | Onde | Gravado quando |
+|---|---|---|
+| Última tentativa | `sync_state.last_attempt`; `connection.lastAttempt` | toda consulta (só `sync_state` no modo central) |
+| Última sincronização completa bem-sucedida | `sync_state.last_success`; `connection.lastSuccess` | consulta completa |
+| Última leitura recebida (completa ou parcial) | `sync_state.last_observed` (migração 4); `connection.lastObservedAt` | toda consulta que devolve dados |
+| Última observação individual | derivada (`lastObservation`): item recebido → hora da conexão; item que deixou de vir → `node.sync.lastSeen` | `lastSeen` só na transição para desatualizado ou removido, com a leitura **anterior** |
+| Última alteração semântica | `changes` e eventos | só com mudança real |
+
+**Achado adicional durante a correção:** além de `lastSeen`, dependências externas e marcos regravavam `checkedAt` a cada consulta. Agora `checkedAt` só avança quando o registro muda; o texto do contexto passou de "consultada em" para "situação registrada em".
+
+**Correções:**
+
+- `dist/domain/sync.mjs`: item recebido fica `{state}` e só é regravado se o estado muda; ausente em consulta parcial vira `stale/partial` com a última leitura real; ausente em consulta completa vira `removed` com a última leitura real; falha não regrava item já desatualizado pelo mesmo motivo; evento "Sincronização" só quando algo mudou; `isSyncBookkeeping` e `lastObservation` exportados. Dados antigos com `lastSeen` em item atualizado não são regravados (sem migração de estado).
+- `server/hermes/sync.mjs`: sem mudança além dos metadados de execução, nenhuma gravação (nem versão, nem `changes`, nem revisão); as horas reais de `sync_state` entram na conexão versionada só junto com uma mudança real; a resposta traz as horas para a sessão que pediu. `server/hermes/api.mjs`: a leitura do estado completa as horas da conexão a partir de `sync_state`.
+- Interface: "Última consulta" do item virou "Última observação" (derivada); a central de integrações e a área Infraestrutura mostram tentativa, última sincronização completa e última leitura recebida.
+
+**Testes (escritos antes, vermelhos pelo motivo esperado):** `tests/v04-rem014.test.mjs`, 13 testes: sincronização idêntica (domínio, servidor e HTTP), alteração efetiva, aprovação preservada, resposta parcial, item ausente, falha repetida, dados antigos, observação congelada com a leitura não gravada, concorrência entre sessões (sem recarga integral, edição lida antes continua válida). Com só o servidor revertido, 4 testes de servidor falham. O teste `todo` de REM-014 virou teste normal.
+
+**Validação local (Windows 10, Node 26.13.1, Edge):** `npm test` 287 testes, 285 aprovados, 0 falhas, 2 pulados; `npm run test:browser` 37 aprovados; links do vault 0 quebrados; cópias em `dist/manual/` idênticas; `~/.hermes` real inexistente.
+
+**Sandbox real (somente leitura, banco temporário, mesma credencial de leitura):** `scripts/sandbox/write-amplification.mjs`, importação + 3 consultas idênticas, na árvore de `5bff398` e na corrigida:
+
+| Por consulta sem mudança | Antes (`5bff398`) | Depois |
+|---|---|---|
+| Linhas em `changes` | 67 | **0** |
+| Nós regravados | 61 | **0** |
+| Eventos | 1 | **0** |
+| Revisão (recarga nas outras sessões) | +1 | **+0** |
+
+A importação inicial grava o mesmo nos dois casos (145 linhas, 61 nós). Evidência: `docs/evidence/v04-remediation/rem014-writes-before.json` e `rem014-writes-after.json`. Os cenários de alteração efetiva e resposta parcial ficaram nos testes; reproduzi-los na sandbox exigiria escrita externa, não autorizada nesta etapa.
+
+**Riscos residuais de REM-014:** no modo central, execuções sem mudança não aparecem em "Execuções de sincronização" (ficam em `sync_state`); outras sessões abertas veem a hora da conexão da última gravação até recarregar; a detecção de mudança serializa o estado inteiro duas vezes por consulta.
+
+**Riscos mantidos abertos:** REM-001 e REM-004, sem causa identificada. REM-013 aberto, não bloqueante.
+
+**Próximo passo:** publicar, CI completo e pacote definitivo para a auditoria independente.

@@ -78,7 +78,7 @@ Estado do domínio: continua na versão 2, com campos opcionais novos. Banco: tr
 
 Os de [[SEC-REVIEW-V04]] e mais:
 
-- ~~API real do GitHub não exercitada~~ exercitada na reauditoria, com 20 cenários em sandbox real ([[GH-HOMOLOG-V04]]). Em aberto: REM-014 (ressincronização regrava todos os nós) e REM-013 (arquivado aparece como não encontrado).
+- ~~API real do GitHub não exercitada~~ exercitada na reauditoria, com 20 cenários em sandbox real ([[GH-HOMOLOG-V04]]). REM-014 (ressincronização regravava todos os nós) corrigido e verificado na sandbox. Em aberto: REM-013 (arquivado aparece como não encontrado).
 - **Uma falha intermitente em aberto** no teste de primeiro acesso: 1 em 10 execuções completas, não reproduzida e sem causa identificada ([[TEST-V04]]).
 - Autorização por regras de bloqueio: campo novo nasce permitido a quem escreve.
 - Estado transferido inteiro ao navegador; validação relê o projeto a cada envio.
