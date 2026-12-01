@@ -15,6 +15,20 @@ for (const row of read(root + 'cobertura.tsv').split('\n').slice(1)) {
 assert.deepEqual([...executed.keys()].sort(), ids.sort())
 assert.equal([...executed.values()].filter(result => result === 'MORTA').length, 2618)
 assert.deepEqual([...executed.keys()].filter(id => executed.get(id) === 'EQUIVALENTE').sort(), Object.keys(equiv).sort())
+const lotes = new Set()
+for (let index = 0; index < 4; index++) {
+  const dir = root + 'lote-' + index + '/'
+  const planned = read(dir + 'planejados.ids').split('\n')
+  const actual = read(dir + 'table-mutations.tsv').split('\n').slice(1)
+  assert.deepEqual(planned.sort(), actual.map(row => row.split('\t')[0]).sort())
+  for (const row of actual) {
+    const [id, , outcome] = row.split('\t')
+    assert.ok(!lotes.has(id), id)
+    assert.equal(outcome, executed.get(id), id)
+    lotes.add(id)
+  }
+}
+assert.equal(lotes.size, 2787)
 const measured = new Map(read('./medicao-150.tsv').split('\n').map(row => {
   const [id, , count] = row.split('\t')
   return [id, Number(count)]

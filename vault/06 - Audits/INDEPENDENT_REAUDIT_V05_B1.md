@@ -37,3 +37,5 @@ O TSV `revisao-169.tsv` registra a conclusão da revisão para cada ID. Nas **15
 Os resultados e os manifestos estão em `docs/evidence/independent-reaudit-v05-b1/`. Esta reauditoria trata o G1 parcial: núcleo. B2, G1 integral e credenciais reais seguem fora do escopo.
 
 O lote adicional de cinco casos reproduziu as detecções sobre campo reservado dinamicamente ao GitHub, acesso de outra conta a sessão de agente e escrita de observador em documento. As duas variantes redundantes da amostra conservaram suas classificações. Os manifestos e as árvores restauradas foram conferidos.
+
+O lote das 19 equivalências anteriores também encerrou com 19/19 classificadas como equivalentes pelo executor, sem timeout, mutação inválida ou divergência frente à lista revisada. O executor completo cobriu 26 IDs distintos nesta reauditoria. O checkpoint distingue essa execução local da campanha integral do implementador.
