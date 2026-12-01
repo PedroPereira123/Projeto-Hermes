@@ -2,7 +2,10 @@
 id: ADR-V05-003
 title: "Identidade, credenciais e supervisão por projeto"
 type: architectural-decision
-status: proposed
+status: accepted
+previous_status: proposed
+accepted_at: 2026-12-01
+accepted_by: proprietário (merge do PR #12, gate G0, commit 7d3bc86)
 related_documents: [ADR-V05-001, ADR-V04-002, ADR-V04-007, PRD-V05]
 authors: [claude]
 created: 2026-12-01
@@ -38,3 +41,10 @@ created: 2026-12-01
 - A revogação de uma credencial não afeta as demais (provado no S1).
 
 **Substitui:** nenhum ADR. Complementa o ADR-V04-002 (autenticação).
+
+## Histórico de estado
+
+| Data | Estado | Registro |
+|---|---|---|
+| 2026-12-01 | proposed | Registrado pelo B0 (PR #12) |
+| 2026-12-01 | accepted | Aceito pelo proprietário com o merge do PR #12 (G0, `7d3bc86`); CI pós-merge 6/6. Texto da decisão inalterado. |

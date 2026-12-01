@@ -2,7 +2,10 @@
 id: ADR-V05-005
 title: "Portabilidade, segredos e cifragem"
 type: architectural-decision
-status: proposed
+status: accepted
+previous_status: proposed
+accepted_at: 2026-12-01
+accepted_by: proprietário (merge do PR #12, gate G0, commit 7d3bc86)
 related_documents: [ADR-V04-006, ADR-V04-008, SPIKES-V05, PRD-V05]
 authors: [claude]
 created: 2026-12-01
@@ -51,3 +54,10 @@ created: 2026-12-01
 - A cifragem do backup não protege o banco vivo nem o WAL; isso depende da cifragem de volume.
 
 **Substitui:** nenhum. Complementa o ADR-V04-008 (backup) e o ADR-V04-006 (implantação).
+
+## Histórico de estado
+
+| Data | Estado | Registro |
+|---|---|---|
+| 2026-12-01 | proposed | Registrado pelo B0 (PR #12) |
+| 2026-12-01 | accepted | Aceito pelo proprietário com o merge do PR #12 (G0, `7d3bc86`); CI pós-merge 6/6. Texto da decisão inalterado. A tecnologia de cifragem de volume e o mecanismo de credencial continuam condicionados à homologação em duas máquinas (D09), como diz a própria decisão. |
