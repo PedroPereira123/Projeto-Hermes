@@ -21,7 +21,16 @@ const SEALED = {
   evidence: {when: current => current.verification === 'verified', fields: ['title', 'ref', 'type', 'node', 'criterion', 'doc', 'verification', 'verifiedBy', 'verifiedAt']},
   // REM-010: registros históricos. "fields: null" sela todos os campos; excluir já exigia aprovação.
   snapshots: {when: () => true, fields: null},
-  agentRuns: {when: current => current.state !== 'started' || !!current.end, fields: null}
+  agentRuns: {when: current => current.state !== 'started' || !!current.end, fields: null},
+  // IND-V04-003: registro das execuções de sincronização; a interface só acrescenta (verificação simulada).
+  syncRuns: {when: () => true, fields: null}
+}
+// IND-V04-002: entradas de histórico registram decisões e aceites. Só a decisão de quem aprova (ou a
+// sincronização do servidor, que não passa por aqui) as acrescenta; ninguém cria um registro com elas prontas.
+const HISTORY_OF_ACTS = {approvals: 'history', nodes: 'acceptanceHistory'}
+const writesHistory = (collection, current, next) => {
+  const field = HISTORY_OF_ACTS[collection]
+  return !!field && (current ? moved(current, next, field) : !!next[field]?.length)
 }
 const sealedChange = (sealed, current, next) => (sealed.fields || Object.keys({...current, ...next})).some(field => moved(current, next, field))
 const startsWith = (list, prefix) => prefix.every((entry, i) => same(entry, list?.[i]))
@@ -36,14 +45,16 @@ function guardHistory(op, current, next) {
 // Atos de aceite, decisão e verificação.
 function requiresApproval(collection, current, next) {
   // Excluir o que sustenta aceite, planejamento ou histórico também é um ato de quem aprova.
-  if (!next) return ['nodes', 'snapshots', 'milestones', 'agentRuns'].includes(collection) || (collection === 'evidence' && current?.verification === 'verified')
+  if (!next) return ['nodes', 'snapshots', 'milestones', 'agentRuns', 'syncRuns'].includes(collection) || (collection === 'evidence' && current?.verification === 'verified')
   const sealed = SEALED[collection]
   if (current && sealed?.when(current) && sealedChange(sealed, current, next)) return true
+  if (writesHistory(collection, current, next)) return true
   if (collection === 'approvals') return current ? moved(current, next, 'status') : !['Aguardando aprovação'].includes(next.status)
   if (collection === 'decisions') return becomes(current, next, 'status', ['Aprovada', 'Rejeitada', 'Substituída']) || (!!next.approver && moved(current, next, 'approver'))
   if (collection === 'nodes') return becomes(current, next, 'approval', ['approved', 'rejected']) || becomes(current, next, 'review', ['approved']) ||
-    // Retirar uma exigência de aceite conclui o trabalho sem aceite.
-    (!!current?.requiresReview && !next.requiresReview) || (current?.approval === 'awaiting' && next.approval === 'not_required')
+    // Retirar uma exigência de aceite conclui o trabalho sem aceite. IND-V04-001: vale também para o item
+    // rejeitado ou aprovado; dispensar a aprovação apagaria a rejeição.
+    (!!current?.requiresReview && !next.requiresReview) || (!!current?.approval && current.approval !== 'not_required' && next.approval === 'not_required')
   if (collection === 'milestones') return becomes(current, next, 'approval', ['approved', 'rejected'])
   if (collection === 'evidence') return becomes(current, next, 'verification', ['verified'])
   if (collection === 'events') return next.nature === 'human_decision'
