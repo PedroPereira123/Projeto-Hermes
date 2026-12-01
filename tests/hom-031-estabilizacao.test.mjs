@@ -120,3 +120,35 @@ test('HOM-031-005: tarefas locais não iniciadas continuam conhecidas e acionáv
   assert.equal(nextActions(s, 'atlas').groups.needs_data.length, 0)
 })
 
+// HOM-031-007
+const percentMapping = {...structuredClone(DEFAULT_MAPPING), fields: {progress: 'Percentual'}}
+const percent = value => ({fieldId: 'PERCENT', name: 'Percentual', type: 'number', value})
+const withPercent = s => { s.items[0].fields = [status('In Progress'), percent(40)] }
+
+test('HOM-031-007: percentual removido ou fora da escala não conserva o valor antigo', () => {
+  const c = setup(withPercent, percentMapping)
+  assert.equal(c.node(1).progress, 40)
+  const field = c.snap.items[0].fields.pop(); c.again()
+  assert.equal(c.node(1).progress, null)
+  c.snap.items[0].fields.push(field); c.again()
+  assert.equal(c.node(1).progress, 40)
+  field.value = 200; c.again()
+  assert.equal(c.node(1).progress, null)
+})
+
+test('HOM-031-007: desfazer o mapeamento do percentual também limpa o valor', () => {
+  const c = setup(withPercent, percentMapping)
+  applyImport(c.s, c.snap, DEFAULT_MAPPING)
+  assert.equal(c.node(1).progress, null)
+})
+
+test('HOM-031-007: resposta parcial ou com campos cortados preserva o percentual', () => {
+  const c = setup(withPercent, percentMapping)
+  c.snap.complete = false; c.snap.items[0].relationsComplete = false; c.snap.items[0].fields = [status('In Progress')]
+  c.again()
+  assert.equal(c.node(1).progress, 40)
+  c.snap.items[0].relationsComplete = true; c.snap.items[0].truncated = ['fieldValues']
+  c.again()
+  assert.equal(c.node(1).progress, 40)
+})
+

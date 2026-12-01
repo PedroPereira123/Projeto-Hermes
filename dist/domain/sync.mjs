@@ -45,7 +45,7 @@ function mapState(item, mapping) {
 }
 
 // Valores mapeados passam a pertencer ao GitHub; sem valor, o campo continua do Atlas.
-function applyFields(node, item, mapping) {
+function applyFields(node, item, mapping, whole) {
   const owned = [], read = target => fieldOf(item, mapping.fields[target])
   const priority = read('priority')
   if (priority) {
@@ -61,6 +61,8 @@ function applyFields(node, item, mapping) {
   const estimate = read('estimate')
   node.estimate = estimate?.type === 'number' ? estimate.value : null
   const progress = read('progress')
+  // Em item do GitHub o percentual só vem da origem: uma leitura completa não conserva o anterior.
+  if (whole && !item.truncated?.includes('fieldValues') && node.execution === 'in_progress') node.progress = null
   if (progress?.type === 'number' && node.execution === 'in_progress') {
     const percent = progress.value * (mapping.progressScale === 1 ? 100 : 1)
     // Fora da escala escolhida, o valor fica só como metadado.
@@ -159,7 +161,7 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     }
     // Aplicado a cada leitura: o Status pode deixar de ter correspondência sem mudar a execução.
     if (!keepState && state.execution === 'not_started') node.progress = state.unknown ? null : 0
-    const owned = applyFields(node, item, mapping)
+    const owned = applyFields(node, item, mapping, whole)
     // Só o bloqueio vindo do GitHub segue a origem; um bloqueio sem essa marca é preservado.
     if (!keepState && (!node.blocked || node.blocked.source === 'github')) node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : null
 
