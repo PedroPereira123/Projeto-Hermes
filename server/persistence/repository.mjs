@@ -142,13 +142,16 @@ export function openRepository(file, {now = Date.now} = {}) {
     if (op.type !== 'create' && APPEND_ONLY.includes(op.collection)) bad('O histórico só aceita acréscimos.')
     if (op.type === 'delete' && op.collection === 'projects') bad('Projetos só saem por substituição explícita do estado.')
     if (op.collection === 'projects' && op.key !== op.project) bad('Projeto divergente.')
+    const names = Object.keys((op.type === 'create' ? op.record : op.fields) || {})
+    if (names.some(name => ['__proto__', 'constructor', 'prototype'].includes(name))) bad('Nome de campo não permitido.')
   }
   function checkRecord(op, record) {
     try { assertRecord(record) } catch (error) { throw new Rejected(error.message) }
     const base = keyOf(op.collection, record)
     if (op.key !== base && !(op.key.startsWith(base + '#') && /^\d+$/.test(op.key.slice(base.length + 1)))) throw new Rejected('O identificador de um registro não muda.')
     const owner = op.collection === 'projects' ? record.id : record.p
-    if (owner !== undefined && owner !== op.project) throw new Rejected('O registro pertence a outro projeto.')
+    // Só dependências antigas não guardam o projeto; o destino delas é conferido pela chave estrangeira.
+    if (owner === undefined ? op.collection !== 'dependencies' : owner !== op.project) throw new Rejected('O registro precisa pertencer ao projeto informado.')
   }
 
   function concurrentFields(op, current) {

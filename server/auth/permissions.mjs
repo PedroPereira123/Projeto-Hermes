@@ -12,9 +12,29 @@ export const canExport = role => ['owner', 'admin', 'collaborator', 'observer'].
 const moved = (current, next, field) => !same(current?.[field], next?.[field])
 const becomes = (current, next, field, values) => values.includes(next?.[field]) && moved(current, next, field)
 
+const OPEN = ['Aguardando aprovação', 'Revisão solicitada']
+const DECIDED = ['Aprovada', 'Rejeitada', 'Substituída']
+// Conteúdo sobre o qual o aceite, a decisão ou a verificação foram dados.
+const SEALED = {
+  approvals: {when: current => !OPEN.includes(current.status), fields: ['title', 'proposal', 'justification', 'alternatives', 'consequences', 'kind', 'node', 'decision', 'reason', 'history', 'evidenceIds', 'docs']},
+  decisions: {when: current => DECIDED.includes(current.status), fields: ['title', 'status', 'why', 'context', 'problem', 'alternatives', 'rejected', 'risks', 'consequence', 'node', 'doc', 'approver', 'effective', 'replaces']},
+  evidence: {when: current => current.verification === 'verified', fields: ['title', 'ref', 'type', 'node', 'criterion', 'doc', 'verification', 'verifiedBy', 'verifiedAt']}
+}
+const startsWith = (list, prefix) => prefix.every((entry, i) => same(entry, list?.[i]))
+
+// Vale para qualquer papel: registros de decisão não somem e os históricos só crescem.
+function guardHistory(op, current, next) {
+  if (!current) return
+  if (!next && ['approvals', 'decisions'].includes(op.collection)) throw denied('Solicitações e decisões não são excluídas: registre uma nova.')
+  for (const field of ['history', 'acceptanceHistory']) if (next && current[field]?.length && !startsWith(next[field], current[field])) throw denied('O histórico de um registro só aceita acréscimos.')
+}
+
 // Atos de aceite, decisão e verificação.
 function requiresApproval(collection, current, next) {
-  if (!next) return false
+  // Excluir o que sustenta aceite, planejamento ou histórico também é um ato de quem aprova.
+  if (!next) return ['nodes', 'snapshots', 'milestones', 'agentRuns'].includes(collection) || (collection === 'evidence' && current?.verification === 'verified')
+  const sealed = SEALED[collection]
+  if (current && sealed?.when(current) && sealed.fields.some(field => moved(current, next, field))) return true
   if (collection === 'approvals') return current ? moved(current, next, 'status') : !['Aguardando aprovação'].includes(next.status)
   if (collection === 'decisions') return becomes(current, next, 'status', ['Aprovada', 'Rejeitada', 'Substituída']) || (!!next.approver && moved(current, next, 'approver'))
   if (collection === 'nodes') return becomes(current, next, 'approval', ['approved', 'rejected']) || becomes(current, next, 'review', ['approved']) ||
@@ -75,7 +95,8 @@ export function authorizeChange(user, roleOf, origin = 'ui') {
     if (role === 'agent') guardAgent(op, current, next)
     else if (!canWrite(role)) throw denied('Seu papel neste projeto é somente leitura.')
     if (op.collection === 'projects' && current && !canManage(role)) throw denied('Alterar o projeto exige administração.')
-    if (requiresApproval(op.collection, current, next) && !canApprove(role)) throw denied('Aprovar, decidir e verificar exigem papel de administrador ou proprietário.')
+    guardHistory(op, current, next)
+    if (requiresApproval(op.collection, current, next) && !canApprove(role)) throw denied('Aprovar, decidir, verificar ou alterar o que já foi aceito exige papel de administrador ou proprietário.')
     guardExternal(op, current, next)
   }
 }
