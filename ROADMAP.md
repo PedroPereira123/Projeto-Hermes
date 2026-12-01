@@ -20,13 +20,13 @@ Atlas Memory (vault Markdown local) e Branch Intelligence (comparação Git some
 ## Plano original da v0.3 (Knowledge Integration)
 Substituído pela estratégia acima: sincronização documental com o Notion deixa de ser prioridade. Seguem em aberto os vínculos reais entre Issues e documentos e o Context Builder com outras fontes locais.
 
-## v0.4 — Infrastructure, Persistence & Connectivity — em preparação
-Substitui o plano anterior "Operational Integration": persistência central, migração, concorrência, contas e papéis, Hermes Local Bridge, otimização de memória e Git, e integração do GitHub **somente leitura**. Estado e pendências no [relatório da 0.4](vault/11%20-%20Releases/RELEASE_REPORT_V04.md). Falta: revisão independente, validação autorizada na API real, merge humano, CI na `main` e tag.
+## v0.4 — Infrastructure, Persistence & Connectivity — entregue
+Substitui o plano anterior "Operational Integration": persistência central, migração, concorrência, contas e papéis, Hermes Local Bridge, otimização de memória e Git, e integração do GitHub **somente leitura**. Integrada pelo PR #10, verificada na `main` e marcada com a tag `v0.4.0`. Apta para uso local com ressalvas; não pronta para produção pública. Estado e riscos no [relatório da 0.4](vault/11%20-%20Releases/RELEASE_REPORT_V04.md) e nos [riscos residuais](vault/06%20-%20Audits/RESIDUAL_RISKS_V04.md).
 
 Ficaram fora, para versões futuras: escrita controlada no GitHub, aprovações vinculadas a operações externas, webhooks, GitHub App, acesso remoto (TLS, segundo fator, implantação) e adaptador PostgreSQL.
 
 ## v0.5 — Agent Integration
-Ponto de partida em [HANDOFF_V05](vault/09%20-%20Handoffs/HANDOFF_V05.md).
+Ponto de partida em [HANDOFF_V05](vault/09%20-%20Handoffs/HANDOFF_V05.md). Aguarda especificação do responsável. Requisito obrigatório antes de credenciais reais de agentes: [autorização Default Deny](vault/03%20-%20Decisions/ADR-V05-001-DEFAULT-DENY.md).
 Servidores MCP; sessões e eventos reais de agentes; handoffs automatizados; protocolos de execução; supervisão operacional.
 
 ## v1.0 — Production
