@@ -1,0 +1,171 @@
+✔ E1 · observador nunca escreve (1000.8209ms)
+✔ E1 · colaborador opera, mas não aprova, não decide, não verifica e não dispensa aceite (1280.0364ms)
+✖ E1 · ninguém reescreve históricos; só quem aprova acrescenta; nada nasce com histórico pronto (732.2032ms)
+✖ E1 · autoria e hora dos atos são do servidor (R-03), e o cliente é avisado para recarregar (480.473ms)
+✖ E1 · natureza de evento do servidor não é criada por cliente algum (R-03) (2.5814ms)
+✖ E1 · agente só declara e só altera as próprias sessões (R-13) (3.0888ms)
+✖ E1 · sessão encerrada é selada (I03); interrompida segue editável por quem escreve (0.9585ms)
+✖ E1 · registro aprovado, decidido ou verificado só muda por quem aprova (0.574ms)
+✖ E1 · dado do GitHub não muda pela interface, nem para o proprietário (0.5801ms)
+✔ E1 · projeto não autorizado responde como inexistente (2.1142ms)
+file:///F:/Projetos/Projeto-Hermes/tests/v05-default-deny.test.mjs:9
+import {authorizeChange, CONDITIONS} from '../server/auth/permissions.mjs'
+                         ^^^^^^^^^^
+SyntaxError: The requested module '../server/auth/permissions.mjs' does not provide an export named 'CONDITIONS'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:463:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:561:5)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.13.1
+✖ tests\v05-default-deny.test.mjs (814.177ms)
+file:///F:/Projetos/Projeto-Hermes/tests/v05-trust-boundary.test.mjs:11
+import {SERVER_AUTHORITY} from '../server/persistence/repository.mjs'
+        ^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '../server/persistence/repository.mjs' does not provide an export named 'SERVER_AUTHORITY'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:463:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:561:5)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.13.1
+✖ tests\v05-trust-boundary.test.mjs (805.2602ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 3
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4842.8841
+
+✖ failing tests:
+
+test at tests\v05-authorization-behavior.test.mjs:63:1
+✖ E1 · ninguém reescreve históricos; só quem aprova acrescenta; nada nasce com histórico pronto (732.2032ms)
+  AssertionError [ERR_ASSERTION]: criar com histórico
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:72:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v05-authorization-behavior.test.mjs:81:1
+✖ E1 · autoria e hora dos atos são do servidor (R-03), e o cliente é avisado para recarregar (480.473ms)
+  AssertionError [ERR_ASSERTION]: o servidor carimbou a autoria
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:87:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v05-authorization-behavior.test.mjs:109:1
+✖ E1 · natureza de evento do servidor não é criada por cliente algum (R-03) (2.5814ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: collaborator sync
+      at denies (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:15:36)
+      at TestContext.<anonymous> (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:111:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\v05-authorization-behavior.test.mjs:117:1
+✖ E1 · agente só declara e só altera as próprias sessões (R-13) (3.0888ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'ownerAccount')
+      at TestContext.<anonymous> (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:120:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\v05-authorization-behavior.test.mjs:135:1
+✖ E1 · sessão encerrada é selada (I03); interrompida segue editável por quem escreve (0.9585ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at denies (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:15:36)
+      at TestContext.<anonymous> (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:137:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\v05-authorization-behavior.test.mjs:145:1
+✖ E1 · registro aprovado, decidido ou verificado só muda por quem aprova (0.574ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at denies (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:15:36)
+      at TestContext.<anonymous> (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:147:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\v05-authorization-behavior.test.mjs:158:1
+✖ E1 · dado do GitHub não muda pela interface, nem para o proprietário (0.5801ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at denies (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:15:36)
+      at TestContext.<anonymous> (file:///F:/Projetos/Projeto-Hermes/tests/v05-authorization-behavior.test.mjs:160:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\v05-default-deny.test.mjs:1:1
+✖ tests\v05-default-deny.test.mjs (814.177ms)
+  'test failed'
+
+test at tests\v05-trust-boundary.test.mjs:1:1
+✖ tests\v05-trust-boundary.test.mjs (805.2602ms)
+  'test failed'
