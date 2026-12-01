@@ -20,7 +20,7 @@ related_documents: [CP-HERMES-V031, COD-AUDIT-V030, CLA-AUDIT-V030, HANDOFF-COD-
 
 As ressalvas:
 
-1. Há defeitos de reconciliação e de concorrência **abertos** (HOM-031-003 a 010). Nenhum é regressão desta versão e nenhum escreve em sistema externo, mas alguns perdem ou distorcem dados locais. HOM-031-006 e HOM-031-010 são alcançáveis pela interface.
+1. Há defeitos de reconciliação e de concorrência **abertos** (HOM-031-003 a 010). Nenhum é regressão desta versão e nenhum escreve em sistema externo, mas alguns perdem ou distorcem dados locais. HOM-031-010 é alcançável pela interface.
 2. A homologação real cobriu só os casos que o Project de teste contém.
 3. O trabalho não commitado do Codex existe só nesta máquina.
 
@@ -114,7 +114,7 @@ Origem: testes não commitados do Codex, reproduzidos sobre `f52b9bc`. Não fora
 
 | ID | Prioridade sugerida | Comportamento observado | Alcance | Teste de origem |
 |---|---|---|---|---|
-| HOM-031-006 | Alta | bloqueio manual é substituído quando o Status do GitHub vira "Blocked" e apagado quando deixa de ser | interface (o bloqueio manual não tem `source`) | reconciliação COD-AUD-008 |
+| HOM-031-006 | Baixa | bloqueio manual é substituído quando o Status do GitHub vira "Blocked" e apagado quando deixa de ser | só estado que já traga esse bloqueio em item importado (por exemplo, um backup); a interface não o cria | reconciliação COD-AUD-008 |
 | HOM-031-010 | Alta | resposta de sincronização em andamento recria o projeto depois de "Restaurar demonstração" ou de importar um backup | interface, reproduzido no Edge | e2e COD-AUD-011 |
 | HOM-031-003 | Média | listas truncadas (labels, responsáveis, PRs, eventos, campos) não marcam a consulta como parcial, e o último sucesso avança | Project real acima dos limites por item | provider COD-AUD-004 |
 | HOM-031-004 | Média | resposta parcial com marco nulo remove o item do marco | sincronização parcial | reconciliação COD-AUD-005 |
@@ -122,6 +122,8 @@ Origem: testes não commitados do Codex, reproduzidos sobre `f52b9bc`. Não fora
 | HOM-031-007 | Média | percentual removido ou fora da escala mantém o valor antigo | campo percentual mapeado | reconciliação COD-AUD-007 |
 | HOM-031-008 | Baixa | dependência local igual a uma do GitHub é sobrescrita e removida com ela | sem formulário na interface; só estado importado | reconciliação COD-AUD-008 |
 | HOM-031-009 | Baixa | estado corrompido com armazenamento cheio lança exceção e impede a recuperação | cota esgotada | segurança COD-AUD-003 |
+
+**Correção deste relatório:** a primeira versão dava HOM-031-006 como alcançável pela interface, com prioridade alta. Estava errado: desde a v0.2, `editableFields` não permite editar execução nem bloqueio em itens importados do GitHub. O formulário que grava o bloqueio sem `source` vale para itens que a sincronização não altera.
 
 O teste de persistência do Codex (reconciliação COD-AUD-005/008) combina HOM-031-004, 006 e 008. Os relatórios das auditorias foram preservados sem edição; onde afirmam que bloqueio e dependência manuais são preservados, valem as exceções acima. O diff do Codex contém propostas de correção para parte desses itens; **elas não foram revisadas nem integradas**.
 

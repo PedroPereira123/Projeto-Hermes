@@ -68,4 +68,4 @@ Itens do GitHub guardam `nodeId` (Issue ou rascunho), `projectId`, `projectItemI
 
 Pai em repositório não autorizado: o nó guarda `parentOutside.hidden`, sem título, referência, URL nem ID do pai.
 
-A tabela detalhada de fonte da verdade por campo, como observada na auditoria, está em `vault/06 - Audits/CODEX_AUDIT_V030.md`. As afirmações dela sobre preservação de bloqueio e dependência manuais têm exceções abertas: HOM-031-007 e HOM-031-008 no relatório da 0.3.1.
+A tabela detalhada de fonte da verdade por campo, como observada na auditoria, está em `vault/06 - Audits/CODEX_AUDIT_V030.md`. As afirmações dela sobre preservação de bloqueio e dependência manuais têm exceções abertas: HOM-031-006 e HOM-031-008 no relatório da 0.3.1.
