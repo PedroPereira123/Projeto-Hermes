@@ -68,4 +68,8 @@ Itens do GitHub guardam `nodeId` (Issue ou rascunho), `projectId`, `projectItemI
 
 Pai em repositório não autorizado: o nó guarda `parentOutside.hidden`, sem título, referência, URL nem ID do pai.
 
-A tabela detalhada de fonte da verdade por campo, como observada na auditoria, está em `vault/06 - Audits/CODEX_AUDIT_V030.md`. As afirmações dela sobre preservação de bloqueio e dependência manuais têm exceções abertas: HOM-031-006 e HOM-031-008 no relatório da 0.3.1.
+A tabela detalhada de fonte da verdade por campo, como observada na auditoria, está em `vault/06 - Audits/CODEX_AUDIT_V030.md`. A preservação de bloqueio sem origem no GitHub foi corrigida depois da 0.3.1 (HOM-031-006). A de dependência local ainda tem uma exceção aberta: HOM-031-008.
+
+## Identidade do estado
+
+`epoch` é um campo opcional na raiz do estado. Ele muda quando o estado é substituído por inteiro (restaurar a demonstração ou importar um backup) e é preservado na recarga. Uma resposta de sincronização pedida com outra identidade é descartada. A ausência é um valor válido, então a versão do estado continua 2, sem migração.

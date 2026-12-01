@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## Não lançado (após a 0.3.1)
+- HOM-031-006: a sincronização não substitui nem apaga um bloqueio sem origem no GitHub. A interface não cria esse bloqueio em itens importados, então o caso só ocorre em estados que já o trazem (por exemplo, um backup).
+- HOM-031-010: respostas de sincronização pedidas antes de restaurar a demonstração ou importar um backup são descartadas, também quando a restauração acontece em outra aba. O estado ganha o campo opcional `epoch`.
+
 ## 0.3.1 · 30 de novembro de 2026
 
 ### GitHub e operações (auditoria da Frente A, executada pelo Claude em substituição ao Codex)

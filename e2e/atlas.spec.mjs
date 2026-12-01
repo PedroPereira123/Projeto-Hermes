@@ -1,6 +1,9 @@
 import {test, expect} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
 import {seed} from '../tests/fixtures/model-v1.mjs'
+import {seed as currentSeed} from '../dist/model.mjs'
+import {applyImport} from '../dist/domain/sync.mjs'
+import {demoSnapshot} from '../dist/data/github-demo.mjs'
 
 // Todo teste falha se o console registrar erro ou se a página lançar exceção.
 let problems
@@ -342,4 +345,75 @@ test('duas abas: a segunda não apaga a importação feita na primeira (COD-AUD-
   const saved = await state(page)
   expect(saved.projects.some(p => p.id === project)).toBe(true)
   expect(saved.decisions.some(d => d.title === 'Decisão criada na segunda aba')).toBe(true)
+})
+
+// HOM-031-010: a resposta de uma sincronização iniciada antes de uma restauração é descartada.
+const RESTORES = {
+  'restaurar a demonstração': async page => { await act(page, 'reset').click(); await act(page, 'reset-confirm').click() },
+  'importar um backup sem o projeto': async (page, backups) => restoreBackup(page, backups.empty),
+  'importar um backup anterior do mesmo projeto': async (page, backups) => restoreBackup(page, backups.same)
+}
+async function restoreBackup(page, value) {
+  await page.setInputFiles('#importfile', {name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({format: 'atlas-backup', version: 2, state: value}))})
+  await act(page, 'import-confirm').click()
+}
+async function heldSync(page, response) {
+  const initial = currentSeed(), snapshot = {...demoSnapshot(), origin: 'github'}
+  const {projectId: p} = applyImport(initial, snapshot)
+  await page.goto('/')
+  await page.evaluate(s => localStorage.setItem('atlas-v2', JSON.stringify(s)), initial)
+  await go(page, p + '/settings')
+  await page.reload()
+  let release, intercepted
+  const gate = new Promise(r => release = r), started = new Promise(r => intercepted = r)
+  const changed = structuredClone(snapshot)
+  changed.items[0].title = 'Título que só existe na resposta antiga'
+  await page.route('**/api/integrations/github/sync', async route => { intercepted(); await gate; await route.fulfill(response?.() ?? {json: changed}) })
+  await act(page, 'resync').click()
+  await started
+  return {p, release, backups: {empty: currentSeed(), same: structuredClone(initial)}}
+}
+const FINISHED = /descartada|concluída|parcial|Falha simulada/
+
+for (const [name, restore] of Object.entries(RESTORES)) {
+  test('HOM-031-010: resposta antiga é descartada após ' + name, async ({page}) => {
+    const {release, backups} = await heldSync(page)
+    await restore(page, backups)
+    await expect(page.locator('#toast')).toContainText(/restaurada|Backup importado/)
+    const restored = await state(page)
+    release()
+    await expect(page.locator('#toast')).toContainText(FINISHED)
+    expect(await state(page)).toEqual(restored)
+    await page.reload()
+    expect(await state(page)).toEqual(restored)
+  })
+}
+
+test('HOM-031-010: falha antiga não marca o projeto restaurado como desatualizado', async ({page}) => {
+  const {release, backups} = await heldSync(page, () => ({status: 502, json: {error: {code: 'unavailable', message: 'Falha simulada'}}}))
+  await restoreBackup(page, backups.same)
+  await expect(page.locator('#toast')).toContainText('Backup importado')
+  const restored = await state(page)
+  release()
+  await expect(page.locator('#toast')).toContainText(FINISHED)
+  expect(await state(page)).toEqual(restored)
+  // O 502 simulado aparece no console do navegador e é esperado.
+  expect(problems.every(x => x.includes('502'))).toBe(true)
+  problems.length = 0
+})
+
+test('HOM-031-010: restauração feita em outra aba também descarta a resposta antiga', async ({page, context}) => {
+  const {p, release} = await heldSync(page)
+  const other = await context.newPage()
+  other.on('pageerror', e => problems.push(e.message))
+  await go(other, 'atlas/settings')
+  await act(other, 'reset').click(); await act(other, 'reset-confirm').click()
+  await expect(other.locator('#toast')).toContainText('restaurada')
+  const restored = await state(other)
+  await expect(page.locator('#toast')).toContainText('outra aba')
+  release()
+  await expect(page.locator('#toast')).toContainText(FINISHED)
+  const after = await state(page)
+  expect(after.projects.some(x => x.id === p)).toBe(false)
+  expect(after).toEqual(restored)
 })

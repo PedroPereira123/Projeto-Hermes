@@ -155,7 +155,8 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
       if (state.review && node.review === 'not_requested') node.review = state.review
     }
     const owned = applyFields(node, item, mapping)
-    node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : node.blocked?.source === 'github' ? null : node.blocked
+    // Só o bloqueio vindo do GitHub segue a origem; um bloqueio sem essa marca é preservado.
+    if (!node.blocked || node.blocked.source === 'github') node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : null
 
     const parentId = ids.get(item.parentNodeId)
     if (parentId) { node.parent = parentId; node.parentOutside = null }

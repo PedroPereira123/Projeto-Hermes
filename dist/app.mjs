@@ -139,13 +139,19 @@ const running = new Map()
 function resyncProject(p) {
   if (running.has(p)) return running.get(p)
   const work = (async () => {
-    const connection = app.s.connections.find(c => c.p === p)
+    const connection = app.s.connections.find(c => c.p === p), epoch = app.s.epoch
+    // Restaurar ou importar, aqui ou em outra aba, invalida a resposta pedida ao estado anterior.
+    const discarded = () => app.s.epoch !== epoch || !app.s.connections.some(c => c.p === p)
     try {
+      if (!connection) return null
       const snapshot = connection.mode === 'demo' ? demoSnapshot() : await api('/api/integrations/github/sync', {projectId: connection.externalProjectId})
+      if (discarded()) return null
       const result = applyImport(app.s, snapshot, connection.mapping)
       save()
       return result
     } catch (error) {
+      // A falha continua valendo para o agendador, mas não é gravada em um estado que não a pediu.
+      if (discarded()) throw error
       markSyncFailure(app.s, p, error)
       save()
       throw error
@@ -159,6 +165,7 @@ async function resync() {
   toast('Sincronizando…')
   try {
     const r = await resyncProject(app.p)
+    if (!r) return toast('Sincronização descartada: os dados foram substituídos.')
     commit((r.complete ? 'Sincronização concluída: ' : 'Sincronização parcial: ') + r.added + ' novos, ' + r.updated + ' atualizados')
   } catch (error) { commit(error.message) }
 }
