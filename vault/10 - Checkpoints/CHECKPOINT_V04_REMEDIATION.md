@@ -90,3 +90,21 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Pendências:** continuar a reauditoria de segurança (ponte, sessões, coleções) e a meta-auditoria.
 
 **Próximo passo:** ler o log do job Windows · Node 22.13.0 com o reporter de progresso.
+
+## Bloco 3 · Segurança: reescrita de registros históricos (2026-11-30)
+
+**Estado inicial:** `3628394` (local, não publicado).
+
+**Objetivo:** reescrita de históricos e exclusões por caminhos que a revisão anterior não testou.
+
+**Sondagens sem achado:** eventos são `APPEND_ONLY` na persistência (`dist/domain/changes.mjs`): edição e exclusão de evento, inclusive `human_decision`, recebem 422 para qualquer papel. Pareamento e revogação da ponte são exclusivos do proprietário; a memória do modo central exige papel no projeto (`hermes.role` responde 404 sem vínculo).
+
+**Achado REM-010 (vulnerabilidade, média, confirmada):** excluir checkpoint (`snapshots`) ou sessão de agente (`agentRuns`) exigia papel de aprovação, mas **alterar** não. Um colaborador trocava rótulo, métricas e nós de um checkpoint e reescrevia objetivo, handoff e estado de uma sessão de agente já encerrada (sondagem: 200 nas duas). A identidade de agente também alterava qualquer sessão, de qualquer agente, encerrada ou não. A interface nunca altera esses registros depois de criados.
+
+**Correção:** `server/auth/permissions.mjs`: `SEALED` passa a incluir `snapshots` (sempre) e `agentRuns` (quando `state !== 'started'` ou com `end`), com todos os campos selados (`fields: null`). Quem aprova ainda corrige; criar checkpoint e encerrar a própria sessão em andamento continuam livres.
+
+**Testes:** dois testes REM-010 (vermelhos antes). Suíte completa local (Node 26): 267 testes, 265 aprovados, 2 pulados.
+
+**Não corrigido, registrado:** um colaborador ainda exclui evidência `declared` de outra pessoa (só a verificada é protegida); a identidade de agente altera a sessão **em andamento** de outro agente. Ambos dependem de decisão de produto sobre posse de registro; classificados como abertos e não bloqueantes.
+
+**Próximo passo:** evidência do CI do Windows · Node 22.13.0; depois, meta-auditoria por mutação.

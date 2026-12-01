@@ -18,8 +18,12 @@ const DECIDED = ['Aprovada', 'Rejeitada', 'Substituída']
 const SEALED = {
   approvals: {when: current => !OPEN.includes(current.status), fields: ['title', 'proposal', 'justification', 'alternatives', 'consequences', 'kind', 'node', 'decision', 'reason', 'history', 'evidenceIds', 'docs']},
   decisions: {when: current => DECIDED.includes(current.status), fields: ['title', 'status', 'why', 'context', 'problem', 'alternatives', 'rejected', 'risks', 'consequence', 'node', 'doc', 'approver', 'effective', 'replaces']},
-  evidence: {when: current => current.verification === 'verified', fields: ['title', 'ref', 'type', 'node', 'criterion', 'doc', 'verification', 'verifiedBy', 'verifiedAt']}
+  evidence: {when: current => current.verification === 'verified', fields: ['title', 'ref', 'type', 'node', 'criterion', 'doc', 'verification', 'verifiedBy', 'verifiedAt']},
+  // REM-010: registros históricos. "fields: null" sela todos os campos; excluir já exigia aprovação.
+  snapshots: {when: () => true, fields: null},
+  agentRuns: {when: current => current.state !== 'started' || !!current.end, fields: null}
 }
+const sealedChange = (sealed, current, next) => (sealed.fields || Object.keys({...current, ...next})).some(field => moved(current, next, field))
 const startsWith = (list, prefix) => prefix.every((entry, i) => same(entry, list?.[i]))
 
 // Vale para qualquer papel: registros de decisão não somem e os históricos só crescem.
@@ -34,7 +38,7 @@ function requiresApproval(collection, current, next) {
   // Excluir o que sustenta aceite, planejamento ou histórico também é um ato de quem aprova.
   if (!next) return ['nodes', 'snapshots', 'milestones', 'agentRuns'].includes(collection) || (collection === 'evidence' && current?.verification === 'verified')
   const sealed = SEALED[collection]
-  if (current && sealed?.when(current) && sealed.fields.some(field => moved(current, next, field))) return true
+  if (current && sealed?.when(current) && sealedChange(sealed, current, next)) return true
   if (collection === 'approvals') return current ? moved(current, next, 'status') : !['Aguardando aprovação'].includes(next.status)
   if (collection === 'decisions') return becomes(current, next, 'status', ['Aprovada', 'Rejeitada', 'Substituída']) || (!!next.approver && moved(current, next, 'approver'))
   if (collection === 'nodes') return becomes(current, next, 'approval', ['approved', 'rejected']) || becomes(current, next, 'review', ['approved']) ||

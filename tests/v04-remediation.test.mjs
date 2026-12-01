@@ -57,3 +57,36 @@ test('REM-009: a interface só oferece reaplicar ao autor do conflito', async ()
   assert.match(html, /data-hz="conflict-discard" data-val="conf-outro"/)
   assert.match(html, /enviado por outra conta/)
 })
+
+// REM-010: checkpoints e sessões de agente encerradas são registros históricos. Excluí-los já exigia
+// aprovação, mas alterá-los era livre para qualquer papel que escreve, inclusive a identidade de agente.
+test('REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova', async t => {
+  const {startHermes} = await import('./helpers/v04-http.mjs')
+  const hermes = await startHermes(t)
+  const worker = await hermes.member('caio', {atlas: 'collaborator'}), admin = await hermes.member('ada', {atlas: 'admin'})
+  const state = (await worker('/api/hermes/state')).json.state
+  const snapshot = state.snapshots.find(s => s.p === 'atlas'), finished = state.agentRuns.find(r => r.p === 'atlas' && r.state !== 'started')
+  assert.ok(snapshot && finished, 'a semente traz checkpoint e sessão encerrada')
+  for (const [name, mutate] of [
+    ['rótulo do checkpoint', s => { s.snapshots.find(x => x.id === snapshot.id).label = 'reescrito' }],
+    ['métricas do checkpoint', s => { s.snapshots.find(x => x.id === snapshot.id).metrics = {} }],
+    ['handoff da sessão encerrada', s => { s.agentRuns.find(x => x.id === finished.id).handoff = 'reescrito' }],
+    ['estado da sessão encerrada', s => { s.agentRuns.find(x => x.id === finished.id).state = 'started' }]
+  ]) assert.equal((await hermes.change(worker, mutate)).status, 403, name)
+  const after = (await hermes.owner('/api/hermes/state')).json.state
+  assert.deepEqual(after.snapshots.find(x => x.id === snapshot.id), snapshot)
+  assert.deepEqual(after.agentRuns.find(x => x.id === finished.id), finished)
+  // Quem aprova ainda corrige, e o colaborador continua criando checkpoints e sessões novas.
+  assert.equal((await hermes.change(admin, s => { s.snapshots.find(x => x.id === snapshot.id).label = 'corrigido pela administração' })).status, 200)
+  assert.equal((await hermes.change(worker, s => { s.snapshots.push({id: 'snap-rem-010', p: 'atlas', label: 'novo', date: '2026-11-30', kind: 'manual', metrics: {}, nodes: []}) })).status, 200)
+})
+
+test('REM-010: sessão de agente em andamento continua editável até ser encerrada', async t => {
+  const {startHermes} = await import('./helpers/v04-http.mjs')
+  const hermes = await startHermes(t)
+  const worker = await hermes.member('caio', {atlas: 'collaborator'})
+  const run = {id: 'run-rem-010', p: 'atlas', agent: 'claude', node: 'atlas-6', start: '2026-11-30T00:00:00Z', end: null, state: 'started', objective: 'o', context: [], actions: [], artifacts: [], errors: [], evidence: [], handoff: null}
+  assert.equal((await hermes.change(worker, s => { s.agentRuns.push(run) })).status, 200)
+  assert.equal((await hermes.change(worker, s => { Object.assign(s.agentRuns.find(x => x.id === run.id), {state: 'finished', end: '2026-11-30T01:00:00Z', handoff: 'feito'}) })).status, 200)
+  assert.equal((await hermes.change(worker, s => { s.agentRuns.find(x => x.id === run.id).handoff = 'reescrito' })).status, 403)
+})
