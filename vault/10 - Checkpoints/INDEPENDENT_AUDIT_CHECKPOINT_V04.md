@@ -1,0 +1,50 @@
+---
+id: CP-IND-AUDIT-V04
+title: Checkpoint da auditoria independente da v0.4
+type: checkpoint
+status: done
+authors: [claude-independent-review]
+created: 2026-12-01
+base_commit: 9e12b6c1f6457e5ec421bd9621f477561fa2370a
+audited_commit: 5a43d5a
+related_documents: [IND-AUDIT-V04, IND-AUDIT-TESTS-V04, HANDOFF-IND-AUDIT-V04, REVIEW-PACKAGE-V04]
+---
+
+# Checkpoint da auditoria independente da v0.4
+
+Restrições respeitadas: sem merge, sem tag, sem alteração da `main`, sem v0.5, sem escrita no GitHub, sem `~/.hermes` real, sem afrouxar ou desativar testes.
+
+## Estado inicial
+
+- `main` em `9e12b6c`, limpa. `origin/feature/v0.4-infrastructure` em `5a43d5a` (= commit do pedido); `merge-base` com a `main` = `9e12b6c`.
+- Worktree novo `F:/Projetos/Projeto-Hermes-v04-audit`, branch `audit/v0.4-independent-review` criada em `5a43d5a`. Worktrees existentes (`Projeto-Hermes-v04`, `Projeto-Hermes-memory`, o do Codex) não foram tocados.
+- Worktree auxiliar destacado `F:/Projetos/Projeto-Hermes-v04-audit-mut` (sem branch), só para rodar as mutações do autor em paralelo sem colidir com outras execuções. Pode ser removido.
+- Ambiente: Windows 10, Node 26.13.1. Sem Node 22.13/24 nem Linux locais.
+
+## Blocos
+
+| # | Bloco | Resultado | Commit |
+|---|---|---|---|
+| 0 | Preparação e leitura do pacote | commit confirmado; pareceres lidos como hipóteses | — |
+| 1 | Suíte de referência em `5a43d5a` | `npm test` 287: 285 aprovados, 2 pulados (CLA-AUD-001/002 só fora do Windows), 0 falhas | — |
+| 2 | Autorização: leitura e sondas HTTP | IND-V04-001 (alta), 002 (média), 003 (baixa) confirmados com servidor temporário e dados fictícios | — |
+| 3 | Persistência e migração 4 | IND-V04-004 (teste novo, aprovado); leitura de transações, epoch, conflitos, backup, restauração | — |
+| 4 | Testes antes da correção | 3 testes vermelhos (IND-V04-001/002/003), 1 verde (004) | — |
+| 5 | Correção mínima em `permissions.mjs` | 4 verdes; suíte completa 291: 289 aprovados, 2 pulados | `a7479ef` |
+| 6 | Ponte, autenticação, documentos | sem defeito impeditivo; IND-V04-005, 008, 009, 010, 011 registrados | — |
+| 7 | REM-014 na sandbox real (somente leitura) | 0 linhas, 0 nós, 0 eventos, revisão +0 em 3 consultas | `f229d88` |
+| 8 | Harness de mutação e conjunto próprio | IND-V04-007 corrigido; 38 mutações novas | `f229d88` |
+| 9 | Navegador | 37/37 aprovados | — |
+| 10 | Mutações (autor e independentes) | autor 31/31; independentes 21/38 → 35/38 com 11 testes novos (IND-V04-006) | documentação |
+| 11 | CI do PR (leitura) e REM-001/004 | classificados abertos | documentação |
+| 12 | Documentação e publicação da branch | quatro notas, índice | documentação |
+
+## Pendências
+
+- CI da matriz completa sobre as correções (o workflow só roda em PR/push para a `main`).
+- GATE 6: aprovação do responsável.
+- REM-001 e REM-004 abertos.
+
+## Próximo passo
+
+Decisão do responsável: levar `a7479ef` e `f229d88` ao PR #10 (cherry-pick ou merge da branch de auditoria na branch da v0.4), observar o CI e decidir o merge.
