@@ -53,6 +53,30 @@ Informe o proprietário e o tipo, escolha o Project, revise a prévia (repositó
 
 Com `ATLAS_GITHUB_ALLOWED_OWNERS` definido, informe sempre o proprietário. A lista de repositórios é filtrada por ela.
 
+## Modo central (v0.4)
+
+Com a persistência central, a importação e a sincronização são feitas **pelo servidor** (`POST /api/hermes/sync`): uma consulta por Project por vez, cancelável, com última tentativa, sucesso e falha guardados, e descartada se o estado for substituído durante a consulta. A entrada é por conta do Hermes, não pela chave local. Descobrir e importar um Project novo é reservado ao proprietário; quem opera o projeto pode sincronizá-lo.
+
+### Resultados de CI como evidência
+
+No item importado, é possível ler os check-runs de um **commit ou Pull Request que o GitHub já vinculou** a ele (`POST /api/hermes/ci`; REST `pulls/{n}` e `commits/{sha}/check-runs`). A permissão de leitura de Checks pode ser exigida em repositórios privados; **isso não foi homologado**. Quatro coisas diferentes não se confundem:
+
+| | Como é registrado |
+|---|---|
+| Teste declarado por agente | evidência `declared` |
+| Resultado importado do CI | evidência `imported`, origem "GitHub Actions" (ou "GitHub" para outros apps), com repositório, commit e PR |
+| Evidência validada | ato de verificação de administrador ou proprietário (`verified`) |
+| Aprovação humana | solicitação decidida |
+
+Um CI aprovado não verifica critérios nem aprova a entrega.
+
+### Contratos preparados, não implementados
+
+- **GitHub App:** o cliente recebe o token por uma única entrada (`GitHubClient({token})`); um emissor de token de instalação substituiria essa origem, sem mudar o provedor.
+- **Webhooks:** deverão acionar a mesma sincronização do servidor (nunca aplicar o corpo recebido como estado), com as validações da seção Webhooks.
+- **Escrita controlada:** operação externa deverá ser um registro próprio, com alvo, ator, versão lida na origem, aprovação do tipo "Autorização de operação externa" e resultado; nenhuma rota existe.
+- **Importação de CI automática:** reutilizaria `importCiResults`, que é idempotente por URL da execução.
+
 ## Diagnóstico
 
 | Código | Significado | O que fazer |
@@ -107,13 +131,13 @@ Issue fechada como concluída vira "executada"; como não planejada ou duplicada
 
 ## Limitações conhecidas
 
-- Por item: até 20 bloqueadores antes do REST, 20 responsáveis, 30 labels, 20 PRs, 30 eventos e 50 valores de campo. Acima disso a lista é sinalizada como incompleta.
+- Desde a 0.4, as listas que passam da primeira página (30 labels, 20 responsáveis, 20 PRs, 30 eventos, 50 valores de campo) são paginadas, com teto de 20 páginas de 100 por lista e 200 páginas extras por sincronização; o que não for completado continua sinalizado. **As consultas de continuação não foram validadas na API real.** Acima de 20 bloqueadores, usa-se o REST.
 - PRs que apenas citam a Issue não são importados, só os que a encerram. Commits só quando há evento registrado na Issue.
 - Descrições são cortadas em 20.000 caracteres. Imagens não são exibidas.
 - Campos de outros tipos (usuários, repositório, revisores) não são lidos como valor.
-- Sem fila de conflitos. Issue transferida não foi testada.
+- Issue transferida entre repositórios é reconhecida pelo mesmo item do Project, com as identidades anteriores preservadas. A premissa não foi verificada no GitHub.
 - `ATLAS_GITHUB_ALLOWED_REPOS` filtra no servidor **depois** da consulta; para restringir o acesso em si, restrinja o token. Com o filtro ativo, os diagnósticos viram um aviso genérico. Rascunhos não são filtrados.
-- Uma única lista truncada torna a sincronização parcial: enquanto o limite for excedido, o último sucesso não avança e itens ausentes não são dados como removidos, só como desatualizados.
+- Uma única lista que continue truncada torna a sincronização parcial: enquanto o limite for excedido, o último sucesso não avança e itens ausentes não são dados como removidos, só como desatualizados.
 
 ## Webhooks (preparação; não implementados nem registrados)
 

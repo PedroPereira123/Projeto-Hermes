@@ -21,7 +21,13 @@
 | SyncRun | `syncRuns` | at, complete, added, updated, errors, changes |
 | Integration | `integrations` | simulação preservada da v0.1 |
 
-**Ainda não são entidades próprias:** FieldMapping fica em `connection.mapping`; ContextPackage é gerado sob demanda e não é salvo; SyncConflict e SyncCheckpoint não existem; ExternalReference segue embutida no nó (`external`).
+**Ainda não são entidades próprias:** FieldMapping fica em `connection.mapping`; ContextPackage é gerado sob demanda e não é salvo; SyncCheckpoint não existe; ExternalReference segue embutida no nó (`external`).
+
+## Persistência central (v0.4)
+
+A forma do estado não mudou (versão 2): cada coleção vira uma tabela, com um registro por linha, chave `(projeto, identificador)` e versão própria. O **esquema do banco** é versionado à parte (`PRAGMA user_version`, hoje 3, em `server/persistence/schema.mjs`). Entidades que existem só no banco: usuários, sessões, associações e papéis, registro de alterações, conflitos, importações, quarentena, dispositivos, atividade da ponte e estado de sincronização. `epoch` passa a ser a identidade do banco.
+
+Campos novos, opcionais: no nó, `external.previousIdentities` (transferência de Issue); na evidência importada do CI, `ci`, `commit`, `repository` e `pullRequest`.
 
 ## Fonte da verdade por campo (itens do GitHub)
 

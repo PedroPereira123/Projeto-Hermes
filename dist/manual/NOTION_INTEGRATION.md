@@ -2,7 +2,7 @@
 
 **Estado:** simulada. Nenhuma API do Notion é chamada e não há credencial.
 
-**Estratégia (Local First, Cloud Optional):** o Notion é a memória estratégica; o vault guarda apenas referências por link, sem sincronização de conteúdo. A API do Notion só será considerada depois de persistência central e autenticação.
+**Estratégia (Local First, Cloud Optional):** o Notion é a memória estratégica; o vault guarda apenas referências por link, sem sincronização de conteúdo. A API do Notion só será considerada depois de persistência central e autenticação (preparadas na v0.4, ainda não homologadas para uso remoto; nenhuma integração com o Notion foi acrescentada).
 
 ## Contrato (`server/notion/provider.mjs`)
 

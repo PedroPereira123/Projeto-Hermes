@@ -8,6 +8,9 @@
 | Domínio e aplicação puros (Core, Operations, Context) | `dist/domain/` |
 | Dados demonstrativos | `dist/model.mjs`, `dist/data/` |
 | Servidor protegido | `server/app.mjs` |
+| Persistência, identidade e rotas centrais (v0.4) | `server/persistence/`, `server/auth/`, `server/hermes/` |
+| Ponte local: núcleo e dispositivo (v0.4) | `server/bridge/`, `bridge/` |
+| Interface do modo central (v0.4) | `dist/features/hermes/` |
 | Integrações (Connect) | `server/github/`, `server/notion/` |
 | Memória local e Git (somente leitura) | `server/memory/`, `server/git/`, `dist/features/v03/` |
 
@@ -21,6 +24,8 @@ As regras ficam em `dist/domain/` porque navegador e servidor podem importar os 
 - `validate.mjs`, `store.mjs`: integridade, versão, migração e backup.
 - `sync.mjs`: normalização e reconciliação do GitHub.
 - `autosync.mjs`: agendador opcional, com uma execução por vez e recuo após falha.
+- `changes.mjs`: diferença por registro e mesclagem por campo.
+- `redact.mjs`: ocultação de padrões de segredo nas exportações.
 
 Na interface, `ui/panel.mjs` reúne painel contextual, dados do GitHub, vínculos e formulários locais.
 
@@ -72,10 +77,16 @@ Uma tarefa está concluída somente se: a execução é `executed`; não há blo
 
 A execução pondera os filhos ativos pelo peso. A conclusão efetiva usa os mesmos pesos e conta apenas tarefas concluídas. Peso inválido vale 1 e é sinalizado. Progresso desconhecido conta como 0 e é informado à parte.
 
+## ADR-006 · Infraestrutura da v0.4
+
+As decisões estão no vault: ADR-V04-001 (SQLite), 002 (contas e sessões), 003 (concorrência), 004 (migração), 005 (ponte), 006 (implantação), 007 (isolamento), 008 (backup) e 009 (Node 22.13). Visão geral em `vault/00 - Overview/ATLAS_INFRASTRUCTURE_V04.md`. O ADR-001 continua valendo: módulos ES sem build; a v0.4 não acrescentou dependências.
+
 ## Persistência
+
+**Modo central** (padrão do `npm start`): o estado fica em SQLite; a interface envia diferenças por registro e o servidor decide. Veja `vault/02 - Architecture/PERSISTENCE_ARCHITECTURE.md` e `CONCURRENCY_MODEL.md`. O que segue vale para o **modo do navegador**.
 
 Chave `atlas-v2`; preferências em `atlas-ui`. Ao receber o evento `storage`, a aba adota o estado gravado por outra aba; não há controle de versão por registro, então vale a última gravação. A chave `atlas-v1` é migrada e mantida. Estado ilegível é copiado para `atlas-corrupt-backup` antes de carregar a demonstração. Se a cópia não couber, `save` fica suspenso, com o erro `unrecovered`, até restaurar a demonstração ou importar um backup; o original pode ser baixado em Integrações, e o que for feito nesse intervalo se perde na recarga. `createStore` aceita qualquer objeto com `getItem`, `setItem` e `removeItem`.
 
 ## Desempenho
 
-O progresso é recalculado a cada tela. Medições com 100, 500 e 1.000 nós sintéticos estão em docs/V021_RELEASE_REPORT.md. O limite mais próximo é o espaço do `localStorage`.
+O progresso é recalculado a cada tela. Medições com 100, 500 e 1.000 nós sintéticos estão em docs/V021_RELEASE_REPORT.md; as da persistência central e da leitura Git, em `vault/05 - Tests/TEST_REPORT_V04.md`. No modo do navegador o limite mais próximo é o espaço do `localStorage`; no central, o estado ainda é transferido inteiro.

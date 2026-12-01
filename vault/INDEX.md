@@ -35,6 +35,22 @@ type: index
 - [[CP-HERMES-V032|Checkpoint da v0.3.2]]
 - [[STRATEGIC-POLICY|Referências estratégicas]]
 
+## v0.4 · Infraestrutura
+
+- [[ATLAS-INFRA-V04|Visão geral e configuração]]
+- [[PERSISTENCE-ARCH|Persistência]]
+- [[CONCURRENCY-ARCH|Concorrência]]
+- [[AUTH-ARCH|Autenticação e autorização]]
+- [[BRIDGE-ARCH|Hermes Local Bridge]]
+- [[ADR-V04-001]] · [[ADR-V04-002]] · [[ADR-V04-003]] · [[ADR-V04-004]] · [[ADR-V04-005]]
+- [[ADR-V04-006]] · [[ADR-V04-007]] · [[ADR-V04-008]] · [[ADR-V04-009]]
+- [[PLAN-V04|Plano de implementação]]
+- [[TEST-V04|Testes e medições]]
+- [[SEC-REVIEW-V04|Revisão de segurança e backlog]]
+- [[HANDOFF-V05|Handoff para a v0.5]]
+- [[CP-HERMES-V04|Checkpoint da v0.4]]
+- [[REPORT-V04|Relatório da v0.4]]
+
 A Frente A foi executada pelo Claude em substituição ao Codex; os nomes `CODEX_*` e `COD-*` identificam a frente, não a autoria.
 
 O vault é uma demonstração técnica do próprio repositório, com documentação escrita para publicação nesta branch.
