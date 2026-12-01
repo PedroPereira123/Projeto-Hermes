@@ -1,0 +1,13 @@
+✔ A-02: a escrita interna rejeita vínculo incoerente e mantém a revisão (144.035554ms)
+✔ A-03: o papel não se transfere entre projetos (2.867779ms)
+✔ A-03: propriedade autenticada, sessão interrompida e selo de encerramento (1.051255ms)
+✔ A-03: observador não altera cada campo de documento testado (1.200898ms)
+✔ A-03: gravação com autoria e recarga preservam edição independente (102.426292ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 483.215187
