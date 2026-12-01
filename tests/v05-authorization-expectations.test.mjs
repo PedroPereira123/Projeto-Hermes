@@ -234,7 +234,12 @@ test('regra · registros comuns são de quem escreve; "presets" não tem escrito
 })
 
 test('regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados', () => {
-  for (const [collection, record, field] of [['nodes', NODE, 'id'], ['nodes', NODE, 'p'], ['evidence', EVD, 'origin'], ['projects', {id: 'p', origin: 'demo'}, 'origin'], ['dependencies', {from: 'a', to: 'b', p: 'p'}, 'source'], ['integrations', {p: 'p', source: 'GitHub'}, 'source']])
+  // Identificadores de todas as coleções (o repositório também recusa; a regra vale no verificador).
+  for (const collection of ['nodes', 'approvals', 'decisions', 'evidence', 'events', 'milestones', 'agentRuns', 'snapshots', 'syncRuns', 'links', 'docs', 'presets'])
+    for (const field of ['id', 'p']) only(NOBODY, collection, {id: 'x', p: 'p', state: 'started', ownerAccount: ME, nature: 'operation'}, {id: 'x', p: 'p', state: 'started', ownerAccount: ME, nature: 'operation', [field]: 'outro'}, `${collection}.${field} é fixo`)
+  for (const [collection, record, field] of [['projects', {id: 'p', origin: 'demo'}, 'id'], ['evidence', EVD, 'origin'], ['projects', {id: 'p', origin: 'demo'}, 'origin'],
+    ['dependencies', {from: 'a', to: 'b', p: 'p'}, 'source'], ['dependencies', {from: 'a', to: 'b', p: 'p'}, 'from'], ['dependencies', {from: 'a', to: 'b', p: 'p'}, 'to'], ['dependencies', {from: 'a', to: 'b', p: 'p'}, 'p'],
+    ['integrations', {p: 'p', source: 'GitHub'}, 'source'], ['integrations', {p: 'p', source: 'GitHub'}, 'p']])
     only(NOBODY, collection, record, {...record, [field]: 'outro'}, `${collection}.${field} é fixo`)
   only(NOBODY, 'nodes', NODE, {...NODE, inventado: 1}, 'campo desconhecido')
   only(NOBODY, 'nodes', null, {...NODE, inventado: 1}, 'campo desconhecido na criação')
@@ -266,4 +271,57 @@ test('regra · autoria é do servidor: o valor do cliente é trocado pela conta 
   // Campos de autoria alterados isoladamente: o valor anterior é mantido.
   assert.equal(worker(op('events', 'update'), {id: 'ev', p: 'p', nature: 'operation', by: 'Original'}, {id: 'ev', p: 'p', nature: 'operation', by: 'Forjado'})?.by ?? 'Original', 'Original')
   assert.equal(worker(op('links', 'update'), {id: 'l', p: 'p', createdBy: 'Original'}, {id: 'l', p: 'p', createdBy: 'Forjado'}).createdBy, 'Original')
+})
+
+test('regra · observador e agente não criam registros comuns, mesmo sem campo de estado', () => {
+  for (const [collection, record] of [['nodes', {id: 'n', p: 'p', title: 'x'}], ['approvals', {id: 'a', p: 'p', title: 'x'}], ['decisions', {id: 'd', p: 'p', title: 'x'}],
+    ['milestones', {id: 'm', p: 'p', title: 'x'}], ['links', {id: 'l', p: 'p'}], ['docs', {id: 'doc', p: 'p'}], ['snapshots', {id: 's', p: 'p'}], ['syncRuns', {id: 'y', p: 'p'}],
+    ['integrations', {p: 'p', source: 'GitHub'}], ['dependencies', {from: 'a', to: 'b', p: 'p'}]])
+    for (const role of ['observer', 'agent']) assert.equal(can(role, collection, null, record), false, `${role} cria ${collection}`)
+  for (const [collection, record] of [['connections', {id: 'c', p: 'p'}], ['presets', {id: 'x', p: 'p'}]]) only(NOBODY, collection, null, record, 'criar ' + collection + ' sem campos')
+  only(NOBODY, 'connections', {id: 'c', p: 'p'}, null, 'excluir conexão sem campos')
+})
+
+test('regra · agente não altera marco, checkpoint, registro de sincronização nem marca sessão como demonstração', () => {
+  assert.equal(can('agent', 'milestones', MILESTONE, {...MILESTONE, title: 'outro'}), false)
+  assert.equal(can('agent', 'snapshots', {id: 's', p: 'p', label: 'S'}, {id: 's', p: 'p', label: 'outro'}), false)
+  assert.equal(can('agent', 'syncRuns', {id: 'y', p: 'p', added: 0}, {id: 'y', p: 'p', added: 1}), false)
+  assert.equal(can('agent', 'agentRuns', RUN, {...RUN, demo: true}), false)
+  for (const role of ['observer', 'agent']) for (const [collection, record, field] of [['snapshots', {id: 's', p: 'p', label: 'S'}, 'label'], ['syncRuns', {id: 'y', p: 'p', summary: 'S'}, 'summary'], ['events', {id: 'ev', p: 'p', nature: 'operation', title: 'T'}, 'title']])
+    assert.equal(can(role, collection, record, {...record, [field]: 'outro'}), false, `${role} altera ${collection}.${field}`)
+})
+
+test('regra · eventos não mudam: nenhum campo de um evento é alterável por cliente algum', () => {
+  const event = {id: 'ev', p: 'p', nature: 'operation', node: 'n', title: 'T', date: 'd', source: 'Local', ai: false, demo: false, entity: 'e', before: 'b', after: 'a', reason: 'r'}
+  for (const field of ['node', 'title', 'date', 'source', 'ai', 'demo', 'entity', 'before', 'after', 'reason']) only(NOBODY, 'events', event, {...event, [field]: field === 'ai' || field === 'demo' ? true : 'outro'}, 'evento · ' + field)
+})
+
+test('regra · campos de autoria alterados isoladamente não são gravados (o valor anterior fica)', () => {
+  for (const [collection, record, field, role] of [
+    ['approvals', OPEN_AP, 'account', 'collaborator'], ['decisions', DEC, 'proposer', 'collaborator'], ['decisions', DEC, 'account', 'collaborator'], ['decisions', DEC, 'approverAccount', 'admin'],
+    ['evidence', EVD, 'verifiedAt', 'collaborator'], ['evidence', EVD, 'verifiedAccount', 'collaborator'], ['evidence', EVD, 'verifiedBy', 'collaborator'], ['evidence', EVD, 'account', 'collaborator'],
+    ['links', {id: 'l', p: 'p'}, 'account', 'collaborator'], ['links', {id: 'l', p: 'p'}, 'createdBy', 'collaborator'], ['agentRuns', RUN, 'ownerAccount', 'agent'], ['agentRuns', RUN, 'ownerAccount', 'collaborator']]) {
+    const current = {...record, [field]: 'original'}
+    const final = check(role)(op(collection, 'update'), current, {...current, [field]: 'forjado'})
+    assert.equal((final || current)[field], 'original', `${collection}.${field} por ${role}`)
+  }
+  for (const field of ['by', 'account']) {
+    const event = {id: 'ev', p: 'p', nature: 'operation', [field]: 'original'}
+    let kept = true
+    try { kept = (check('collaborator')(op('events', 'update'), event, {...event, [field]: 'forjado'}) || event)[field] === 'original' } catch (error) { kept = error.status === 403 }
+    assert.ok(kept, 'evento.' + field)
+  }
+})
+
+test('regra · campo aninhado desconhecido e valor de estado desconhecido são negados também na criação', () => {
+  only(NOBODY, 'nodes', null, {id: 'n', p: 'p', criteria: [{id: 'c', text: 't', escondido: 1}]}, 'aninhado na criação')
+  only(NOBODY, 'decisions', null, {...DEC, relations: [{type: 't', target: 'x', extra: 1}]}, 'aninhado em decisão')
+  for (const [collection, record, field] of [['nodes', NODE, 'approval'], ['nodes', NODE, 'execution'], ['evidence', EVD, 'verification'], ['approvals', OPEN_AP, 'status'], ['agentRuns', RUN, 'state']]) {
+    only(NOBODY, collection, record, {...record, [field]: 'valor-inventado'}, `${collection}.${field} inventado`)
+    only(NOBODY, collection, null, {...record, [field]: 'valor-inventado'}, `${collection}.${field} inventado na criação`)
+  }
+})
+
+test('regra · entrada de histórico sem mudança de situação é negada, mesmo a quem aprova', () => {
+  only(NOBODY, 'approvals', OPEN_AP, {...OPEN_AP, history: [{at: 'x', by: 'x', from: 'Aguardando aprovação', to: 'Aguardando aprovação', reason: 'r'}]}, 'entrada sem transição')
 })

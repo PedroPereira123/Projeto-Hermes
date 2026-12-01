@@ -1,0 +1,66 @@
+---
+id: CP-V05-B1
+title: "Checkpoint do B1 da v0.5: Default Deny e remediação local"
+type: checkpoint
+status: active
+authors: [claude]
+created: 2026-12-01
+base_commit: 7d3bc86d39b704cfa14ae5c4a10fcc5c320dec96
+branch: feature/v0.5-agent-integration
+related_documents: [PLAN-V05-B1, ADR-V05-001, ACCEPT-V05, HOMOLOG-V05, RISKS-V04, AUTH-ARCH, G1-REVIEW-V05]
+---
+
+# Checkpoint do B1 — Default Deny e remediação local
+
+**Retomada em outra sessão ou máquina:**
+
+```
+git fetch origin
+git switch feature/v0.5-agent-integration
+npm ci
+npm test
+npm run test:browser
+node scripts/meta-audit/table-mutations.mjs docs/evidence/v05-b1/mutations
+```
+
+Leia este checkpoint, o [[PLAN-V05-B1]] e o pacote de revisão [[G1-REVIEW-V05]].
+
+## Autorização e limites
+- B1 autorizado pelo proprietário em 2026-12-01, depois do G0 (merge do PR #12, `7d3bc86`, CI pós-merge 6/6).
+- **Implementação:** Claude Opus. **Revisor independente do G1:** Codex. Mutações autorizadas no PR do B1 e antes do G1.
+- **Fora do B1:** credenciais reais de agentes (seguem bloqueadas), rotas de agentes, B2, merge do B1. O parecer máximo desta etapa é **"G1 parcial: núcleo"**.
+
+## Progresso (commits incrementais)
+
+| Passo | Commit | Situação |
+|---|---|---|
+| E5: aceitação dos ADR-V05-002 a 005 | `9bd29e7` | feito (`proposed` → `accepted`, com estado anterior, data e autoria do aceite; texto das decisões inalterado) |
+| Esquema declarado, tabela, testes vermelhos (E1, E3) | `7df3eff` | feito; execução vermelha em `docs/evidence/v05-b1/01-red-before-implementation.txt` |
+| Verificador, autoridade do servidor, autoria do servidor, matriz E1, executor de mutações | `af4fc59` | feito; `npm test` 328 (326 aprovados, 2 pulados, 0 falhas); navegador 37/37 |
+| Mutações (E2) | — | em execução; resultado em `docs/evidence/v05-b1/mutations/` |
+| Documentação (AGENTS.md, AUTH-ARCH, DATA_MODEL, riscos, homologação) | — | pendente |
+| Pacote para o Codex | — | pendente |
+
+## Decisões de implementação tomadas no B1
+1. **Tabela com papéis explícitos por ato**, não "papel mínimo" ordenado: o papel `agent` é lateral, não fica abaixo de colaborador.
+2. **Transições enumeradas par a par**, sem curinga, incluindo a partir de "ausente" (criação). Um valor novo de estado sem linha é negado.
+3. **Autoria do servidor por carimbo**, não por recusa. O cliente envia "Diretor" como autor fixo, e recusar quebraria os fluxos humanos. O servidor descarta os valores de autoria do cliente, grava a conta real e devolve `reload: true` para o cliente reler o estado. O histórico é comparado ignorando as chaves de autoria, para que uma cópia antiga do cliente não seja tomada por reescrita.
+4. **Autoridade interna como símbolo** (`SERVER_AUTHORITY`): `applyChanges` recusa escrita sem verificador e sem o símbolo; texto ou outro símbolo de mesmo nome não valem.
+5. **Selo de sessão só para encerrada** (`finished` ou com fim). A sessão interrompida volta a ser editável por quem escreve, compatível com os seis estados do B2. Isso **afrouxa** a regra da v0.4, de forma deliberada e prevista no plano.
+6. **Campos novos opcionais** (`account`, `approverAccount`, `verifiedAccount`, `ownerAccount`) gravados só pelo servidor, sem mudar a versão do estado. Registros antigos sem dono: sessões só são alteradas por humanos que escrevem (o agente não as altera).
+7. **`presets` negado:** nenhum fluxo grava a coleção.
+
+## Comportamentos que mudaram em relação à v0.4 (para a revisão)
+| Antes | Agora | Motivo |
+|---|---|---|
+| Origem diferente de `ui` dispensava a checagem (latente) | Nenhuma origem dispensa | DA-03 |
+| Campo, coleção ou aninhado não classificados: permitidos a quem escreve | Negados a todos | ADR-V05-001 |
+| Eventos `sync`, `external_change`, `evidence_import` criáveis pela interface | Só pelo servidor | R-03 |
+| Autor e hora de eventos, históricos, aprovador, verificação, vínculos e propostas vindos do cliente | Definidos pelo servidor | R-03 |
+| Agente alterava qualquer sessão aberta | Só a própria | R-13 |
+| Sessão interrompida selada | Editável por quem escreve; encerrada continua selada | Seis estados (B2) |
+| Quem aprova podia criar solicitação com histórico ou acrescentar ao histórico de aceite | Ninguém; o histórico é escrito a partir dos atos | ADR-V05-001 item 3 |
+| Repositório gravava sem verificador | Exige verificador ou autoridade interna | E3 |
+
+## Próximo passo
+Concluir E2 (corrigir sobreviventes com testes), a documentação, a evidência de CI no PR e o pacote [[G1-REVIEW-V05]] para o Codex.

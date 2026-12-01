@@ -108,7 +108,8 @@ export const PERMISSIONS = {
   },
   events: {
     create: WA, delete: NONE,
-    fields: {id: 'key', p: 'key', node: W, title: W, date: W, source: W, ai: W, demo: W, entity: W, before: W, after: W, reason: W,
+    // Eventos só recebem acréscimos: todo campo é definido na criação e nunca muda (o repositório também recusa).
+    fields: {id: 'key', p: 'key', node: 'fixed', title: 'fixed', date: 'fixed', source: 'fixed', ai: 'fixed', demo: 'fixed', entity: 'fixed', before: 'fixed', after: 'fixed', reason: 'fixed',
       nature: {transitions: pairs(NATURES, natureRole)}, by: 'stamp', account: 'stamp'}
   },
   milestones: {

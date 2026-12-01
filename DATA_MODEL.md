@@ -84,7 +84,13 @@ A tabela detalhada de fonte da verdade por campo, como observada na auditoria, e
 
 ## v0.5 (especificado, ainda não implementado)
 
-O modelo acima não mudou. As extensões para agentes estão especificadas em `vault/02 - Architecture/AGENT_INTEGRATION_ARCHITECTURE.md` e entram com migrações nos blocos B1 a B4:
+O modelo acima não mudou de versão.
+
+**No B1 (Default Deny) foram feitas duas mudanças:**
+- **Esquema declarado:** `dist/domain/schema.mjs` lista todos os campos e campos aninhados por coleção.
+- **Campos opcionais gravados só pelo servidor:** `account` (eventos, solicitações, decisões, evidências, vínculos), `approverAccount` (decisões), `verifiedAccount` (evidências) e `ownerAccount` (sessões de agente).
+
+Esses campos não mudam a versão do estado: registros antigos ficam sem eles. As extensões para agentes estão especificadas em `vault/02 - Architecture/AGENT_INTEGRATION_ARCHITECTURE.md` e entram com migrações nos blocos B1 a B4:
 - credenciais por máquina;
 - associação com supervisor;
 - registros de supervisão;

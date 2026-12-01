@@ -53,3 +53,14 @@ Acrescentada em 2026-12-01 pelas decisões DA-03 e DA-10 do proprietário ([[ACC
 | R-15 | — | condição, se o piloto usar os casos não homologados | B7 |
 | R-16 | — | — | acompanhar o CI |
 | R-17 (REM-004) | — | — | aberto; D14 exige resolução ou aceite formal |
+
+## Situação após o B1 (2026-12-01, branch `feature/v0.5-agent-integration`)
+
+Tratamentos implementados no núcleo. **Nenhum risco é declarado resolvido antes do parecer do Codex ([[G1-REVIEW-V05]]) e das comprovações que dependem do B3.** Evidência em [[CP-V05-B1]].
+
+| Risco | Tratamento no B1 | Evidência | Falta |
+|---|---|---|---|
+| R-01 | Default Deny: tabela única, esquema declarado, transições par a par, nenhuma dispensa por origem | `tests/v05-*`, mutações em `docs/evidence/v05-b1/mutations` | Revisão do Codex; rotas `agents/v1` (B3) |
+| R-03 | Autoria, conta e hora dos atos definidas pelo servidor; naturezas de servidor recusadas a clientes | E1 (matriz e HTTP) | Revisão do Codex |
+| R-13 | `ownerAccount` gravado pelo servidor; agente só altera a própria sessão; selo na sessão encerrada | E1 | Revisão do Codex; credencial real de agente (B2/B3) |
+| R-12 | Não tratado no B1 | — | B2 |

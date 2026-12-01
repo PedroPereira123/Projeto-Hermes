@@ -133,7 +133,8 @@ export function authorizeChange(actor, roleOf, options = {}) {
       need(spec.history, role)
       if (fresh.length > 1) throw denied('Cada ato acrescenta uma única entrada ao histórico.')
       const entry = fresh[0]
-      if (spec.link && (entry.from !== (current[spec.link] ?? null) || entry.to !== (next[spec.link] ?? null))) throw denied('A entrada do histórico não corresponde à mudança registrada.')
+      // A entrada registra uma mudança real do campo ligado: de onde estava para onde foi.
+      if (spec.link && (entry.from === entry.to || entry.from !== (current[spec.link] ?? null) || entry.to !== (next[spec.link] ?? null))) throw denied('A entrada do histórico não corresponde à mudança registrada.')
       return fresh
     }
 

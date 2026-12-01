@@ -2,12 +2,21 @@
 // Para cada mutação: altera a tabela (reescrita a partir dos dados) ou um trecho do verificador, roda os grupos de
 // testes, registra quem a detectou e restaura o original (conferido por hash). Tempo esgotado NÃO conta como detecção.
 // Uso: node scripts/meta-audit/table-mutations.mjs <pasta-de-saída> [filtro-de-tipo]
-import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
+import {readFileSync, writeFileSync as rawWrite, mkdirSync} from 'node:fs'
 import {spawn} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
 
+// No Windows, antivírus e indexação seguram arquivos por instantes (EBUSY, EPERM, UNKNOWN): grava com novas tentativas.
+function writeFileSync(file, text, options) {
+  for (let attempt = 0; ; attempt++) {
+    try { return rawWrite(file, text, options) } catch (error) {
+      if (attempt >= 40 || !['EBUSY', 'EPERM', 'UNKNOWN', 'EACCES'].includes(error.code)) throw error
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250)
+    }
+  }
+}
 const repo = fileURLToPath(new URL('../..', import.meta.url))
 const [out = path.join(repo, 'mutation-results'), only] = process.argv.slice(2)
 mkdirSync(out, {recursive: true})
@@ -99,7 +108,7 @@ const CODE = [
   ['autoria', 'server/auth/permissions.mjs', '    return stamped()\n', '    return next\n', 'verificador devolve o registro do cliente, sem carimbo'],
   ['autoria', 'server/hermes/api.mjs', "name: user.displayName || user.username}", "name: 'Diretor'}", 'nome da autoria deixa de vir da conta'],
   ['historico', 'server/auth/permissions.mjs', "if (after.length < before.length || before.some((entry, i) => !same(strip(entry), strip(after[i])))) throw denied", "if (false) throw denied", 'histórico deixa de ser só de acréscimos'],
-  ['historico', 'server/auth/permissions.mjs', "if (spec.link && (entry.from !== (current[spec.link] ?? null) || entry.to !== (next[spec.link] ?? null))) throw", "if (false) throw", 'entrada do histórico deixa de refletir a transição'],
+  ['historico', 'server/auth/permissions.mjs', "if (spec.link && (entry.from === entry.to || entry.from !== (current[spec.link] ?? null) || entry.to !== (next[spec.link] ?? null))) throw", "if (false) throw", 'entrada do histórico deixa de refletir a transição'],
   ['historico', 'server/auth/permissions.mjs', "if (fresh.length > 1) throw", "if (false) throw", 'várias entradas num único ato'],
   ['completude', 'server/auth/permissions.mjs', "      if (extra.length) throw denied('Campo não declarado: ' + op.collection + '.' + extra[0] + '.')\n      for (const [field, value]", "      for (const [field, value]", 'criação aceita campo aninhado não declarado'],
   ['completude', 'server/auth/permissions.mjs', "        const extra = undeclaredPaths(op.collection, {[field]: next[field]})\n        if (extra.length) throw", "        const extra = undeclaredPaths(op.collection, {[field]: next[field]})\n        if (false) throw", 'alteração aceita campo aninhado não declarado'],
@@ -121,8 +130,35 @@ const CODE = [
 ]
 CODE.forEach(([kind, file, from, to, what], i) => add(kind === 'condicao' && what.includes('propriedade') ? 'propriedade' : kind, `codigo:${String(i + 1).padStart(2, '0')}:${kind}`, what, {file, from, to}))
 
+// Mutações equivalentes: a regra mutada continua garantida por outra defesa independente, então nenhum
+// teste pode distingui-las. Cada uma tem justificativa e é revisada no pacote do G1; não contam como detectadas.
+const EQUIVALENT = {
+  'min:approvals.history:historico': 'Acrescentar ao histórico exige mudança de situação (entrada sem transição é negada), e mudar a situação da solicitação é de quem aprova.',
+  'min:decisions.status:Aprovada>Rejeitada': 'A trava decisionDecided sela o campo status de decisão decidida para quem aprova.',
+  'min:decisions.status:Aprovada>Substituída': 'A trava decisionDecided sela o campo status de decisão decidida para quem aprova.',
+  'min:decisions.status:Rejeitada>Aprovada': 'A trava decisionDecided sela o campo status de decisão decidida para quem aprova.',
+  'min:decisions.status:Rejeitada>Substituída': 'A trava decisionDecided sela o campo status de decisão decidida para quem aprova.',
+  'min:decisions.status:Substituída>Aprovada': 'A trava decisionDecided sela o campo status de decisão decidida para quem aprova.',
+  'min:decisions.status:Substituída>Rejeitada': 'A trava decisionDecided sela o campo status de decisão decidida para quem aprova.',
+  'min:evidence.verification:verified>declared': 'A trava evidenceVerified sela o campo verification de evidência verificada para quem aprova.',
+  'obs:snapshots.campos': 'A trava always de snapshots exige quem aprova para qualquer alteração.',
+  'agente:snapshots.campos': 'A trava always de snapshots exige quem aprova para qualquer alteração.',
+  'obs:syncRuns.campos': 'A trava always de syncRuns exige quem aprova para qualquer alteração.',
+  'agente:syncRuns.campos': 'A trava always de syncRuns exige quem aprova para qualquer alteração.',
+  'rm-trava:connections:always:create+update+delete': 'Conexões têm criação e exclusão sem papéis e todos os campos do servidor: a trava é redundante.',
+  'abre-trava:connections:always:create+update+delete': 'Idem: criação e exclusão sem papéis e campos do servidor continuam negando.',
+  'abre:connections.create': 'A trava always e os campos do servidor continuam negando a criação.',
+  'agente:connections.create': 'A trava always e os campos do servidor continuam negando a criação.',
+  'abre:connections.delete': 'A trava always (exclusão) continua negando.',
+  'agente:connections.delete': 'A trava always (exclusão) continua negando.',
+  'codigo:11:completude': 'O campo desconhecido também é negado pela checagem de caminhos não declarados (undeclaredPaths).',
+  'codigo:15:papel': 'A tabela já restringe a criação de projetos ao proprietário (projects.create).',
+  'codigo:23:servidor': 'Sem o desvio, identificador e campo fixo caem em "Campo sem regra" e continuam negados.'
+}
+
 // ---- Execução ----
-const selected = mutations.filter(m => !only || m.kind === only || m.id.startsWith(only))
+const wanted = only?.includes(',') ? new Set(only.split(',')) : null
+const selected = mutations.filter(m => !only || (wanted ? wanted.has(m.id) : m.kind === only || m.id.startsWith(only)))
 const results = []
 const tsv = path.join(out, 'table-mutations.tsv')
 writeFileSync(tsv, 'id\ttipo\tresultado\tdetectada_por\tsegundos\tdescricao\ttestes\n')
@@ -170,13 +206,13 @@ if (!process.exitCode) for (const m of selected) {
     writeFileSync(TABLE, moduleFor(mutated))
     try { result = await evaluate(m.id) } finally { restoreTable() }
   }
-  const status = result.invalid ? 'INVALIDA' : result.killers.length ? 'MORTA' : result.timeout ? 'TEMPO ESGOTADO' : 'SOBREVIVEU'
+  const status = result.invalid ? 'INVALIDA' : result.killers.length ? 'MORTA' : result.timeout ? 'TEMPO ESGOTADO' : EQUIVALENT[m.id] ? 'EQUIVALENTE' : 'SOBREVIVEU'
   results.push({id: m.id, kind: m.kind, status, killers: result.killers || [], what: m.what})
   writeFileSync(tsv, [m.id, m.kind, status + (result.invalid ? ' (' + result.invalid + ')' : ''), (result.killers || []).join('+'), result.seconds ?? '-', m.what, (result.names || []).join(' | ')].join('\t') + '\n', {flag: 'a'})
   console.error(status.padEnd(14), m.id)
 }
 
-const summary = {total: results.length, byStatus: {}, byKind: {}, killedBy: {geradosApenas: 0, E1Matriz: 0, ambos: 0, outros: 0}, survivors: results.filter(r => r.status === 'SOBREVIVEU').map(r => r.id), timeouts: results.filter(r => r.status === 'TEMPO ESGOTADO').map(r => r.id), invalid: results.filter(r => r.status === 'INVALIDA').map(r => r.id)}
+const summary = {total: results.length, byStatus: {}, byKind: {}, killedBy: {geradosApenas: 0, E1Matriz: 0, ambos: 0, outros: 0}, survivors: results.filter(r => r.status === 'SOBREVIVEU').map(r => r.id), timeouts: results.filter(r => r.status === 'TEMPO ESGOTADO').map(r => r.id), invalid: results.filter(r => r.status === 'INVALIDA').map(r => r.id), equivalent: Object.fromEntries(results.filter(r => r.status === 'EQUIVALENTE').map(r => [r.id, EQUIVALENT[r.id]]))}
 for (const r of results) {
   summary.byStatus[r.status] = (summary.byStatus[r.status] || 0) + 1
   summary.byKind[r.kind] ??= {}

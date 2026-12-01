@@ -4,7 +4,7 @@ Siga o [protocolo de gestão para agentes](PROJECT_MANAGEMENT.md). Execute o ser
 
 ## Ao implementar mudanças
 
-1. Preserve IDs estáveis e rotas. Nós novos na semente entram sem renumerar os antigos. Ao mudar a forma do estado, adicione migração em `dist/domain/store.mjs`; ao mudar o banco, acrescente uma migração em `server/persistence/schema.mjs` (não edite as publicadas). Coleção ou campo novos precisam ser classificados em `server/auth/permissions.mjs`.
+1. Preserve IDs estáveis e rotas. Nós novos na semente entram sem renumerar os antigos. Ao mudar a forma do estado, adicione migração em `dist/domain/store.mjs`; ao mudar o banco, acrescente uma migração em `server/persistence/schema.mjs` (não edite as publicadas). Coleção ou campo novos precisam ser declarados em `dist/domain/schema.mjs` e classificados na tabela `server/auth/permission-table.mjs` (Default Deny: o que não consta é negado a todos), com teste.
 2. Regras de negócio ficam em `dist/domain/`, sem DOM nem rede. Percentuais agregados são derivados. A autorização é decidida no servidor.
 3. Atualize decisão, solicitação e evento no mesmo fluxo (`dist/domain/ops.mjs`). Preserve eventos anteriores.
 4. Escape texto editável ou externo antes de inserir HTML. Use formulários nativos e controles acessíveis por teclado.

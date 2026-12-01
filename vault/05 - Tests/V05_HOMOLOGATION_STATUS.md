@@ -38,7 +38,7 @@ Registro vivo. Atualize uma linha só com evidência nova. Nunca promova um nív
 | Conector Notion próprio no Claude Code | G3 | D02, EXT-01 | NI | — | Consulta e edição de página de teste autorizada | Configurar o conector no cliente (DA-08) |
 | Conector Notion próprio no Codex | G3 | D02, EXT-01 | NI | — | Idem | Idem |
 | Acesso ao vault autorizado pelos clientes | G3 | EXT-02 | NI | — | Leitura e escrita na raiz autorizada; consolidação; reindexação | Indicar a raiz autorizada |
-| Tabela Default Deny | G1 | D01 | NI (dimensionada) | S3: 16 coleções, 149 campos, 71 sem regra | B1 completo e revisão independente | Autorizar o B1; indicar o revisor |
+| Tabela Default Deny | G1 | D01 | **VT** (implementada no B1, núcleo) | [[CP-V05-B1]]: tabela, esquema, testes gerados e independentes, mutações | Revisão do Codex ([[G1-REVIEW-V05]]); comprovações do B3. Máximo atual: "G1 parcial: núcleo" | Receber o parecer do Codex |
 | R-10 (segredos e informações não autorizadas) | G3 | D11, D12 | NI | — | Redação, modo estrito e categorias no conteúdo servido (B3) | — |
 | R-02 (hardlink) | G3 | EXT-02 | NI | — | `nlink > 1` recusado (B2) | — |
 | REM-004 | G4 | D14 | aberto | Sem recorrência em 37/37 na auditoria (não o resolve) | Causa ou aceite formal | Decidir no D14 |
