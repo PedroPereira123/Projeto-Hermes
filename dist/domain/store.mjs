@@ -68,8 +68,9 @@ export function createStore(storage, seed) {
       try {
         return {state: parse(text), status: legacy ? 'migrated' : 'loaded'}
       } catch (error) {
-        storage.setItem(CORRUPT_KEY, text)
-        return {state: seed(), status: 'recovered', error: error.message}
+        let backupSaved = true
+        try { storage.setItem(CORRUPT_KEY, text) } catch { backupSaved = false }
+        return {state: seed(), status: 'recovered', backupSaved, error: error.message + (backupSaved ? '' : ' · Backup não pôde ser salvo; o estado original permanece no armazenamento.')}
       }
     },
     save(state) { storage.setItem(KEY, JSON.stringify(state)) },

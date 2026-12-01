@@ -52,6 +52,7 @@ export function nextActions(s, p, now = new Date()) {
     const reasons = []
     let group
     if (blockedUp) { group = 'blocked'; reasons.push('Bloqueio: ' + (blockedUp.blocked.reason || 'sem motivo registrado')) }
+    else if (chain.some(a => a.sync?.state === 'stale') || (node.external?.connectionId && node.execution === 'not_started' && node.progress === null)) { group = 'waiting_deps'; reasons.push('Dados insuficientes ou desatualizados; sincronize e confira o mapeamento de status') }
     else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + unmet.map(d => dependencyText(d, byId)).join(', ')) }
     else if (pending.length) { group = 'waiting_human'; reasons.push('Decisão pendente: ' + pending[0].title) }
     else if (node.review === 'changes_requested' || node.approval === 'rejected') { group = 'ready'; reasons.push('Correções solicitadas') }

@@ -58,6 +58,8 @@ function applyFields(node, item, mapping) {
   const estimate = read('estimate')
   node.estimate = estimate?.type === 'number' ? estimate.value : null
   const progress = read('progress')
+  // Uma leitura autoritativa sem percentual não confirma o valor da leitura anterior.
+  if (mapping.fields.progress && node.execution === 'in_progress' && item.relationsComplete !== false && !item.truncated?.includes('fieldValues')) node.progress = null
   if (progress?.type === 'number' && node.execution === 'in_progress') {
     const percent = progress.value * (mapping.progressScale === 1 ? 100 : 1)
     // Fora da escala escolhida, o valor fica só como metadado.
@@ -148,11 +150,12 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     const state = mapState(item, mapping)
     if (fresh || node.external.mappedExecution !== state.execution) {
       setExecution(node, state.execution, null)
-      if (state.execution === 'not_started') node.progress = state.unknown ? null : 0
       if (state.review && node.review === 'not_requested') node.review = state.review
     }
+    if (state.execution === 'not_started') node.progress = state.unknown ? null : 0
     const owned = applyFields(node, item, mapping)
-    node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : node.blocked?.source === 'github' ? null : node.blocked
+    // Bloqueios manuais legados mantêm sua causa; o Status externo continua em external.status.
+    if (!node.blocked || node.blocked.source === 'github') node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : null
 
     const parentId = ids.get(item.parentNodeId)
     if (parentId) { node.parent = parentId; node.parentOutside = null }
@@ -160,7 +163,9 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     else if (whole || fresh) { node.parent = p; node.parentOutside = null }
 
     const print = fingerprint(node.title, body)
+    const previousMilestoneId = node.external.milestoneId
     node.external = {nodeId: item.nodeId, projectId: snap.project.nodeId, projectItemId: item.itemId, repositoryId: item.repositoryId || null, repository: item.repository || null, issueId: item.databaseId ?? null, issueNumber: item.number ?? null, milestoneId: item.milestone?.id || null, parentIssueId: item.parentNodeId || null, url: safeUrl(item.url), createdAt: item.createdAt || null, updatedAt: item.updatedAt, connectionId: 'conn-' + p, type: item.type, state: item.state || null, stateReason: item.stateReason || null, status: statusOf(item, mapping), mappedExecution: state.execution, ownedFields: owned, fingerprint: print, subIssuesTotal: item.subIssuesTotal || 0}
+    if (!whole && !item.milestone) node.external.milestoneId = previousMilestoneId || null
     node.fields = structuredClone(fieldList(item.fields))
     node.labels = structuredClone(item.labels || [])
     node.assignees = [...(item.assignees || [])]
@@ -235,7 +240,7 @@ function reconcileDependencies(s, snap, p, visible, ids, conclusive, now) {
   // Um item consultado por inteiro tem a lista autoritativa; itens ausentes só são limpos em consulta conclusiva.
   s.dependencies = s.dependencies.filter(d => !(d.source === 'github' && d.p === p && (conclusive || replace.has(d.to))))
   for (const d of incoming) {
-    const i = s.dependencies.findIndex(x => x.from === d.from && x.to === d.to)
+    const i = s.dependencies.findIndex(x => x.from === d.from && x.to === d.to && x.source === d.source && x.p === d.p)
     if (i < 0) s.dependencies.push(d)
     else s.dependencies[i] = d
   }
@@ -244,7 +249,7 @@ function reconcileDependencies(s, snap, p, visible, ids, conclusive, now) {
 function reconcileMilestones(s, p, visible, ids, byId, conclusive, now) {
   const marks = () => s.milestones.filter(m => m.p === p)
   // A Issue consultada informa o marco atual: sai de todos e entra no que a origem indica.
-  const seen = new Set(visible.map(i => ids.get(i.nodeId)))
+  const seen = new Set(visible.filter(i => i.milestone || (i.relationsComplete ?? conclusive)).map(i => ids.get(i.nodeId)))
   for (const m of marks()) m.members = (m.members || []).filter(id => !seen.has(id))
   for (const item of visible) {
     if (!item.milestone) continue

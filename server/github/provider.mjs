@@ -113,7 +113,10 @@ export function restrictRepositories(snapshot, allowed) {
     const linked = list => (list || []).filter(x => ok(repositoryOf(x.url)))
     return {...i, parent, parentNodeId: parent ? i.parentNodeId : null, pullRequests: linked(i.pullRequests), commits: linked(i.commits), blockedBy, hiddenBlockers: (i.hiddenBlockers || 0) + (i.blockedBy || []).length - blockedBy.length}
   })
-  return {...snapshot, items}
+  // Diagnósticos livres podem citar recursos excluídos acima. Com uma lista de
+  // acesso, preserve o aviso de falha sem devolver identificadores da consulta.
+  const errors = snapshot.errors?.length ? ['A consulta contém falhas ou listas incompletas; detalhes omitidos pelo filtro de repositórios.'] : []
+  return {...snapshot, items, errors}
 }
 
 export class RealGitHubProvider extends ReadOnlyProvider {
@@ -216,7 +219,10 @@ export class RealGitHubProvider extends ReadOnlyProvider {
     }
     for (const item of base.items) {
       const cut = (item.truncated || []).filter(k => k !== 'blockedBy')
-      if (cut.length) errors.push('lista incompleta em ' + (item.repository || 'rascunho') + '#' + (item.number ?? '-') + ': ' + cut.join(', '))
+      if (cut.length) {
+        complete = false
+        errors.push('lista incompleta em ' + (item.repository || 'rascunho') + '#' + (item.number ?? '-') + ': ' + cut.join(', '))
+      }
     }
     return {source: 'github', origin: 'github', project: base.project, items: base.items, complete, errors, fetchedAt: new Date().toISOString()}
   }
