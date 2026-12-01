@@ -1,0 +1,27 @@
+controle: tabela reescrita passa em todos os grupos (12s)
+MORTA          min:approvals.history:historico
+MORTA          codigo:11:completude
+{
+ "total": 2,
+ "byStatus": {
+  "MORTA": 2
+ },
+ "byKind": {
+  "papel-minimo": {
+   "MORTA": 1
+  },
+  "completude": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 1,
+  "E1Matriz": 0,
+  "ambos": 0,
+  "outros": 1
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}

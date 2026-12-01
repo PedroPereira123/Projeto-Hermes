@@ -1,0 +1,3 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+min:approvals.history:historico	papel-minimo	MORTA	golden-campo-papel	1	acréscimo ao histórico approvals.history passa a quem escreve	golden: cada decisão, por papel, é a fotografia revisada
+codigo:11:completude	completude	MORTA	gerados	1	criação aceita campo desconhecido	Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração

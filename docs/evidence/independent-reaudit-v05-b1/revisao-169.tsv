@@ -1,0 +1,170 @@
+id	grupo	decisoes_alteradas_na_golden	parecer	justificativa
+abre-trava:connections:always:create+update+delete	anterior	-	sustentada quanto à decisão	As listas de criação e exclusão continuam vazias e todos os campos de atualização são do servidor.
+abre:connections.create	anterior	-	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+abre:connections.delete	anterior	-	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+agente:connections.create	anterior	-	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+agente:connections.delete	anterior	-	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+agente:snapshots.campos	anterior	-	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+agente:syncRuns.campos	anterior	-	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+codigo:15:papel	anterior	-	sustentada quanto à decisão	A lista projects.create mantém a decisão de negar aos demais papéis. A mensagem específica pode mudar.
+codigo:23:servidor	anterior	-	sustentada quanto à decisão	As regras key/fixed não correspondem a nenhuma regra efetiva de update. A mensagem específica pode mudar.
+fp-trava-campo:evidence:evidenceVerified:update:verification	nova	0	sustentada quanto à decisão	Transições a partir de verified excluem todos os papéis excluídos pelo selo.
+fp-trava-campo:projects:githubProject:update:origin	nova	0	sustentada quanto à decisão	origin é fixo e url é do servidor em qualquer atualização.
+fp-trava-campo:projects:githubProject:update:url	nova	0	sustentada quanto à decisão	origin é fixo e url é do servidor em qualquer atualização.
+fp-trava:agentRuns:runClosed:update:observer	nova	0	sustentada quanto à decisão	Observador não tem permissão sobre campos ou transições de AgentRun. Carimbos são ignorados.
+fp-trava:agentRuns:runOfAnotherAgent:update:admin	nova	0	sustentada quanto à decisão	O predicado de propriedade só se aplica ao papel agent. Nenhum ID desta classe amplia agent.
+fp-trava:agentRuns:runOfAnotherAgent:update:collaborator	nova	0	sustentada quanto à decisão	O predicado de propriedade só se aplica ao papel agent. Nenhum ID desta classe amplia agent.
+fp-trava:agentRuns:runOfAnotherAgent:update:observer	nova	0	sustentada quanto à decisão	O predicado de propriedade só se aplica ao papel agent. Nenhum ID desta classe amplia agent.
+fp-trava:agentRuns:runOfAnotherAgent:update:owner	nova	0	sustentada quanto à decisão	O predicado de propriedade só se aplica ao papel agent. Nenhum ID desta classe amplia agent.
+fp-trava:approvals:approvalClosed:update:agent	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:approvals:approvalClosed:update:observer	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:connections:always:create+update+delete:admin	nova	0	sustentada quanto à decisão	As listas de criação e exclusão continuam vazias e todos os campos de atualização são do servidor.
+fp-trava:connections:always:create+update+delete:agent	nova	0	sustentada quanto à decisão	As listas de criação e exclusão continuam vazias e todos os campos de atualização são do servidor.
+fp-trava:connections:always:create+update+delete:collaborator	nova	0	sustentada quanto à decisão	As listas de criação e exclusão continuam vazias e todos os campos de atualização são do servidor.
+fp-trava:connections:always:create+update+delete:observer	nova	0	sustentada quanto à decisão	As listas de criação e exclusão continuam vazias e todos os campos de atualização são do servidor.
+fp-trava:connections:always:create+update+delete:owner	nova	0	sustentada quanto à decisão	As listas de criação e exclusão continuam vazias e todos os campos de atualização são do servidor.
+fp-trava:decisions:decisionDecided:update:agent	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:decisions:decisionDecided:update:observer	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:dependencies:githubDependency:create+update+delete:agent	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:dependencies:githubDependency:create+update+delete:observer	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:evidence:evidenceImported:create+delete:observer	nova	0	sustentada quanto à decisão	Para update, ref/title/node já negam os papéis ampliados. A mutação de create/delete inclui só observer, excluído por ambas as listas.
+fp-trava:evidence:evidenceImported:update:agent	nova	0	sustentada quanto à decisão	Para update, ref/title/node já negam os papéis ampliados. A mutação de create/delete inclui só observer, excluído por ambas as listas.
+fp-trava:evidence:evidenceImported:update:observer	nova	0	sustentada quanto à decisão	Para update, ref/title/node já negam os papéis ampliados. A mutação de create/delete inclui só observer, excluído por ambas as listas.
+fp-trava:evidence:evidenceVerified:delete:agent	nova	0	sustentada quanto à decisão	Papéis agent/observer são excluídos pela lista de exclusão ou pelos campos protegidos e pelas transições a partir de verified.
+fp-trava:evidence:evidenceVerified:delete:observer	nova	0	sustentada quanto à decisão	Papéis agent/observer são excluídos pela lista de exclusão ou pelos campos protegidos e pelas transições a partir de verified.
+fp-trava:evidence:evidenceVerified:update:agent	nova	0	sustentada quanto à decisão	Papéis agent/observer são excluídos pela lista de exclusão ou pelos campos protegidos e pelas transições a partir de verified.
+fp-trava:evidence:evidenceVerified:update:observer	nova	0	sustentada quanto à decisão	Papéis agent/observer são excluídos pela lista de exclusão ou pelos campos protegidos e pelas transições a partir de verified.
+fp-trava:milestones:githubMilestone:create+delete:agent	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:milestones:githubMilestone:create+delete:collaborator	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:milestones:githubMilestone:create+delete:observer	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:milestones:githubMilestone:update:agent	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:milestones:githubMilestone:update:observer	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:nodes:githubBlockChange:update:agent	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:nodes:githubBlockChange:update:observer	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:nodes:githubItem:create+delete:agent	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:nodes:githubItem:create+delete:collaborator	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:nodes:githubItem:create+delete:observer	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:nodes:githubItem:update:agent	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:nodes:githubItem:update:observer	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:projects:githubProject:create+delete:agent	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:projects:githubProject:create+delete:collaborator	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:projects:githubProject:create+delete:observer	nova	0	sustentada quanto à decisão	As listas de ato excluem o papel ou, na criação, a condição depende de campo reservado ao servidor.
+fp-trava:projects:githubProject:update:agent	nova	0	sustentada quanto à decisão	name e description exigem administrador ou proprietário, origin é fixo e url é do servidor.
+fp-trava:projects:githubProject:update:collaborator	nova	0	sustentada quanto à decisão	name e description exigem administrador ou proprietário, origin é fixo e url é do servidor.
+fp-trava:projects:githubProject:update:observer	nova	0	sustentada quanto à decisão	name e description exigem administrador ou proprietário, origin é fixo e url é do servidor.
+fp-trava:snapshots:always:update:agent	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:snapshots:always:update:observer	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:syncRuns:always:update:agent	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp-trava:syncRuns:always:update:observer	nova	0	sustentada quanto à decisão	Os papéis enumerados neste grupo já são excluídos pelos campos/transições ou pelas listas do ato protegido. Inclui os campos dinâmicos de nodes.
+fp:agentRuns.state:finished>interrupted:agent	nova	0	sustentada quanto à decisão	Com estado atual finished o selo runClosed cobre state e exclui os papéis ampliados.
+fp:agentRuns.state:finished>interrupted:collaborator	nova	0	sustentada quanto à decisão	Com estado atual finished o selo runClosed cobre state e exclui os papéis ampliados.
+fp:agentRuns.state:finished>interrupted:observer	nova	0	sustentada quanto à decisão	Com estado atual finished o selo runClosed cobre state e exclui os papéis ampliados.
+fp:agentRuns.state:finished>started:agent	nova	0	sustentada quanto à decisão	Com estado atual finished o selo runClosed cobre state e exclui os papéis ampliados.
+fp:agentRuns.state:finished>started:collaborator	nova	0	sustentada quanto à decisão	Com estado atual finished o selo runClosed cobre state e exclui os papéis ampliados.
+fp:agentRuns.state:finished>started:observer	nova	0	sustentada quanto à decisão	Com estado atual finished o selo runClosed cobre state e exclui os papéis ampliados.
+fp:approvals.history:historico:agent	nova	0	sustentada quanto à decisão	Nem agente nem observador têm transição de status, inclusive a partir de ausente. Histórico exige transição real.
+fp:approvals.history:historico:observer	nova	0	sustentada quanto à decisão	Nem agente nem observador têm transição de status, inclusive a partir de ausente. Histórico exige transição real.
+fp:connections.create:admin	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.create:agent	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.create:collaborator	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.create:observer	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.create:owner	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.delete:admin	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.delete:agent	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.delete:collaborator	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.delete:observer	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:connections.delete:owner	nova	0	sustentada quanto à decisão	A trava always da conexão permanece com lista vazia.
+fp:decisions.status:Aprovada>Em análise:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Em análise:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Em análise:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Proposta:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Proposta:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Proposta:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Rejeitada:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Rejeitada:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Rejeitada:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Substituída:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Substituída:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Aprovada>Substituída:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Aprovada:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Aprovada:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Aprovada:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Em análise:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Em análise:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Em análise:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Proposta:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Proposta:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Proposta:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Substituída:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Substituída:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Rejeitada>Substituída:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Aprovada:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Aprovada:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Aprovada:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Em análise:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Em análise:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Em análise:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Proposta:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Proposta:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Proposta:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Rejeitada:agent	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Rejeitada:collaborator	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:decisions.status:Substituída>Rejeitada:observer	nova	0	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+fp:evidence.verification:verified>declared:agent	nova	0	sustentada quanto à decisão	O estado de origem verified aciona evidenceVerified sobre verification.
+fp:evidence.verification:verified>declared:collaborator	nova	0	sustentada quanto à decisão	O estado de origem verified aciona evidenceVerified sobre verification.
+fp:evidence.verification:verified>declared:observer	nova	0	sustentada quanto à decisão	O estado de origem verified aciona evidenceVerified sobre verification.
+fp:evidence.verification:verified>imported:agent	nova	0	sustentada quanto à decisão	O estado de origem verified aciona evidenceVerified sobre verification.
+fp:evidence.verification:verified>imported:collaborator	nova	0	sustentada quanto à decisão	O estado de origem verified aciona evidenceVerified sobre verification.
+fp:evidence.verification:verified>imported:observer	nova	0	sustentada quanto à decisão	O estado de origem verified aciona evidenceVerified sobre verification.
+fp:snapshots.date:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.date:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.date:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.kind:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.kind:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.kind:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.label:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.label:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.label:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.metrics:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.metrics:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.metrics:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.nodes:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.nodes:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:snapshots.nodes:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.added:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.added:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.added:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.at:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.at:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.at:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.changed:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.changed:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.changed:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.changes:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.changes:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.changes:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.complete:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.complete:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.complete:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.errors:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.errors:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.errors:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.redacted:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.redacted:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.redacted:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.summary:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.summary:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.summary:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.updated:agent	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.updated:collaborator	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+fp:syncRuns.updated:observer	nova	0	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+min:decisions.status:Aprovada>Rejeitada	anterior	-	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+min:decisions.status:Aprovada>Substituída	anterior	-	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+min:decisions.status:Rejeitada>Aprovada	anterior	-	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+min:decisions.status:Rejeitada>Substituída	anterior	-	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+min:decisions.status:Substituída>Aprovada	anterior	-	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+min:decisions.status:Substituída>Rejeitada	anterior	-	sustentada quanto à decisão	Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.
+min:evidence.verification:verified>declared	anterior	-	sustentada quanto à decisão	O estado de origem verified aciona evidenceVerified sobre verification.
+obs:snapshots.campos	anterior	-	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+obs:syncRuns.campos	anterior	-	sustentada quanto à decisão	O selo always cobre qualquer mudança. A mutação amplia apenas os campos de atualização.
+rm-trava:connections:always:create+update+delete	anterior	-	sustentada quanto à decisão	As listas de criação e exclusão continuam vazias e todos os campos de atualização são do servidor.
