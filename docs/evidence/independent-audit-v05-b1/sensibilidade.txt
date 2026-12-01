@@ -1,0 +1,12 @@
+✔ controle sem alteração da política (2.829078ms)
+✔ oráculo detecta ampliação individual de docs.title (3.433274ms)
+✔ oráculo detecta ampliação individual de docs.summary (0.694101ms)
+✔ oráculo detecta ampliação individual de docs.version (1.609465ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.505356

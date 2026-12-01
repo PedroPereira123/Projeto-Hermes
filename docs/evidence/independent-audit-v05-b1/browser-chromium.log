@@ -1,0 +1,59 @@
+
+> project-atlas@0.4.0 test:browser
+> playwright test --config docs/evidence/independent-audit-v05-b1/playwright.chromium.config.mjs
+
+[WebServer] (node:29367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29397) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29410) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 37 tests using 1 worker
+
+(node:29422) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/atlas.spec.mjs:34:1 › inicialização, troca de projeto e navegação profunda com minimapa e breadcrumbs (3.4s)
+  ✓   2 e2e/atlas.spec.mjs:54:1 › modo Focus, mapa geral e dependências (2.7s)
+  ✓   3 e2e/atlas.spec.mjs:68:1 › documentação com sumário e modo de leitura (2.4s)
+  ✓   4 e2e/atlas.spec.mjs:78:1 › Context Builder e conteúdo dos quatro arquivos exportados (3.2s)
+  ✓   5 e2e/atlas.spec.mjs:98:1 › importação demonstrativa: dados da origem, dependências e repetição sem duplicar (4.0s)
+  ✓   6 e2e/atlas.spec.mjs:115:1 › aprovações, critérios, solicitação, decisão e vínculo criados pela interface (4.5s)
+  ✓   7 e2e/atlas.spec.mjs:147:1 › minimapa aparece onde há etapa em contexto e não aparece sem ela (3.8s)
+  ✓   8 e2e/atlas.spec.mjs:159:1 › após recarregar, volta ao último ponto com modo, árvore e histórico (2.2s)
+  ✓   9 e2e/atlas.spec.mjs:171:1 › migração de um estado da v0.1 e recuperação de estado corrompido (3.2s)
+  ✓  10 e2e/atlas.spec.mjs:186:1 › backup exportado volta pela importação e a restauração pede confirmação (4.2s)
+  ✓  11 e2e/atlas.spec.mjs:200:1 › sincronização automática começa desligada e a escolha persiste (3.3s)
+  ✓  12 e2e/atlas.spec.mjs:212:1 › modo readonly pela interface, com GitHub simulado por fixtures (4.3s)
+  ✓  13 e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 320 px, nos dois temas (7.0s)
+  ✓  14 e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 390 px, nos dois temas (6.4s)
+  ✓  15 e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 768 px, nos dois temas (6.3s)
+  ✓  16 e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 1366 px, nos dois temas (5.2s)
+  ✓  17 e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 1920 px, nos dois temas (6.0s)
+  ✓  18 e2e/atlas.spec.mjs:261:1 › celular: drawer de contexto abre, fecha com Escape e os alvos têm área de toque (1.8s)
+  ✓  19 e2e/atlas.spec.mjs:278:1 › desktop: painel contextual recolhe e a escolha persiste (1.4s)
+  ✓  20 e2e/atlas.spec.mjs:289:1 › teclado: pular para o conteúdo, foco visível, diálogo e mapa (1.0s)
+  ✓  21 e2e/atlas.spec.mjs:311:1 › contraste do texto nos dois temas (1.8s)
+  ✓  22 e2e/atlas.spec.mjs:337:1 › duas abas: a segunda não apaga a importação feita na primeira (COD-AUD-004) (2.2s)
+  ✓  23 e2e/atlas.spec.mjs:379:3 › HOM-031-010: resposta antiga é descartada após restaurar a demonstração (2.4s)
+  ✓  24 e2e/atlas.spec.mjs:379:3 › HOM-031-010: resposta antiga é descartada após importar um backup sem o projeto (2.4s)
+  ✓  25 e2e/atlas.spec.mjs:379:3 › HOM-031-010: resposta antiga é descartada após importar um backup anterior do mesmo projeto (2.9s)
+  ✓  26 e2e/atlas.spec.mjs:392:1 › HOM-031-010: falha antiga não marca o projeto restaurado como desatualizado (1.9s)
+  ✓  27 e2e/atlas.spec.mjs:405:1 › HOM-031-010: restauração feita em outra aba também descarta a resposta antiga (2.5s)
+  ✓  28 e2e/atlas.spec.mjs:421:1 › HOM-031-009: sem espaço para o backup, o estado original não é sobrescrito e pode ser baixado (2.1s)
+  ✓  29 e2e/hermes.spec.mjs:37:1 › primeiro acesso cria a conta, migra os dados do navegador com prévia e preserva a origem (2.8s)
+  ✓  30 e2e/hermes.spec.mjs:80:1 › uma alteração é gravada no servidor e permanece após recarregar e entrar de novo (6.4s)
+  ✓  31 e2e/hermes.spec.mjs:97:1 › a importação demonstrativa do GitHub é feita pelo servidor e pode ser sincronizada de novo (6.2s)
+  ✓  32 e2e/hermes.spec.mjs:113:1 › edições concorrentes do mesmo campo aparecem como conflito e podem ser resolvidas (10.8s)
+  ✓  33 e2e/hermes.spec.mjs:139:1 › sessões, contas, dispositivos e recuperação pela área Infraestrutura (12.9s)
+  ✓  34 e2e/hermes.spec.mjs:181:3 › Infraestrutura e entrada sem rolagem horizontal em 320 px (2.9s)
+  ✓  35 e2e/hermes.spec.mjs:181:3 › Infraestrutura e entrada sem rolagem horizontal em 390 px (3.5s)
+  ✓  36 e2e/hermes.spec.mjs:181:3 › Infraestrutura e entrada sem rolagem horizontal em 768 px (3.3s)
+  ✓  37 e2e/hermes.spec.mjs:181:3 › Infraestrutura e entrada sem rolagem horizontal em 1366 px (3.2s)
+
+  37 passed (2.6m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
