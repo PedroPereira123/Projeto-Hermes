@@ -65,20 +65,24 @@ export function createApp(config, {fetch, now = Date.now} = {}) {
   }
   const error = (res, status, code, message) => send(res, status, {error: {code, message}})
 
-  const readBody = (req, limit = 8192) => new Promise((resolve, reject) => {
+  const readRaw = (req, limit) => new Promise((resolve, reject) => {
     let size = 0
     const chunks = []
     req.on('data', chunk => { size += chunk.length; if (size <= limit) chunks.push(chunk) })
     req.on('end', () => {
       if (size > limit) return reject(Object.assign(Error('Corpo grande demais'), {status: 413}))
-      try {
-        const value = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
-        if (!value || typeof value !== 'object') throw Error()
-        resolve(value)
-      } catch { reject(Object.assign(Error('JSON inválido'), {status: 400})) }
+      resolve(Buffer.concat(chunks).toString('utf8'))
     })
     req.on('error', reject)
   })
+  const parseJson = text => {
+    try {
+      const value = JSON.parse(text || '{}')
+      if (!value || typeof value !== 'object') throw Error()
+      return value
+    } catch { throw Object.assign(Error('JSON inválido'), {status: 400}) }
+  }
+  const readBody = async (req, limit = 8192) => parseJson(await readRaw(req, limit))
 
   const sessionId = req => /(?:^|;\s*)atlas_session=([\w-]+)/.exec(req.headers.cookie || '')?.[1]
   // Sessões expiradas saem do mapa; acima do limite, as mais antigas são encerradas.
@@ -135,14 +139,13 @@ export function createApp(config, {fetch, now = Date.now} = {}) {
     }
     if (route.startsWith('/api/memory/')) {
       const name = route.slice('/api/memory/'.length)
-      if (hermes && !authenticated(req)) return error(res, 401, 'unauthenticated', 'Entre para continuar.')
+      if (hermes) {
+        if (!authenticated(req)) return error(res, 401, 'unauthenticated', 'Entre para continuar.')
+        // Sem associação ao projeto, a memória dele não existe para a conta.
+        return hermesMemory(req, res, name, url)
+      }
       if (!config.memoryBindings) return error(res, 404, 'memory_disabled', 'Memória local desabilitada.')
       if (!authenticated(req)) return error(res, 401, 'unauthenticated', 'Informe a chave de acesso local.')
-      if (hermes) {
-        // Sem associação ao projeto, a memória dele não existe para a conta.
-        const role = hermes.role(hermes.identify(req).user, url.searchParams.get('project') || '')
-        if (name === 'initialize' && !['owner', 'admin'].includes(role)) return error(res, 403, 'forbidden', 'Inicializar o vault exige administração do projeto.')
-      }
       return send(res, 200, await memory(name, req.method, url.searchParams, () => readBody(req)))
     }
     if (!route.startsWith('/api/integrations/github/')) return error(res, 404, 'not_found', 'Rota inexistente.')
@@ -198,11 +201,56 @@ export function createApp(config, {fetch, now = Date.now} = {}) {
     } catch { error(res, 404, 'not_found', 'Arquivo inexistente.') }
   }
 
+  // Rotas do dispositivo: sem sessão de navegador; autenticadas por código de pareamento ou assinatura.
+  async function bridgeRoutes(req, res, route) {
+    if (!hermes) return error(res, 404, 'not_found', 'Rota inexistente.')
+    const hosts = LOOPBACK.map(h => (h === '::1' ? '[::1]' : h) + ':' + req.socket.localPort)
+    if (!hosts.includes(req.headers.host) || req.headers.origin || req.headers['x-atlas-request'] !== '1' || req.method !== 'POST') return error(res, 403, 'forbidden', 'Requisição não permitida.')
+    if (route === '/api/bridge/pair') return send(res, 200, hermes.bridge.pair(await readBody(req)))
+    if (!['/api/bridge/poll', '/api/bridge/result'].includes(route)) return error(res, 404, 'not_found', 'Rota inexistente.')
+    if (!req.headers['x-hermes-signature']) return error(res, 401, 'invalid_device', 'Dispositivo não autorizado.')
+    const raw = await readRaw(req, route === '/api/bridge/result' ? 5 * 1024 * 1024 : 64 * 1024)
+    const device = hermes.bridge.authenticate(req, route, raw)
+    const input = parseJson(raw)
+    if (route === '/api/bridge/result') return send(res, 200, hermes.bridge.result(device, input, Buffer.byteLength(raw)))
+    const abort = new AbortController()
+    res.on('close', () => { if (!res.writableEnded) abort.abort() })
+    const next = await hermes.bridge.poll(device, input, {signal: abort.signal, waitMs: Number(input.waitMs) || undefined})
+    // Encerrando, o banco já pode estar fechado.
+    if (hermes.bridge.closed()) return error(res, 503, 'shutting_down', 'O Hermes está encerrando.')
+    // Revogado durante a espera: a resposta já nega o acesso.
+    if (!hermes.bridge.devices().some(d => d.id === device.id && !d.revokedAt)) return error(res, 401, 'revoked', 'Acesso do dispositivo revogado.')
+    return send(res, 200, next || {job: null})
+  }
+
+  // Memória com contas: fontes deste servidor e fontes anunciadas por pontes locais.
+  async function hermesMemory(req, res, name, url) {
+    const {user} = hermes.identify(req), project = url.searchParams.get('project') || '', source = url.searchParams.get('source')
+    const role = hermes.role(user, project)
+    const local = [...(config.memoryBindings?.values() || [])].filter(binding => binding.projects.includes(project))
+    const bridged = hermes.bridge.sourcesFor(project).filter(item => !local.some(binding => binding.source === item.source))
+    const abort = new AbortController()
+    res.on('close', () => { if (!res.writableEnded) abort.abort() })
+    if (name === 'sources' && req.method === 'GET') {
+      const here = config.memoryBindings ? (await memory(name, 'GET', url.searchParams)).sources.map(item => ({...item, via: 'server', connected: true})) : []
+      return send(res, 200, {sources: [...here, ...bridged.map(({deviceId, projects, ...item}) => item)]})
+    }
+    const remote = bridged.find(item => item.source === source)
+    if (remote) {
+      const body = req.method === 'POST' ? await readBody(req) : null
+      return send(res, 200, await hermes.bridge.dispatch({deviceId: remote.deviceId, route: name, method: req.method, project, source, params: url.searchParams, body, userId: user.id, signal: abort.signal}))
+    }
+    if (!config.memoryBindings && !bridged.length) return error(res, 404, 'memory_disabled', 'Memória local desabilitada.')
+    if (name === 'initialize' && !['owner', 'admin'].includes(role)) return error(res, 403, 'forbidden', 'Inicializar o vault exige administração do projeto.')
+    return send(res, 200, await memory(name, req.method, url.searchParams, () => readBody(req), {signal: abort.signal}))
+  }
+
   const server = http.createServer(async (req, res) => {
     try {
       // O caminho bruto é usado nos arquivos para que "/../" não seja normalizado antes da checagem.
       const raw = req.url.split('?')[0]
-      if (raw.startsWith('/api/')) await api(req, res, new URL(req.url, 'http://local'))
+      if (raw.startsWith('/api/bridge/')) await bridgeRoutes(req, res, raw)
+      else if (raw.startsWith('/api/')) await api(req, res, new URL(req.url, 'http://local'))
       else await files(req, res, raw)
     } catch (e) {
       if (res.headersSent) return res.end()

@@ -12,6 +12,7 @@
     "test": "node scripts/test.mjs",
     "test:browser": "playwright test",
     "hermes": "node server/cli.mjs",
+    "bridge": "node bridge/index.mjs",
     "bench": "node --expose-gc scripts/benchmark.mjs"
   },
   "dependencies": {

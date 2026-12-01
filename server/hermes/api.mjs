@@ -4,6 +4,7 @@ import {authorizeChange, canExport, canManage, canWrite} from '../auth/permissio
 import {openRepository} from '../persistence/repository.mjs'
 import {previewMigration, applyMigration, readImport} from '../persistence/migration.mjs'
 import {createSyncService} from './sync.mjs'
+import {createHub} from '../bridge/hub.mjs'
 import {VERSION} from '../../dist/domain/store.mjs'
 import {seed} from '../../dist/model.mjs'
 import path from 'node:path'
@@ -20,6 +21,7 @@ export function createHermes(config, {provider, now = Date.now}) {
   const repo = openRepository(path.join(config.dataDir, 'hermes.db'), {now})
   const auth = createAuth(repo, {now, setupCode: config.setupCode, scryptCost: config.scryptCost})
   const sync = createSyncService({repo, provider, config, now})
+  const bridge = createHub(repo, {now})
 
   const identify = req => auth.authenticate(sessionToken(req))
   const principal = user => ({userId: user.id, kind: user.kind, isOwner: user.isOwner})
@@ -126,6 +128,9 @@ export function createHermes(config, {provider, now = Date.now}) {
       auth.audit(user.id, 'replace_state', input.demo === true ? 'demonstração' : 'backup')
       return [200, {epoch: result.epoch, quarantined, backedUp: !!result.backup}]
     }
+    if (route === 'bridge' && method === 'GET') { ownerOnly(user); return [200, {devices: bridge.devices(), activity: bridge.activity()}] }
+    if (route === 'bridge/pairing' && method === 'POST') { ownerOnly(user); auth.audit(user.id, 'bridge_pairing'); return [200, bridge.pairing(user.id)] }
+    if (head === 'bridge' && id === 'devices' && action && method === 'DELETE') { ownerOnly(user); bridge.revoke(action, user.id); auth.audit(user.id, 'bridge_revoke', action); return [200, {ok: true}] }
     if (route === 'backup' && method === 'POST') {
       ownerOnly(user)
       const file = repo.backup('manual')
@@ -149,5 +154,5 @@ export function createHermes(config, {provider, now = Date.now}) {
     throw fail(404, 'not_found', 'Rota inexistente.')
   }
 
-  return {repo, auth, sync, handle, identify, role, SMALL, close: () => repo.close()}
+  return {repo, auth, sync, bridge, handle, identify, role, close() { bridge.close(); repo.close() }}
 }
