@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {classify, parse} from '../scripts/meta-audit/equivalences.mjs'
 
-const ids = readFileSync(new URL('./fixtures/v05-equivalentes-campo-papel.ids', import.meta.url), 'utf8').trim().split('\n')
+const ids = readFileSync(new URL('./fixtures/v05-equivalentes-campo-papel.ids', import.meta.url), 'utf8').trim().split(/\r?\n/)   // o checkout do Windows pode converter fim de linha
 
 test('equivalências: cada mutação aceita como equivalente cumpre a precondição estrutural na tabela vigente', () => {
   assert.equal(ids.length, new Set(ids).size)

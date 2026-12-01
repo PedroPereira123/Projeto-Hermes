@@ -202,14 +202,17 @@ test('I5 arquivo de banco corrompido ou de esquema mais novo é recusado e o ban
   db.exec('PRAGMA user_version = ' + (SCHEMA_VERSION + 1) + '; CREATE TABLE x (a)')
   db.close()
   assert.throws(() => restoreDatabase(future, file), /versão mais nova|esquema/)
+  // Fecha o banco reaberto antes de o helper remover a pasta: os ganchos t.after rodam na ordem de registro e o
+  // Windows recusa (EBUSY) remover um arquivo SQLite ainda aberto.
   const reopened = openRepository(file)
-  t.after(() => reopened.close())
-  assert.equal(snapshot(reopened), before)
+  try { assert.equal(snapshot(reopened), before) } finally { reopened.close() }
 })
 
 test('I6 migrações de esquema do banco não reescrevem registros', async t => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'hermes-mig-'))
-  t.after(() => rm(directory, {recursive: true, force: true}))
+  let repo = null
+  // Um único gancho, com a ordem certa: fechar o banco e só então remover a pasta (Windows: EBUSY).
+  t.after(async () => { repo?.close(); await rm(directory, {recursive: true, force: true}) })
   const file = path.join(directory, 'antigo.db')
   const old = new DatabaseSync(file)
   old.exec('PRAGMA foreign_keys = ON')
@@ -217,8 +220,7 @@ test('I6 migrações de esquema do banco não reescrevem registros', async t => 
   const body = JSON.stringify({id: 'p-antigo', name: 'Projeto antigo', campoLegado: 1})
   old.prepare('INSERT INTO projects (id, version, pos, body, updated_at) VALUES (?, 1, 1, ?, ?)').run('p-antigo', body, 'agora')
   old.close()
-  const repo = openRepository(file)
-  t.after(() => repo.close())
+  repo = openRepository(file)
   assert.equal(repo.one('PRAGMA user_version').user_version, SCHEMA_VERSION)
   assert.equal(repo.one('SELECT body FROM projects WHERE id = ?', 'p-antigo').body, body)
   // O registro legado existe, mas qualquer nova gravação dele passa pelo esquema declarado.
