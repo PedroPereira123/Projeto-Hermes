@@ -17,7 +17,8 @@ export function progressOf(s, id, index = childIndex(s.nodes), byId = new Map(s.
   if (!kids.length) {
     if (!node) return out
     if (!isActive(node)) return {...out, inactive: 1}
-    const known = node.execution === 'executed' || node.execution === 'not_started' || Number.isFinite(node.progress)
+    // Em item do GitHub, "não iniciada" sem valor significa Status sem correspondência.
+    const known = node.execution === 'executed' || Number.isFinite(node.progress) || (node.execution === 'not_started' && !node.external?.connectionId)
     const execution = node.execution === 'executed' ? 100 : node.execution === 'not_started' || !known ? 0 : Math.max(0, Math.min(100, node.progress))
     const complete = isComplete(node)
     return {...out, execution, completion: complete ? 100 : 0, count: 1, done: +complete, blocked: +!!node.blocked, unknown: +!known, state: 'active', complete}

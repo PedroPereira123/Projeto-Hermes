@@ -92,7 +92,8 @@ test('consulta parcial não remove associações de itens não consultados', asy
 })
 test('G04: dependência externa resolvida, pendente e desconhecida', async () => {
   const ctx = await imported(), to = () => ctx.node('Dependente').id
-  const set = blockers => again(ctx, (_, item) => { item('Dependente').blockedBy = blockers })
+  // "Triagem" não tem correspondência e pediria dados; "Todo" isola o efeito da dependência.
+  const set = blockers => again(ctx, (_, item) => { item('Dependente').fields.find(f => f.name === 'Status').value = 'Todo'; item('Dependente').blockedBy = blockers })
   const dep = () => ctx.deps().find(d => d.external && d.to === to())
   const group = () => Object.entries(nextActions(ctx.s, ctx.p).groups).find(([, list]) => list.some(i => i.node.id === to()))[0]
   set([ref(9, 'I_X', 'outra/lib', {state: 'OPEN'})]); assert.deepEqual([dep().resolution, group()], ['pending', 'waiting_deps'])

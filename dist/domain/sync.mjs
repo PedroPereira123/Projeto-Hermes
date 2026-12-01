@@ -155,9 +155,10 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     const state = keepState ? {execution: known.execution, blocked: false} : mapState(item, mapping)
     if (fresh || node.external.mappedExecution !== state.execution) {
       setExecution(node, state.execution, null)
-      if (state.execution === 'not_started') node.progress = state.unknown ? null : 0
       if (state.review && node.review === 'not_requested') node.review = state.review
     }
+    // Aplicado a cada leitura: o Status pode deixar de ter correspondência sem mudar a execução.
+    if (!keepState && state.execution === 'not_started') node.progress = state.unknown ? null : 0
     const owned = applyFields(node, item, mapping)
     // Só o bloqueio vindo do GitHub segue a origem; um bloqueio sem essa marca é preservado.
     if (!keepState && (!node.blocked || node.blocked.source === 'github')) node.blocked = state.blocked ? {reason: 'Status "' + statusOf(item, mapping) + '" no GitHub', source: 'github'} : null

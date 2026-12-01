@@ -81,3 +81,42 @@ test('HOM-031-004: marco nulo em resposta parcial preserva membro e identidade',
   assert.equal(c.node(1).external.milestoneId, null)
 })
 
+// HOM-031-005
+test('HOM-031-005: status sem mapeamento é desconhecido, não 0% confirmado', () => {
+  const c = setup(s => { s.items[0].fields = [status('Triagem')] })
+  assert.equal(progressText(progressOf(c.s, c.node(1).id)), 'desconhecido')
+})
+
+test('HOM-031-005: alternar Triagem e Todo atualiza o conhecimento', () => {
+  const c = setup(s => { s.items[0].fields = [status('Triagem')] })
+  assert.equal(c.node(1).progress, null)
+  c.snap.items[0].fields = [status('Todo')]; c.again()
+  assert.equal(c.node(1).progress, 0)
+  c.snap.items[0].fields = [status('Triagem')]; c.again()
+  assert.equal(c.node(1).progress, null)
+})
+
+test('HOM-031-005: item sem status ou desatualizado aguarda dados e não é recomendado', () => {
+  const c = setup(s => { s.items[0].fields = [status('Triagem')] })
+  c.node(2).sync = {state: 'stale', reason: 'credential'}
+  const result = c.actions()
+  assert.equal(GROUPS.needs_data, 'Aguardando dados da origem')
+  assert.deepEqual(result.groups.needs_data.map(i => i.node.id).sort(), [c.node(1).id, c.node(2).id].sort())
+  assert.equal(result.recommended.length, 0)
+  assert.ok(result.groups.needs_data.every(i => i.reasons[0].includes('sincronize')))
+})
+
+test('HOM-031-005: bloqueio continua tendo precedência sobre a falta de dados', () => {
+  const c = setup(s => { s.items[0].fields = [status('Triagem')] })
+  c.node(1).blocked = {reason: 'Impedimento'}
+  assert.equal(c.groupOf(1), 'blocked')
+})
+
+test('HOM-031-005: tarefas locais não iniciadas continuam conhecidas e acionáveis', () => {
+  const s = seed()
+  const local = s.nodes.find(n => n.p === 'atlas' && n.execution === 'not_started' && !s.nodes.some(k => k.parent === n.id))
+  delete local.progress
+  assert.equal(progressOf(s, local.id).unknown, 0)
+  assert.equal(nextActions(s, 'atlas').groups.needs_data.length, 0)
+})
+
