@@ -251,7 +251,8 @@ function reconcileDependencies(s, snap, p, visible, ids, conclusive, now) {
   // Um item consultado por inteiro tem a lista autoritativa; itens ausentes só são limpos em consulta conclusiva.
   s.dependencies = s.dependencies.filter(d => !(d.source === 'github' && d.p === p && (conclusive || replace.has(d.to))))
   for (const d of incoming) {
-    const i = s.dependencies.findIndex(x => x.from === d.from && x.to === d.to)
+    // Dependências de origens diferentes coexistem, mesmo ligando os mesmos itens.
+    const i = s.dependencies.findIndex(x => x.from === d.from && x.to === d.to && x.source === d.source && x.p === d.p)
     if (i < 0) s.dependencies.push(d)
     else s.dependencies[i] = d
   }

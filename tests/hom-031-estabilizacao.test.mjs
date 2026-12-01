@@ -152,3 +152,17 @@ test('HOM-031-007: resposta parcial ou com campos cortados preserva o percentual
   assert.equal(c.node(1).progress, 40)
 })
 
+// HOM-031-008
+test('HOM-031-008: dependência local sobrevive à inclusão e remoção da mesma dependência do GitHub', () => {
+  const c = setup(), local = {p: c.p, from: c.node(1).id, to: c.node(2).id, source: 'local', note: 'Restrição humana'}
+  c.s.dependencies.push(local)
+  c.snap.items[1].blockedBy = [{nodeId: 'ISSUE_HOM_1', state: 'OPEN'}]
+  c.again(); c.again()
+  assert.ok(c.s.dependencies.includes(local))
+  assert.equal(c.s.dependencies.filter(d => d.p === c.p).length, 2)
+  const reason = c.actions().groups.waiting_deps.find(i => i.node.id === c.node(2).id).reasons[0]
+  assert.equal(reason, 'Depende de Item 1', 'o motivo não repete a mesma origem')
+  c.snap.items[1].blockedBy = []; c.again()
+  assert.deepEqual(c.s.dependencies.filter(d => d.p === c.p), [local])
+})
+
