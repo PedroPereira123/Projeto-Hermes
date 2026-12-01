@@ -120,6 +120,16 @@ test('HOM-031-005: tarefas locais não iniciadas continuam conhecidas e acionáv
   assert.equal(nextActions(s, 'atlas').groups.needs_data.length, 0)
 })
 
+test('HOM-031-005: dependência não atendida continua visível em item sem status', () => {
+  const c = setup(s => {
+    s.items[0].fields = [status('Triagem')]
+    s.items[0].blockedBy = [{nodeId: 'ISSUE_FORA', ref: 'fixture/lib#7', state: 'OPEN'}]
+  })
+  assert.equal(c.groupOf(1), 'waiting_deps')
+  assert.match(c.actions().groups.waiting_deps[0].reasons[0], /externa, pendente/)
+  assert.ok(!c.actions().recommended.some(i => i.node.id === c.node(1).id))
+})
+
 // HOM-031-007
 const percentMapping = {...structuredClone(DEFAULT_MAPPING), fields: {progress: 'Percentual'}}
 const percent = value => ({fieldId: 'PERCENT', name: 'Percentual', type: 'number', value})

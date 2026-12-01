@@ -54,9 +54,9 @@ export function nextActions(s, p, now = new Date()) {
     const reasons = []
     let group
     if (blockedUp) { group = 'blocked'; reasons.push('Bloqueio: ' + (blockedUp.blocked.reason || 'sem motivo registrado')) }
-    else if (missingData) { group = 'needs_data'; reasons.push('Dados incompletos ou desatualizados: sincronize e confira o mapeamento de status') }
     else if (unmet.length) { group = 'waiting_deps'; reasons.push('Depende de ' + [...new Set(unmet.map(d => dependencyText(d, byId)))].join(', ')) }
     else if (pending.length) { group = 'waiting_human'; reasons.push('Decisão pendente: ' + pending[0].title) }
+    else if (missingData) { group = 'needs_data'; reasons.push('Dados incompletos ou desatualizados: sincronize e confira o mapeamento de status') }
     else if (node.review === 'changes_requested' || node.approval === 'rejected') { group = 'ready'; reasons.push('Correções solicitadas') }
     else if (node.execution === 'executed') {
       if (['awaiting', 'in_review'].includes(node.review) || (node.requiresReview && node.review !== 'approved')) { group = 'waiting_review'; reasons.push('Execução entregue; falta revisão') }
