@@ -14,7 +14,7 @@ related_documents: [CP-HERMES-V04, TEST-V04, SEC-REVIEW-V04, HANDOFF-V05, ATLAS-
 
 **Estado: preparada para revisão. Não integrada, sem tag, não pronta para produção pública.** O commit final e o resultado do CI estão no Pull Request.
 
-> **Reauditoria (2026-12-01):** este relatório descreve a v0.4 até `4424c6d`. O CI desse commit **falhou** no Windows (não estava aprovado como a seção abaixo previa) e a reauditoria encontrou um defeito no Node 22.13 do Windows e duas brechas de autorização, já corrigidos. O parecer vigente é o de [[REAUDIT-V04]]: **não integrar** enquanto os GATES 3, 4 e 6 estiverem abertos.
+> **Reauditoria (2026-12-01):** este relatório descreve a v0.4 até `4424c6d`. O CI desse commit **falhou** no Windows (não estava aprovado como a seção abaixo previa) e a reauditoria encontrou um defeito no Node 22.13 do Windows e duas brechas de autorização, já corrigidos. O parecer vigente é o de [[REAUDIT-V04]]: **não integrar** enquanto os GATES 4 e 6 estiverem abertos. A integração com o GitHub foi depois homologada com dados reais (leitura e sandbox, [[GH-HOMOLOG-V04]]); ficou aberto um defeito de gravação na ressincronização (REM-014).
 
 ## Parecer de integração
 
@@ -78,7 +78,7 @@ Estado do domínio: continua na versão 2, com campos opcionais novos. Banco: tr
 
 Os de [[SEC-REVIEW-V04]] e mais:
 
-- **API real do GitHub não exercitada** nesta versão.
+- ~~API real do GitHub não exercitada~~ exercitada na reauditoria, com 20 cenários em sandbox real ([[GH-HOMOLOG-V04]]). Em aberto: REM-014 (ressincronização regrava todos os nós) e REM-013 (arquivado aparece como não encontrado).
 - **Uma falha intermitente em aberto** no teste de primeiro acesso: 1 em 10 execuções completas, não reproduzida e sem causa identificada ([[TEST-V04]]).
 - Autorização por regras de bloqueio: campo novo nasce permitido a quem escreve.
 - Estado transferido inteiro ao navegador; validação relê o projeto a cada envio.

@@ -28,7 +28,7 @@ ADR-V04-001 a 009 em `vault/03 - Decisions/`. Em resumo: SQLite embutido (`node:
 2. **Ponte local** · `server/bridge/hub.mjs`, `server/bridge/protocol.mjs`, `bridge/agent.mjs`, rotas `/api/bridge/*` em `server/app.mjs`. Conferir assinatura, repetição, revogação, limites e a lista fechada de operações.
 3. **Sessões e contas** · `server/auth/auth.mjs`: limites de tentativa em memória, código de configuração, troca e redefinição de senha.
 4. **Leitura de repositórios** · `server/git/local.mjs`, `server/memory/local.mjs`, `paths.mjs`: filtros Git (CLA-AUD-002 parcial), troca de arquivo entre verificação e abertura, segredos (CLA-AUD-003 parcial), modo estrito.
-5. **GitHub** · `server/github/*`: consultas aceitas pelo esquema real em 2026-12-01, mas listas com mais de uma página nunca vieram da API real (REM-005); filtro de repositórios depois da consulta (COD-AUD-006).
+5. **GitHub** · `server/github/*`: consultas e listas longas exercitadas com dados reais na sandbox; atenção à amplificação de gravação na ressincronização (REM-014); filtro de repositórios depois da consulta (COD-AUD-006).
 6. **Interface** · escape de texto em `dist/features/hermes/view.mjs` e afins; CSP em `server/app.mjs`.
 
 ## Achados anteriores e correções
@@ -47,6 +47,7 @@ ADR-V04-001 a 009 em `vault/03 - Decisions/`. Em resumo: SQLite embutido (`node:
 | Testes de ataque | `tests/v04-security.test.mjs`, `tests/v04-remediation.test.mjs`, `tests/v04-bridge.test.mjs` | local e CI |
 | Contrato GraphQL | `tests/helpers/graphql-contract.mjs` | simulado; **não** é validação de esquema |
 | Homologação com a API real (somente leitura) | `docs/evidence/v04-remediation/github-real-*.json`, [[GH-HOMOLOG-V04]] | **real**, 2026-12-01; reproduzível com `scripts/github-homologation*.mjs` e uma credencial de leitura |
+| Sandbox real (20 cenários) | `docs/evidence/v04-remediation/sandbox-*.json`, repositórios públicos `hermes-sandbox-a` e `hermes-sandbox-b`, Project privado "Hermes Sandbox — Integration Testing" | **real**; preparação por `scripts/sandbox/prepare.mjs` (credencial administrativa), homologação por `scripts/sandbox/homologate.mjs` (credencial de leitura do Hermes) |
 
 ## Instruções de reprodução
 
@@ -70,5 +71,7 @@ node scripts/meta-audit/vault-links.mjs vault
 
 - REM-001: travamento intermitente do CI no Windows, sem causa identificada.
 - REM-004: falha intermitente do primeiro acesso, sem causa identificada.
-- REM-005: leitura real verificada; paginação longa, CI importado, transferência e repositório privado com fine-grained dependem de autorização ou credencial específicas.
+- REM-005: verificado com dados reais na sandbox; não cobertos: responsáveis > 20, campos > 50, iteração, Project de organização, token fine-grained em repositório privado.
+- REM-013: item arquivado no Project não vem da API e aparece como "não encontrado".
+- REM-014: ressincronização sem mudança regrava todos os nós (decisão de semântica pendente; teste `todo`).
 - Riscos aceitos e documentados: sem TLS, segundo fator nem cifragem em repouso; limites de tentativa em memória; chaves da ponte em claro no disco.

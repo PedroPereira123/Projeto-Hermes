@@ -218,3 +218,17 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Preparação feita (credencial de preparação, GitHub CLI; nenhuma chamada do Hermes):** repositórios **públicos** `hermes-sandbox-a` e `hermes-sandbox-b` (autorizados como públicos); 35 rótulos; 2 marcos (um fechado); 58 Issues (52 em A, 6+2 em B) com estados aberta, concluída, não planejada, duplicada e reaberta; hierarquia de 3 níveis e pai no repositório B; 22 bloqueios (1 interno, 1 externo em B, 20 de preenchimento); workflow de CI sintético e 32 commits referenciando uma Issue (32 eventos `referenced` conferidos na API, processados de forma assíncrona: 14 logo após o push); 24 PRs (1 mesclado, 1 fechado sem merge, 22 abertos, 21 deles fechando a mesma Issue); 26 execuções de CI aprovadas. Ferramenta: `scripts/sandbox/prepare.mjs`; manifesto sem login em `docs/evidence/v04-remediation/sandbox-manifest.json`.
 
 **Aguardando:** o escopo `project` na credencial de preparação (o responsável roda `gh auth refresh -s project`) para criar o Project, os campos, os rascunhos e os itens arquivados.
+
+**Preparação concluída (2026-12-01):** escopo `project` concedido pelo responsável à credencial de preparação. Project "Hermes Sandbox — Integration Testing" (privado, número 3) com 63 itens, 5 campos personalizados, 4 rascunhos e 1 item arquivado antes da importação. Alterações posteriores: transferência `a#19 → b#9`, renomeação, fechamento, Status, Pontos, rótulo, arquivamento e percentual.
+
+**Homologação do Hermes (somente leitura, credencial própria):** 20 cenários, tabela completa em [[GH-HOMOLOG-V04]]. Resultado: 18 aprovados sem ressalva; 3 com limitação ou divergência registrada (continuações sem responsáveis > 20; arquivado como `removed`; idempotência de dados sem idempotência de gravação). Comparação API × interface do GitHub × interface do Hermes conferida no item bloqueado (22) e no transferido (B #9).
+
+**Achados novos:** REM-013 (baixa, divergência: arquivado não vem da API) e **REM-014 (média, defeito confirmado)**: cada ressincronização sem mudança regrava `sync.lastSeen` em todos os nós, com uma linha de `changes` e uma versão nova por item. Não corrigido: exige decidir a semântica de "Última consulta". Teste `todo` acrescentado, que falha hoje pelo motivo esperado e não derruba a suíte.
+
+**Nenhum defeito corrigido nesta etapa**; nenhum critério de teste afrouxado. REM-001 e REM-004 continuam abertos.
+
+**Preservação:** repositórios e Project da sandbox mantidos. Nenhum recurso do Hermes principal foi alterado. O `~/.hermes` real continua inexistente.
+
+**Commits:** `1f62516` (preparação), `bfcdd35` (homologação e REM-014), seguido do commit de documentação.
+
+**Próximo passo:** CI completo no commit final; decisão do responsável sobre REM-014.
