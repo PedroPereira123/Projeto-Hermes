@@ -1,0 +1,6 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+fp-trava-campo:nodes:githubItem:update:@ownedFields	campo-papel	MORTA	E1-matriz	1	trava nodes:githubItem:update deixa de proteger @ownedFields	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+fp:approvals.history:historico:observer	campo-papel	EQUIVALENTE		17	observer ganha acrescentar a approvals.history	
+fp-trava:agentRuns:runOfAnotherAgent:update:agent	campo-papel	MORTA	E1-matriz+golden-campo-papel	2	agent ganha a trava agentRuns:runOfAnotherAgent:update	regra · sessão de agente: encerrada é selada; só o dono agente altera; exclusão é de quem aprova | golden: cada decisão, por papel, é a fotografia revisada
+fp:docs.summary:observer	campo-papel	MORTA	golden-campo-papel	1	observer ganha docs.summary	golden: cada decisão, por papel, é a fotografia revisada
+fp-trava:connections:always:create+update+delete:observer	campo-papel	EQUIVALENTE		17	observer ganha a trava connections:always:create+update+delete	

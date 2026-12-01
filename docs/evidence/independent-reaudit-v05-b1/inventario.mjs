@@ -19,6 +19,12 @@ const measured = new Map(read('./medicao-150.tsv').split('\n').map(row => {
   const [id, , count] = row.split('\t')
   return [id, Number(count)]
 }))
+const earlier = JSON.parse(read('../v05-b1/mutations/table-mutations-summary.json')).equivalent
+const refuted = read('./refutadas.ids').split('\n')
+const retained = Object.keys(earlier).filter(id => !refuted.includes(id))
+assert.equal(retained.length, 19)
+assert.deepEqual(retained.sort(), Object.keys(equiv).filter(id => !measured.has(id)).sort())
+assert.ok(refuted.every(id => executed.get(id) === 'MORTA'))
 const rationale = [
   [/^(min:|fp:)decisions\.status:(Aprovada|Rejeitada|Substituída)>/, 'Estado terminal aciona decisionDecided. O selo recusa a mesma alteração de status.'],
   [/^(min:|fp:)evidence\.verification:verified>/, 'O estado de origem verified aciona evidenceVerified sobre verification.'],

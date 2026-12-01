@@ -1,0 +1,32 @@
+controle: tabela reescrita passa em todos os grupos (19s)
+MORTA          fp-trava-campo:nodes:githubItem:update:@ownedFields
+EQUIVALENTE    fp:approvals.history:historico:observer
+MORTA          fp-trava:agentRuns:runOfAnotherAgent:update:agent
+MORTA          fp:docs.summary:observer
+EQUIVALENTE    fp-trava:connections:always:create+update+delete:observer
+{
+ "total": 5,
+ "byStatus": {
+  "MORTA": 3,
+  "EQUIVALENTE": 2
+ },
+ "byKind": {
+  "campo-papel": {
+   "MORTA": 3,
+   "EQUIVALENTE": 2
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 0,
+  "E1Matriz": 2,
+  "ambos": 0,
+  "outros": 1
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp:approvals.history:historico:observer": "historico-exige-transicao: observer não consta de nenhuma transição de approvals.status; sem mudar status não há entrada de histórico válida",
+  "fp-trava:connections:always:create+update+delete:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete"
+ }
+}
