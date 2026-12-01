@@ -2,18 +2,18 @@
 
 Gestão de projetos para trabalho conduzido por agentes de IA: o humano dirige, supervisiona e decide. A interface é em português brasileiro. O objetivo do repositório continua sendo rastrear e documentar outros projetos.
 
-Versão 0.3.1 (tag `v0.3.1`), apta para uso local com ressalvas. Veja o [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md). Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
+Versão 0.3.2, **em preparação**: encerra a estabilização da série 0.3 e ainda não foi integrada nem marcada com tag. A última publicada é a 0.3.1. Veja o [relatório da 0.3.2](vault/11%20-%20Releases/RELEASE_REPORT_V032.md). Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
 
 ## Executar
 
-Requer Node.js 20.6 ou superior. Instale as dependências com npm ci; o Playwright é só de desenvolvimento.
+Requer Node.js 20.6 ou superior; o CI testa 20.6.0, 22, 24 e 26 no Linux, e 20.6.0 e 24 no Windows. A linha 20 do Node já não recebe suporte do projeto Node.js: prefira uma LTS atual. Instale as dependências com npm ci; o Playwright é só de desenvolvimento.
 
 ```sh
 npm start        # http://127.0.0.1:8000, modo demo
 npm test
 ```
 
-Para os testes de navegador: `npm install` e `npm run test:browser` (usa o Edge instalado; `ATLAS_BROWSER=chrome` troca). `npm run bench` mede com dados sintéticos.
+O CI do GitHub Actions roda em Pull Requests e na `main`, sem credenciais. Para os testes de navegador: `npm install` e `npm run test:browser` (usa o Edge instalado; `ATLAS_BROWSER=chrome` troca). `npm run bench` mede com dados sintéticos.
 
 Só para a demonstração, um servidor estático também funciona: `python -m http.server 8000 --directory dist`. Sem o servidor Node não há conexão com o GitHub.
 
@@ -47,4 +47,4 @@ Veja [Atlas Memory e Branch Intelligence](vault/00%20-%20Overview/ATLAS_MEMORY_V
 
 ## Limitações
 
-O estado fica no navegador, sem colaboração entre dispositivos; com várias abas, vale a última gravação. A leitura real do GitHub foi homologada só em parte. Há defeitos de reconciliação conhecidos e abertos, listados no [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md). Veja [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) e [TEST_REPORT.md](TEST_REPORT.md).
+O estado fica no navegador, sem colaboração entre dispositivos; com várias abas, vale a última gravação. A leitura real do GitHub foi homologada só em parte. As limitações conhecidas da reconciliação estão no [relatório da 0.3.2](vault/11%20-%20Releases/RELEASE_REPORT_V032.md). Veja [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) e [TEST_REPORT.md](TEST_REPORT.md).

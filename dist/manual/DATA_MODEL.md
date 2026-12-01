@@ -68,7 +68,7 @@ Itens do GitHub guardam `nodeId` (Issue ou rascunho), `projectId`, `projectItemI
 
 Pai em repositório não autorizado: o nó guarda `parentOutside.hidden`, sem título, referência, URL nem ID do pai.
 
-A tabela detalhada de fonte da verdade por campo, como observada na auditoria, está em `vault/06 - Audits/CODEX_AUDIT_V030.md`. A preservação de bloqueio sem origem no GitHub foi corrigida depois da 0.3.1 (HOM-031-006). A de dependência local ainda tem uma exceção aberta: HOM-031-008.
+A tabela detalhada de fonte da verdade por campo, como observada na auditoria, está em `vault/06 - Audits/CODEX_AUDIT_V030.md`. As exceções encontradas depois dela foram corrigidas: bloqueio sem origem no GitHub (HOM-031-006) e dependência local (HOM-031-008). Dependências se identificam por origem, Project, item de origem e item de destino. Em item do GitHub, `not_started` com `progress` nulo significa desconhecido.
 
 ## Identidade do estado
 

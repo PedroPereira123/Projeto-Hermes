@@ -28,6 +28,10 @@ O Context Builder operacional remove padrões conhecidos de credenciais (tokens 
 - As exclusões não diferenciam maiúsculas de minúsculas.
 - A política é **por nome**. Não há redaction de conteúdo: um arquivo permitido pode conter segredos. Autorize somente repositórios confiáveis.
 
+## CI
+
+O workflow não recebe credenciais: não usa segredos do repositório, tem permissão apenas de leitura, não guarda a credencial do checkout, instala dependências com `--ignore-scripts` e usa ações fixadas por SHA. Roda no evento `pull_request`, sem `pull_request_target`. Os testes usam fixtures; nada consulta um Project real. Um teste verifica essas regras.
+
 ## Limites conhecidos
 
 - **Não há autenticação de usuários.** Não publique o servidor em modo `readonly` nem o exponha por túnel ou proxy.

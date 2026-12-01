@@ -1,6 +1,23 @@
 # Registro de alterações
 
-## Não lançado (após a 0.3.1)
+## 0.3.2 · em preparação (não publicada)
+
+Encerra a estabilização da série 0.3.
+
+### Reconciliação e dados locais
+- HOM-031-003: lista truncada torna a consulta parcial; a falta do Status por corte de campos não rebaixa o estado conhecido.
+- HOM-031-004: resposta incompleta sem marco não remove o item do marco.
+- HOM-031-005: Status sem correspondência é progresso desconhecido; itens sem dados ou desatualizados ficam em "Aguardando dados da origem" e não são recomendados.
+- HOM-031-007: leitura completa não conserva percentual removido, inválido ou desmapeado.
+- HOM-031-008: dependências locais e do GitHub entre os mesmos itens coexistem.
+- HOM-031-009: se a cópia de um estado ilegível não couber, a gravação é suspensa e o original pode ser baixado.
+
+### CI e compatibilidade
+- GitHub Actions com testes unitários (Node 20.6.0, 22, 24 e 26 no Linux; 20.6.0 e 24 no Windows), navegador e smoke no Chrome do runner.
+- `npm test` passa a funcionar no Windows com Node 20.6.
+- Corrigido o processo de teste que não terminava no Node 20.6.
+
+### Já na `main` depois da 0.3.1
 - HOM-031-006: a sincronização não substitui nem apaga um bloqueio sem origem no GitHub. A interface não cria esse bloqueio em itens importados, então o caso só ocorre em estados que já o trazem (por exemplo, um backup).
 - HOM-031-010: respostas de sincronização pedidas antes de restaurar a demonstração ou importar um backup são descartadas, também quando a restauração acontece em outra aba. O estado ganha o campo opcional `epoch`.
 

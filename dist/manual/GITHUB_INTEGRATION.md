@@ -92,11 +92,12 @@ Páginas de docs.github.com consultadas na v0.2: Projects via API, sub-issues, d
 | Campos | metadados; mapeamento opcional de prioridade, prazo, estimativa e percentual |
 | PR que encerra e commit vinculado | evidência **importada**, nunca verificada |
 
-Issue fechada como concluída vira "executada"; como não planejada ou duplicada, "cancelada". Pull Request mesclado vira "executada"; fechado sem merge, "cancelada"; aberto segue o Status. PRs continuam fora do progresso. Nenhuma vira revisada ou aprovada. O fechamento prevalece sobre o Status. Status sem correspondência fica com progresso desconhecido. Um número só vira percentual se você mapear o campo e a escala. Uma dependência externa só é "resolvida" quando a Issue foi fechada sem ser descartada. Dependência interna continua exigindo conclusão efetiva no Atlas (inclusive revisão).
+Issue fechada como concluída vira "executada"; como não planejada ou duplicada, "cancelada". Pull Request mesclado vira "executada"; fechado sem merge, "cancelada"; aberto segue o Status. PRs continuam fora do progresso. Nenhuma vira revisada ou aprovada. O fechamento prevalece sobre o Status. Status sem correspondência fica com progresso desconhecido, a cada leitura. Itens assim, ou desatualizados, aparecem em "Aguardando dados da origem" e não são recomendados; bloqueio, dependência não atendida e decisão pendente têm precedência. Depois de uma falha de sincronização, nada do Project é recomendado até uma leitura bem-sucedida. Um número só vira percentual se você mapear o campo e a escala. Uma dependência externa só é "resolvida" quando a Issue foi fechada sem ser descartada. Dependência interna continua exigindo conclusão efetiva no Atlas (inclusive revisão).
 
 ## Reconciliação e atualização
 
 - Repetir não duplica e preserva IDs internos.
+- Resposta incompleta não remove marco, e a falta do Status por corte de campos não muda o estado. Em leitura completa, um percentual que sumiu, ficou fora da escala ou foi desmapeado volta a desconhecido.
 - O Status "Blocked" cria um bloqueio com origem no GitHub, e só ele é removido quando o Status muda. Um bloqueio que já exista sem essa origem é mantido.
 - A resposta de uma sincronização pedida antes de "Restaurar demonstração" ou de importar um backup é descartada.
 - Um item consultado por inteiro atualiza suas próprias relações. Itens ausentes só viram "não encontrados" em consulta completa e sem itens ocultos; em consulta parcial ficam desatualizados. Nada é apagado.
@@ -112,7 +113,7 @@ Issue fechada como concluída vira "executada"; como não planejada ou duplicada
 - Campos de outros tipos (usuários, repositório, revisores) não são lidos como valor.
 - Sem fila de conflitos. Issue transferida não foi testada.
 - `ATLAS_GITHUB_ALLOWED_REPOS` filtra no servidor **depois** da consulta; para restringir o acesso em si, restrinja o token. Com o filtro ativo, os diagnósticos viram um aviso genérico. Rascunhos não são filtrados.
-- Há defeitos de reconciliação abertos (listas truncadas, resposta parcial, status e percentual): ver HOM-031-003, 004, 005, 007 e 008 no relatório da 0.3.1.
+- Uma única lista truncada torna a sincronização parcial: enquanto o limite for excedido, o último sucesso não avança e itens ausentes não são dados como removidos, só como desatualizados.
 
 ## Webhooks (preparação; não implementados nem registrados)
 
