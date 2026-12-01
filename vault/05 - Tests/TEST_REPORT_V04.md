@@ -96,7 +96,7 @@ Em pastas temporárias: `npm start` imprimiu o código de configuração; ponte 
 
 ## Não verificado
 
-- API real do GitHub: **nenhuma credencial foi usada**. A consulta principal é, fora o `endCursor`, idêntica à já homologada; as cinco consultas de continuação, a leitura de check-runs e de PR e a transferência de Issue só têm fixtures.
+- API real do GitHub: **verificada em leitura na reauditoria (2026-12-01)**, ver [[GH-HOMOLOG-V04]]. Continuam só com fixtures: listas com mais de uma página, CI importado pelo servidor e transferência de Issue.
 - Ponte entre máquinas diferentes ou por HTTPS.
 - Safari, Firefox, aparelhos físicos, leitor de tela e WCAG integral. Contraste das telas novas não foi medido.
 - Testes de carga, execução prolongada e queda de energia.

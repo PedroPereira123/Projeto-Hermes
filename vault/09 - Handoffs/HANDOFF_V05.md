@@ -33,7 +33,7 @@ A v0.4 só está concluída depois de: revisão independente, validação das co
 ## Dívidas conhecidas, em ordem sugerida
 
 1. Revisar a autorização como lista de campos **permitidos** por papel (hoje o padrão de quem escreve é permitir). A reauditoria encontrou duas brechas desse modelo (REM-009 e REM-010).
-2. Homologar paginação, check-runs e transferência no GitHub real.
+2. Homologar no GitHub real o que exige dados criados para isso: paginação longa, CI importado e transferência (a leitura foi verificada em 2026-12-01, [[GH-HOMOLOG-V04]]).
 3. Guardar pendências da interface em armazenamento durável.
 4. Entregar o estado por projeto ou em partes quando o volume crescer.
 5. Implantação com TLS, cookie `Secure`, segundo fator e cópia externa, antes de qualquer acesso remoto; então o adaptador PostgreSQL.

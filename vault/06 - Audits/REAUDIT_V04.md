@@ -24,7 +24,7 @@ related_documents: [CP-V04-REMEDIATION, REVIEW-PACKAGE-V04, SEC-REVIEW-V04, TEST
 | Segurança | **duas brechas novas confirmadas e corrigidas**: reaplicação de conflito com a autoridade de outra conta (REM-009, alta) e reescrita de checkpoint e sessão de agente encerrada (REM-010, média) |
 | Meta-auditoria | 9 de 30 mutações nas defesas críticas passavam sem teste falhar, inclusive a classe do incidente `Q_ITEMS`; **30/30 detectadas** depois de contrato GraphQL e testes negativos (REM-011) |
 | Falha intermitente do navegador | não reproduzida em 20 execuções locais nem no CI; **não considerada resolvida**; instrumentada (REM-004) |
-| GitHub real | **não verificado**; roteiro e script somente leitura prontos, aguardando autorização (REM-005) |
+| GitHub real | **verificado em leitura (2026-12-01)**: todas as consultas aceitas pelo esquema real, sincronização no servidor aprovada; cenários que exigem criar ou transferir dados reais pendentes (REM-005); fixtures divergiam da forma real (REM-012) |
 
 ## Inventário de achados
 
@@ -34,11 +34,12 @@ related_documents: [CP-V04-REMEDIATION, REVIEW-PACKAGE-V04, SEC-REVIEW-V04, TEST
 | REM-002 | Alta | Node 22.13.0 Windows: `lstat` → `dev 0`, `fstat` → volume real | comparação de `dev` na verificação anti-troca | `sameFile()` aceita `dev 0` só no Windows; inode, tamanho e nova verificação do caminho continuam | `server/memory/paths.mjs`, `local.mjs` | REM-002 ×2; CLA-AUD-004, CLA-AUD-013, "vault incremental" no Node 22.13 | **resolvido e verificado** (local e CI) | identidade por inode/tamanho no Node 22.13 do Windows |
 | REM-003 | Média | job do Chrome pulado | dependência de `unit` | consequência de REM-001/002 | — | CI de `26ccd02` | **resolvido e verificado** (remoto) | — |
 | REM-004 | Média | 1 falha em 10 execuções na v0.4; rastro perdido | não identificada | instrumentação no teste | `e2e/hermes.spec.mjs` | falha forçada e revertida | **aberto, não bloqueante** | flakiness possível; evidência garantida na próxima |
-| REM-005 | Alta para o GATE 3 | nenhuma chamada real | sem autorização de credencial | roteiro e script somente leitura | `vault/05 - Tests/GITHUB_HOMOLOGATION_V04.md`, `scripts/github-homologation.mjs` | sintaxe e recusa sem token | **dependente de autorização** | consulta pode falhar na API real |
+| REM-005 | Alta para o GATE 3 | homologação somente leitura executada em 2026-12-01 ([[GH-HOMOLOG-V04]]) | — | scripts de homologação (cliente e servidor) | `scripts/github-homologation*.mjs`, `docs/evidence/v04-remediation/github-real-*.json` | API real: 6 consultas GraphQL distintas, check-runs, PR, servidor | **parcialmente resolvido**: leitura verificada; paginação com mais de uma página, CI importado, transferência e repositório privado/fine-grained **dependem de autorização específica** | comportamento com listas longas só por fixtures |
 | REM-006 | Alta para o GATE 4 | revisões só do autor | — | pacote de revisão | [[REVIEW-PACKAGE-V04]] | — | **dependente de revisão externa** | — |
 | REM-008 | Processo | checkpoints da v0.4 escritos ao final | — | checkpoint por bloco nesta operação | [[CP-V04-REMEDIATION]] | — | **resolvido nesta operação** | histórico anterior a `4424c6d` reconstruído só pelos documentos |
 | REM-009 | **Alta** | administrador reaplica conflito de colaborador: solicitação "Aprovada" em nome do administrador, sem histórico | autorização avalia o registro mesclado sem os campos em conflito; reaplicar usava a autoridade de quem resolve | só o autor reaplica; interface não oferece reaplicar conflito alheio | `server/hermes/api.mjs`, `dist/features/hermes/view.mjs` | REM-009 (API e interface) | **resolvido e verificado** | quem escreve ainda descarta conflito alheio (mantém o servidor; sem ganho de privilégio) |
 | REM-010 | Média | colaborador altera rótulo e métricas de checkpoint e handoff de sessão encerrada (200) | `SEALED` não cobria `snapshots` e `agentRuns` | ambos selados para quem não aprova | `server/auth/permissions.mjs` | REM-010 ×2 | **resolvido e verificado** | identidade de agente altera sessão **em andamento** de outro agente |
+| REM-012 | Média (fidelidade das fixtures) | forma real × fixture: a API sempre envia `totalCount` e `pageInfo`, `endCursor` nulo em lista vazia, nós de `fieldValues` só com `__typename`; as fixtures omitiam | fixtures escritas à mão | teste com a forma real; mutação M31 | `tests/v04-github-queries.test.mjs`, `scripts/meta-audit/mutations.json` | REM-012; M31 morta (M32 é equivalente) | **resolvido e verificado**; nenhum defeito de produto | — |
 | REM-011 | Alta (eficácia dos testes) | 9 mutações sobreviventes | fixtures permissivas e falta de cenários negativos | contrato GraphQL; 8 testes novos | `tests/helpers/graphql-contract.mjs`, `tests/fixtures/github.mjs`, testes | 30/30 mutações mortas | **resolvido e verificado** (local) | mutações cobrem só as defesas escolhidas |
 
 ## Diagnóstico das falhas do CI
@@ -90,10 +91,10 @@ Resultados por mutação em `docs/evidence/v04-remediation/`; harness reproduzí
 | COD-AUD-001 a 003, 008 | resolvidos e verificados | testes próprios; M27 morta |
 | COD-AUD-004 concorrência | resolvido no modo central; **aberto, não bloqueante** no modo do navegador | M28 morta |
 | COD-AUD-005 códigos HTTP | resolvido, sem teste próprio | inspeção |
-| COD-AUD-006 filtro posterior à consulta | **parcialmente resolvido; dependente de validação externa** | o filtro roda no servidor depois da resposta do GitHub; a mitigação real é o token fine-grained restrito, não homologado |
+| COD-AUD-006 filtro posterior à consulta | **parcialmente resolvido; dependente de validação externa** | o filtro roda no servidor depois da resposta do GitHub; verificado com dados reais (5 de 5 itens ocultados, sem vazamento de campos); a mitigação na origem, o token fine-grained restrito, não foi homologada |
 | COD-AUD-007 `localStorage` | resolvido no modo central; aberto no modo do navegador | — |
 | COD-AUD-009 Node | resolvido e verificado | Node 22.13.0 no Windows local e no CI (Ubuntu e Windows) |
-| Transferência de Issue | **dependente de autorização e validação externa** | premissa não verificada; testar exige mutação no GitHub ([[GH-HOMOLOG-V04]]) |
+| Transferência de Issue | **dependente de autorização e validação externa** | premissa não verificada; testar exige mutação no GitHub ([[GH-HOMOLOG-V04]]); a leitura das demais consultas foi verificada |
 | V04-SEC-001 a 004 | resolvidos e verificados | M10, M11, M13, M14 mortas; caminhos alternativos testados (exclusão, alteração de aceito, histórico, eventos append-only, campo de projeto) |
 
 ## Reauditoria de segurança: caminhos alternativos testados
@@ -136,16 +137,16 @@ Resultados por mutação em `docs/evidence/v04-remediation/`; harness reproduzí
 |---|---|
 | 1 · CI integralmente aprovado | **aprovado em `26ccd02`**; ver o checkpoint para o commit final. REM-001 é intermitente e segue sem causa |
 | 2 · Sem regressões bloqueantes conhecidas | atendido, **com REM-001 em aberto**: decisão de risco do responsável |
-| 3 · Homologação real do GitHub | **aberto**: depende de autorização |
+| 3 · Homologação real do GitHub | **atendido em leitura** (2026-12-01); cenários que exigem mutação externa registrados como pendentes de autorização específica |
 | 4 · Auditoria independente | **aberto**: pacote pronto |
 | 5 · Documentação e checkpoints | atendido |
 | 6 · Aprovação do usuário para merge | **aberto** |
 
 ## Recomendação
 
-**Não integrar ainda.** Os GATES 3, 4 e 6 estão abertos, e o GATE 1 tem um risco intermitente sem causa conhecida. A v0.4 está mais segura e mais bem testada que no início da operação, mas:
+**Não integrar ainda.** Os GATES 4 e 6 estão abertos, o GATE 3 foi atendido só em leitura e o GATE 1 tem um risco intermitente sem causa conhecida. A v0.4 está mais segura e mais bem testada que no início da operação, mas:
 
-1. autorizar e executar a homologação somente leitura ([[GH-HOMOLOG-V04]]);
+1. homologação somente leitura **feita** em 2026-12-01 ([[GH-HOMOLOG-V04]]); decidir se os cenários com mutação externa são necessários antes do merge;
 2. obter a auditoria independente a partir de [[REVIEW-PACKAGE-V04]], com prioridade para autorização (REM-009/010 mostram que a lista de regras por coleção deixa caminhos) e para o protocolo da ponte;
 3. acompanhar o diagnóstico de REM-001 nas próximas execuções do CI e corrigir a causa antes do merge;
 4. só então decidir o merge, com aprovação explícita.

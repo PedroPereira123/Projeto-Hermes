@@ -177,3 +177,32 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Pendências:** REM-001 (causa), REM-004 (causa), REM-005 (autorização), REM-006 (auditoria independente), GATE 6.
 
 **Próximo passo:** publicar e confirmar o CI no commit final.
+
+## Bloco 7 · Homologação somente leitura com a API real do GitHub (2026-12-01)
+
+**Autorização:** dada pelo responsável em 2026-12-01, exclusivamente para leitura, conforme [[GH-HOMOLOG-V04]]; criar, alterar ou transferir Issues, Projects ou PRs fica pendente de autorização específica.
+
+**Estado inicial:** `0e7148e` publicado, CI aprovado (run 46567180638). Credencial: a do `.env` local já autorizada na homologação da v0.3.1 (PAT clássico com escopo declarado `read:project`); o valor não foi lido nem impresso; só os nomes das variáveis foram listados.
+
+**Objetivo:** exercitar na API real as consultas da v0.4 (Q_ITEMS, cinco continuações, campos, Projects), check-runs e leitura de PR; registrar erros brutos do GitHub e comparar a forma das respostas reais com as fixtures.
+
+**Preparação:** `scripts/github-homologation.mjs` passa a ter descoberta de Projects, captura das mensagens de erro do GraphQL (o cliente do produto as reduz a `bad_response`), validação das continuações com cursor nulo sobre nós reais e comparação de forma real × fixture. `server/github/provider.mjs` exporta `CONTINUATIONS` (somente as consultas, para conferência).
+
+**Achados:**
+
+- **Esquema real:** Q_PROJECTS, Q_PROJECT, Q_FIELDS, Q_ITEMS e as cinco continuações aceitas **sem nenhum erro**. As continuações foram executadas com cursor nulo sobre nós reais, porque os dados de teste não têm listas longas.
+- **REST:** check-runs do commit `0e7148e` (6, todos `success`, iguais ao CI) e cabeça do PR #10 lidos. O repositório é público; com repositório privado, o escopo `read:project` não bastaria.
+- **Servidor:** importação, ressincronização idempotente, estado persistido, autoridade do GitHub (403 para colaborador e proprietário), CI recusado para commit não vinculado, token ausente do banco, dos arquivos e das respostas.
+- **Filtro de repositórios com dados reais:** 5/5 itens ocultados, sem vazamento de campos.
+- **REM-012 (fidelidade das fixtures, média):** a forma real difere das fixtures (`totalCount`/`pageInfo` sempre presentes, `endCursor` nulo em lista vazia, nós de `fieldValues` só com `__typename`). O produto trata a forma real corretamente: **nenhum defeito de produto confirmado**. Teste novo com a forma real; mutação M31 (truncamento pela presença de `pageInfo`) morta; M32 descartada como **mutação equivalente**, porque o laço interno também exige `hasNextPage`.
+- **Comparação com a v0.3.1:** "8 dependências" naquela homologação contra 1 hoje. O mesmo snapshot real importado pelo domínio da `main` e da v0.4 dá resultado idêntico; não é regressão.
+
+**Commits:** `772c632` (scripts e evidências), `79398a9` (REM-012).
+
+**Testes:** suíte completa local (Node 26): 273 testes, 271 aprovados, 2 pulados.
+
+**Pendências de autorização específica:** paginação de Q_ITEMS (> 50 itens), continuações com várias páginas, CI importado pelo servidor, PR mesclado e fechado, sub-issues e pai externo, arquivados, transferência de Issue. **Pendências de credencial ou dados:** repositório privado com token fine-grained, Project de organização.
+
+**Riscos mantidos abertos:** REM-001 e REM-004, sem causa identificada.
+
+**Próximo passo:** publicar, conferir o CI e entregar o parecer.
