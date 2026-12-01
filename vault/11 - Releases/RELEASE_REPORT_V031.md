@@ -63,6 +63,8 @@ O worktree `F:/Projetos/Projeto-Hermes-memory` aparece como `prunable` (caminho 
 | `npm run test:browser` (Edge) | 22/22 | 22/22 |
 | `node scripts/v03-browser-smoke.mjs` (Edge) | passa | passa |
 
+A coluna "Versão 0.3.1" e a coexistência abaixo foram repetidas sobre o commit `6764ca8`; os commits posteriores alteram só documentação. O vault desse commit indexou 28 documentos, sem indisponíveis, avisos, IDs duplicados ou links quebrados nos documentos novos.
+
 O smoke usou `ATLAS_BROWSER_EXECUTABLE` apontando para o Edge. Antes da cópia dos documentos para `dist/manual/`, o teste das cópias falhou como esperado.
 
 Os 2 pulados são CLA-AUD-001 e CLA-AUD-002, desativados no Windows pelo próprio teste. Uma sonda temporária, fora do repositório, repetiu os dois cenários no Windows **com controle positivo** (o Git puro acionou o verificador e o filtro; o provedor do Atlas não). Outra sonda criou uma junction NTFS dentro do vault apontando para fora: o conteúdo externo não apareceu no catálogo, nos modos commitado e worktree, e o documento respondeu 404.
@@ -76,7 +78,7 @@ Mesmo servidor, Edge, API real, com o `.env` local previamente autorizado (PAT c
 | Importação | Project de teste: 6 itens, 6 identidades externas únicas, 8 dependências |
 | Ressincronização | "0 novos, 0 atualizados", sem mudança nas contagens |
 | Vault | prévia, leitura, pesquisa e exportação em 4 formatos |
-| Branches | `origin/main`..`HEAD`: listas de código e de documentos com as mesmas quantidades do `git diff` |
+| Branches | `origin/main`..`HEAD` em `6764ca8`: 13 arquivos de código e 28 documentos, as mesmas quantidades do `git diff`, descontado o `.env.example`, ocultado pela política de nomes iniciados por ponto e contado na visão geral |
 | Recarga | estado, sessão e associação do vault preservados |
 | Duas abas com atualização automática (1 min) | resposta de uma sincronização retida; decisão gravada na outra aba nesse intervalo; ambas presentes após liberar e recarregar, sem duplicação |
 | Encerramento de sessão (`DELETE /api/session`) | cookie removido; cookie antigo reenviado recebe 401 no GitHub e na memória; nenhuma consulta externa; dados locais preservados |
