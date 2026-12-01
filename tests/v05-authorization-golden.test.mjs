@@ -124,3 +124,31 @@ test('isolamento: sem papel no projeto, todo caso da matriz é 404 (nada vaza) (
   const current = {id: 'd', p: 'p2', title: 'T'}
   assert.throws(() => verify({type: 'update', collection: 'docs', project: 'p2', key: 'd'}, current, {...current, title: 'X'}), {status: 404})
 })
+
+// Estados sintéticos da golden precisam respeitar o esquema declarado: um caso com registro estruturalmente inválido
+// mede a recusa do esquema, não a política de papéis. (Reauditoria do Codex, golden-estrutura.json: seis casos em
+// nodes.external e snapshots.nodes tinham listas e objetos aninhados preenchidos com texto.)
+test('validade estrutural: todo registro sintético da golden (atual e resultante) obedece ao esquema declarado', async () => {
+  const {schemaIssues} = await import('../dist/domain/schema.mjs')
+  const invalid = []
+  for (const c of cases()) {
+    for (const [side, record] of [['current', c.current], ['next', c.next]]) {
+      if (record === null) continue
+      const issues = schemaIssues(c.collection, record)
+      if (issues.length) invalid.push({id: c.id, side, issues: issues.map(i => i.path + ': ' + i.message)})
+    }
+  }
+  assert.deepEqual(invalid, [])
+  // O arquivo versionado também (JSON descarta apenas chaves undefined, nunca a forma dos valores).
+  const stored = []
+  for (const c of golden.cases) for (const record of [c.current, c.next]) if (record !== null && schemaIssues(c.collection, record).length) stored.push(c.id)
+  assert.deepEqual(stored, [])
+})
+
+test('validade estrutural: o gerador de valores respeita cada tipo declarado (lista, objeto, mapa, valor, enum)', async () => {
+  const {fill} = await import('../scripts/meta-audit/golden-authorization.mjs')
+  const {SCHEMA, schemaIssues} = await import('../dist/domain/schema.mjs')
+  for (const [collection, fields] of Object.entries(SCHEMA)) for (const [field, spec] of Object.entries(fields)) {
+    assert.deepEqual(schemaIssues(collection, {[field]: fill(spec)}), [], collection + '.' + field)
+  }
+})

@@ -15,13 +15,19 @@ const permit = role => authorizeChange(role === 'agent' ? {...actor, kind: 'agen
 const current = {id: 'e', p: 'p', origin: 'GitHub Actions', verification: 'imported', title: 'CI', type: 'Teste automatizado', commit: 'abc1234'}
 const op = {type: 'update', collection: 'evidence', project: 'p', key: 'e'}
 
-test('política nova: só proprietário e administração rebaixam importada → declarada', () => {
+test('política nova: o COLABORADOR é proibido de rebaixar importada → declarada (e observador e agente também)', () => {
+  for (const role of ['collaborator', 'observer', 'agent']) {
+    assert.throws(() => permit(role)(op, current, {...current, verification: 'declared'}), {status: 403, code: 'forbidden'}, role + ' deveria ser negado')
+  }
+  // A recusa vem da transição e não de outra camada: o mesmo colaborador ainda edita campo comum da evidência (título),
+  // desde que a origem não seja importada (o selo de origem é outra regra, testada abaixo).
+  assert.equal(permit('collaborator')(op, {...current, origin: 'Local', verification: 'declared'}, {...current, origin: 'Local', verification: 'declared', title: 'Novo título'}).title, 'Novo título')
+})
+
+test('política nova: proprietário e administração (papéis com autoridade de aprovação) PODEM rebaixar importada → declarada, preservando a proveniência', () => {
   for (const role of ['owner', 'admin']) {
     const saved = permit(role)(op, current, {...current, verification: 'declared'})
     assert.deepEqual([saved.verification, saved.origin, saved.title, saved.commit], ['declared', 'GitHub Actions', 'CI', 'abc1234'], role)
-  }
-  for (const role of ['collaborator', 'observer', 'agent']) {
-    assert.throws(() => permit(role)(op, current, {...current, verification: 'declared'}), {status: 403}, role)
   }
 })
 

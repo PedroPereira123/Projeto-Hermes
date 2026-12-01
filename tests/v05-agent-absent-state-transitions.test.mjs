@@ -1,9 +1,12 @@
-// Os seis "estados sintéticos" da matriz golden em que o AGENTE tem decisão A: registros SEM o campo de estado
-// (enum ausente) e a transição "ausente → valor" na alteração, que a tabela enumera de propósito.
+// INVESTIGAÇÃO ADICIONAL, separada da ressalva da reauditoria: transições do AGENTE a partir de estado ausente.
+// Na matriz golden há seis decisões `A` do agente em registros SEM o campo de estado (contextos `sem-<campo>`):
 //   events.nature: null>agent_claim, null>operation        evidence.verification: null>declared
 //   agentRuns.state: null>started, null>interrupted, null>finished
-// Caracterização do comportamento vigente para revisão independente (não é uma decisão de política):
-// 2 não são alcançáveis (eventos só recebem acréscimos), 4 são alcançáveis e não elevam privilégio.
+// ATENÇÃO: isto NÃO são os "seis estados sintéticos" da reauditoria do Codex. Aqueles eram seis registros gerados
+// com estrutura aninhada inválida (nodes.external e snapshots.nodes) e estão cobertos por
+// tests/v05-authorization-golden.test.mjs ("validade estrutural"). Esta investigação é só caracterização do comportamento
+// vigente (não é decisão de política) e não resolve aquela ressalva: 2 transições não são alcançáveis (eventos só
+// recebem acréscimos) e 4 são alcançáveis sem elevar privilégio.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -13,7 +16,7 @@ import {temporaryRepository} from './helpers/v04.mjs'
 
 const golden = JSON.parse(readFileSync(new URL('./fixtures/v05-authorization-golden.json', import.meta.url), 'utf8'))
 
-test('a matriz tem exatamente seis estados sintéticos permitidos ao agente', () => {
+test('a matriz tem exatamente seis decisões `A` do agente a partir de estado ausente', () => {
   assert.deepEqual(golden.cases.filter(c => /@sem-/.test(c.id) && c.expected[4] === 'A').map(c => c.id).sort(), [
     'agentRuns.estado:state:null>finished@sem-state', 'agentRuns.estado:state:null>interrupted@sem-state', 'agentRuns.estado:state:null>started@sem-state',
     'events.estado:nature:null>agent_claim@sem-nature', 'events.estado:nature:null>operation@sem-nature', 'evidence.estado:verification:null>declared@sem-verification'])

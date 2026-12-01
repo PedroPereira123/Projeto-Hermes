@@ -46,9 +46,12 @@ export const CONTEXTS = {
   agentRuns: {base: {}, encerrada: {state: 'finished'}, comFim: {end: '2026-01-01'}, interrompida: {state: 'interrupted'}, alheia: {ownerAccount: 'outra-conta'}, legada: {ownerAccount: undefined}}
 }
 
-const fill = spec => spec.type === 'object' ? Object.fromEntries(Object.keys(spec.shape).map(k => [k, 'x']))
+// Valor sintético que RESPEITA a forma declarada, em todos os níveis (A-02/A-03 da reauditoria): objeto com cada chave
+// preenchida pelo seu próprio tipo, lista com um item do tipo declarado, mapa com uma chave, valor simples, enum com o primeiro valor.
+export const fill = spec => spec.type === 'object' ? Object.fromEntries(Object.entries(spec.shape).map(([key, inner]) => [key, fill(inner)]))
   : spec.type === 'array' ? [spec.items.type === 'value' ? 'novo' : fill(spec.items)]
-  : spec.type === 'map' ? {k: 'x'} : 'valor-novo'
+  : spec.type === 'map' ? (spec.list ? [{k: 'x'}] : {k: 'x'})
+  : spec.type === 'enum' ? spec.values[0] : 'valor-novo'
 
 export const actorFor = role => ({userId: role === 'agent' ? AGENT_ID : HUMAN_ID, kind: role === 'agent' ? 'agent' : 'human', isOwner: role === 'owner', name: 'Pessoa de Teste'})
 // N = negado (403/404). S = aceito sem efeito: o verificador devolve o registro atual (campo de carimbo, valor do
