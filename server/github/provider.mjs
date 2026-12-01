@@ -66,7 +66,7 @@ const Q_ITEMS = `query($id: ID!, $cursor: String) { node(id: $id) { ... on Proje
       subIssuesSummary { total }
       blockedBy(first: 20) { ${PAGE} nodes { ${REF} } }
       closedByPullRequestsReferences(first: 20, includeClosedPrs: true) { ${PAGE} nodes { ${PR_NODES} } }
-      timelineItems(first: 30, itemTypes: [REFERENCED_EVENT, CLOSED_EVENT]) { ${PAGE} nodes { ${EVENT_NODES} } } }
+      timelineItems(first: 30, itemTypes: [REFERENCED_EVENT, CLOSED_EVENT]) { ${PAGE} nodes { ${EVENT_NODES} } } } }
 } } } } }`
 
 const summary = n => ({nodeId: n.id, number: n.number, title: n.title, url: n.url, closed: n.closed, updatedAt: n.updatedAt})

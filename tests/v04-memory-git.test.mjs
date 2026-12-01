@@ -179,6 +179,15 @@ test('CLA-AUD-010: pasta-pai inexistente na inicialização é 409 com explicaç
   await assert.rejects(api('initialize', 'POST', new URLSearchParams({project: 'atlas', source: 's'})), e => e.status === 409 && /pasta-pai/i.test(e.message))
 })
 
+test('a comparação pela API traz até 200 commits exclusivos de uma vez', async t => {
+  const {root, run} = await repository(t)
+  run('branch', 'base')
+  for (let i = 0; i < 60; i++) run('commit', '-q', '--allow-empty', '-m', 'c' + i)
+  const api = createMemoryApi(parseMemoryBindings(JSON.stringify({s: {directory: root, projects: ['atlas'], roots: ['vault']}})))
+  const result = await api('compare', 'GET', new URLSearchParams({project: 'atlas', source: 's', base: 'base', target: 'main'}))
+  assert.deepEqual([result.exclusive.total, result.exclusive.commits.length, result.exclusive.hasMore], [60, 60, false])
+})
+
 test('o catálogo é paginado e informa o total', async t => {
   const {root} = await repository(t, {notes: 12})
   const api = createMemoryApi(parseMemoryBindings(JSON.stringify({s: {directory: root, projects: ['atlas'], roots: ['vault']}})))

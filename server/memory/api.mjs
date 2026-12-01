@@ -124,7 +124,7 @@ export function createMemoryApi(bindings = new Map()) {
       // Itens ocultos pela política continuam contados para que a lista não aparente completude.
       result.restricted = (result.restricted || 0) + result.changes.length - visible.length
       result.changes = visible
-      const [before, after, exclusive] = await Promise.all([git.history(result.left), git.history(result.right), git.exclusive(result.left, result.right, paging()), documentTypes(result, git, binding, allowedCode)])
+      const [before, after, exclusive] = await Promise.all([git.history(result.left), git.history(result.right), git.exclusive(result.left, result.right, {offset: params.get('offset') ?? 0, limit: params.get('limit') ?? 200}), documentTypes(result, git, binding, allowedCode)])
       const lastFetch = await git.lastFetch()
       return {...result, before, after, exclusive,
         provenance: {repository: binding.repository, source: binding.source, trust: binding.trust || 'local', baseRef: params.get('base'), targetRef: params.get('target'), computedAt: new Date().toISOString(), lastFetch}}
