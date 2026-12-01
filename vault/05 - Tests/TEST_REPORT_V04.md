@@ -5,7 +5,7 @@ type: test-report
 status: recorded
 authors: [claude]
 created: 2026-11-30
-related_documents: [REPORT-V04, SEC-REVIEW-V04, PLAN-V04]
+related_documents: [REPORT-V04, SEC-REVIEW-V04, PLAN-V04, REAUDIT-V04, CP-V04-REMEDIATION]
 ---
 
 # Testes e medições da v0.4
@@ -52,7 +52,16 @@ Os 2 pulados são CLA-AUD-001 e 002, desativados no Windows pelo próprio teste;
 
 ## Falha intermitente em aberto
 
+> **Atualização (V04-REMEDIATION):** reaberta como REM-004. Não reproduzida em 20 execuções locais nem no CI; causa ainda não identificada; o teste agora registra requisições e campos se falhar. Ver [[CP-V04-REMEDIATION]], bloco 5.
+
 Na primeira execução completa da verificação final, o teste "primeiro acesso" do modo central falhou: o segundo envio da configuração não tinha terminado após 5 s (a tela ainda mostrava o erro do primeiro envio, proposital, e os campos preenchidos). Nas **9 execuções completas seguintes**, 3 delas repetindo `npm ci` antes, os 37 testes passaram. Com registro de requisições, o mesmo envio levou de 13 a 255 ms. O rastro da execução que falhou foi sobrescrito antes de ser analisado. **A causa não foi identificada**; pode ser lentidão do ambiente ou um defeito não reproduzido. O tempo limite não foi alterado. Se voltar a ocorrer, preserve `test-results/` antes de rodar de novo.
+
+## Reauditoria (V04-REMEDIATION)
+
+- **Node 22.13.0 no Windows** não tinha sido executado: 3 testes falhavam (REM-002), corrigido. A suíte passa a rodar localmente em 22.13.0, 24 e 26.
+- **Meta-auditoria por mutação:** 9 de 30 defesas críticas podiam ser desligadas sem nenhum teste falhar; agora 30/30 são detectadas (`scripts/meta-audit/`, `docs/evidence/v04-remediation/`).
+- **Contrato GraphQL:** as fixtures do GitHub só podem devolver campos que a consulta seleciona, e variáveis declaradas e usadas precisam coincidir (`tests/helpers/graphql-contract.mjs`). Era a lacuna que deixou passar o defeito de `Q_ITEMS`.
+- Números finais em [[REAUDIT-V04]] e no último bloco de [[CP-V04-REMEDIATION]].
 
 ## Medições
 

@@ -21,6 +21,12 @@ Infraestrutura, persistência e conectividade. Local First, Cloud Optional.
 - Modo estrito para repositórios não confiáveis; ocultação de segredos unificada nas exportações.
 - Commits exclusivos por ancestralidade, histórico paginado, proveniência das referências. CLA-AUD-008, 009, 010, 012, 013 e 014 tratados; 002 e 003 só em parte.
 
+### Reauditoria (V04-REMEDIATION)
+- Node 22.13 no Windows: o vault no modo worktree não lia nenhuma nota (o `stat` por caminho devolvia `dev 0`). Corrigido.
+- Só quem enviou uma alteração reaplica o próprio conflito; antes, outra conta podia reaplicá-lo com a própria autoridade.
+- Checkpoints e sessões de agente encerradas passam a exigir papel de aprovação para serem alterados.
+- Testes: contrato entre consultas GraphQL e fixtures, testes negativos novos e meta-auditoria por mutação (30/30 detectadas).
+
 ### GitHub e interface
 - Sincronização no servidor, sem sobreposição, com último sucesso e falha persistidos.
 - Paginação das listas truncadas; transferência de Issue (não homologada); resultados de CI como evidência importada; remoção justificada de bloqueio legado.

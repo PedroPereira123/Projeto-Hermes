@@ -1,0 +1,73 @@
+---
+id: REVIEW-PACKAGE-V04
+title: Pacote para auditoria independente da v0.4
+type: audit
+status: ready-for-review
+authors: [claude]
+created: 2026-12-01
+related_documents: [REAUDIT-V04, CP-V04-REMEDIATION, SEC-REVIEW-V04, TEST-V04, GH-HOMOLOG-V04, AUTH-ARCH, BRIDGE-ARCH, CONCURRENCY-ARCH]
+---
+
+# Pacote para auditoria independente da v0.4
+
+Destinado a quem **não** participou da implementação. Tudo o que está aqui foi produzido pelo Claude, autor da v0.4 e da reauditoria; trate como declarado até conferir.
+
+## Escopo
+
+- PR #10, branch `feature/v0.4-infrastructure`, base homologada `9e12b6c` (`main`, v0.3.2).
+- Commits relevantes: v0.4 de `67ae15e` a `4424c6d` (ver `git log 9e12b6c..4424c6d`); operação V04-REMEDIATION de `c4c61c6` em diante (um commit por bloco do checkpoint).
+- Fora do escopo: v0.5, implantação pública, PostgreSQL, escrita no GitHub.
+
+## Alterações arquiteturais a revisar
+
+ADR-V04-001 a 009 em `vault/03 - Decisions/`. Em resumo: SQLite embutido (`node:sqlite`), Node ≥ 22.13, persistência e contas ligadas no `npm start`, autorização por registro no servidor, concorrência otimista por campo, ponte local por consulta longa assinada (Ed25519), leitura Git por `cat-file --batch`.
+
+## Superfícies de ataque, por prioridade
+
+1. **Autorização de alterações** · `server/auth/permissions.mjs`, `server/persistence/repository.mjs` (`applyChanges`, `resolveConflict`), `server/hermes/api.mjs`. É uma lista de regras por coleção e o padrão para quem escreve é permitir. Duas brechas novas apareceram na reauditoria (REM-009 e REM-010). Sugestão: procurar outros campos e coleções não classificados e outros caminhos em que a autorização vê um registro diferente do que é gravado.
+2. **Ponte local** · `server/bridge/hub.mjs`, `server/bridge/protocol.mjs`, `bridge/agent.mjs`, rotas `/api/bridge/*` em `server/app.mjs`. Conferir assinatura, repetição, revogação, limites e a lista fechada de operações.
+3. **Sessões e contas** · `server/auth/auth.mjs`: limites de tentativa em memória, código de configuração, troca e redefinição de senha.
+4. **Leitura de repositórios** · `server/git/local.mjs`, `server/memory/local.mjs`, `paths.mjs`: filtros Git (CLA-AUD-002 parcial), troca de arquivo entre verificação e abertura, segredos (CLA-AUD-003 parcial), modo estrito.
+5. **GitHub** · `server/github/*`: consultas nunca exercitadas na API real (REM-005); filtro de repositórios depois da consulta (COD-AUD-006).
+6. **Interface** · escape de texto em `dist/features/hermes/view.mjs` e afins; CSP em `server/app.mjs`.
+
+## Achados anteriores e correções
+
+- v0.3: [[CLA-AUDIT-V030]], [[COD-AUDIT-V030]].
+- v0.4 (revisão do autor): [[SEC-REVIEW-V04]].
+- Reauditoria: [[REAUDIT-V04]], com o inventário REM-001 a REM-011 e a classificação de cada pendência anterior.
+
+## Evidências
+
+| Evidência | Onde | Natureza |
+|---|---|---|
+| Registro por bloco | [[CP-V04-REMEDIATION]] | declarado pelo autor |
+| Execuções do CI | runs 46559650542, 46563931373, 46566130879 (duas tentativas) e as seguintes do PR #10 | **remoto, verificável** |
+| Mutações antes e depois | `docs/evidence/v04-remediation/*.tsv` | local, reproduzível |
+| Testes de ataque | `tests/v04-security.test.mjs`, `tests/v04-remediation.test.mjs`, `tests/v04-bridge.test.mjs` | local e CI |
+| Contrato GraphQL | `tests/helpers/graphql-contract.mjs` | simulado; **não** é validação de esquema |
+
+## Instruções de reprodução
+
+Em pastas temporárias. Não use o `~/.hermes` real: a suíte não o usa.
+
+```powershell
+git fetch origin; git switch feature/v0.4-infrastructure
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run test:browser
+node scripts/meta-audit/mutate.mjs $env:TEMP\mutacoes.tsv
+node scripts/meta-audit/vault-links.mjs vault
+```
+
+- `npm test` com `CI=1` acrescenta o reporter de progresso e o diagnóstico de processo vivo.
+- No Windows, CLA-AUD-001 e 002 são pulados; rode também em Linux.
+- Para o Node mínimo: instale 22.13.0 (por exemplo com `fnm`) e rode `node scripts/test.mjs` com esse executável.
+- O harness de mutação reescreve e restaura arquivos de `server/` e `dist/`: rode com o worktree limpo.
+
+## Pendências que o auditor deve conhecer
+
+- REM-001: travamento intermitente do CI no Windows, sem causa identificada.
+- REM-004: falha intermitente do primeiro acesso, sem causa identificada.
+- REM-005: nenhuma chamada à API real do GitHub; a transferência de Issue exige mutação externa.
+- Riscos aceitos e documentados: sem TLS, segundo fator nem cifragem em repouso; limites de tentativa em memória; chaves da ponte em claro no disco.

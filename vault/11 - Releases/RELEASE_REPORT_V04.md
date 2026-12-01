@@ -7,12 +7,14 @@ authors: [claude]
 created: 2026-11-30
 base_commit: 9e12b6c1f6457e5ec421bd9621f477561fa2370a
 branch: feature/v0.4-infrastructure
-related_documents: [CP-HERMES-V04, TEST-V04, SEC-REVIEW-V04, HANDOFF-V05, ATLAS-INFRA-V04]
+related_documents: [CP-HERMES-V04, TEST-V04, SEC-REVIEW-V04, HANDOFF-V05, ATLAS-INFRA-V04, REAUDIT-V04]
 ---
 
 # Relatório da v0.4
 
 **Estado: preparada para revisão. Não integrada, sem tag, não pronta para produção pública.** O commit final e o resultado do CI estão no Pull Request.
+
+> **Reauditoria (2026-12-01):** este relatório descreve a v0.4 até `4424c6d`. O CI desse commit **falhou** no Windows (não estava aprovado como a seção abaixo previa) e a reauditoria encontrou um defeito no Node 22.13 do Windows e duas brechas de autorização, já corrigidos. O parecer vigente é o de [[REAUDIT-V04]]: **não integrar** enquanto os GATES 3, 4 e 6 estiverem abertos.
 
 ## Parecer de integração
 

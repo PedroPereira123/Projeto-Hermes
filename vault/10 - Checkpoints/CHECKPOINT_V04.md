@@ -7,10 +7,12 @@ authors: [claude]
 created: 2026-11-30
 base_commit: 9e12b6c1f6457e5ec421bd9621f477561fa2370a
 recoverable_commit: 062fe01
-related_documents: [PLAN-V04, REPORT-V04, HANDOFF-V05]
+related_documents: [PLAN-V04, REPORT-V04, HANDOFF-V05, CP-V04-REMEDIATION]
 ---
 
 # Checkpoint da v0.4
+
+> **Retomada atual:** a operação V04-REMEDIATION continua a partir deste ponto. Comece por [[CP-V04-REMEDIATION]] (estado por bloco) e [[REAUDIT-V04]] (parecer).
 
 **Branch:** `feature/v0.4-infrastructure`, criada a partir da `main` homologada (`9e12b6c`) mais o commit `67ae15e`, que registra a homologação da 0.3.2. **Worktree local:** `Projeto-Hermes-v04`, ao lado do repositório principal.
 

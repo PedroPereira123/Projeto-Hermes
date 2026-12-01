@@ -149,3 +149,31 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Arquitetura:** o `~/.hermes` real desta máquina não existe e continuou inexistente depois de todas as execuções de teste desta operação (Node e navegador); nenhum teste ou servidor de teste usa o diretório padrão (`ATLAS_PERSISTENCE=off` no servidor antigo, `ATLAS_DATA_DIR` temporário nos demais). Vault: `scripts/meta-audit/vault-links.mjs` confere links e `related_documents` (52 notas, 0 quebrados).
 
 **Próximo passo:** revalidação integral (instalação limpa, Node 22.13.0/24/26, navegador, smoke), relatório consolidado e pacote de revisão.
+
+## Bloco 6 · Revalidação integral e documentação (2026-12-01)
+
+**Estado inicial:** `d67bdda` (local; publicação retida até o fim da reexecução do CI). Reexecução do run 46566130879 (tentativa 2, mesmo commit `26ccd02`): **todos os jobs aprovados**.
+
+**Revalidação local (Windows 11, este computador):**
+
+| Verificação | Resultado |
+|---|---|
+| `npm ci --ignore-scripts` limpo | ok |
+| `npm test` · Node 22.13.0 (modo CI) | 272 testes, 270 aprovados, 0 falhas, 2 pulados; nenhum aviso de travamento |
+| `npm test` · Node 24.23.0 (modo CI) | 272, 270, 0, 2; nenhum aviso |
+| `npm test` · Node 26.13.1 | 272, 270, 0, 2 |
+| `npm run test:browser` (Edge) | 37 aprovados |
+| Smoke da v0.3 (Edge) | aprovado |
+| Mutações | 30/30 detectadas |
+| Links do vault e `related_documents` | 0 quebrados |
+| Cópias em `dist/manual/` dos `.md` da raiz | idênticas (`CHANGELOG.md` atualizado e copiado) |
+| Segredos e dados pessoais no diff da operação | nenhum padrão de credencial, e-mail ou caminho pessoal; só o caminho do worktree, já citado nos checkpoints anteriores |
+| `~/.hermes` real | continua inexistente |
+
+**Documentação:** relatório consolidado [[REAUDIT-V04]]; pacote [[REVIEW-PACKAGE-V04]]; roteiro [[GH-HOMOLOG-V04]]; atualizados `SECURITY_REVIEW_V04`, `TEST_REPORT_V04`, `RELEASE_REPORT_V04` (aviso de que o parecer vigente é o da reauditoria), `CHECKPOINT_V04`, `HANDOFF_V05`, `docs/EXECUTION_CHECKPOINT.md` e `CHANGELOG.md`.
+
+**Reconstrução retrospectiva:** o histórico anterior a `4424c6d` foi reconstruído **apenas** a partir dos documentos versionados, dos logs do CI e da transcrição da sessão da v0.4. Os checkpoints daquela fase continuam como estavam, sem reescrita.
+
+**Pendências:** REM-001 (causa), REM-004 (causa), REM-005 (autorização), REM-006 (auditoria independente), GATE 6.
+
+**Próximo passo:** publicar e confirmar o CI no commit final.

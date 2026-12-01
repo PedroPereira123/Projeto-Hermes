@@ -5,7 +5,7 @@ type: handoff
 status: active
 authors: [claude]
 created: 2026-11-30
-related_documents: [REPORT-V04, SEC-REVIEW-V04, AUTH-ARCH, CONCURRENCY-ARCH]
+related_documents: [REPORT-V04, SEC-REVIEW-V04, AUTH-ARCH, CONCURRENCY-ARCH, REAUDIT-V04]
 ---
 
 # Handoff para a v0.5
@@ -13,6 +13,8 @@ related_documents: [REPORT-V04, SEC-REVIEW-V04, AUTH-ARCH, CONCURRENCY-ARCH]
 ## Antes de começar
 
 A v0.4 só está concluída depois de: revisão independente, validação das consultas novas no GitHub real (autorizada), merge humano, CI na `main` e tag.
+
+**Não inicie a v0.5** antes dos gates de [[REAUDIT-V04]]. Em aberto ali: travamento intermitente do CI no Windows (REM-001) e falha intermitente do primeiro acesso (REM-004), ambos sem causa identificada.
 
 ## O que a v0.4 deixa pronto
 
@@ -30,7 +32,7 @@ A v0.4 só está concluída depois de: revisão independente, validação das co
 
 ## Dívidas conhecidas, em ordem sugerida
 
-1. Revisar a autorização como lista de campos **permitidos** por papel (hoje o padrão de quem escreve é permitir).
+1. Revisar a autorização como lista de campos **permitidos** por papel (hoje o padrão de quem escreve é permitir). A reauditoria encontrou duas brechas desse modelo (REM-009 e REM-010).
 2. Homologar paginação, check-runs e transferência no GitHub real.
 3. Guardar pendências da interface em armazenamento durável.
 4. Entregar o estado por projeto ou em partes quando o volume crescer.

@@ -5,7 +5,7 @@ type: audit
 status: recorded
 authors: [claude]
 created: 2026-11-30
-related_documents: [CLA-AUDIT-V030, COD-AUDIT-V030, AUTH-ARCH, BRIDGE-ARCH, TEST-V04]
+related_documents: [CLA-AUDIT-V030, COD-AUDIT-V030, AUTH-ARCH, BRIDGE-ARCH, TEST-V04, REAUDIT-V04]
 ---
 
 # Revisão de segurança da v0.4
@@ -21,7 +21,16 @@ related_documents: [CLA-AUDIT-V030, COD-AUDIT-V030, AUTH-ARCH, BRIDGE-ARCH, TEST
 | V04-SEC-003 | Média | histórico de solicitações podia ser apagado ou reescrito | corrigido para todos os papéis |
 | V04-SEC-004 | Baixa | nomes de campo `__proto__`, `constructor` e `prototype` eram aceitos no envio; registros sem projeto dependiam da validação, que não cobre todas as coleções | corrigido |
 
-Testes em `tests/v04-security.test.mjs`. A autorização é uma lista de regras por coleção: **um campo ou coleção novos precisam ser classificados**, e o padrão para quem escreve é permitir.
+### Reauditoria (V04-REMEDIATION, 2026-12-01)
+
+A reauditoria, também feita pelo Claude, encontrou por caminhos alternativos duas brechas que esta revisão não cobriu. Detalhes e classificação atualizada do backlog em [[REAUDIT-V04]].
+
+| ID | Gravidade | Achado | Situação |
+|---|---|---|---|
+| REM-009 | Alta | qualquer conta que escreve no projeto reaplicava o conflito de outra pessoa com a própria autoridade (uma aprovação feita por um colaborador ficava registrada em nome do administrador, sem histórico) | corrigido: só o autor reaplica |
+| REM-010 | Média | checkpoints e sessões de agente encerradas podiam ser reescritos por quem não aprova | corrigido: registros selados |
+
+Testes em `tests/v04-security.test.mjs` e `tests/v04-remediation.test.mjs`. A autorização é uma lista de regras por coleção: **um campo ou coleção novos precisam ser classificados**, e o padrão para quem escreve é permitir.
 
 ## Backlog obrigatório
 

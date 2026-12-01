@@ -1,9 +1,11 @@
-# Checkpoint de execução · v0.4 (preparada para revisão)
+# Checkpoint de execução · v0.4 (em reauditoria: V04-REMEDIATION)
+
+> **Retome por `vault/10 - Checkpoints/CHECKPOINT_V04_REMEDIATION.md`** (estado por bloco) e `vault/06 - Audits/REAUDIT_V04.md` (parecer e gates). As linhas abaixo descrevem a v0.4 até `4424c6d`, antes da reauditoria.
 
 - **Branch:** `feature/v0.4-infrastructure`, a partir da `main` homologada (`9e12b6c`) mais o registro da homologação da 0.3.2 (`67ae15e`). A `main` não foi alterada
 - **Último commit de código verificado localmente:** `062fe01`; o topo da branch traz a documentação (`git log -1`)
 - **Testes:** `npm test` 259 aprovados e 2 pulados; navegador 37; smoke aprovado (Windows 11, Node 26.13.1, Edge). Ver `vault/05 - Tests/TEST_REPORT_V04.md`
-- **Próximos:** CI do Pull Request, revisão independente, validação autorizada no GitHub real, merge humano, verificar a `main` e só então criar a tag
+- **Próximos:** homologação somente leitura no GitHub real (autorização), auditoria independente (`vault/06 - Audits/INDEPENDENT_REVIEW_PACKAGE_V04.md`), causa de REM-001, merge humano, verificar a `main` e só então criar a tag
 - **Pendências de autorização:** publicar a tag `v0.3.2` (só local, em `9e12b6c`; `git push origin v0.3.2`); usar a credencial real do GitHub
 - **Retomada:** `vault/10 - Checkpoints/CHECKPOINT_V04.md`; relatório em `vault/11 - Releases/RELEASE_REPORT_V04.md`
 - **Ferramentas:** GitHub CLI instalado e autenticado; CI em `.github/workflows/ci.yml`
