@@ -1,0 +1,1360 @@
+{
+ "collections": {
+  "projects": {
+   "records": 4,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {
+    "code": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "color": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "description": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "id": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "name": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "origin": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "demo"
+     ],
+     "citedInPermissions": true
+    },
+    "team": {
+     "present": "4/4",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": false
+    },
+    "type": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "Inteligência artificial",
+      "Pesquisa e desenvolvimento",
+      "Plataforma de conhecimento",
+      "Sistema empresarial"
+     ],
+     "citedInPermissions": true
+    }
+   }
+  },
+  "nodes": {
+   "records": 56,
+   "appendOnly": false,
+   "coupled": [
+    "title",
+    "description",
+    "execution",
+    "progress",
+    "review",
+    "approval",
+    "requiresReview",
+    "criteria",
+    "blocked",
+    "reviewStale",
+    "acceptanceHistory"
+   ],
+   "fields": {
+    "agent": {
+     "present": "56/56",
+     "types": [
+      "number"
+     ],
+     "citedInPermissions": true
+    },
+    "approval": {
+     "present": "56/56",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "awaiting",
+      "not_required"
+     ],
+     "citedInPermissions": true
+    },
+    "blocked": {
+     "present": "56/56",
+     "types": [
+      "null",
+      "object"
+     ],
+     "nested": [
+      "reason"
+     ],
+     "citedInPermissions": true
+    },
+    "criteria": {
+     "present": "56/56",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": false
+    },
+    "description": {
+     "present": "56/56",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "due": {
+     "present": "56/56",
+     "types": [
+      "null",
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "execution": {
+     "present": "56/56",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "executed",
+      "in_progress",
+      "not_started"
+     ],
+     "citedInPermissions": true
+    },
+    "external": {
+     "present": "56/56",
+     "types": [
+      "object"
+     ],
+     "nested": [
+      "githubProjectId",
+      "issueId",
+      "milestoneId",
+      "parentIssueId",
+      "repositoryId"
+     ],
+     "citedInPermissions": true
+    },
+    "id": {
+     "present": "56/56",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "p": {
+     "present": "56/56",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "parent": {
+     "present": "56/56",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "priority": {
+     "present": "56/56",
+     "types": [
+      "number"
+     ],
+     "citedInPermissions": false
+    },
+    "progress": {
+     "present": "56/56",
+     "types": [
+      "number"
+     ],
+     "citedInPermissions": true
+    },
+    "requiresReview": {
+     "present": "56/56",
+     "types": [
+      "boolean"
+     ],
+     "citedInPermissions": true
+    },
+    "review": {
+     "present": "56/56",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "awaiting",
+      "not_requested"
+     ],
+     "citedInPermissions": true
+    },
+    "title": {
+     "present": "56/56",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "weight": {
+     "present": "56/56",
+     "types": [
+      "number"
+     ],
+     "citedInPermissions": false
+    }
+   }
+  },
+  "docs": {
+   "records": 96,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {
+    "author": {
+     "present": "96/96",
+     "types": [
+      "number"
+     ],
+     "citedInPermissions": false
+    },
+    "available": {
+     "present": "96/96",
+     "types": [
+      "boolean"
+     ],
+     "citedInPermissions": false
+    },
+    "cat": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "category": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "content": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "created": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "id": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "nodes": {
+     "present": "96/96",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "origin": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "demo"
+     ],
+     "citedInPermissions": true
+    },
+    "p": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "ref": {
+     "present": "96/96",
+     "types": [
+      "object"
+     ],
+     "nested": [
+      "notionPageId",
+      "url"
+     ],
+     "citedInPermissions": true
+    },
+    "refs": {
+     "present": "96/96",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": false
+    },
+    "revisions": {
+     "present": "96/96",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": false
+    },
+    "source": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "GitHub",
+      "Notion"
+     ],
+     "citedInPermissions": true
+    },
+    "status": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "Em revisão",
+      "Publicado"
+     ],
+     "citedInPermissions": true
+    },
+    "summary": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "title": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "updated": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "version": {
+     "present": "96/96",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    }
+   }
+  },
+  "decisions": {
+   "records": 14,
+   "appendOnly": false,
+   "coupled": [
+    "title",
+    "why",
+    "status",
+    "reason",
+    "date",
+    "approver",
+    "effective",
+    "supersededBy"
+   ],
+   "fields": {
+    "alternatives": {
+     "present": "14/14",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "approver": {
+     "present": "14/14",
+     "types": [
+      "null",
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "category": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "consequence": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "context": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "date": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "doc": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "effective": {
+     "present": "14/14",
+     "types": [
+      "null",
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "evidence": {
+     "present": "14/14",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "id": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "node": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "nodes": {
+     "present": "14/14",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "p": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "problem": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "proposer": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "rejected": {
+     "present": "14/14",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "relations": {
+     "present": "14/14",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": false
+    },
+    "replaces": {
+     "present": "6/14",
+     "types": [
+      "string",
+      "null"
+     ],
+     "citedInPermissions": true
+    },
+    "risks": {
+     "present": "14/14",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "status": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "Aprovada",
+      "Em análise",
+      "Proposta",
+      "Substituída"
+     ],
+     "citedInPermissions": true
+    },
+    "supersededBy": {
+     "present": "4/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "title": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "why": {
+     "present": "14/14",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    }
+   }
+  },
+  "events": {
+   "records": 52,
+   "appendOnly": true,
+   "coupled": null,
+   "fields": {
+    "ai": {
+     "present": "52/52",
+     "types": [
+      "boolean"
+     ],
+     "citedInPermissions": false
+    },
+    "by": {
+     "present": "52/52",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "date": {
+     "present": "52/52",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "demo": {
+     "present": "52/52",
+     "types": [
+      "boolean"
+     ],
+     "citedInPermissions": false
+    },
+    "id": {
+     "present": "52/52",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "nature": {
+     "present": "52/52",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "agent_claim",
+      "ai_suggestion",
+      "evidence_import",
+      "fact",
+      "human_decision",
+      "operation",
+      "sync"
+     ],
+     "citedInPermissions": true
+    },
+    "node": {
+     "present": "52/52",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "p": {
+     "present": "52/52",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "source": {
+     "present": "52/52",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "GitHub",
+      "Local",
+      "Notion"
+     ],
+     "citedInPermissions": true
+    },
+    "title": {
+     "present": "52/52",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    }
+   }
+  },
+  "approvals": {
+   "records": 6,
+   "appendOnly": false,
+   "coupled": [
+    "title",
+    "proposal",
+    "justification",
+    "node",
+    "decision",
+    "status",
+    "reason",
+    "history"
+   ],
+   "fields": {
+    "alternatives": {
+     "present": "6/6",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "consequences": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "created": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "decision": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "docs": {
+     "present": "6/6",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "evidenceIds": {
+     "present": "6/6",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "gate": {
+     "present": "6/6",
+     "types": [
+      "boolean"
+     ],
+     "citedInPermissions": false
+    },
+    "history": {
+     "present": "6/6",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "id": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "impact": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "justification": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "kind": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "Aceite de risco",
+      "Aprovação de entrega",
+      "Decisão arquitetural",
+      "Mudança de escopo",
+      "Mudança de planejamento",
+      "Resolução de inconsistência"
+     ],
+     "citedInPermissions": true
+    },
+    "node": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "p": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "priority": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "proposal": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "reason": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "status": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "Aguardando aprovação"
+     ],
+     "citedInPermissions": true
+    },
+    "title": {
+     "present": "6/6",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    }
+   }
+  },
+  "dependencies": {
+   "records": 7,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {
+    "from": {
+     "present": "7/7",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "to": {
+     "present": "7/7",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    }
+   }
+  },
+  "evidence": {
+   "records": 19,
+   "appendOnly": false,
+   "coupled": [
+    "title",
+    "ref",
+    "criterion",
+    "verification",
+    "verifiedBy",
+    "verifiedAt"
+   ],
+   "fields": {
+    "author": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "criterion": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "date": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "doc": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "id": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "node": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "origin": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "Demonstração"
+     ],
+     "citedInPermissions": true
+    },
+    "p": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "ref": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "title": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "type": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "Documento"
+     ],
+     "citedInPermissions": true
+    },
+    "verification": {
+     "present": "19/19",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "declared"
+     ],
+     "citedInPermissions": true
+    }
+   }
+  },
+  "integrations": {
+   "records": 8,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {
+    "p": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "source": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "GitHub",
+      "Notion"
+     ],
+     "citedInPermissions": true
+    },
+    "time": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    }
+   }
+  },
+  "milestones": {
+   "records": 4,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {
+    "approval": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "approved",
+      "awaiting"
+     ],
+     "citedInPermissions": true
+    },
+    "id": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "node": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "p": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "title": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    }
+   }
+  },
+  "agentRuns": {
+   "records": 8,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {
+    "actions": {
+     "present": "8/8",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": false
+    },
+    "agent": {
+     "present": "8/8",
+     "types": [
+      "number"
+     ],
+     "citedInPermissions": true
+    },
+    "artifacts": {
+     "present": "8/8",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": false
+    },
+    "context": {
+     "present": "8/8",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "demo": {
+     "present": "8/8",
+     "types": [
+      "boolean"
+     ],
+     "citedInPermissions": false
+    },
+    "end": {
+     "present": "8/8",
+     "types": [
+      "string",
+      "null"
+     ],
+     "citedInPermissions": true
+    },
+    "errors": {
+     "present": "8/8",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": false
+    },
+    "evidence": {
+     "present": "8/8",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "handoff": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "id": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "node": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "objective": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "p": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "start": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "state": {
+     "present": "8/8",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "finished",
+      "interrupted",
+      "started"
+     ],
+     "citedInPermissions": true
+    }
+   }
+  },
+  "snapshots": {
+   "records": 4,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {
+    "date": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "id": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "kind": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "values": [
+      "demo"
+     ],
+     "citedInPermissions": true
+    },
+    "label": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "metrics": {
+     "present": "4/4",
+     "types": [
+      "object"
+     ],
+     "nested": [
+      "blocked",
+      "completion",
+      "count",
+      "done",
+      "execution"
+     ],
+     "citedInPermissions": false
+    },
+    "nodes": {
+     "present": "4/4",
+     "types": [
+      "array"
+     ],
+     "citedInPermissions": true
+    },
+    "p": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    }
+   }
+  },
+  "links": {
+   "records": 4,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {
+    "decision": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "demo": {
+     "present": "4/4",
+     "types": [
+      "boolean"
+     ],
+     "citedInPermissions": false
+    },
+    "doc": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "evidence": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "githubRef": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "id": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "node": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": true
+    },
+    "notionRef": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    },
+    "p": {
+     "present": "4/4",
+     "types": [
+      "string"
+     ],
+     "citedInPermissions": false
+    }
+   }
+  },
+  "syncRuns": {
+   "records": 0,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {}
+  },
+  "connections": {
+   "records": 0,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {}
+  },
+  "presets": {
+   "records": 0,
+   "appendOnly": false,
+   "coupled": null,
+   "fields": {}
+  }
+ },
+ "totals": {
+  "collections": 16,
+  "fields": 149,
+  "stateFields": 20,
+  "stateValues": 49,
+  "emptyInSeed": [
+   "syncRuns",
+   "connections",
+   "presets"
+  ],
+  "fieldsNotInPerms": 71
+ },
+ "agentRunFieldsOnlyInCode": [
+  "app",
+  "check",
+  "completedAt",
+  "completed_at",
+  "conclusion",
+  "html_url",
+  "name",
+  "signal",
+  "status",
+  "url"
+ ],
+ "hermesRoutes": [
+  "GET status",
+  "POST setup",
+  "POST login",
+  "POST logout",
+  "GET sessions",
+  "POST sessions/revoke-others",
+  "POST password",
+  "GET users",
+  "POST users",
+  "GET members",
+  "POST members",
+  "GET state",
+  "GET revision",
+  "POST changes",
+  "GET history",
+  "GET conflicts",
+  "GET export",
+  "GET quarantine",
+  "POST replace",
+  "GET bridge",
+  "POST bridge/pairing",
+  "POST backup",
+  "POST sync",
+  "GET sync",
+  "POST ci"
+ ]
+}

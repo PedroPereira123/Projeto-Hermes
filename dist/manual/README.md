@@ -44,7 +44,15 @@ Para ler Projects reais, siga [GITHUB_INTEGRATION.md](GITHUB_INTEGRATION.md) e u
 
 ## Estratégia de memória: Local First, Cloud Optional
 
-O Markdown versionado de cada projeto (compatível com o Obsidian) é a **memória técnica primária**. O Notion é a **memória estratégica**: o vault guarda só referências por link, sem copiar nem sincronizar conteúdo. Nenhum serviço em nuvem é necessário para usar o Atlas. Veja a [decisão registrada](vault/03%20-%20Decisions/ADR-LOCAL-FIRST-001.md).
+**A partir da v0.5 (especificação de 2026-12-01, [ADR-V05-004](vault/03%20-%20Decisions/ADR-V05-004-SOURCES-OF-TRUTH.md)):**
+- o Notion é a fonte primária da **documentação formal** dos projetos, acessada pelas ferramentas dos agentes;
+- o vault Markdown (compatível com o Obsidian) é a **memória operacional**;
+- o repositório guarda código, contratos e ADRs técnicos;
+- o Hermes guarda estado, permissões, evidências e referências.
+
+Nada é copiado nem sincronizado com o Notion, e nenhum serviço em nuvem é necessário para o núcleo.
+
+Até a v0.4, o Markdown versionado era a memória técnica primária, e o Notion a memória estratégica ([decisão original](vault/03%20-%20Decisions/ADR-LOCAL-FIRST-001.md), hoje substituída em parte).
 
 ## Vault local e comparação Git
 

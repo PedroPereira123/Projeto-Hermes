@@ -37,7 +37,7 @@ Campos novos, opcionais: no nó, `external.previousIdentities` (transferência d
 | GitHub quando mapeados | priority, due, estimate, progress percentual |
 | Atlas (preservados) | id, weight, priority e due sem mapeamento, agent, review, approval, requiresReview, criteria, acceptanceHistory, reviewStale, aprovação local do marco, vínculos, decisões, solicitações, evidências manuais e verificação |
 | Vault Markdown local | conteúdo e metadados da documentação técnica; o índice é reconstruível e não é gravado no estado |
-| Notion (memória estratégica) | conteúdo das páginas; o Atlas guarda apenas referências por link |
+| Notion (documentação formal desde a especificação da v0.5; até a v0.4, "memória estratégica") | conteúdo das páginas; o Atlas guarda apenas referências por link |
 | Derivados (nunca gravados) | percentuais agregados, situação operacional, próximas ações, estado dos agentes |
 
 Exceção explícita: `review` e `approval` são do Atlas, mas o aceite é **invalidado** (com registro em `acceptanceHistory`) quando a Issue é reaberta, o título ou a descrição mudam, ou a execução deixa de ser "executada". Evidência nova só sinaliza. O status "In review" da origem apenas inicia a revisão quando nenhuma foi solicitada.
@@ -81,3 +81,13 @@ A tabela detalhada de fonte da verdade por campo, como observada na auditoria, e
 ## Identidade do estado
 
 `epoch` é um campo opcional na raiz do estado. Ele muda quando o estado é substituído por inteiro (restaurar a demonstração ou importar um backup) e é preservado na recarga. Uma resposta de sincronização pedida com outra identidade é descartada. A ausência é um valor válido, então a versão do estado continua 2, sem migração.
+
+## v0.5 (especificado, ainda não implementado)
+
+O modelo acima não mudou. As extensões para agentes estão especificadas em `vault/02 - Architecture/AGENT_INTEGRATION_ARCHITECTURE.md` e entram com migrações nos blocos B1 a B4:
+- credenciais por máquina;
+- associação com supervisor;
+- registros de supervisão;
+- seis estados de AgentRun;
+- documento por referência;
+- manifesto com categorias de saída.

@@ -1,0 +1,41 @@
+{
+ "node": "v26.13.1",
+ "platform": "win32",
+ "dpapi": {
+  "protect": {
+   "code": 0,
+   "ms": 6274
+  },
+  "blobBytes": 262,
+  "blobContainsToken": false,
+  "unprotectSameUser": {
+   "matches": true,
+   "ms": 3330
+  },
+  "unprotectWrongEntropy": "ERRO: MethodInvocationException",
+  "note": "CurrentUser: blob só decifra para o mesmo usuário na mesma máquina; a outra máquina precisa de nova emissão (não testado: exige 2ª máquina, D-8).",
+  "unprotectColdMs": [
+   1072,
+   768,
+   915
+  ]
+ },
+ "backupEncryption": {
+  "sqliteBytes": 23474176,
+  "kdfMs": 186,
+  "encryptMs": 74,
+  "decryptMs": 237,
+  "plaintextVisibleInCiphertext": false,
+  "restoredIntegrity": "ok",
+  "restoredRows": 40000,
+  "tamperDetected": true,
+  "wrongPassphraseRejected": true,
+  "limits": "Protege o backup e a cópia; não protege o banco vivo nem o WAL; frase perdida = backup perdido."
+ },
+ "volumeEncryption": {
+  "edition": "Microsoft Windows 10 Home Single Language",
+  "manageBdeExe": "presente",
+  "note": "Edição Home: o BitLocker To Go não cifra unidades nesta edição (apenas desbloqueia unidades cifradas noutra). Alternativa sem custo: VeraCrypt. Nada foi instalado nem cifrado."
+ },
+ "cleanup": "arquivos de teste removidos"
+}

@@ -11,6 +11,8 @@ Leia antes: [EXECUTION_CHECKPOINT.md](EXECUTION_CHECKPOINT.md), [../ARCHITECTURE
 ## Integração GitHub
 Somente leitura, com PAT em variável de ambiente. Uma consulta GraphQL por página de 50 itens; REST apenas quando uma Issue tem mais de 20 bloqueadores. O estado dos testes reais está em [V021_RELEASE_REPORT.md](V021_RELEASE_REPORT.md).
 
+> **Superado (2026-12-01).** As seções "Contrato do provedor Notion" e "Estratégia sugerida" descrevem um cliente Notion no Hermes, que a v0.5 descarta: o Notion é acessado pelos conectores próprios dos agentes, e o Hermes guarda só referências (`vault/03 - Decisions/ADR-V05-004-SOURCES-OF-TRUTH.md`). A "conversa de desenho sobre MCP" citada abaixo foi resolvida em `vault/03 - Decisions/ADR-V05-002-AGENT-INTEGRATION.md`. O texto é mantido como histórico.
+
 ## Contrato do provedor Notion (`server/notion/provider.mjs`)
 `listPages`, `getPage`, `getProperties`, `getBlocks` (paginado), `listChildPages`, `getReferences`, `getUpdateMetadata`, `syncDocument`, `linkPage`. `MockNotionProvider` funciona; `RealNotionProvider` rejeita com `not_implemented`.
 

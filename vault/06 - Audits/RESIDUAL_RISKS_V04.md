@@ -33,3 +33,23 @@ related_documents: [IND-AUDIT-V04, SEC-REVIEW-V04, REAUDIT-V04, ADR-V05-001, HAN
 | R-17 | **REM-004** falha intermitente do primeiro acesso no navegador | REAUDIT-V04 | **aberto** | — | analisar a próxima ocorrência instrumentada |
 
 REM-001 e REM-004 **não** são declarados resolvidos pela ausência de recorrência; ver [[CP-IND-AUDIT-V04]] para as execuções observadas.
+
+## Classificação para agentes (v0.5)
+
+Acrescentada em 2026-12-01 pelas decisões DA-03 e DA-10 do proprietário ([[ACCEPT-V05]]). Complementa a tabela acima, que permanece inalterada. Nenhum risco é declarado resolvido aqui.
+
+| Risco | G1 (credenciais reais de agentes) | Piloto com dados reais | Tratamento na v0.5 |
+|---|---|---|---|
+| R-01 | **bloqueia** | bloqueia (via G1) | B1, Default Deny |
+| R-02 | — | **bloqueia** a escrita de agentes no vault | B2, `nlink > 1` recusado |
+| R-03 | **bloqueia** | bloqueia (via G1) | B1, autor do servidor |
+| R-04, R-05, R-06 | ponte fora do fluxo de agentes (adaptador stdio) | idem | Continuam bloqueando a exposição remota; chave da ponte fora do banco antes de qualquer uso por agentes |
+| R-07, R-09 | — | — | Continuam bloqueando a exposição remota |
+| R-08 | — | **condição** (DA-05: cifragem obrigatória) | B2 (backup) e B6 (volume) |
+| R-10 | — | **bloqueia** (DA-10) | B3: redação, modo estrito e categorias no conteúdo servido; tratamento obrigatório, aceite formal não substitui |
+| R-11, R-12 | — | — | B2 |
+| R-13 | **bloqueia** | bloqueia (via G1) | B1, propriedade de AgentRun |
+| R-14 | — | — | aceito |
+| R-15 | — | condição, se o piloto usar os casos não homologados | B7 |
+| R-16 | — | — | acompanhar o CI |
+| R-17 (REM-004) | — | — | aberto; D14 exige resolução ou aceite formal |

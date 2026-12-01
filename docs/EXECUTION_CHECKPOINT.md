@@ -1,15 +1,34 @@
-# Checkpoint de execução · v0.4.0 publicada
+# Checkpoint de execução · v0.5 em preparação (B0 documental)
 
-- **`main`:** `cdbff56` (merge do PR #10), tag **`v0.4.0`**. CI pós-merge 6/6 ([46689071472](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46689071472))
-- **Homologação local:** Windows, Node 26.13.1: `npm test` 303 (301 aprovados, 2 pulados, 0 falhas); navegador 37/37; smoke aprovado
-- **Parecer:** apta para uso local com ressalvas; **não** pronta para produção pública. Servidor e ponte só no ambiente local
-- **Riscos:** `vault/06 - Audits/RESIDUAL_RISKS_V04.md`. REM-001 corrigido; REM-004 aberto
-- **Próximo:** v0.5 **não iniciada**, aguardando especificação. Requisito: `vault/03 - Decisions/ADR-V05-001-DEFAULT-DENY.md` antes de credenciais reais de agentes. Ponto de partida: `vault/09 - Handoffs/HANDOFF_V05.md`
-- **Pendência de autorização:** publicar a tag `v0.3.2` (só local, em `9e12b6c`)
-- **Branches preservadas:** `feature/v0.4-infrastructure`, `audit/v0.4-independent-review`, `recovery/codex-audit-v030` (não mesclar nem remover)
-- **Worktrees:** `Projeto-Hermes-v04` (de outro usuário do Windows, não alterado), `Projeto-Hermes-v04-audit`, `Projeto-Hermes-v04-audit-mut`, `Projeto-Hermes-memory`
-- **Ferramentas:** GitHub CLI autenticado; CI em `.github/workflows/ci.yml`
-- **Dados locais:** o `npm start` grava em `~/.hermes`; os testes usam pastas temporárias
+## Situação da v0.5
+
+- **Branch:** `docs/v0.5-especificacao` (a partir de `9d497f2`). B0 executado em 2026-12-01: especificação auditada, ADRs, parecer, testes de viabilidade e notas de substituição.
+  - Checkpoint: `vault/10 - Checkpoints/CHECKPOINT_V05_B0.md`.
+  - Aguarda revisão e merge do proprietário (G0).
+- **Ponto de partida:** `vault/09 - Handoffs/HANDOFF_IMPLEMENTATION_V05.md`.
+  - Plano: `vault/04 - Development/V05_IMPLEMENTATION_PLAN.md`.
+  - Plano do B1: `vault/04 - Development/V05_B1_EXECUTION_PLAN.md`.
+  - Situação de homologação: `vault/05 - Tests/V05_HOMOLOGATION_STATUS.md`.
+- **Não iniciados:** B1 a B7. O B1 depende de autorização separada.
+  - Nenhuma credencial real de agente antes do G1 (`vault/03 - Decisions/ADR-V05-001-DEFAULT-DENY.md`).
+  - Nenhum dado real antes do G3.
+- **Backlog:** uma Issue por bloco, só redigida (`vault/04 - Development/V05_BACKLOG.md`); nenhuma Issue real criada.
+
+## Base publicada (v0.4.0)
+
+- **`main`:** `9d497f2` (PR #11, documentação da publicação), sobre `cdbff56` (merge do PR #10), com a tag **`v0.4.0`** (anotada, publicada).
+- **CI pós-merge:** 6/6 em `cdbff56` ([46689071472](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46689071472)) e em `9d497f2` (46692195732).
+- **Homologação local:** Windows, Node 26.13.1: `npm test` 303 (301 aprovados, 2 pulados, 0 falhas); navegador 37/37; smoke aprovado. Reexecutada na auditoria documental em `9d497f2` com o mesmo resultado.
+- **Parecer:** apta para uso local com ressalvas; **não** pronta para produção pública. Servidor e ponte só no ambiente local.
+- **Riscos:** `vault/06 - Audits/RESIDUAL_RISKS_V04.md`, com a classificação para agentes da v0.5. REM-001 corrigido; REM-004 aberto.
+
+## Outras informações
+
+- **Pendência de autorização:** publicar a tag `v0.3.2` (só local, em `9e12b6c`).
+- **Branches preservadas:** `feature/v0.4-infrastructure`, `audit/v0.4-independent-review`, `recovery/codex-audit-v030` (não mesclar nem remover).
+- **Worktrees:** `Projeto-Hermes-v04` (de outro usuário do Windows, não alterado), `Projeto-Hermes-v04-audit`, `Projeto-Hermes-v04-audit-mut`, `Projeto-Hermes-memory`.
+- **Ferramentas:** GitHub CLI autenticado; CI em `.github/workflows/ci.yml`.
+- **Dados locais:** o `npm start` grava em `~/.hermes`; os testes usam pastas temporárias.
 
 O histórico da v0.2.1 está em V021_RELEASE_REPORT.md e V021_BACKLOG.md. O da v0.3 está no vault: relatório, testes, plano de integração e checkpoint.
 
