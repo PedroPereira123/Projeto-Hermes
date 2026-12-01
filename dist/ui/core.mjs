@@ -23,6 +23,8 @@ export function savePref() {
 }
 
 export function save() {
+  // No modo central o servidor é a gravação. O estado do navegador fica intacto, como origem da migração.
+  if (app.remote) { savePref(); app.remote.save(); return }
   try {
     store.save(app.s)
     savePref()
