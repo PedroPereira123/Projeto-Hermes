@@ -15,12 +15,12 @@ related_documents: [CP-V05-B1, ADR-V05-001, G1-REVIEW-V05]
 ## Objetivo
 Confirmar ou refutar **somente** o que foi alterado na remediação dos achados A-01 a A-04 da sua auditoria (`audit/v0.5-g1-core`, `78c3238`) e decidir se o parecer "NÃO APTO" para o **G1 parcial: núcleo** pode mudar. Sem merge, sem B2, sem credenciais reais, sem G1 integral.
 
-## Onde olhar (código final candidato: `2f329bf`; depois dele só documentação)
+## Onde olhar (código final candidato: `9d92271`; depois dele só documentação)
 ```
 git fetch origin
-git diff 727e36f 2f329bf -- server dist tests scripts
+git diff 727e36f 9d92271 -- server dist tests scripts
 ```
-Leia primeiro `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md` (rastreabilidade A-01 a A-04, defeitos, lacunas, riscos).
+Atualização: código final candidato agora é `9d92271` (ver seção "Segunda remediação" abaixo). Leia primeiro `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md` (rastreabilidade A-01 a A-04, defeitos, lacunas, riscos).
 
 ## O que verificar, por achado
 
@@ -43,3 +43,14 @@ Windows físico, DPAPI, SSD, cifragem de volume, Notion real, rotas `agents/v1`,
 
 ## Cuidados
 Rode mutações **só em cópia isolada** (`executar-lote.sh`); o executor reescreve `server/auth/permission-table.mjs`. Se interromper na árvore de trabalho: `git checkout -- server dist`.
+
+
+## Segunda remediação (CI Windows, verificação de bancos, política pendente)
+Leia `docs/evidence/remediation-v05-b1-ci/`.
+
+| Ponto | O que conferir |
+|---|---|
+| Falhas do Windows | Eram 3 testes do implementador (CRLF na lista de IDs; banco SQLite aberto ao remover a pasta). Corrigidos na origem; reproduza com `detector-arquivo-aberto.mjs` (`node --import … --test tests/v05-ingestion-integrity.test.mjs` no commit `a10ff31` e no atual). Seus testes seguem idênticos (blobs). |
+| Verificação de bancos | `server/persistence/inspect.mjs` + `hermes verify`: confirme que é somente leitura (os testes comparam SHA-256 e listagem) e se a cobertura de achados basta; confira o aviso não bloqueante no `restore`. |
+| `imported → declared` | **Decisão sua pendente.** Patch e impacto em `IMPACTO_imported-declared.md`. Aplicá-lo exige atualizar o seu teste `Risco 4` (hoje exige que o colaborador consiga a reclassificação): prefiro que **você** o atualize ou confirme a política (opções A/B/C). |
+| Política de arquivo inválido | Confirmada pelo proprietário: recusa integral. |

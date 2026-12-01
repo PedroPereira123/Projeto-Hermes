@@ -90,3 +90,14 @@ Parecer vigente do Codex: **NÃO APTO para G1 parcial: núcleo** (lacunas de evi
 **Retomada:** `git fetch origin && git switch feature/v0.5-agent-integration && npm ci && npm test`. Para mutações use sempre uma **cópia isolada** (`docs/evidence/remediation-v05-b1/executar-lote.sh <sha> <saida> <ids>`), nunca a árvore de trabalho.
 
 **Pendências:** reauditoria dirigida do Codex (`vault/09 - Handoffs/HANDOFF_REAUDIT_V05_B1.md`); R-A02-1 (dados antigos não revarridos), R-A02-2 (sincronização real não exercitada), REM-004 aberto. Sem merge, sem B2, sem credenciais reais; G1 integral não declarado.
+
+
+## Segunda remediação: CI Windows e verificação de bancos (2026-12-01)
+
+Run 46764052441 (sobre `a10ff31`): Linux verde; Windows falhou em 3 testes **meus**. Detalhe, reproduções e correções: `docs/evidence/remediation-v05-b1-ci/RELATORIO_CI_E_INTEGRIDADE.md`.
+
+- **Causas:** (1) lista `.ids` lida com `split('\n')` e convertida em CRLF no checkout do Windows; (2) e (3) testes I5/I6 removiam a pasta temporária antes de fechar o SQLite (`t.after` roda em ordem de registro; Windows: EBUSY). Reproduzidas em Linux (CRLF; detector de arquivo aberto). Correção mínima, sem timeout maior nem teste enfraquecido; varredura da suíte inteira: nenhum outro teste com o defeito.
+- **Verificação de bancos (nova, somente leitura):** `npm run hermes -- verify [arquivo.db]` (`server/persistence/inspect.mjs`); `restore` mostra o relatório da cópia como aviso não bloqueante. Nunca migra nem corrige.
+- **`imported → declared` só para quem aprova:** impacto avaliado (1 decisão em 6.680; sem efeito na interface; proveniência preservada), **não implementado**: quebraria o teste do Codex `Risco 4`, que deve ser preservado. Decisão pendente (A/B/C em `IMPACTO_imported-declared.md`; patch pronto).
+- **Política de arquivo inválido:** confirmada — recusa integral, sem quarentena parcial.
+- **Versão final candidata do código:** `9d92271` (depois dele só documentação). `npm test` 523/523; navegador 37/37; smoke; testes do Codex 12/12; campanha 2.787 mutações sem sobreviventes (cópias isoladas).

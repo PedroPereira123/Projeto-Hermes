@@ -1,0 +1,11 @@
+{
+ "total": 2787,
+ "byStatus": {
+  "MORTA": 2618,
+  "EQUIVALENTE": 169
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "statusDiferenteDaCampanhaAnterior": []
+}
