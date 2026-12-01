@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {authorizeChange} from '../../../server/auth/permissions.mjs'
+import {createRemoteStore} from '../../../dist/features/hermes/store.mjs'
 import {SERVER_AUTHORITY} from '../../../server/persistence/repository.mjs'
 import {client, temporaryRepository} from '../../../tests/helpers/v04.mjs'
 
@@ -67,4 +68,59 @@ test('A-03: gravação com autoria e recarga preservam edição independente', a
   const event = final.events.find(item => item.id === 'auditoria-evento')
   assert.deepEqual([event.by, event.account], ['Conta de auditoria', 'auditoria-local'])
   assert.equal(final.docs.find(doc => doc.id === target.id).summary, 'Resumo auditado')
+})
+
+test('Risco 1: carimbo adiado durante edição pendente permanece local até leitura explícita', async () => {
+  let local
+  let loads = 0
+  let sends = 0
+  const server = {docs: [{id: 'd', p: 'p', summary: 'Inicial'}], events: []}
+  const store = createRemoteStore({
+    getState: () => local,
+    setState: value => { local = value },
+    async request(route, options) {
+      if (route === 'state') {
+        loads++
+        return {status: 200, json: {state: structuredClone(server), versions: {}, epoch: 'e', revision: sends}}
+      }
+      assert.equal(route, 'changes')
+      const [op] = options.body.ops
+      sends++
+      if (sends === 1) {
+        server.events.push({...op.record, by: 'Conta autenticada'})
+        local.docs[0].summary = 'Edição durante envio'
+        return {status: 200, json: {status: 'applied', revision: 1, reload: true}}
+      }
+      assert.equal(op.collection, 'docs')
+      server.docs[0].summary = op.fields.summary.after
+      return {status: 200, json: {status: 'applied', revision: 2}}
+    }
+  })
+  await store.load()
+  local.events.push({id: 'e', p: 'p', by: 'Rótulo provisório'})
+  await store.save()
+  assert.equal(loads, 1)
+  assert.equal(local.events[0].by, 'Rótulo provisório')
+  assert.equal(server.docs[0].summary, 'Edição durante envio')
+  await store.load()
+  assert.equal(local.events[0].by, 'Conta autenticada')
+})
+
+test('Risco 4: reclassificação mantém proveniência da evidência', () => {
+  const current = {id: 'e', p: 'p', origin: 'GitHub Actions', verification: 'imported', title: 'CI'}
+  const op = {type: 'update', collection: 'evidence', project: 'p', key: current.id}
+  const saved = authorizer('collaborator')(op, current, {...current, verification: 'declared'})
+  assert.deepEqual([saved.verification, saved.origin, saved.title], ['declared', 'GitHub Actions', 'CI'])
+})
+
+test('Risco 5: exclusão interna direta de projeto exige o fluxo de substituição', async t => {
+  const {repo} = await temporaryRepository(t)
+  const [project] = repo.projectIds()
+  const result = repo.applyChanges({
+    opId: 'auditoria-exclusao', epoch: repo.epoch(), authority: SERVER_AUTHORITY,
+    ops: [{type: 'delete', collection: 'projects', project, key: project, base: 1}]
+  })
+  assert.equal(result.status, 'invalid')
+  assert.match(result.message, /substituição explícita/)
+  assert.ok(repo.projectIds().includes(project))
 })

@@ -1,0 +1,71 @@
+controle: tabela reescrita passa em todos os grupos (18s)
+MORTA          rm:docs.stale
+MORTA          rm:docs.content
+MORTA          rm:docs.created
+MORTA          rm:docs.updated
+MORTA          rm:docs.origin
+MORTA          rm:docs.summary
+MORTA          rm:docs.ref
+MORTA          rm:docs.refs
+MORTA          rm:docs.nodes
+MORTA          rm:docs.revisions
+MORTA          agente:docs.create
+MORTA          obs:docs.create
+MORTA          agente:docs.delete
+MORTA          obs:docs.delete
+MORTA          abre:docs.id
+MORTA          abre:docs.p
+MORTA          obs:docs.campos
+MORTA          agente:docs.campos
+MORTA          rm:integrations.p
+MORTA          rm:integrations.source
+MORTA          rm:integrations.time
+MORTA          agente:integrations.create
+MORTA          obs:integrations.create
+MORTA          agente:integrations.delete
+MORTA          obs:integrations.delete
+MORTA          abre:integrations.p
+MORTA          abre:integrations.source
+MORTA          obs:integrations.campos
+MORTA          agente:integrations.campos
+MORTA          rm:dependencies.from
+MORTA          rm:dependencies.to
+MORTA          rm:dependencies.source
+MORTA          rm:dependencies.p
+MORTA          rm:dependencies.external
+MORTA          rm:dependencies.resolution
+MORTA          rm:dependencies.resolved
+MORTA          rm:dependencies.title
+MORTA          rm:dependencies.url
+MORTA          rm:dependencies.state
+MORTA          rm:dependencies.stateReason
+{
+ "total": 40,
+ "byStatus": {
+  "MORTA": 40
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 24
+  },
+  "ampliacao-agente": {
+   "MORTA": 6
+  },
+  "ampliacao-observador": {
+   "MORTA": 6
+  },
+  "servidor-para-cliente": {
+   "MORTA": 4
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 18,
+  "E1Matriz": 16,
+  "ambos": 6,
+  "outros": 0
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}

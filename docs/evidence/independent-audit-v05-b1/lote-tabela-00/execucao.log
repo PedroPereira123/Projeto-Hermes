@@ -1,0 +1,77 @@
+controle: tabela reescrita passa em todos os grupos (17s)
+MORTA          obs:syncRuns.delete
+MORTA          abre:syncRuns.id
+MORTA          abre:syncRuns.p
+MORTA          abre-trava:syncRuns:always:update
+MORTA          rm:links.id
+MORTA          rm:links.p
+MORTA          rm:links.node
+MORTA          rm:links.githubRef
+MORTA          rm:links.notionRef
+MORTA          rm:links.notionContent
+MORTA          rm:links.doc
+MORTA          rm:links.decision
+MORTA          rm:links.evidence
+MORTA          rm:links.url
+MORTA          rm:links.note
+MORTA          rm:links.createdAt
+MORTA          rm:links.removedAt
+MORTA          rm:links.demo
+MORTA          rm:links.createdBy
+MORTA          rm:links.account
+MORTA          agente:links.create
+MORTA          obs:links.create
+MORTA          agente:links.delete
+MORTA          obs:links.delete
+MORTA          abre:links.id
+MORTA          abre:links.p
+MORTA          stamp:links.createdBy
+MORTA          stamp:links.account
+MORTA          obs:links.campos
+MORTA          agente:links.campos
+MORTA          rm:docs.id
+MORTA          rm:docs.p
+MORTA          rm:docs.title
+MORTA          rm:docs.category
+MORTA          rm:docs.cat
+MORTA          rm:docs.source
+MORTA          rm:docs.version
+MORTA          rm:docs.status
+MORTA          rm:docs.author
+MORTA          rm:docs.available
+{
+ "total": 40,
+ "byStatus": {
+  "MORTA": 40
+ },
+ "byKind": {
+  "ampliacao-observador": {
+   "MORTA": 4
+  },
+  "servidor-para-cliente": {
+   "MORTA": 4
+  },
+  "remocao-selo": {
+   "MORTA": 1
+  },
+  "remocao-linha": {
+   "MORTA": 26
+  },
+  "ampliacao-agente": {
+   "MORTA": 3
+  },
+  "autoria": {
+   "MORTA": 2
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 18,
+  "E1Matriz": 14,
+  "ambos": 8,
+  "outros": 0
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}

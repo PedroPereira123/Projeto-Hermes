@@ -1,0 +1,74 @@
+controle: tabela reescrita passa em todos os grupos (18s)
+MORTA          rm:dependencies.updatedAt
+MORTA          rm:dependencies.checkedAt
+MORTA          rm-trava:dependencies:githubDependency:create+update+delete
+MORTA          agente:dependencies.create
+MORTA          obs:dependencies.create
+MORTA          agente:dependencies.delete
+MORTA          obs:dependencies.delete
+MORTA          abre:dependencies.from
+MORTA          abre:dependencies.to
+MORTA          abre:dependencies.source
+MORTA          abre:dependencies.p
+MORTA          abre:dependencies.external
+MORTA          abre:dependencies.resolution
+MORTA          abre:dependencies.resolved
+MORTA          abre:dependencies.title
+MORTA          abre:dependencies.url
+MORTA          abre:dependencies.state
+MORTA          abre:dependencies.stateReason
+MORTA          abre:dependencies.updatedAt
+MORTA          abre:dependencies.checkedAt
+MORTA          abre-trava:dependencies:githubDependency:create+update+delete
+MORTA          rm:connections.id
+MORTA          rm:connections.p
+MORTA          rm:connections.provider
+MORTA          rm:connections.mode
+MORTA          rm:connections.status
+MORTA          rm:connections.externalProjectId
+MORTA          rm:connections.scope
+MORTA          rm:connections.mapping
+MORTA          rm:connections.available
+MORTA          rm:connections.counts
+MORTA          rm:connections.errors
+MORTA          rm:connections.failure
+MORTA          rm:connections.lastAttempt
+MORTA          rm:connections.lastObservedAt
+MORTA          rm:connections.lastSuccess
+MORTA          rm:connections.projectClosed
+MORTA          abre:connections.id
+MORTA          abre:connections.p
+MORTA          abre:connections.provider
+{
+ "total": 40,
+ "byStatus": {
+  "MORTA": 40
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 18
+  },
+  "remocao-selo": {
+   "MORTA": 2
+  },
+  "ampliacao-agente": {
+   "MORTA": 2
+  },
+  "ampliacao-observador": {
+   "MORTA": 2
+  },
+  "servidor-para-cliente": {
+   "MORTA": 16
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 21,
+  "E1Matriz": 19,
+  "ambos": 0,
+  "outros": 0
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}

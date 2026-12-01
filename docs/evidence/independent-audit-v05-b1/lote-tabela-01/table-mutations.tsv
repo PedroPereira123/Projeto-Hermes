@@ -1,0 +1,41 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+rm:docs.stale	remocao-linha	MORTA	gerados	2	remove a linha de docs.stale	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.content	remocao-linha	MORTA	gerados	2	remove a linha de docs.content	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.created	remocao-linha	MORTA	gerados	3	remove a linha de docs.created	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.updated	remocao-linha	MORTA	gerados	3	remove a linha de docs.updated	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.origin	remocao-linha	MORTA	gerados	2	remove a linha de docs.origin	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.summary	remocao-linha	MORTA	gerados	2	remove a linha de docs.summary	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.ref	remocao-linha	MORTA	gerados	2	remove a linha de docs.ref	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.refs	remocao-linha	MORTA	gerados	2	remove a linha de docs.refs	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.nodes	remocao-linha	MORTA	gerados	2	remove a linha de docs.nodes	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:docs.revisions	remocao-linha	MORTA	gerados	2	remove a linha de docs.revisions	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+agente:docs.create	ampliacao-agente	MORTA	E1-matriz	2	agente ganha create em docs	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado | regra · observador e agente não criam registros comuns, mesmo sem campo de estado
+obs:docs.create	ampliacao-observador	MORTA	E1-matriz	2	observador ganha create em docs	regra · observador não cria, não altera e não exclui nada | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+agente:docs.delete	ampliacao-agente	MORTA	E1-matriz	2	agente ganha delete em docs	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+obs:docs.delete	ampliacao-observador	MORTA	E1-matriz	3	observador ganha delete em docs	regra · observador não cria, não altera e não exclui nada | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+abre:docs.id	servidor-para-cliente	MORTA	E1-matriz	2	docs.id (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+abre:docs.p	servidor-para-cliente	MORTA	E1-matriz	2	docs.p (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+obs:docs.campos	ampliacao-observador	MORTA	E1-matriz	3	observador altera os campos comuns de docs	regra · observador não cria, não altera e não exclui nada | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+agente:docs.campos	ampliacao-agente	MORTA	E1-matriz	2	agente altera os campos comuns de docs	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+rm:integrations.p	remocao-linha	MORTA	gerados+E1-matriz	2	remove a linha de integrations.p	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois | pares gerados: criação e exclusão por papel | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+rm:integrations.source	remocao-linha	MORTA	gerados+E1-matriz	2	remove a linha de integrations.source	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois | pares gerados: criação e exclusão por papel | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+rm:integrations.time	remocao-linha	MORTA	gerados+E1-matriz	3	remove a linha de integrations.time	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+agente:integrations.create	ampliacao-agente	MORTA	E1-matriz	3	agente ganha create em integrations	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado | regra · observador e agente não criam registros comuns, mesmo sem campo de estado
+obs:integrations.create	ampliacao-observador	MORTA	E1-matriz	3	observador ganha create em integrations	regra · observador não cria, não altera e não exclui nada | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+agente:integrations.delete	ampliacao-agente	MORTA	E1-matriz	2	agente ganha delete em integrations	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+obs:integrations.delete	ampliacao-observador	MORTA	E1-matriz	2	observador ganha delete em integrations	regra · observador não cria, não altera e não exclui nada | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+abre:integrations.p	servidor-para-cliente	MORTA	E1-matriz	2	integrations.p (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+abre:integrations.source	servidor-para-cliente	MORTA	E1-matriz	2	integrations.source (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+obs:integrations.campos	ampliacao-observador	MORTA	E1-matriz	3	observador altera os campos comuns de integrations	regra · observador não cria, não altera e não exclui nada | regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+agente:integrations.campos	ampliacao-agente	MORTA	E1-matriz	2	agente altera os campos comuns de integrations	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+rm:dependencies.from	remocao-linha	MORTA	gerados+E1-matriz	2	remove a linha de dependencies.from	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois | pares gerados: criação e exclusão por papel | regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+rm:dependencies.to	remocao-linha	MORTA	gerados+E1-matriz	2	remove a linha de dependencies.to	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois | pares gerados: criação e exclusão por papel | regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+rm:dependencies.source	remocao-linha	MORTA	gerados	2	remove a linha de dependencies.source	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:dependencies.p	remocao-linha	MORTA	gerados+E1-matriz	2	remove a linha de dependencies.p	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois | pares gerados: criação e exclusão por papel | regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+rm:dependencies.external	remocao-linha	MORTA	gerados	2	remove a linha de dependencies.external	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:dependencies.resolution	remocao-linha	MORTA	gerados	1	remove a linha de dependencies.resolution	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:dependencies.resolved	remocao-linha	MORTA	gerados	2	remove a linha de dependencies.resolved	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:dependencies.title	remocao-linha	MORTA	gerados	2	remove a linha de dependencies.title	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:dependencies.url	remocao-linha	MORTA	gerados	1	remove a linha de dependencies.url	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:dependencies.state	remocao-linha	MORTA	gerados	2	remove a linha de dependencies.state	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:dependencies.stateReason	remocao-linha	MORTA	gerados	2	remove a linha de dependencies.stateReason	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
