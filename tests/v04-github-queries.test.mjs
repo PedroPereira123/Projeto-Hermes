@@ -46,3 +46,34 @@ test('toda consulta enviada ao GitHub é equilibrada e declara as variáveis que
     assert.ok(!/\bmutation\b|undefined|\[object/.test(query))
   }
 })
+
+// REM-012: forma observada na API real em 2026-12-01 (homologação somente leitura; valores fictícios).
+// Diferenças em relação às fixtures: toda lista traz totalCount e pageInfo; lista vazia vem com endCursor null;
+// items e fieldValues trazem endCursor mesmo sem próxima página; fieldValues inclui nós só com __typename
+// (tipos de campo sem fragmento na consulta, como repositório ou rótulos).
+test('REM-012: resposta com a forma real do GitHub é normalizada sem continuações nem truncamento falso', async () => {
+  const empty = {totalCount: 0, pageInfo: {hasNextPage: false, endCursor: null}, nodes: []}
+  const fieldValues = {totalCount: 3, pageInfo: {hasNextPage: false, endCursor: 'Mw'}, nodes: [
+    {__typename: 'ProjectV2ItemFieldRepositoryValue'},
+    {__typename: 'ProjectV2ItemFieldTextValue', text: 'Título', field: {id: 'F1', name: 'Title'}},
+    {__typename: 'ProjectV2ItemFieldSingleSelectValue', name: 'Todo', optionId: 'o1', field: {id: 'F2', name: 'Status'}}]}
+  const issue = {id: 'PVTI_1', type: 'ISSUE', isArchived: false, updatedAt: '2026-12-01T00:00:00Z', fieldValues, content: {__typename: 'Issue', id: 'I_1', databaseId: 1, number: 1, title: 't', body: '', url: 'https://github.com/dono/repo/issues/1',
+    state: 'OPEN', stateReason: null, createdAt: '2026-12-01T00:00:00Z', updatedAt: '2026-12-01T00:00:00Z', repository: {id: 'R_1', nameWithOwner: 'dono/repo'}, labels: empty, assignees: empty,
+    milestone: {id: 'M_1', title: 'm', description: '', state: 'OPEN', closedAt: null, dueOn: null, url: 'https://github.com/dono/repo/milestone/1', progressPercentage: 0},
+    parent: null, subIssuesSummary: {total: 0}, blockedBy: empty, closedByPullRequestsReferences: empty, timelineItems: empty}}
+  const draft = {id: 'PVTI_2', type: 'DRAFT_ISSUE', isArchived: false, updatedAt: '2026-12-01T00:00:00Z', fieldValues, content: {__typename: 'DraftIssue', id: 'DI_1', title: 'r', body: '', createdAt: '2026-12-01T00:00:00Z', updatedAt: '2026-12-01T00:00:00Z', assignees: empty}}
+  const sent = [], violations = []
+  const provider = new RealGitHubProvider(new GitHubClient({token: 'token-ficticio', sleep: async () => {}, fetch: async (url, init) => {
+    const {query} = JSON.parse(init.body)
+    sent.push(query)
+    const data = {node: {id: 'PVT_R', number: 1, title: 'p', url: 'https://github.com/users/dono/projects/1', closed: false, updatedAt: '2026-12-01T00:00:00Z', items: {pageInfo: {hasNextPage: false, endCursor: 'Mg'}, nodes: [issue, draft]}}}
+    try { assertResponseShape(query, data) } catch (error) { violations.push(error.message) }
+    return response({data})
+  }}))
+  const snapshot = await provider.syncProject('PVT_R')
+  assert.deepEqual(violations, [])
+  assert.equal(sent.length, 1, 'nenhuma continuação quando nada está truncado')
+  assert.equal(snapshot.complete, true)
+  assert.deepEqual(snapshot.items.map(i => [i.type, i.truncated, i.relationsComplete]), [['ISSUE', [], true], ['DRAFT_ISSUE', [], true]])
+  assert.deepEqual(snapshot.items[0].fields.map(f => f.name).sort(), ['Status', 'Title'])
+})

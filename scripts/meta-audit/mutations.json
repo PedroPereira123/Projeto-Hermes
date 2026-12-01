@@ -347,5 +347,17 @@
   "tests": [
    "tests/v04-remediation.test.mjs"
   ]
+ },
+ {
+  "id": "M31",
+  "what": "truncamento pela presença de pageInfo (REM-012)",
+  "file": "server/github/provider.mjs",
+  "from": "filter(k => c[k]?.pageInfo?.hasNextPage)",
+  "to": "filter(k => c[k]?.pageInfo)",
+  "tests": [
+   "tests/v04-github-queries.test.mjs",
+   "tests/v04-github.test.mjs",
+   "tests/github.test.mjs"
+  ]
  }
 ]
