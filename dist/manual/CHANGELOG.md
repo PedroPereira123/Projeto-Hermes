@@ -26,6 +26,7 @@ Infraestrutura, persistência e conectividade. Local First, Cloud Optional.
 - Só quem enviou uma alteração reaplica o próprio conflito; antes, outra conta podia reaplicá-lo com a própria autoridade.
 - Checkpoints e sessões de agente encerradas passam a exigir papel de aprovação para serem alterados.
 - Testes: contrato entre consultas GraphQL e fixtures, testes negativos novos e meta-auditoria por mutação (30/30 detectadas).
+- Sincronização do GitHub sem mudança na origem não grava mais nada: nem versão de item, nem histórico, nem revisão (antes, 67 linhas por consulta na sandbox). As horas da conexão (tentativa, última sincronização completa, última leitura recebida) ficam fora do versionamento; o item que deixa de vir guarda a última leitura em que ainda veio. Migração 4 do banco: `sync_state.last_observed`.
 
 ### GitHub e interface
 - Sincronização no servidor, sem sobreposição, com último sucesso e falha persistidos.

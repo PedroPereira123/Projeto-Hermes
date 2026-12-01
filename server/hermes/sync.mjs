@@ -1,6 +1,6 @@
 // Sincronização feita no servidor: uma por Project, com histórico persistente e sem recriar estado substituído.
 import {randomUUID} from 'node:crypto'
-import {applyImport, markSyncFailure, DEFAULT_MAPPING} from '../../dist/domain/sync.mjs'
+import {applyImport, markSyncFailure, isSyncBookkeeping, DEFAULT_MAPPING} from '../../dist/domain/sync.mjs'
 import {importCiResults} from '../../dist/domain/ops.mjs'
 import {diffStates} from '../../dist/domain/changes.mjs'
 import {demoSnapshot} from '../../dist/data/github-demo.mjs'
@@ -20,14 +20,25 @@ export function createSyncService({repo, provider, config, now = Date.now}) {
     repo.run('UPDATE sync_state SET ' + keys.map(key => key + ' = ?').join(', ') + ' WHERE project_id = ?', ...keys.map(key => patch[key]), project)
   }
 
+  // As horas de execução vivem em sync_state; a conexão versionada só as recebe junto com uma mudança real.
+  function withSyncTimes(state, project) {
+    const row = project && repo.one('SELECT last_success, last_observed FROM sync_state WHERE project_id = ?', project)
+    const connection = row && state.connections?.find(c => c.p === project)
+    if (connection) Object.assign(connection, {lastSuccess: row.last_success || connection.lastSuccess || null, lastObservedAt: row.last_observed || connection.lastObservedAt || null})
+    return state
+  }
+
   // Aplica uma mutação do domínio ao estado atual, em uma transação, com autoridade de sincronização.
+  // Sem mudança além dos metadados de execução, nada é gravado: nem versão, nem histórico, nem revisão (REM-014).
   function commit(projects, epoch, userId, mutate) {
     const loaded = repo.loadState(projects)
     if (loaded.epoch !== epoch) throw fail(409, 'stale_state', 'Sincronização descartada: os dados foram substituídos durante a consulta.')
-    const next = structuredClone(loaded.state), result = mutate(next)
-    const applied = repo.applyChanges({opId: 'sync-' + randomUUID(), epoch, ops: diffStates(loaded.state, next, loaded.versions), userId, origin: 'github-sync'})
+    const next = withSyncTimes(structuredClone(loaded.state), projects[0]), result = mutate(next)
+    const ops = diffStates(loaded.state, next, loaded.versions)
+    if (ops.every(isSyncBookkeeping)) return {...result, revision: loaded.revision, written: false}
+    const applied = repo.applyChanges({opId: 'sync-' + randomUUID(), epoch, ops, userId, origin: 'github-sync'})
     if (applied.status !== 'applied') throw fail(409, 'sync_rejected', applied.message || 'A sincronização conflitou com o estado atual.')
-    return {...result, revision: applied.revision}
+    return {...result, revision: applied.revision, written: true}
   }
 
   async function execute({connection, externalProjectId, mapping, userId, signal}) {
@@ -39,8 +50,10 @@ export function createSyncService({repo, provider, config, now = Date.now}) {
       const snapshot = demo ? demoSnapshot() : restrictRepositories(await provider.syncProject(externalProjectId, {signal}), config.allowedRepos)
       if (signal?.aborted) throw fail(499, 'cancelled', 'Consulta cancelada.')
       const result = commit(project ? [project] : [], epoch, userId, state => applyImport(state, snapshot, mapping))
-      note(result.projectId, {status: result.complete ? 'success' : 'partial', last_attempt: at(), ...(result.complete ? {last_success: at()} : {}), failure_code: null, requested_by: userId})
-      return result
+      const seen = snapshot.fetchedAt || at()
+      note(result.projectId, {status: result.complete ? 'success' : 'partial', last_attempt: at(), ...(result.complete ? {last_success: seen} : {}), last_observed: seen, failure_code: null, requested_by: userId})
+      // A sessão que pediu recebe as horas mesmo quando nada foi gravado (e, portanto, não há o que recarregar).
+      return {...result, times: times(result.projectId)}
     } catch (error) {
       if (project && error.code !== 'stale_state') {
         const cancelled = error.code === 'cancelled'
@@ -89,9 +102,13 @@ export function createSyncService({repo, provider, config, now = Date.now}) {
     return {...result, complete, sha: head}
   }
 
-  const status = projects => repo.all('SELECT * FROM sync_state').filter(row => projects.includes(row.project_id)).map(row => ({project: row.project_id, status: row.status, lastAttempt: row.last_attempt, lastSuccess: row.last_success, lastFailure: row.last_failure, failureCode: row.failure_code}))
+  const times = project => {
+    const [row] = status([project])
+    return {lastAttempt: row?.lastAttempt || null, lastSuccess: row?.lastSuccess || null, lastObservedAt: row?.lastObserved || null}
+  }
+  const status = projects => repo.all('SELECT * FROM sync_state').filter(row => projects.includes(row.project_id)).map(row => ({project: row.project_id, status: row.status, lastAttempt: row.last_attempt, lastSuccess: row.last_success, lastObserved: row.last_observed, lastFailure: row.last_failure, failureCode: row.failure_code}))
   // Uma execução interrompida por queda do servidor não pode ficar "em andamento" para sempre.
   repo.run("UPDATE sync_state SET status = 'interrupted' WHERE status = 'running'")
 
-  return {sync, importCi, status, connectionFor}
+  return {sync, importCi, status, times, connectionFor}
 }

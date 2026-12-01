@@ -17,7 +17,7 @@
 | ProjectSnapshot | `snapshots` | date, kind (`demo` ou `recorded`), metrics, nodes |
 | Milestone | `milestones` | title, due, members, approval |
 | SourceLink | `links` | node, githubRef, notionRef, doc, decision, evidence |
-| IntegrationConnection | `connections` | mode, status, counts, errors, lastAttempt, lastSuccess, mapping |
+| IntegrationConnection | `connections` | mode, status, counts, errors, lastAttempt, lastSuccess (última completa), lastObservedAt (última leitura, completa ou parcial), mapping |
 | SyncRun | `syncRuns` | at, complete, added, updated, errors, changes |
 | Integration | `integrations` | simulação preservada da v0.1 |
 
@@ -52,7 +52,9 @@ Arquivados, não encontrados e Pull Requests colocados direto no Project são re
 
 ## Acréscimos da v0.2.1
 
-No nó: kind, description, labels, assignees, fields (lista com fieldId, name, type, value, optionId ou iterationId), commits, estimate, parentOutside, childrenOutside, acceptanceHistory, reviewStale. Na dependência externa: resolution, state, title, url, checkedAt. No marco: externalState, externalProgress, availability. Em vínculos: url, note, notionContent, removedAt. A versão do estado continua 2: os campos novos são opcionais e preenchidos na próxima sincronização.
+No nó: kind, description, labels, assignees, fields (lista com fieldId, name, type, value, optionId ou iterationId), commits, estimate, parentOutside, childrenOutside, acceptanceHistory, reviewStale. Na dependência externa: resolution, state, title, url, checkedAt (hora em que a situação atual foi registrada; não avança em consulta sem mudança).
+
+Observação × versionamento (REM-014): `node.sync` é `{state}` para item recebido na última leitura (a hora de observação é a da conexão, `lastObservedAt`) e `{state, reason?, lastSeen}` para item desatualizado ou removido, com `lastSeen` = última leitura em que ainda veio, gravada uma vez na transição. No modo central as horas da conexão vivem em `sync_state` (`last_attempt`, `last_success`, `last_observed`) e só entram no registro versionado junto com uma mudança real. No marco: externalState, externalProgress, availability. Em vínculos: url, note, notionContent, removedAt. A versão do estado continua 2: os campos novos são opcionais e preenchidos na próxima sincronização.
 
 ## Integridade
 

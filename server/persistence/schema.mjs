@@ -48,6 +48,8 @@ export const MIGRATIONS = [
   `CREATE TABLE devices (id TEXT PRIMARY KEY, name TEXT NOT NULL, public_key TEXT NOT NULL, owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, sources TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL, last_seen TEXT, revoked_at TEXT);
    CREATE TABLE bridge_activity (seq INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, device_id TEXT NOT NULL, user_id TEXT, route TEXT NOT NULL, project_id TEXT, source TEXT, outcome TEXT NOT NULL, bytes INTEGER NOT NULL DEFAULT 0);
    CREATE TABLE keys (name TEXT PRIMARY KEY, public_key TEXT NOT NULL, private_key TEXT NOT NULL);
-   CREATE TABLE sync_state (project_id TEXT PRIMARY KEY, status TEXT NOT NULL, last_attempt TEXT, last_success TEXT, last_failure TEXT, failure_code TEXT, requested_by TEXT);`
+   CREATE TABLE sync_state (project_id TEXT PRIMARY KEY, status TEXT NOT NULL, last_attempt TEXT, last_success TEXT, last_failure TEXT, failure_code TEXT, requested_by TEXT);`,
+  // 4 · última leitura recebida do GitHub (completa ou parcial), fora do versionamento operacional (REM-014)
+  `ALTER TABLE sync_state ADD COLUMN last_observed TEXT;`
 ]
 export const SCHEMA_VERSION = MIGRATIONS.length

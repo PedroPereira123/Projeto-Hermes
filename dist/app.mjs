@@ -81,8 +81,11 @@ const commit = message => { save(); refresh(); if (message) toast(message) }
 // Modo central: a escrita que vem do GitHub é feita pelo servidor; a tela relê o resultado.
 async function serverSync(request) {
   await app.remote.idle()
-  try { return await api('/api/hermes/sync', request) }
-  finally { await app.remote.refresh() }
+  try {
+    const result = await api('/api/hermes/sync', request)
+    if (result?.projectId && result.times) app.view.syncTimes = {...app.view.syncTimes, [result.projectId]: Object.fromEntries(Object.entries(result.times).filter(([, v]) => v))}
+    return result
+  } finally { await app.remote.refresh() }
 }
 async function importCi(input) {
   toast('Consultando o CI…')

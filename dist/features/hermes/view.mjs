@@ -56,10 +56,10 @@ function account(d) {
 
 function connectivity(d) {
   const phase = d.connection
-  const rows = (d.sync || []).map(s => [esc(d.projectName(s.project)), esc(SYNC[s.status] || s.status), esc(time(s.lastAttempt)), esc(time(s.lastSuccess)), esc(s.lastFailure ? time(s.lastFailure) + ' · ' + (s.failureCode || '') : '—')])
+  const rows = (d.sync || []).map(s => [esc(d.projectName(s.project)), esc(SYNC[s.status] || s.status), esc(time(s.lastAttempt)), esc(time(s.lastSuccess)), esc(time(s.lastObserved)), esc(s.lastFailure ? time(s.lastFailure) + ' · ' + (s.failureCode || '') : '—')])
   return panel('Conectividade e sincronização', '<p role="status"><b>' + esc(PHASES[phase.phase] || phase.phase) + '</b> · revisão ' + esc(phase.revision) + (phase.pending ? ' · há alterações ainda não enviadas' : '') + '</p>' +
     note('Dados centrais em SQLite neste computador. O acesso por outros aparelhos não está disponível nesta versão. GitHub: ' + (d.githubMode === 'readonly' ? 'somente leitura' : 'demonstração') + '.') +
-    '<h3>Sincronizações com o GitHub registradas no servidor</h3>' + table(['Projeto', 'Situação', 'Última tentativa', 'Último sucesso', 'Última falha'], rows, 'Nenhuma sincronização registrada.'))
+    '<h3>Sincronizações com o GitHub registradas no servidor</h3>' + table(['Projeto', 'Situação', 'Última tentativa', 'Última sincronização completa', 'Última leitura recebida', 'Última falha'], rows, 'Nenhuma sincronização registrada.'))
 }
 
 // Só o autor do envio reaplica (REM-009); para os demais, o conflito é de outra pessoa e só pode ser descartado.

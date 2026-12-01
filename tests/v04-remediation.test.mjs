@@ -159,12 +159,10 @@ test('REM-011/M29: o identificador de envio de outra conta não faz a alteraçã
   assert.ok(client)
 })
 
-// REM-014 (homologação real, 2026-12-01): uma ressincronização sem nenhuma mudança na origem regrava
-// sync.lastSeen em todos os nós importados. No modo central isso cria uma versão nova de cada nó e cerca de
-// uma linha de "changes" por item a cada execução (62 itens: +67 linhas por sincronização na sandbox).
-// Corrigir exige decidir o que "Última consulta" significa por item; até essa decisão o teste fica como
-// pendente ("todo"): roda em toda execução e aparece no relatório, sem derrubar a suíte.
-test('REM-014: ressincronização sem mudanças na origem não altera nenhum nó', {todo: 'aguarda decisão sobre a semântica de "Última consulta" (ver REAUDIT-V04)'}, async () => {
+// REM-014 (homologação real, 2026-12-01): uma ressincronização sem nenhuma mudança na origem regravava
+// sync.lastSeen em todos os nós importados (62 itens: +67 linhas por sincronização na sandbox). Corrigido com a
+// separação entre horas da conexão e versionamento operacional; os demais cenários estão em v04-rem014.test.mjs.
+test('REM-014: ressincronização sem mudanças na origem não altera nenhum nó', async () => {
   const {seed} = await import('../dist/model.mjs')
   const {applyImport} = await import('../dist/domain/sync.mjs')
   const {diffStates} = await import('../dist/domain/changes.mjs')

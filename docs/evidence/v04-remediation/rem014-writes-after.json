@@ -1,0 +1,46 @@
+{
+ "rotulo": "depois",
+ "executadoEm": "2026-12-01T13:17:46.759Z",
+ "repeticoes": 3,
+ "execucoes": [
+  {
+   "n": 1,
+   "status": 200,
+   "complete": true,
+   "added": 0,
+   "updated": 0,
+   "linhasEmChanges": 0,
+   "nosRegravados": 0,
+   "eventos": 0,
+   "revisao": 0
+  },
+  {
+   "n": 2,
+   "status": 200,
+   "complete": true,
+   "added": 0,
+   "updated": 0,
+   "linhasEmChanges": 0,
+   "nosRegravados": 0,
+   "eventos": 0,
+   "revisao": 0
+  },
+  {
+   "n": 3,
+   "status": 200,
+   "complete": true,
+   "added": 0,
+   "updated": 0,
+   "linhasEmChanges": 0,
+   "nosRegravados": 0,
+   "eventos": 0,
+   "revisao": 0
+  }
+ ],
+ "importacao": {
+  "nos": 61,
+  "linhas": 145,
+  "complete": true
+ },
+ "pedidosAoGitHub": 24
+}

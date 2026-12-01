@@ -34,9 +34,14 @@ export function createHermes(config, {provider, now = Date.now}) {
   const ownerOnly = user => { if (!user.isOwner) throw fail(403, 'forbidden', 'Ação reservada ao proprietário.') }
   const requireManage = (user, project) => { if (!canManage(role(user, project))) throw fail(403, 'forbidden', 'Ação reservada à administração do projeto.') }
 
+  // As horas de sincronização não são versionadas (REM-014): a leitura as completa a partir de sync_state.
   function stateFor(user) {
-    const roles = auth.rolesOf(user)
-    return {...repo.loadState(Object.keys(roles)), roles, user}
+    const roles = auth.rolesOf(user), loaded = repo.loadState(Object.keys(roles))
+    for (const connection of loaded.state.connections || []) {
+      const t = sync.times(connection.p)
+      for (const [name, value] of Object.entries(t)) if (value) connection[name] = value
+    }
+    return {...loaded, roles, user}
   }
 
   // Devolve [status, corpo, cabeçalhos]. Rotas públicas vêm antes da exigência de sessão.
