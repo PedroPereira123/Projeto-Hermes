@@ -17,7 +17,8 @@ export function createSyncService({repo, provider, config, now = Date.now}) {
   function note(project, patch) {
     repo.run('INSERT OR IGNORE INTO sync_state (project_id, status) VALUES (?, ?)', project, 'never')
     const keys = Object.keys(patch)
-    repo.run('UPDATE sync_state SET ' + keys.map(key => key + ' = ?').join(', ') + ' WHERE project_id = ?', ...keys.map(key => patch[key]), project)
+    // undefined vira NULL: o Node 22 e 24 recusam undefined como parâmetro do SQLite (o 26 aceita).
+    repo.run('UPDATE sync_state SET ' + keys.map(key => key + ' = ?').join(', ') + ' WHERE project_id = ?', ...keys.map(key => patch[key] ?? null), project)
   }
 
   // As horas de execução vivem em sync_state; a conexão versionada só as recebe junto com uma mudança real.

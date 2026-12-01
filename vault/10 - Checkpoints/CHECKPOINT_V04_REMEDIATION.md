@@ -276,4 +276,6 @@ A importação inicial grava o mesmo nos dois casos (145 linhas, 61 nós). Evid�
 
 **Riscos mantidos abertos:** REM-001 e REM-004, sem causa identificada. REM-013 aberto, não bloqueante.
 
+**CI de `17df9a3` (run 46655231942): falhou** em Node 22.13.0 (Ubuntu e Windows) e Node 24 (Ubuntu e Windows); Node 26 aprovado. Reproduzido localmente com Node 24.23.0 e 22.13.0 portáteis (zips oficiais de nodejs.org, SHA-256 conferido, autorizados pelo responsável): os testes de servidor de REM-014 chamam o serviço sem `userId`, e `note()` passava `undefined` ao SQLite; o Node 26 grava NULL, o 22 e o 24 recusam ("cannot be bound to SQLite parameter"). Na API real o usuário sempre existe, mas `note()` passou a converter `undefined` em NULL. Com isso, Node 22.13.0, 24.23.0 e 26.13.1 em modo CI: 287 testes, 285 aprovados, 0 falhas, 2 pulados. Lição registrada: a validação local deste bloco rodou só no Node 26; o mínimo declarado precisa ser exercitado antes de publicar.
+
 **Próximo passo:** publicar, CI completo e pacote definitivo para a auditoria independente.
