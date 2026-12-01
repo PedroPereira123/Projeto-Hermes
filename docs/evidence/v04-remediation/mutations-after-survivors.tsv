@@ -1,0 +1,10 @@
+id	resultado	tempo	mutação	testes que falharam
+M02	MORTA	7s	Q_ITEMS sem endCursor (paginação quebra na API real)	sincronização percorre todas as páginas e normaliza vários repositórios | falha em uma relação marca a sincronização como parcial | mapeamento: fechada não é aprovada e marco não vira pai
+M03	MORTA	7s	Q_ITEMS declara $cursor sem usar (erro de validação na API real)	sincronização percorre todas as páginas e normaliza vários repositórios | falha em uma relação marca a sincronização como parcial | mapeamento: fechada não é aprovada e marco não vira pai
+M05	MORTA	8s	ponte autentica dispositivo revogado	REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação
+M07	MORTA	6s	ponte aceita método diferente do da operação	REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação
+M20	MORTA	29s	troca de arquivo entre verificação e abertura aceita	REM-002: a troca do arquivo entre a verificação e a abertura continua rejeitada
+M22	MORTA	2s	conflito visível com acesso a um só projeto do envio	REM-011/M22: conflito com envio em vários projetos não aparece a quem escreve em só um deles
+M23	MORTA	30s	segredo AWS não é ocultado	REM-011/M23: cada padrão conhecido de segredo é ocultado
+M26	MORTA	30s	documento ilegível some em silêncio (CLA-AUD-014)	REM-011/M26: documento do worktree que não pode ser lido aparece como indisponível, não some
+M29	MORTA	2s	opId de outra conta tratado como duplicado	REM-011/M29: o identificador de envio de outra conta não faz a alteração sumir como duplicada

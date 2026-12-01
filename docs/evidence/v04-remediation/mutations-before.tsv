@@ -1,0 +1,31 @@
+id	resultado	tempo	mutação	testes que falharam
+M01	MORTA	5s	Q_ITEMS desequilibrada (chave removida)	toda consulta enviada ao GitHub é equilibrada e declara as variáveis que usa
+M02	SOBREVIVEU	3s	Q_ITEMS sem endCursor (paginação quebra na API real)	
+M03	SOBREVIVEU	3s	Q_ITEMS declara $cursor sem usar (erro de validação na API real)	
+M04	MORTA	5s	ponte aceita nonce repetido	o núcleo recusa requisições sem assinatura válida, antigas ou repetidas
+M05	SOBREVIVEU	5s	ponte autentica dispositivo revogado	
+M06	MORTA	5s	ponte ignora relógio (assinatura antiga aceita)	o núcleo recusa requisições sem assinatura válida, antigas ou repetidas
+M07	SOBREVIVEU	5s	ponte aceita método diferente do da operação	
+M08	MORTA	5s	cliente da ponte aceita job sem assinatura válida	o executor recusa pedidos fora do protocolo, mesmo assinados
+M09	MORTA	5s	núcleo aceita requisição sem assinatura válida	o núcleo recusa requisições sem assinatura válida, antigas ou repetidas
+M10	MORTA	1s	sem papel no projeto vira administrador	um usuário não enxerga nem altera projetos sem associação
+M11	MORTA	1s	históricos podem ser reescritos	colaborador não exclui o que registra decisão, aceite ou verificação | o histórico de uma solicitação só cresce, para qualquer papel
+M12	MORTA	3s	autoridade do GitHub desligada	a autoridade do GitHub é preservada mesmo para o proprietário
+M13	MORTA	1s	aprovação não exigida	papéis: observador lê, colaborador opera, só administrador aprova e verifica | REM-009: administrador não reaplica com a própria autoridade o conflito enviado por um colaborador | REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova
+M14	MORTA	1s	registro de outro projeto aceito	nenhum registro fica sem projeto ou com o projeto retirado
+M15	MORTA	1s	sessão revogada continua válida	logout, revogação individual e troca de senha encerram sessões
+M16	MORTA	1s	sessão ociosa não expira	sessões expiram por inatividade e por prazo absoluto
+M17	MORTA	27s	commits exclusivos por diferença simétrica	CLA-AUD-009: commits exclusivos saem da ancestralidade, mesmo além de 50 commits
+M18	MORTA	31s	exclusões sensíveis a caixa	CLA-AUD-004: exclusões valem sem distinção de caixa em leitura atual, histórica e diffs
+M19	MORTA	29s	arquivo .key deixa de ser sensível	CLA-AUD-003: diff de chave privada ou arquivo .env fora do vault não é exposto nem exportável
+M20	SOBREVIVEU	31s	troca de arquivo entre verificação e abertura aceita	
+M21	MORTA	1s	REM-009 desfeito	REM-009: administrador não reaplica com a própria autoridade o conflito enviado por um colaborador
+M22	SOBREVIVEU	1s	conflito visível com acesso a um só projeto do envio	
+M23	SOBREVIVEU	29s	segredo AWS não é ocultado	
+M24	MORTA	30s	chave privada não é ocultada	CLA-AUD-003: padrões conhecidos de segredo são ocultados e o texto comum é preservado | a exportação da revisão oculta segredos em todos os formatos e informa a contagem
+M25	MORTA	30s	proveniência commitada marcada como worktree (CLA-AUD-013)	CLA-AUD-006: snapshot commitado inclui nota removida só no worktree e ignora nota local | CLA-AUD-013: origem do documento e estado do worktree são separados, com datas da revisão
+M26	SOBREVIVEU	33s	documento ilegível some em silêncio (CLA-AUD-014)	
+M27	MORTA	4s	filtro de repositórios desligado (COD-AUD-006)	COD-AUD-002: pai fora dos repositórios autorizados fica sinalizado, sem expor título nem referência
+M28	MORTA	1s	concorrência otimista ignora versão base	aceite não se aplica a um trabalho que mudou em paralelo (campos acoplados)
+M29	SOBREVIVEU	1s	opId de outra conta tratado como duplicado	
+M30	MORTA	0s	REM-010 desfeito	REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova

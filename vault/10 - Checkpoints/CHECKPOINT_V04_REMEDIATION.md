@@ -108,3 +108,22 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Não corrigido, registrado:** um colaborador ainda exclui evidência `declared` de outra pessoa (só a verificada é protegida); a identidade de agente altera a sessão **em andamento** de outro agente. Ambos dependem de decisão de produto sobre posse de registro; classificados como abertos e não bloqueantes.
 
 **Próximo passo:** evidência do CI do Windows · Node 22.13.0; depois, meta-auditoria por mutação.
+
+## Bloco 4 · Meta-auditoria por mutação e diagnóstico do travamento (2026-12-01)
+
+**Estado inicial:** `73f9ec7` (local). CI de `abbc5b0` (run 46563931373): Ubuntu ×3 e Windows · Node 24 aprovados; **Windows · Node 22.13.0 cancelado de novo** pelo limite de 10 min. CLA-AUD-004 passou ali, o que confirma REM-002 no CI.
+
+**REM-001, evidência nova:** o reporter de progresso apontou `tests/claude-github-audit-v030.test.mjs` em execução de 65 s a 545 s, **sem nenhum teste individual** acima de 60 s. Os testes do arquivo terminam; é o processo do arquivo que não encerra (algum recurso mantém o event loop). O arquivo não mudou desde a v0.3.2, mas o servidor que ele sobe mudou. Não reproduzido no Windows local (22.13.0, 24, 26). Diagnóstico acrescentado: `scripts/hang-diagnostics.mjs`, carregado com `--import` só no CI, imprime processos filhos, sockets, servidores e timers ainda ativos se um arquivo continuar vivo após 90 s (validado com um processo filho deixado vivo de propósito). Não altera tempo limite nem resultado.
+
+**Meta-auditoria:** 30 mutações controladas e temporárias nas defesas críticas (`scripts/meta-audit/`; resultados em `docs/evidence/v04-remediation/`). Cada mutação é aplicada, a suíte correspondente roda e o arquivo é restaurado do conteúdo lido antes.
+
+- **Antes:** 21 mortas, **9 sobreviventes** (REM-011): M02 `Q_ITEMS` sem `endCursor`; M03 `$cursor` declarado e não usado (a API real recusaria); M05 dispositivo revogado autenticado; M07 método trocado na ponte; M20 troca de arquivo aceita (coberta pelo teste de REM-002, que não estava na lista); M22 conflito de envio multiprojeto visível; M23 chave AWS não ocultada; M26 documento ilegível sumindo em silêncio (CLA-AUD-014 no worktree); M29 `opId` de outra conta tratado como duplicado.
+- **Causa comum:** testes sem cenário negativo para a defesa (M05, M07, M22, M23, M26, M29) e fixtures permissivas do GitHub (M02, M03), a mesma classe do incidente `Q_ITEMS`: a fixture devolvia `endCursor` mesmo quando a consulta não o pedia.
+- **Correções nos testes:** `tests/helpers/graphql-contract.mjs` (contrato entre consulta e fixture: toda chave da resposta precisa estar selecionada; variáveis declaradas e usadas coincidem), aplicado em `tests/fixtures/github.mjs` (violação também marca o arquivo como falho, porque o cliente transforma exceção em "indisponível" e a sincronização tolera falhas parciais) e em `tests/v04-github-queries.test.mjs`; testes novos em `v04-remediation` e `v04-bridge`.
+- **Depois:** as 9 sobreviventes morrem; **30/30**. Nenhum critério de aceite existente foi alterado.
+
+**Testes:** suíte completa local, modo CI (Node 26): 272 testes, 270 aprovados, 2 pulados; sem aviso de processo vivo.
+
+**Limite da meta-auditoria:** as mutações cobrem as defesas escolhidas, não o código inteiro. CLA-AUD-001 e 002 (filtros e assinatura no Git) só rodam fora do Windows e não foram mutadas localmente.
+
+**Próximo passo:** publicar e ler, no job Windows · Node 22.13.0, os recursos ativos impressos pelo diagnóstico.

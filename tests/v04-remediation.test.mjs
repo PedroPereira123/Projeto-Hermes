@@ -90,3 +90,71 @@ test('REM-010: sessão de agente em andamento continua editável até ser encerr
   assert.equal((await hermes.change(worker, s => { Object.assign(s.agentRuns.find(x => x.id === run.id), {state: 'finished', end: '2026-11-30T01:00:00Z', handoff: 'feito'}) })).status, 200)
   assert.equal((await hermes.change(worker, s => { s.agentRuns.find(x => x.id === run.id).handoff = 'reescrito' })).status, 403)
 })
+
+// REM-011 (meta-auditoria): testes que faltavam para defesas que sobreviveram a mutações controladas.
+// Cada teste cita a mutação que passou sem ser detectada (ver CHECKPOINT_V04_REMEDIATION, bloco 4).
+
+test('REM-011/M22: conflito com envio em vários projetos não aparece a quem escreve em só um deles', async t => {
+  const {startHermes} = await import('./helpers/v04-http.mjs')
+  const hermes = await startHermes(t)
+  const orionOnly = await hermes.member('olga', {orion: 'collaborator'})
+  const stale = (await hermes.owner('/api/hermes/state')).json
+  assert.equal((await hermes.change(hermes.owner, s => { s.nodes.find(n => n.id === 'atlas-6').priority = 4 })).status, 200)
+  const before = stale.state.nodes.find(n => n.id === 'atlas-6').priority
+  const ops = [
+    {type: 'update', collection: 'nodes', project: 'atlas', key: 'atlas-6', base: stale.versions['nodes\natlas\natlas-6'], fields: {priority: {before, after: 1}}},
+    {type: 'update', collection: 'nodes', project: 'orion', key: 'orion-1', base: stale.versions['nodes\norion\norion-1'], fields: {weight: {before: stale.state.nodes.find(n => n.id === 'orion-1').weight, after: 9}}}
+  ]
+  assert.equal((await hermes.owner('/api/hermes/changes', {body: {opId: 'rem-011-m22', epoch: stale.epoch, ops}})).status, 409)
+  const [conflict] = (await hermes.owner('/api/hermes/conflicts')).json.conflicts
+  assert.ok(conflict)
+  assert.deepEqual((await orionOnly('/api/hermes/conflicts')).json.conflicts, [])
+  assert.equal((await orionOnly('/api/hermes/conflicts/' + conflict.id, {body: {choice: 'discard'}})).status, 404)
+})
+
+test('REM-011/M23: cada padrão conhecido de segredo é ocultado', async () => {
+  const {redact, MARK} = await import('../dist/domain/redact.mjs')
+  // Montados em partes para que o próprio repositório não contenha os padrões.
+  const samples = {
+    github: 'gh' + 'p_' + 'a'.repeat(36), githubPat: 'github' + '_pat_' + 'b'.repeat(30), openai: 's' + 'k-' + 'c'.repeat(30),
+    notion: 'secret' + '_' + 'd'.repeat(40), notionNtn: 'nt' + 'n_' + 'e'.repeat(40), aws: 'AK' + 'IA' + 'F'.repeat(16),
+    jwt: 'ey' + 'J' + 'g'.repeat(12) + '.' + 'h'.repeat(12) + '.' + 'i'.repeat(12), slack: 'xo' + 'xb-' + 'j'.repeat(20),
+    google: 'AI' + 'za' + 'k'.repeat(35), stripe: 's' + 'k_live_' + 'l'.repeat(20), npm: 'np' + 'm_' + 'm'.repeat(36),
+    key: '-----BEGIN ' + 'PRIVATE KEY-----\nAAAA\n-----END ' + 'PRIVATE KEY-----'
+  }
+  for (const [name, value] of Object.entries(samples)) {
+    const result = redact('antes ' + value + ' depois')
+    assert.ok(result.includes(MARK), name)
+    assert.ok(!result.includes(value), name)
+  }
+  assert.equal(redact('const token = obter()'), 'const token = obter()')
+})
+
+test('REM-011/M26: documento do worktree que não pode ser lido aparece como indisponível, não some', async t => {
+  const {mkdtemp, mkdir, writeFile, rm} = await import('node:fs/promises')
+  const os = await import('node:os'), path = await import('node:path')
+  const {createLocalVault} = await import('../server/memory/local.mjs')
+  const root = await mkdtemp(path.join(os.tmpdir(), 'atlas-rem-011-'))
+  t.after(() => rm(root, {recursive: true, force: true}))
+  await mkdir(path.join(root, 'vault'))
+  await writeFile(path.join(root, 'vault', 'a.md'), '# A\n')
+  await writeFile(path.join(root, 'vault', 'binario.md'), Buffer.from([0x23, 0x00, 0x41]))
+  const result = await (await createLocalVault(root, ['vault'])).refresh()
+  assert.deepEqual(result.documents.map(d => d.path), ['vault/a.md'])
+  assert.deepEqual(result.unavailable, [{path: 'vault/binario.md', state: 'unavailable'}])
+})
+
+test('REM-011/M29: o identificador de envio de outra conta não faz a alteração sumir como duplicada', async t => {
+  const {temporaryRepository, client} = await import('./helpers/v04.mjs')
+  const {repo} = await temporaryRepository(t)
+  const {diffStates} = await import('../dist/domain/changes.mjs')
+  const send = (userId, priority) => {
+    const loaded = repo.loadState(), next = structuredClone(loaded.state)
+    next.nodes.find(n => n.id === 'atlas-6').priority = priority
+    return repo.applyChanges({opId: 'mesmo-id', epoch: loaded.epoch, ops: diffStates(loaded.state, next, loaded.versions), userId})
+  }
+  assert.equal(send('usr-a', 4).status, 'applied')
+  assert.equal(send('usr-a', 4).status, 'duplicate')
+  assert.equal(send('usr-b', 2).status, 'invalid')
+  assert.ok(client)
+})

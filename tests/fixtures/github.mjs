@@ -1,4 +1,5 @@
 // Respostas representativas e fictícias das APIs REST e GraphQL.
+import {assertResponseShape} from '../helpers/graphql-contract.mjs'
 export const response = (body, {status = 200, headers = {}} = {}) => new Response(JSON.stringify(body), {status, headers: {'content-type': 'application/json', ...headers}})
 
 const issue = (n, id, repo, title, extra = {}) => ({__typename: 'Issue', id, databaseId: 1000 + n, number: n, title, url: 'https://github.com/' + repo + '/issues/' + n, state: 'OPEN', stateReason: null, updatedAt: '2026-11-30T10:00:00Z', repository: {id: 'R_' + repo, nameWithOwner: repo}, milestone: null, assignees: {nodes: []}, closedByPullRequestsReferences: {nodes: []}, ...extra})
@@ -13,12 +14,20 @@ const first = [
 const second = [item('PVTI_3', issue(3, 'I_3', 'acme/web', 'Dependente', {blockedBy: blockers([link(2, 'I_2', 'acme/api')])}), 'Triagem'), item('PVTI_4', {__typename: 'DraftIssue', id: 'DI_1', title: 'Rascunho'}, null)]
 const summary = {id: 'PVT_1', number: 4, title: 'Roadmap Acme', url: 'https://github.com/orgs/acme/projects/4', closed: false, updatedAt: '2026-11-30T10:00:00Z'}
 
+const reply = (...args) => response(...args)
+
 export function fixtureFetch({fail = '', redacted = false} = {}) {
   return async (url, init) => {
     const {pathname} = new URL(url)
     if (fail && pathname.endsWith(fail)) return response({message: 'sem acesso'}, {status: 403})
     if (pathname === '/graphql') {
       const {query, variables} = JSON.parse(init.body)
+      // REM-011: a resposta só traz o que a consulta seleciona. O cliente transforma exceções do fetch em
+      // "indisponível" e a sincronização tolera falhas parciais; por isso a violação também marca o arquivo como falho.
+      const response = (body, options) => {
+        try { if (body?.data) assertResponseShape(query, body.data) } catch (error) { console.error('[contrato GraphQL] ' + error.message); process.exitCode = 1; throw error }
+        return reply(body, options)
+      }
       if (query.includes('items(')) {
         // Com falha simulada, a Issue 3 tem mais bloqueadores que uma página, o que exige REST.
         const paged = fail ? [item('PVTI_3', issue(3, 'I_3', 'acme/web', 'Dependente', {blockedBy: blockers([link(2, 'I_2', 'acme/api')], true)}), 'Triagem'), second[1]] : second

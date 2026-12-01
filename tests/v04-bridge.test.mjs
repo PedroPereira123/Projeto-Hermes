@@ -167,3 +167,20 @@ test('ponte desconectada responde com indisponibilidade, sem travar', async t =>
   assert.equal(response.status, 503)
   assert.equal(response.json.error.code, 'bridge_offline')
 })
+
+// REM-011 (meta-auditoria): mutações M05 e M07 passavam sem nenhum teste falhar.
+test('REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação', async t => {
+  const hermes = await startHermes(t)
+  const {stateDirectory, finished} = await connect(t, hermes)
+  // "git" é uma operação GET: o mesmo nome por POST não chega ao executor.
+  assert.equal((await memory(hermes.owner, 'git', {body: {}})).status, 403)
+  const identity = JSON.parse(await readFile(path.join(stateDirectory, 'identity.json'), 'utf8'))
+  assert.equal((await hermes.owner('/api/hermes/bridge/devices/' + identity.deviceId, {method: 'DELETE'})).status, 200)
+  assert.equal(await finished, 'revoked')
+  const anonymous = hermes.agent()
+  for (const [route, payload] of [['/api/bridge/result', {jobId: 'job-inexistente', status: 200, data: {}}], ['/api/bridge/poll', {sources: [], waitMs: 50}]]) {
+    const body = JSON.stringify(payload)
+    const headers = signRequest({deviceId: identity.deviceId, privateKey: identity.privateKey, method: 'POST', route, body})
+    assert.equal((await anonymous(route, {body, headers})).status, 401, route)
+  }
+})
