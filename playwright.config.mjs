@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: [['list']],
   use: {baseURL: 'http://127.0.0.1:8131', channel: process.env.ATLAS_BROWSER || 'msedge', trace: 'retain-on-failure'},
   webServer: [
-    {command: 'node server/index.mjs', url: 'http://127.0.0.1:8131', env: {ATLAS_PORT: '8131', ATLAS_GITHUB_MODE: 'demo'}, reuseExistingServer: false},
+    {command: 'node server/index.mjs', url: 'http://127.0.0.1:8131', env: {ATLAS_PORT: '8131', ATLAS_GITHUB_MODE: 'demo', ATLAS_PERSISTENCE: 'off'}, reuseExistingServer: false},
     {command: 'node e2e/readonly-server.mjs', url: 'http://127.0.0.1:8132', reuseExistingServer: false}
   ]
 })

@@ -1,0 +1,81 @@
+// Autorização por projeto e preservação da autoridade externa. Decidido no servidor, registro a registro.
+import {same} from '../../dist/domain/changes.mjs'
+
+const denied = message => Object.assign(Error(message), {status: 403, code: 'forbidden'})
+const hidden = () => Object.assign(Error('Projeto inexistente.'), {status: 404, code: 'not_found'})
+
+export const canWrite = role => ['owner', 'admin', 'collaborator'].includes(role)
+export const canApprove = role => ['owner', 'admin'].includes(role)
+export const canManage = canApprove
+export const canExport = role => ['owner', 'admin', 'collaborator', 'observer'].includes(role)
+
+const moved = (current, next, field) => !same(current?.[field], next?.[field])
+const becomes = (current, next, field, values) => values.includes(next?.[field]) && moved(current, next, field)
+
+// Atos de aceite, decisão e verificação.
+function requiresApproval(collection, current, next) {
+  if (!next) return false
+  if (collection === 'approvals') return current ? moved(current, next, 'status') : !['Aguardando aprovação'].includes(next.status)
+  if (collection === 'decisions') return becomes(current, next, 'status', ['Aprovada', 'Rejeitada', 'Substituída']) || (!!next.approver && moved(current, next, 'approver'))
+  if (collection === 'nodes') return becomes(current, next, 'approval', ['approved', 'rejected']) || becomes(current, next, 'review', ['approved']) ||
+    // Retirar uma exigência de aceite conclui o trabalho sem aceite.
+    (!!current?.requiresReview && !next.requiresReview) || (current?.approval === 'awaiting' && next.approval === 'not_required')
+  if (collection === 'milestones') return becomes(current, next, 'approval', ['approved', 'rejected'])
+  if (collection === 'evidence') return becomes(current, next, 'verification', ['verified'])
+  if (collection === 'events') return next.nature === 'human_decision'
+  return false
+}
+
+const GITHUB_NODE_FIELDS = ['title', 'description', 'descriptionTruncated', 'kind', 'preliminary', 'execution', 'progress', 'parent', 'parentOutside', 'childrenOutside', 'external', 'fields', 'labels', 'assignees', 'pullRequests', 'commits', 'sync', 'estimate']
+const IMPORTED_ORIGINS = ['GitHub', 'GitHub Actions']
+const externalNode = record => !!record?.external?.connectionId
+
+// Dados do GitHub só mudam pela sincronização feita pelo próprio servidor.
+function guardExternal(op, current, next) {
+  const protect = message => { throw denied(message || 'Este dado vem do GitHub. Altere na origem e sincronize.') }
+  const record = current || next
+  if (op.collection === 'connections') protect('A conexão é mantida pela sincronização.')
+  if (op.collection === 'dependencies' && (current?.source === 'github' || next?.source === 'github')) protect()
+  if (op.collection === 'projects' && String(record?.origin || '').startsWith('github') && (!current || !next || moved(current, next, 'name') || moved(current, next, 'description') || moved(current, next, 'origin') || moved(current, next, 'url'))) protect()
+  if (op.collection === 'nodes') {
+    if (!current) { if (externalNode(next)) protect() }
+    else if (externalNode(current)) {
+      if (!next) protect()
+      if (GITHUB_NODE_FIELDS.some(field => moved(current, next, field))) protect()
+      for (const field of current.external.ownedFields || []) if (moved(current, next, field)) protect()
+      // Só um bloqueio sem origem no GitHub pode ser removido aqui (bloqueio legado).
+      if (moved(current, next, 'blocked') && (next.blocked || current.blocked?.source === 'github')) protect()
+    } else if (next && externalNode(next)) protect()
+  }
+  if (op.collection === 'milestones' && (current?.externalId || next?.externalId) && (!current || !next || Object.keys({...current, ...next}).some(field => field !== 'approval' && moved(current, next, field)))) protect()
+  if (op.collection === 'evidence') {
+    if (!current && next && (next.verification === 'imported' || IMPORTED_ORIGINS.includes(next.origin))) protect('Evidência importada só é criada pela importação do servidor.')
+    if (current && IMPORTED_ORIGINS.includes(current.origin) && (!next || ['origin', 'ref', 'title', 'node', 'externalState', 'linked', 'commit'].some(field => moved(current, next, field)))) protect()
+    if (current && next && next.verification === 'imported' && current.verification !== 'imported') protect()
+  }
+}
+
+function guardAgent(op, current, next) {
+  const create = op.type === 'create' && next
+  if (create && op.collection === 'evidence' && next.verification === 'declared' && !IMPORTED_ORIGINS.includes(next.origin)) return
+  if (create && op.collection === 'events' && ['agent_claim', 'operation'].includes(next.nature)) return
+  if (op.collection === 'agentRuns' && next) return
+  throw denied('Identidades de agente apenas declaram evidências, eventos e sessões.')
+}
+
+// Devolve o verificador usado dentro da transação. roleOf responde o papel no projeto, ou null.
+export function authorizeChange(user, roleOf, origin = 'ui') {
+  return (op, current, next) => {
+    // Só o proprietário da instância cria projetos.
+    const creating = op.collection === 'projects' && op.type === 'create' && !current
+    const role = user.isOwner ? 'owner' : roleOf(op.project)
+    if (!role) throw hidden()
+    if (creating && !user.isOwner) throw denied('Só o proprietário cria projetos.')
+    if (origin !== 'ui') return
+    if (role === 'agent') guardAgent(op, current, next)
+    else if (!canWrite(role)) throw denied('Seu papel neste projeto é somente leitura.')
+    if (op.collection === 'projects' && current && !canManage(role)) throw denied('Alterar o projeto exige administração.')
+    if (requiresApproval(op.collection, current, next) && !canApprove(role)) throw denied('Aprovar, decidir e verificar exigem papel de administrador ou proprietário.')
+    guardExternal(op, current, next)
+  }
+}

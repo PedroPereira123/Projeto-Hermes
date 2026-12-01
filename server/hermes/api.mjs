@@ -1,0 +1,153 @@
+// Rotas /api/hermes/*: identidade, estado central, conflitos, migração e exportação.
+import {createAuth, SESSION_ABSOLUTE_MS} from '../auth/auth.mjs'
+import {authorizeChange, canExport, canManage, canWrite} from '../auth/permissions.mjs'
+import {openRepository} from '../persistence/repository.mjs'
+import {previewMigration, applyMigration, readImport} from '../persistence/migration.mjs'
+import {createSyncService} from './sync.mjs'
+import {VERSION} from '../../dist/domain/store.mjs'
+import {seed} from '../../dist/model.mjs'
+import path from 'node:path'
+
+const SMALL = 8192, STATE = 8 * 1024 * 1024, FILE = 24 * 1024 * 1024
+const COOKIE = 'hermes_session'
+const fail = (status, code, message) => Object.assign(Error(message), {status, code})
+const RESULT_STATUS = {applied: 200, duplicate: 200, discarded: 200, conflict: 409, stale: 409, invalid: 422}
+
+export const sessionToken = req => new RegExp('(?:^|;\\s*)' + COOKIE + '=([\\w-]+)').exec(req.headers.cookie || '')?.[1]
+const cookie = (token, age) => COOKIE + '=' + token + '; HttpOnly; SameSite=Strict; Path=/api; Max-Age=' + age
+
+export function createHermes(config, {provider, now = Date.now}) {
+  const repo = openRepository(path.join(config.dataDir, 'hermes.db'), {now})
+  const auth = createAuth(repo, {now, setupCode: config.setupCode, scryptCost: config.scryptCost})
+  const sync = createSyncService({repo, provider, config, now})
+
+  const identify = req => auth.authenticate(sessionToken(req))
+  const principal = user => ({userId: user.id, kind: user.kind, isOwner: user.isOwner})
+  const authorizer = user => authorizeChange(principal(user), project => auth.roleOf(user, project), 'ui')
+  const role = (user, project) => {
+    const found = auth.roleOf(user, project)
+    if (!found) throw fail(404, 'not_found', 'Projeto inexistente.')
+    return found
+  }
+  const ownerOnly = user => { if (!user.isOwner) throw fail(403, 'forbidden', 'Ação reservada ao proprietário.') }
+  const requireManage = (user, project) => { if (!canManage(role(user, project))) throw fail(403, 'forbidden', 'Ação reservada à administração do projeto.') }
+
+  function stateFor(user) {
+    const roles = auth.rolesOf(user)
+    return {...repo.loadState(Object.keys(roles)), roles, user}
+  }
+
+  // Devolve [status, corpo, cabeçalhos]. Rotas públicas vêm antes da exigência de sessão.
+  async function handle(route, req, url, body, signal, extensions) {
+    const method = req.method
+    if (route === 'status' && method === 'GET') {
+      const session = identify(req)
+      return [200, {persistence: true, setupRequired: auth.needsSetup(), authenticated: !!session, user: session?.user || null, githubMode: config.mode}]
+    }
+    const open = async (token, user) => [200, {ok: true, user}, {'Set-Cookie': cookie(token, SESSION_ABSOLUTE_MS / 1000)}]
+    if (route === 'setup' && method === 'POST') {
+      const input = await body(SMALL)
+      const user = await auth.createOwner(input)
+      return open(auth.startSession(user.id, req.headers['user-agent']), user)
+    }
+    if (route === 'login' && method === 'POST') {
+      const input = await body(SMALL)
+      const result = await auth.login({...input, label: req.headers['user-agent']})
+      return open(result.token, result.user)
+    }
+
+    const session = identify(req)
+    if (!session) throw fail(401, 'unauthenticated', 'Entre para continuar.')
+    const user = session.user, [head, id, action] = route.split('/')
+    const project = url.searchParams.get('project') || ''
+
+    if (route === 'logout' && method === 'POST') { auth.revokeToken(sessionToken(req)); return [200, {ok: true}, {'Set-Cookie': cookie('', 0)}] }
+    if (route === 'sessions' && method === 'GET') return [200, {sessions: auth.sessions(user.id, session.sessionId)}]
+    if (route === 'sessions/revoke-others' && method === 'POST') { auth.revokeAll(user.id, session.sessionId); return [200, {ok: true}] }
+    if (head === 'sessions' && id && method === 'DELETE') { auth.revoke(user.id, id); return [200, {ok: true}] }
+    if (route === 'password' && method === 'POST') {
+      const input = await body(SMALL)
+      await auth.changePassword(user.id, input.current, input.next, session.sessionId)
+      return [200, {ok: true}]
+    }
+
+    if (route === 'users' && method === 'GET') { ownerOnly(user); return [200, {users: auth.users()}] }
+    if (route === 'users' && method === 'POST') { ownerOnly(user); return [200, {user: await auth.createUser(await body(SMALL))}] }
+    if (head === 'users' && action === 'disable' && method === 'POST') { ownerOnly(user); auth.disable(id); return [200, {ok: true}] }
+    if (route === 'members' && method === 'GET') { requireManage(user, project); return [200, {members: auth.members(project)}] }
+    if (route === 'members' && method === 'POST') {
+      const input = await body(SMALL)
+      requireManage(user, String(input.project || ''))
+      auth.setRole(input.project, input.userId, input.role ?? null)
+      return [200, {ok: true}]
+    }
+
+    if (route === 'state' && method === 'GET') return [200, stateFor(user)]
+    if (route === 'revision' && method === 'GET') return [200, {revision: repo.revision(), epoch: repo.epoch()}]
+    if (route === 'changes' && method === 'POST') {
+      const input = await body(STATE)
+      // A origem é definida pelo servidor: o que o cliente disser é ignorado.
+      const result = repo.applyChanges({opId: input.opId, epoch: input.epoch, ops: input.ops, userId: user.id, origin: 'ui', authorize: authorizer(user)})
+      return [RESULT_STATUS[result.status], result.status === 'invalid' ? {error: {code: 'invalid_change', message: result.message}, ...result} : result]
+    }
+    if (route === 'history' && method === 'GET') {
+      role(user, project)
+      return [200, {history: repo.history({project, collection: url.searchParams.get('collection'), key: url.searchParams.get('key')})}]
+    }
+    // Um conflito só aparece e só é resolvido por quem escreve em todos os projetos do envio.
+    const reachable = conflict => conflict && [conflict.project, ...(conflict.request?.ops || []).map(op => op.project)].every(p => canWrite(auth.roleOf(user, p)))
+    if (route === 'conflicts' && method === 'GET') return [200, {conflicts: repo.listConflicts().filter(c => reachable(repo.conflictRequest(c.id)))}]
+    if (head === 'conflicts' && id && method === 'POST') {
+      const input = await body(SMALL)
+      if (!reachable(repo.conflictRequest(id))) throw fail(404, 'not_found', 'Conflito inexistente.')
+      const result = repo.resolveConflict(id, input.choice, {userId: user.id, authorize: authorizer(user)})
+      return [RESULT_STATUS[result.status], result]
+    }
+
+    if (route === 'export' && method === 'GET') {
+      const allowed = Object.entries(auth.rolesOf(user)).filter(([, r]) => canExport(r)).map(([p]) => p)
+      if (!allowed.length && !user.isOwner) throw fail(403, 'forbidden', 'Sua conta não pode exportar.')
+      const {state} = repo.loadState(allowed)
+      auth.audit(user.id, 'export', allowed.length + ' projeto(s)')
+      return [200, {format: 'atlas-backup', version: VERSION, exportedAt: new Date(now()).toISOString(), state}]
+    }
+    if (head === 'migration' && method === 'POST') {
+      ownerOnly(user)
+      const input = await body(FILE)
+      if (id === 'preview') return [200, previewMigration(repo, input.content)]
+      if (id === 'apply') return [200, applyMigration(repo, input.content, {hash: input.hash, replace: Array.isArray(input.replace) ? input.replace.map(String) : [], userId: user.id})]
+    }
+    if (route === 'quarantine' && method === 'GET') { ownerOnly(user); return [200, {items: repo.quarantine()}] }
+    if (route === 'replace' && method === 'POST') {
+      ownerOnly(user)
+      const input = await body(FILE)
+      const {state, quarantined} = input.demo === true ? {state: seed(), quarantined: 0} : readImport(input.content)
+      const result = repo.replaceState(state, {userId: user.id, origin: input.demo === true ? 'seed' : 'restore'})
+      auth.audit(user.id, 'replace_state', input.demo === true ? 'demonstração' : 'backup')
+      return [200, {epoch: result.epoch, quarantined, backedUp: !!result.backup}]
+    }
+    if (route === 'backup' && method === 'POST') {
+      ownerOnly(user)
+      const file = repo.backup('manual')
+      auth.audit(user.id, 'backup')
+      return [200, {file: path.basename(file)}]
+    }
+
+    if (route === 'sync' && method === 'POST') {
+      const input = await body(SMALL)
+      const connection = sync.connectionFor(input)
+      // Importar um Project novo expõe o que o token alcança: fica com o proprietário.
+      if (!connection) { if (input.project) role(user, input.project); ownerOnly(user) }
+      else if (!canWrite(role(user, connection.p))) throw fail(403, 'forbidden', 'Seu papel neste projeto é somente leitura.')
+      await extensions.guardSync?.(input, connection)
+      return [200, await sync.sync({project: input.project, externalProjectId: input.externalProjectId, mapping: connection && !user.isOwner ? undefined : input.mapping}, {userId: user.id, signal})]
+    }
+    if (route === 'sync' && method === 'GET') return [200, {sync: sync.status(Object.keys(auth.rolesOf(user)))}]
+
+    const extended = await extensions.route?.({route, head, id, action, method, user, body, url, signal, role, requireManage, ownerOnly, fail})
+    if (extended) return extended
+    throw fail(404, 'not_found', 'Rota inexistente.')
+  }
+
+  return {repo, auth, sync, handle, identify, role, SMALL, close: () => repo.close()}
+}

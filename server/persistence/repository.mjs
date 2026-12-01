@@ -289,18 +289,26 @@ export function openRepository(file, {now = Date.now} = {}) {
     const items = [...flatten(state).values()]
     return [...items.filter(i => !PREPENDED.includes(i.collection)), ...items.filter(i => PREPENDED.includes(i.collection)).reverse()]
   }
+  const restoreMemberships = list => {
+    for (const m of list) if (one('SELECT 1 AS x FROM projects WHERE id = ?', m.project_id)) run('INSERT OR IGNORE INTO memberships (project_id, user_id, role) VALUES (?, ?, ?)', m.project_id, m.user_id, m.role)
+  }
+  // As associações saem junto com o projeto.
   function deleteProject(id) {
+    run('DELETE FROM memberships WHERE project_id = ?', id)
     for (const collection of RECORD_COLLECTIONS) run('DELETE FROM ' + table(collection) + ' WHERE project_id = ?', id)
     run('DELETE FROM projects WHERE id = ?', id)
   }
 
-  // Substitui o estado inteiro (restauração). Muda a identidade e guarda uma cópia antes.
+  // Substitui o estado inteiro (restauração). Muda a identidade, guarda uma cópia antes e
+  // mantém as associações dos projetos que continuam existindo.
   function replaceState(state, {userId = null, origin = 'restore', backupFirst = true} = {}) {
     const copy = backupFirst && one('SELECT count(*) AS n FROM projects').n ? backup('antes-de-substituir') : null
     transaction(() => {
       const opId = 'replace-' + randomUUID()
+      const memberships = all('SELECT project_id, user_id, role FROM memberships')
       for (const {id} of all('SELECT id FROM projects')) deleteProject(id)
       insertRecords(ordered(state), {userId, origin, opId})
+      restoreMemberships(memberships)
       run('UPDATE workspace SET epoch = ?, revision = revision + 1 WHERE id = 1', newEpoch())
       run('UPDATE conflicts SET status = ?, resolved_at = ? WHERE status = ?', 'discarded', at(), 'open')
       run('DELETE FROM sync_state')
@@ -313,8 +321,10 @@ export function openRepository(file, {now = Date.now} = {}) {
     const copy = replace.length ? backup('antes-de-importar') : null
     transaction(() => {
       const opId = 'import-' + randomUUID()
+      const memberships = all('SELECT project_id, user_id, role FROM memberships')
       for (const id of replace) deleteProject(id)
       insertRecords(ordered(state), {userId, origin, opId})
+      restoreMemberships(memberships.filter(m => replace.includes(m.project_id)))
       // Uma troca de projeto invalida alterações pedidas ao conteúdo anterior.
       if (replace.length) run('UPDATE workspace SET epoch = ? WHERE id = 1', newEpoch())
       bumpRevision()

@@ -56,6 +56,14 @@ const only = (state, ids) => {
   return result
 }
 
+// Estado pronto para substituir o atual (restauração por arquivo).
+export function readImport(text) {
+  try {
+    const {clean, incompatible} = partition(parse(text).state)
+    return {state: clean, quarantined: incompatible.length}
+  } catch (error) { throw Object.assign(Error('Backup recusado: ' + error.message), {status: 422, code: 'invalid_backup'}) }
+}
+
 export function previewMigration(repo, text, {visible} = {}) {
   const hash = digest(text)
   try {
