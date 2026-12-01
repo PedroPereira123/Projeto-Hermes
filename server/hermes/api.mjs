@@ -148,6 +148,11 @@ export function createHermes(config, {provider, now = Date.now}) {
       return [200, await sync.sync({project: input.project, externalProjectId: input.externalProjectId, mapping: connection && !user.isOwner ? undefined : input.mapping}, {userId: user.id, signal})]
     }
     if (route === 'sync' && method === 'GET') return [200, {sync: sync.status(Object.keys(auth.rolesOf(user)))}]
+    if (route === 'ci' && method === 'POST') {
+      const input = await body(SMALL)
+      if (!canWrite(role(user, String(input.project || '')))) throw fail(403, 'forbidden', 'Seu papel neste projeto é somente leitura.')
+      return [200, await sync.importCi(input, {userId: user.id, signal})]
+    }
 
     const extended = await extensions.route?.({route, head, id, action, method, user, body, url, signal, role, requireManage, ownerOnly, fail})
     if (extended) return extended

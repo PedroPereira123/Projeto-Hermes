@@ -92,7 +92,8 @@ function reconcileEvidence(s, node, item, now) {
   }
   // O vínculo sumiu na origem: o registro permanece no histórico, marcado como desvinculado.
   if (item.relationsComplete !== false && !item.truncated?.some(k => k === 'closedByPullRequestsReferences' || k === 'timelineItems')) {
-    for (const e of s.evidence) if (e.node === node.id && e.origin === 'GitHub' && !incoming.some(x => x.ref === e.ref)) e.linked = false
+    // Evidências de CI têm importação própria e não dependem da lista de PRs e commits.
+    for (const e of s.evidence) if (e.node === node.id && e.origin === 'GitHub' && !e.ci && !incoming.some(x => x.ref === e.ref)) e.linked = false
   }
   return created
 }
@@ -128,6 +129,19 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
   // Remoção só pode ser concluída quando tudo foi consultado e nada está oculto.
   const conclusive = snap.complete === true && !redacted
   const byExternal = new Map(s.nodes.filter(n => n.p === p).map(n => [n.external.nodeId, n]))
+  // Issue transferida entre repositórios pode voltar com outro nodeId no mesmo item do Project:
+  // o nó local é reaproveitado, com seus registros (comportamento não homologado com a API real).
+  const present = new Set(visible.map(i => i.nodeId))
+  const byItem = new Map([...byExternal.values()].filter(n => n.external.projectItemId && !present.has(n.external.nodeId)).map(n => [n.external.projectItemId, n]))
+  const transferred = new Map()
+  for (const item of visible) {
+    const old = !byExternal.has(item.nodeId) && item.itemId ? byItem.get(item.itemId) : null
+    if (!old) continue
+    transferred.set(item.nodeId, {nodeId: old.external.nodeId, repository: old.external.repository || null, issueNumber: old.external.issueNumber ?? null, until: now})
+    byExternal.delete(old.external.nodeId)
+    byExternal.set(item.nodeId, old)
+    byItem.delete(item.itemId)
+  }
   const ids = new Map(visible.map(i => [i.nodeId, byExternal.get(i.nodeId)?.id || p + '-' + slug(i.nodeId)]))
   let added = 0, updated = 0
   const changes = []
@@ -174,7 +188,14 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
 
     const print = fingerprint(node.title, body)
     const previousMilestone = node.external.milestoneId
+    const moved = transferred.get(item.nodeId)
+    const identities = [...(node.external.previousIdentities || []), ...(moved ? [moved] : [])]
     node.external = {nodeId: item.nodeId, projectId: snap.project.nodeId, projectItemId: item.itemId, repositoryId: item.repositoryId || null, repository: item.repository || null, issueId: item.databaseId ?? null, issueNumber: item.number ?? null, milestoneId: item.milestone?.id || null, parentIssueId: item.parentNodeId || null, url: safeUrl(item.url), createdAt: item.createdAt || null, updatedAt: item.updatedAt, connectionId: 'conn-' + p, type: item.type, state: item.state || null, stateReason: item.stateReason || null, status: keepState ? known.status : statusOf(item, mapping), mappedExecution: state.execution, ownedFields: owned, fingerprint: print, subIssuesTotal: item.subIssuesTotal || 0}
+    if (identities.length) node.external.previousIdentities = identities
+    if (moved) {
+      node.external.nodeId = item.nodeId
+      logEvent(s, {p, node: node.id, title: 'Identidade externa alterada (transferência) · ' + node.title, by: 'Atlas Connect', source: 'GitHub', nature: 'sync', date: now, before: (moved.repository || '?') + '#' + (moved.issueNumber ?? '?'), after: (item.repository || '?') + '#' + (item.number ?? '?')})
+    }
     // Resposta incompleta sem marco não prova que ele foi removido.
     if (!whole && !item.milestone) node.external.milestoneId = previousMilestone || null
     node.fields = structuredClone(fieldList(item.fields))

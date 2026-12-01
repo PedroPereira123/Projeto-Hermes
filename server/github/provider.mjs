@@ -33,13 +33,28 @@ const Q_PROJECT = `query($id: ID!) { node(id: $id) { ... on ProjectV2 { ${SUMMAR
 const Q_FIELDS = `query($id: ID!, $cursor: String) { node(id: $id) { ... on ProjectV2 { fields(first: 100, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { ... on ProjectV2FieldCommon { id name } ... on ProjectV2SingleSelectField { options { id name } } } } } } }`
 const FIELD = 'field { ... on ProjectV2FieldCommon { id name } }'
 const REF = 'id number title url state stateReason updatedAt repository { id nameWithOwner }'
-const PAGE = 'totalCount pageInfo { hasNextPage }'
+const PAGE = 'totalCount pageInfo { hasNextPage endCursor }'
+const FIELD_VALUES = `__typename
+    ... on ProjectV2ItemFieldTextValue { text ${FIELD} } ... on ProjectV2ItemFieldDateValue { date ${FIELD} } ... on ProjectV2ItemFieldNumberValue { number ${FIELD} }
+    ... on ProjectV2ItemFieldSingleSelectValue { name optionId ${FIELD} } ... on ProjectV2ItemFieldIterationValue { title iterationId startDate duration ${FIELD} }`
+const PR_NODES = 'id number title url state isDraft mergedAt'
+const EVENT_NODES = `__typename
+        ... on ReferencedEvent { createdAt commit { oid url messageHeadline } }
+        ... on ClosedEvent { createdAt closer { __typename ... on Commit { oid url messageHeadline } } }`
+// Continuação de uma lista que não coube na consulta principal. "of" indica o dono da lista.
+const MORE = {
+  labels: {of: 'content', types: ['Issue'], nodes: 'name color'},
+  assignees: {of: 'content', types: ['Issue', 'DraftIssue'], nodes: 'login'},
+  closedByPullRequestsReferences: {of: 'content', types: ['Issue'], args: ', includeClosedPrs: true', nodes: PR_NODES},
+  timelineItems: {of: 'content', types: ['Issue'], args: ', itemTypes: [REFERENCED_EVENT, CLOSED_EVENT]', nodes: EVENT_NODES},
+  fieldValues: {of: 'item', types: ['ProjectV2Item'], nodes: FIELD_VALUES}
+}
+const moreQuery = name => `query($id: ID!, $cursor: String) { node(id: $id) { ${MORE[name].types.map(type => `... on ${type} { ${name}(first: 100, after: $cursor${MORE[name].args || ''}) { pageInfo { hasNextPage endCursor } nodes { ${MORE[name].nodes} } } }`).join(' ')} } }`
+const MAX_LIST_PAGES = 20, MAX_EXTRA_PAGES = 200
 // Uma única consulta traz hierarquia, bloqueios (com estado), marcos, PRs e commits vinculados.
 const Q_ITEMS = `query($id: ID!, $cursor: String) { node(id: $id) { ... on ProjectV2 { ${SUMMARY} items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes {
   id type isArchived updatedAt
-  fieldValues(first: 50) { ${PAGE} nodes { __typename
-    ... on ProjectV2ItemFieldTextValue { text ${FIELD} } ... on ProjectV2ItemFieldDateValue { date ${FIELD} } ... on ProjectV2ItemFieldNumberValue { number ${FIELD} }
-    ... on ProjectV2ItemFieldSingleSelectValue { name optionId ${FIELD} } ... on ProjectV2ItemFieldIterationValue { title iterationId startDate duration ${FIELD} } } }
+  fieldValues(first: 50) { ${PAGE} nodes { ${FIELD_VALUES} } }
   content { __typename
     ... on DraftIssue { id title body createdAt updatedAt assignees(first: 20) { ${PAGE} nodes { login } } }
     ... on PullRequest { id number title body url state isDraft createdAt updatedAt repository { id nameWithOwner } }
@@ -50,10 +65,8 @@ const Q_ITEMS = `query($id: ID!, $cursor: String) { node(id: $id) { ... on Proje
       parent { ${REF} }
       subIssuesSummary { total }
       blockedBy(first: 20) { ${PAGE} nodes { ${REF} } }
-      closedByPullRequestsReferences(first: 20, includeClosedPrs: true) { ${PAGE} nodes { id number title url state isDraft mergedAt } }
-      timelineItems(first: 30, itemTypes: [REFERENCED_EVENT, CLOSED_EVENT]) { ${PAGE} nodes { __typename
-        ... on ReferencedEvent { createdAt commit { oid url messageHeadline } }
-        ... on ClosedEvent { createdAt closer { __typename ... on Commit { oid url messageHeadline } } } } } } }
+      closedByPullRequestsReferences(first: 20, includeClosedPrs: true) { ${PAGE} nodes { ${PR_NODES} } }
+      timelineItems(first: 30, itemTypes: [REFERENCED_EVENT, CLOSED_EVENT]) { ${PAGE} nodes { ${EVENT_NODES} } } }
 } } } } }`
 
 const summary = n => ({nodeId: n.id, number: n.number, title: n.title, url: n.url, closed: n.closed, updatedAt: n.updatedAt})
@@ -176,7 +189,58 @@ export class RealGitHubProvider extends ReadOnlyProvider {
 
   async getProjectItems(id, options) {
     const r = await this.#connection(Q_ITEMS, {id}, d => d.node?.items, options)
-    return {complete: r.complete, errors: r.errors, project: summary(r.root.node), items: r.nodes.map(item => normalizeItem(item, !r.errors.length))}
+    const failures = await this.#completeLists(r.nodes, options?.signal)
+    return {complete: r.complete, errors: [...r.errors, ...failures], project: summary(r.root.node), items: r.nodes.map(item => normalizeItem(item, !r.errors.length))}
+  }
+
+  // Busca o restante das listas cortadas. Uma falha afeta só a lista do item; o que não for
+  // completado continua marcado como truncado.
+  async #completeLists(items, signal) {
+    const failures = []
+    let budget = MAX_EXTRA_PAGES
+    for (const item of items) {
+      for (const [name, list] of Object.entries(MORE)) {
+        const owner = list.of === 'item' ? item : item.content
+        let connection = owner?.[name]
+        if (!connection?.pageInfo?.hasNextPage || !connection.pageInfo.endCursor) continue
+        const nodes = [...connection.nodes]
+        try {
+          for (let page = 0; page < MAX_LIST_PAGES && connection.pageInfo.hasNextPage && budget > 0; page++, budget--) {
+            const {data, partial} = await this.client.graphql(moreQuery(name), {id: owner.id, cursor: connection.pageInfo.endCursor}, {signal})
+            const next = data.node?.[name]
+            if (!next || partial) throw new GitHubError('bad_response', 'Continuação de lista indisponível.')
+            nodes.push(...next.nodes)
+            connection = next
+          }
+          owner[name] = {...owner[name], pageInfo: connection.pageInfo, nodes}
+        } catch (error) {
+          // Credencial, limite ou cancelamento encerram a sincronização inteira.
+          if (['auth', 'rate_limit', 'cancelled'].includes(error.code)) throw error
+          failures.push('paginação de ' + name + ': ' + error.code)
+        }
+      }
+    }
+    return failures
+  }
+
+  // Resultados de verificação (GitHub Actions e outros) de um commit. Somente leitura.
+  async getCheckRuns(repository, sha, options = {}) {
+    if (!/^[0-9a-f]{40}$/.test(sha || '')) throw new GitHubError('invalid_path', 'Commit inválido.')
+    const runs = []
+    for (let page = 1; page <= 5; page++) {
+      const {data} = await this.client.rest(repoPath(repository) + '/commits/' + sha + '/check-runs?per_page=100&page=' + page, {...options, fresh: true})
+      if (!Array.isArray(data?.check_runs)) throw new GitHubError('bad_response', 'Resposta inesperada do GitHub.')
+      runs.push(...data.check_runs.map(run => ({name: String(run.name || 'verificação'), status: run.status || null, conclusion: run.conclusion || null, url: run.html_url || null, app: run.app?.slug || null, completedAt: run.completed_at || null})))
+      if (runs.length >= (data.total_count || 0) || !data.check_runs.length) return {complete: true, runs}
+    }
+    return {complete: false, runs}
+  }
+
+  async getPullRequestHead(repository, number, options = {}) {
+    if (!Number.isInteger(number) || number < 1) throw new GitHubError('invalid_path', 'Número de Pull Request inválido.')
+    const {data} = await this.client.rest(repoPath(repository) + '/pulls/' + number, {...options, fresh: true})
+    if (!/^[0-9a-f]{40}$/.test(data?.head?.sha || '')) throw new GitHubError('bad_response', 'Resposta inesperada do GitHub.')
+    return data.head.sha
   }
 
   async getIssues(id, options) {
@@ -228,6 +292,8 @@ export class RealGitHubProvider extends ReadOnlyProvider {
 }
 
 export class MockGitHubProvider extends ReadOnlyProvider {
+  async getCheckRuns() { return {complete: true, runs: []} }
+  async getPullRequestHead() { throw new GitHubError('not_found', 'A demonstração não tem Pull Requests consultáveis.') }
   async testConnection() { return {ok: true, login: 'demo', scopes: null, demo: true} }
   async getCapabilities() { return {login: 'demo', scopes: null, readProjects: true, writeEnabled: false, excessive: [], demo: true} }
   async listRepositories() { return {complete: true, repositories: demoRepositories} }

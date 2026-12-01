@@ -1,6 +1,7 @@
 // Sincronização feita no servidor: uma por Project, com histórico persistente e sem recriar estado substituído.
 import {randomUUID} from 'node:crypto'
 import {applyImport, markSyncFailure, DEFAULT_MAPPING} from '../../dist/domain/sync.mjs'
+import {importCiResults} from '../../dist/domain/ops.mjs'
 import {diffStates} from '../../dist/domain/changes.mjs'
 import {demoSnapshot} from '../../dist/data/github-demo.mjs'
 import {restrictRepositories} from '../github/provider.mjs'
@@ -72,9 +73,25 @@ export function createSyncService({repo, provider, config, now = Date.now}) {
     try { return await entry.promise } finally { signal?.removeEventListener('abort', leave) }
   }
 
+  // Só consulta o que já está vinculado ao item: a conta não escolhe repositórios nem commits.
+  async function importCi({project, node: nodeId, commit: sha, pullRequest}, {userId, signal} = {}) {
+    const epoch = repo.epoch()
+    const found = typeof nodeId === 'string' ? repo.record('nodes', project, nodeId)?.record : null
+    const connection = connectionFor({project})
+    const link = pullRequest !== undefined ? found?.pullRequests?.find(x => x.number === pullRequest) : /^[0-9a-f]{40}$/.test(sha || '') ? found?.commits?.find(x => x.oid === sha) : null
+    const repository = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/(?:pull|commit)\//.exec(link?.url || '')?.[1]
+    if (!found?.external?.connectionId || !connection || !repository) throw fail(404, 'not_linked', 'Este commit ou Pull Request não está vinculado ao item.')
+    if (connection.mode === 'demo' || config.mode !== 'readonly') throw fail(409, 'github_disabled', 'Importar resultados de CI exige a leitura real do GitHub.')
+    if (config.allowedRepos.length && !config.allowedRepos.includes(repository.toLowerCase())) throw fail(403, 'permission', 'Repositório fora de ATLAS_GITHUB_ALLOWED_REPOS.')
+    const head = pullRequest !== undefined ? await provider.getPullRequestHead(repository, pullRequest, {signal}) : sha
+    const {runs, complete} = await provider.getCheckRuns(repository, head, {signal})
+    const result = commit([project], epoch, userId, state => importCiResults(state, nodeId, {repository, sha: head, pullRequest: pullRequest ?? null, runs}))
+    return {...result, complete, sha: head}
+  }
+
   const status = projects => repo.all('SELECT * FROM sync_state').filter(row => projects.includes(row.project_id)).map(row => ({project: row.project_id, status: row.status, lastAttempt: row.last_attempt, lastSuccess: row.last_success, lastFailure: row.last_failure, failureCode: row.failure_code}))
   // Uma execução interrompida por queda do servidor não pode ficar "em andamento" para sempre.
   repo.run("UPDATE sync_state SET status = 'interrupted' WHERE status = 'running'")
 
-  return {sync, status, connectionFor, commit, busy: id => running.has(id)}
+  return {sync, importCi, status, connectionFor}
 }
