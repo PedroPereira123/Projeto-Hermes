@@ -1,7 +1,7 @@
 import {readdir, realpath, lstat, open} from 'node:fs/promises'
 import {constants} from 'node:fs'
 import path from 'node:path'
-import {excluded, failure, inside, isMarkdown, limit, safePath} from './paths.mjs'
+import {excluded, failure, inside, isMarkdown, limit, safePath, sameFile} from './paths.mjs'
 import {parseNote, relate, searchNotes} from './document.mjs'
 
 const sort = (a, b) => a < b ? -1 : a > b ? 1 : 0
@@ -112,7 +112,7 @@ export async function createLocalVault(directory, roots, {exclude = [], git, inc
           if (!force && cached?.fingerprint === fingerprint) { replacement.set(file, cached); continue }
           handle = await open(filename, constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0))
           const opened = await handle.stat()
-          if (!opened.isFile() || opened.dev !== info.dev || opened.ino !== info.ino || opened.size !== info.size || await verified(file) !== filename) throw failure('Documento alterado durante leitura.')
+          if (!opened.isFile() || !sameFile(info, opened) || await verified(file) !== filename) throw failure('Documento alterado durante leitura.')
           const buffer = Buffer.alloc(info.size + 1)
           const {bytesRead} = await handle.read(buffer, 0, buffer.length, 0)
           if (bytesRead !== info.size || buffer.subarray(0, bytesRead).includes(0)) throw failure('Documento indisponível.')

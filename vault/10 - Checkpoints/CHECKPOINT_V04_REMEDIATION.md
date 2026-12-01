@@ -49,3 +49,25 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 | REM-008 | protocolo | checkpoints da v0.4 escritos só ao final | corrigido nesta operação pelo registro por bloco |
 
 **Próximo passo:** bloco 1, reproduzir REM-001 e REM-002 no Windows local com Node 22.13.0 e 24.
+
+## Bloco 1 · CI no Windows: reprodução, REM-002 e instrumentação de REM-001 (2026-11-30)
+
+**Estado inicial:** `c4c61c6`. Node 22.13.0 e 24.23.0 instalados localmente com `fnm` (padrão do `fnm` mantido em `system`, Node 26.13.1).
+
+**Objetivo:** reproduzir as falhas dos jobs Windows sem alterar critérios de aceite.
+
+**Achados:**
+
+- **REM-002 (defeito de implementação, alta):** no Node 22.13.0 do Windows, `stat`/`lstat` por caminho devolvem `dev: 0`, enquanto o `fstat` do descritor aberto traz o volume real (sonda reproduzível em Node 22.13.0: `lstat 0`, `fstat 279188720`; Node 24.23.0: ambos `279188720`). A verificação anti-troca de `scanWorktree` (`server/memory/local.mjs`) compara `opened.dev !== info.dev` e marca **todo** documento do worktree como indisponível. Efeito no produto: no Node mínimo declarado, no Windows, o vault em modo worktree não lê nenhuma nota. O código vem da v0.3; o defeito só aparece porque a v0.4 elevou o mínimo para 22.13 (ADR-V04-009) sem executar esse Node no Windows. Reproduzido localmente: 3 falhas (CLA-AUD-004, "vault incremental…", CLA-AUD-013); no CI só a primeira apareceu porque o job foi cancelado antes dos outros arquivos.
+- **REM-001 (não reproduzido localmente):** a suíte completa não trava no Windows local com Node 22.13.0, 24 e 26, com concorrência 3 (como um runner de 4 vCPUs) e com `TEMP` em caminho curto 8.3 (como `RUNNER~1`). Pelos logs, o último arquivo concluído é `tests/claude-github-audit-ui.test.mjs` (COD-AUD-008/002); o runner segura a saída dos arquivos seguintes enquanto um arquivo anterior não termina, então o log do CI não identifica o arquivo preso.
+
+**Correções:**
+
+- `server/memory/paths.mjs`: `sameFile()` aceita `dev 0` do stat por caminho **somente no Windows**; inode e tamanho continuam obrigatórios e o caminho é verificado de novo depois da abertura. `server/memory/local.mjs` usa `sameFile()`.
+- `scripts/progress-reporter.mjs` + `scripts/test.mjs`: com `CI` definido, um segundo reporter grava em stderr, em tempo real, os arquivos e testes em execução há mais de 60 s. Não muda tempo limite, não repete testes, não altera o resultado.
+
+**Testes:** `tests/v04-remediation.test.mjs` (2 testes de REM-002, vermelhos antes da correção). Suíte completa local (Windows 11): Node 22.13.0, 24.23.0 e 26.13.1, 261 aprovados e 2 pulados cada. Reporter validado com um teste propositalmente lento fora do repositório.
+
+**Pendências:** REM-001 depende da evidência do CI com o reporter novo.
+
+**Próximo passo:** publicar na branch e ler o log do job Windows.
