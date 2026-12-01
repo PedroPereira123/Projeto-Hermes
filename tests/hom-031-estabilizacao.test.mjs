@@ -68,3 +68,16 @@ test('HOM-031-003: fechamento da Issue vale mesmo com os campos cortados', () =>
   assert.equal(c.node(1).execution, 'executed')
 })
 
+// HOM-031-004
+test('HOM-031-004: marco nulo em resposta parcial preserva membro e identidade', () => {
+  const c = setup(), mark = c.s.milestones.find(m => m.p === c.p)
+  c.snap.complete = false; c.snap.items[0].relationsComplete = false; c.snap.items[0].milestone = null
+  c.again()
+  assert.deepEqual(mark.members, [c.node(1).id])
+  assert.equal(c.node(1).external.milestoneId, 'M_HOM')
+  c.snap.complete = true; c.snap.items[0].relationsComplete = true
+  c.again()
+  assert.deepEqual(mark.members, [])
+  assert.equal(c.node(1).external.milestoneId, null)
+})
+

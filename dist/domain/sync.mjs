@@ -170,7 +170,10 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     else if (whole || fresh) { node.parent = p; node.parentOutside = null }
 
     const print = fingerprint(node.title, body)
+    const previousMilestone = node.external.milestoneId
     node.external = {nodeId: item.nodeId, projectId: snap.project.nodeId, projectItemId: item.itemId, repositoryId: item.repositoryId || null, repository: item.repository || null, issueId: item.databaseId ?? null, issueNumber: item.number ?? null, milestoneId: item.milestone?.id || null, parentIssueId: item.parentNodeId || null, url: safeUrl(item.url), createdAt: item.createdAt || null, updatedAt: item.updatedAt, connectionId: 'conn-' + p, type: item.type, state: item.state || null, stateReason: item.stateReason || null, status: keepState ? known.status : statusOf(item, mapping), mappedExecution: state.execution, ownedFields: owned, fingerprint: print, subIssuesTotal: item.subIssuesTotal || 0}
+    // Resposta incompleta sem marco não prova que ele foi removido.
+    if (!whole && !item.milestone) node.external.milestoneId = previousMilestone || null
     node.fields = structuredClone(fieldList(item.fields))
     node.labels = structuredClone(item.labels || [])
     node.assignees = [...(item.assignees || [])]
@@ -212,7 +215,7 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
   }
 
   reconcileDependencies(s, snap, p, visible, ids, conclusive, now)
-  reconcileMilestones(s, p, visible, ids, byId, conclusive, now)
+  reconcileMilestones(s, snap, p, visible, ids, byId, conclusive, now)
 
   const complete = snap.complete === true
   const demo = snap.origin === 'demo'
@@ -251,10 +254,11 @@ function reconcileDependencies(s, snap, p, visible, ids, conclusive, now) {
   }
 }
 
-function reconcileMilestones(s, p, visible, ids, byId, conclusive, now) {
+function reconcileMilestones(s, snap, p, visible, ids, byId, conclusive, now) {
   const marks = () => s.milestones.filter(m => m.p === p)
   // A Issue consultada informa o marco atual: sai de todos e entra no que a origem indica.
-  const seen = new Set(visible.map(i => ids.get(i.nodeId)))
+  // Sem marco na resposta, só um item consultado por inteiro perde a associação.
+  const seen = new Set(visible.filter(i => i.milestone || (i.relationsComplete ?? snap.complete === true)).map(i => ids.get(i.nodeId)))
   for (const m of marks()) m.members = (m.members || []).filter(id => !seen.has(id))
   for (const item of visible) {
     if (!item.milestone) continue
