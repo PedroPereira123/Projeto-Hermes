@@ -66,7 +66,7 @@ O teste "inventário" falha se surgir outra chamada a `applyChanges` sem verific
 
 ## 4. Resultado das mutações (E2)
 
-Campanha final em  (Windows 10, Node 26.13.1). Evidência em  (TSV por mutação e resumo JSON).
+Campanha final em `5433393` (Windows 10, Node 26.13.1). Evidência em `docs/evidence/v05-b1/mutations/` (TSV por mutação e resumo JSON).
 
 | Resultado | Quantidade |
 |---|---|
