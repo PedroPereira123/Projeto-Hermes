@@ -12,7 +12,7 @@ related_documents: [CP-HERMES-V031, COD-AUDIT-V030, CLA-AUDIT-V030, HANDOFF-COD-
 
 # Relatório consolidado da v0.3.1
 
-**Estado: preparada, não publicada.** Sem merge na `main` e sem tag.
+**Estado: publicada.** Integrada pelo PR #5 (`fd1f18f`) e marcada com a tag `v0.3.1` depois da verificação pós-merge. As seções abaixo registram a preparação; o resultado final está em "Verificação pós-merge".
 
 ## Parecer
 
@@ -173,11 +173,26 @@ CLA-AUD-015 (divergências documentais) foi atendido por esta consolidação.
 | Nenhuma mutação na API real | atendido |
 | Documentação consolidada e relatórios originais preservados | atendido |
 | Versão 0.3.1 preparada, sem tag | atendido |
-| Merge autorizado por uma pessoa | **pendente** |
-| Verificação pós-merge na `main` e tag `v0.3.1` | **pendente** |
+| Merge autorizado por uma pessoa | atendido (PR #5) |
+| Verificação pós-merge na `main` e tag `v0.3.1` | atendido |
 
 ## Depois do merge
 
 1. `git switch main`, `git pull`, `npm ci`.
 2. `npm test`, `npm run test:browser` e o smoke.
 3. Só então criar a tag `v0.3.1`, atualizar o README e o CHANGELOG para "publicada" (com as cópias em `dist/manual/`) e registrar o checkpoint pós-merge.
+
+## Verificação pós-merge
+
+O PR #5 foi mesclado por uma pessoa responsável pelo repositório, gerando `fd1f18f`, com árvore idêntica à de `b2dcf52`. Na `main`, no mesmo ambiente Windows com Edge:
+
+| Verificação | Resultado |
+|---|---|
+| `npm ci` | ok, 0 vulnerabilidades |
+| `npm test` | 136 aprovados, 0 falhas, 2 pulados |
+| `npm run test:browser` | 22/22 |
+| Smoke da v0.3 | passa |
+| Sondas temporárias (CLA-AUD-001, CLA-AUD-002 e junction) | 3/3 |
+| Roteiro somente leitura com o Project real | passa; 10 chamadas, sem mutações; comparação `e833c92`..`fd1f18f` |
+
+A tag anotada `v0.3.1` aponta para `fd1f18f`. Os arquivos desse commit ainda descrevem a versão como "em preparação": o registro de publicação veio em commit posterior. Continuam valendo as ressalvas, as limitações e os defeitos abertos na data da tag (HOM-031-003 a 010). O repositório não tem CI; não houve revisão independente registrada por este relatório.

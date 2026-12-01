@@ -8,8 +8,8 @@
 ## Estratégia: Local First, Cloud Optional
 Vault Markdown por projeto (compatível com o Obsidian) como memória técnica primária. Notion como memória estratégica, restrito a referências por link, sem sincronização de conteúdo. A API do Notion só entra depois de persistência central e autenticação.
 
-## v0.3.1 — em preparação
-Consolidação das duas auditorias da v0.3.0 e duas correções de homologação. Falta: integrar pela PR, verificar a `main` após o merge e só então criar a tag.
+## v0.3.1 — entregue
+Consolidação das duas auditorias da v0.3.0 e duas correções de homologação. Integrada pelo PR #5, verificada na `main` e marcada com a tag `v0.3.1`.
 
 ## Defeitos abertos (correção antes de ampliar a integração)
 HOM-031-003, 004, 005, 007, 008 e 009 no [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md): reconciliação em resposta parcial, status e percentual desconhecidos, preservação de dependências locais e recuperação com armazenamento cheio. HOM-031-006 e 010 foram corrigidos depois da 0.3.1.
