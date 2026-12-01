@@ -16,7 +16,9 @@ related_documents: [REPORT-V031]
 
 **Estado:** publicada, com ressalvas ([[REPORT-V031]]). PR #5 mesclado em `fd1f18f`, verificado na `main` e marcado com a tag `v0.3.1`. A v0.4 não foi iniciada.
 
-**Pendente:** integrar a correção de HOM-031-006 e 010 (PR #6); decidir sobre os demais HOM-031 e sobre o trabalho não commitado do worktree do Codex (preservado, apenas local).
+**Depois da tag:** os PRs #7 e #6 (HOM-031-006 e 010) entraram na `main` até `61af547`, verificada com `npm test` (140 aprovados, 2 pulados), 27 testes de navegador, smoke da v0.3 e o roteiro somente leitura com o Project real. A correção não faz parte da tag `v0.3.1`.
+
+**Pendente:** decidir sobre HOM-031-003, 004, 005, 007, 008 e 009 e sobre o trabalho não commitado do worktree do Codex (preservado, apenas local).
 
 ## Retomada
 
