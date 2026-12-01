@@ -35,7 +35,7 @@ const SAFE_ID = /^(?:ext:[\w.:#\/?-]{1,200}|[\w.:#\/-]{1,200})$/
 const REFERENCES = ['id', 'p', 'parent', 'node', 'doc', 'decision', 'from', 'to', 'target', 'replaces', 'supersededBy']
 // Só os identificadores do próprio modelo são checados. Metadados externos (campos, histórico,
 // labels) têm chaves e valores livres e são sempre escapados na exibição.
-function assertRecord(record) {
+export function assertRecord(record) {
   if (!record || typeof record !== 'object') return
   for (const key of REFERENCES) {
     const v = record[key]
@@ -48,7 +48,7 @@ function assertRecord(record) {
   }
   for (const key of ['criteria', 'relations']) for (const v of Array.isArray(record[key]) ? record[key] : []) assertRecord(v)
 }
-function assertSafe(state) {
+export function assertSafe(state) {
   for (const key of [...COLLECTIONS, ...EXTRA]) for (const record of Array.isArray(state[key]) ? state[key] : []) assertRecord(record)
 }
 

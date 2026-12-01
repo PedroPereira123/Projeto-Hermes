@@ -6,3 +6,8 @@ node_modules/
 .claude/
 test-results/
 playwright-report/
+# Dados locais do Hermes, se alguém apontar ATLAS_DATA_DIR para dentro do repositório.
+.hermes-data/
+*.db
+*.db-wal
+*.db-shm
