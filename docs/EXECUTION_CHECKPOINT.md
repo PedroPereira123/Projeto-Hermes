@@ -1,5 +1,14 @@
 # Checkpoint de execução · v0.5 em preparação (B0 documental)
 
+## Estado do B1 da v0.5 (atualizado em 2026-12-01, após a auditoria independente)
+
+- **Branch/PR:** `feature/v0.5-agent-integration`, PR #13 (aberto, sem merge). Auditoria independente do Codex em `audit/v0.5-g1-core` (`78c3238`), parecer **NÃO APTO para G1 parcial: núcleo** (lacunas de evidência A-02, A-03, A-04; nenhuma vulnerabilidade confirmada).
+- **Remediação dirigida concluída:** versão final candidata do código `2f329bf`; relatório com rastreabilidade A-01 a A-04 em `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md`. Resultados: `npm test` 518/518; navegador 37/37; smoke aprovado; testes do Codex 12/12; campanha de 2.787 mutações sem sobreviventes (169 equivalentes, 2 equivalências da auditoria refutadas).
+- **Próximo passo:** reauditoria dirigida do Codex (`vault/09 - Handoffs/HANDOFF_REAUDIT_V05_B1.md`). Checkpoint detalhado: `vault/10 - Checkpoints/CHECKPOINT_V05_B1.md`.
+- **Não feito, de propósito:** merge, B2, credenciais reais, declaração de G1 integral. REM-004 segue aberto.
+- **Atenção ao retomar:** mutações só em cópia isolada (`docs/evidence/remediation-v05-b1/executar-lote.sh`); o executor reescreve a tabela de permissões.
+- Os trechos abaixo sobre "B1 não iniciado" são do B0 (branch de especificação) e ficam como histórico.
+
 ## Situação da v0.5
 
 - **Branch:** `docs/v0.5-especificacao` (a partir de `9d497f2`). B0 executado em 2026-12-01: especificação auditada, ADRs, parecer, testes de viabilidade e notas de substituição.

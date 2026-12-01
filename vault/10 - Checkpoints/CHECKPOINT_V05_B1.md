@@ -67,3 +67,26 @@ Leia este checkpoint, o [[PLAN-V05-B1]] e o pacote de revisão [[G1-REVIEW-V05]]
 2. Entregar [[G1-REVIEW-V05]] ao Codex.
 
 O parecer máximo continua sendo "G1 parcial: núcleo". Sem merge, sem B2 e sem credenciais reais.
+
+
+## Remediação dirigida pós-auditoria independente (2026-12-01)
+
+Parecer vigente do Codex: **NÃO APTO para G1 parcial: núcleo** (lacunas de evidência A-02, A-03, A-04; sem vulnerabilidade confirmada). Relatório completo e rastreabilidade A-01 a A-04: `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md`.
+
+| Marco | Commit |
+|---|---|
+| Base auditada | `727e36f` |
+| Auditoria do Codex incorporada sem alterações (autoria original) | `f33fdaa` |
+| A-02 (validade das ingestões), A-04 (`codigo:11`), matriz golden e mutações por campo/papel | `8f155cf` |
+| Matriz estendida (ausente→valor, histórico), equivalências executáveis, `MUTATION_EQUIV` | `2f329bf` (**versão final candidata do código**) |
+| Relatório, evidências, checkpoint e handoff (somente documentação) | commits seguintes |
+
+**Resultados no `2f329bf`:** `npm test` 518/518 (0 ignorados); navegador 37/37; smoke aprovado; testes do Codex 12/12 (executados no lugar, sem edição); campanha completa **2.787 mutações: 2.618 mortas, 169 equivalentes, 0 sobreviventes, 0 tempo esgotado, 0 inválidas**.
+
+**Mudanças de comportamento do produto (únicas):** nenhuma ingestão grava dado fora do esquema declarado — enum inválido, campo ou aninhado desconhecido, tipo errado e chave `__proto__` são recusados por inteiro (restauração/migração: 422 `invalid_backup`; sincronização: `invalid`; gravação em bloco: erro dentro da transação, sem rastro). A autorização e a tabela Default Deny **não mudaram**. Quatro campos do esquema declarado foram corrigidos para a forma real (`agentRuns.context`, `nodes.fields`, `syncRuns.changes`, `connections.errors`).
+
+**Equivalências:** das 21 da auditoria, **2 refutadas** (`codigo:11:completude`; `min:approvals.history:historico`) e agora detectadas; 19 mantidas; mais 150 equivalências de dupla defesa novas, cada uma com medição e precondição estrutural executável (`tests/v05-equivalence-preconditions.test.mjs`).
+
+**Retomada:** `git fetch origin && git switch feature/v0.5-agent-integration && npm ci && npm test`. Para mutações use sempre uma **cópia isolada** (`docs/evidence/remediation-v05-b1/executar-lote.sh <sha> <saida> <ids>`), nunca a árvore de trabalho.
+
+**Pendências:** reauditoria dirigida do Codex (`vault/09 - Handoffs/HANDOFF_REAUDIT_V05_B1.md`); R-A02-1 (dados antigos não revarridos), R-A02-2 (sincronização real não exercitada), REM-004 aberto. Sem merge, sem B2, sem credenciais reais; G1 integral não declarado.

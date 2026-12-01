@@ -1,0 +1,85 @@
+{
+ "total": 2787,
+ "byStatus": {
+  "MORTA": 2618,
+  "EQUIVALENTE": 169
+ },
+ "byKind": {
+  "ampliacao-agente": {
+   "MORTA": 37,
+   "EQUIVALENTE": 4
+  },
+  "ampliacao-observador": {
+   "MORTA": 35,
+   "EQUIVALENTE": 2
+  },
+  "autoria": {
+   "MORTA": 24
+  },
+  "campo-papel": {
+   "MORTA": 1782,
+   "EQUIVALENTE": 150
+  },
+  "completude": {
+   "MORTA": 5
+  },
+  "condicao": {
+   "MORTA": 11
+  },
+  "historico": {
+   "MORTA": 3
+  },
+  "origem": {
+   "MORTA": 3
+  },
+  "papel": {
+   "MORTA": 3,
+   "EQUIVALENTE": 1
+  },
+  "papel-minimo": {
+   "MORTA": 15
+  },
+  "propriedade": {
+   "MORTA": 1
+  },
+  "remocao-linha": {
+   "MORTA": 443
+  },
+  "remocao-selo": {
+   "MORTA": 35,
+   "EQUIVALENTE": 2
+  },
+  "selo": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "MORTA": 3,
+   "EQUIVALENTE": 1
+  },
+  "servidor-para-cliente": {
+   "MORTA": 101,
+   "EQUIVALENTE": 2
+  },
+  "transicao": {
+   "MORTA": 1
+  },
+  "transicao-indevida": {
+   "MORTA": 115,
+   "EQUIVALENTE": 7
+  }
+ },
+ "killedByFirstGroups": {
+  "gerados+E1-matriz+golden-campo-papel": 264,
+  "E1-matriz+golden-campo-papel": 1583,
+  "gerados+golden-campo-papel": 90,
+  "gerados": 141,
+  "gerados+E1-matriz": 11,
+  "golden-campo-papel": 508,
+  "E1-matriz": 17,
+  "E1-E3-http": 4
+ },
+ "equivalentCount": 169,
+ "survivors": [],
+ "timeouts": [],
+ "invalid": []
+}

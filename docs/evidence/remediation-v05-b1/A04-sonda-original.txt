@@ -1,0 +1,6 @@
+== original
+desconhecido Error 403 Campo não autorizado: docs.zzz.
+desconhecido-undefined Error 403 Campo não autorizado: docs.zzz.
+constructor Error 403 Campo não declarado: docs.constructor.
+esquema-sem-regra Error 403 Campo não autorizado: docs.summary.
+esquema-sem-regra-undef Error 403 Campo não autorizado: docs.summary.

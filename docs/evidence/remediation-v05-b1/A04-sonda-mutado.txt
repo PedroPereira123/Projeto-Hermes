@@ -1,0 +1,6 @@
+== mutado (codigo:11:completude)
+desconhecido Error 403 Campo não declarado: docs.zzz.
+desconhecido-undefined Error 403 Campo não declarado: docs.zzz.
+constructor Error 403 Campo não declarado: docs.constructor.
+esquema-sem-regra TypeError undefined Cannot read properties of undefined (reading 'history')
+esquema-sem-regra-undef OK {"id":"d","p":"p","title":"T"}

@@ -1,0 +1,992 @@
+TAP version 13
+# Subtest: golden: o conjunto de casos acompanha o esquema declarado (campo novo exige nova linha revisada)
+ok 1 - golden: o conjunto de casos acompanha o esquema declarado (campo novo exige nova linha revisada)
+  ---
+  duration_ms: 259.223004
+  type: 'test'
+  ...
+# Subtest: golden: cada decisão, por papel, é a fotografia revisada
+ok 2 - golden: cada decisão, por papel, é a fotografia revisada
+  ---
+  duration_ms: 145.77404
+  type: 'test'
+  ...
+# Subtest: invariante ADR: observador nunca escreve, em nenhum campo, transição ou contexto
+ok 3 - invariante ADR: observador nunca escreve, em nenhum campo, transição ou contexto
+  ---
+  duration_ms: 0.178869
+  type: 'test'
+  ...
+# Subtest: invariante ADR: agente só declara eventos e evidências, e só age nas próprias sessões ativas
+ok 4 - invariante ADR: agente só declara eventos e evidências, e só age nas próprias sessões ativas
+  ---
+  duration_ms: 1.13515
+  type: 'test'
+  ...
+# Subtest: invariante ADR: o que já foi aceito (aprovado, decidido, verificado, encerrado) só muda por quem aprova
+ok 5 - invariante ADR: o que já foi aceito (aprovado, decidido, verificado, encerrado) só muda por quem aprova
+  ---
+  duration_ms: 1.110492
+  type: 'test'
+  ...
+# Subtest: invariante ADR: identificador, projeto e campos do servidor não mudam pelo cliente, nem para o proprietário
+ok 6 - invariante ADR: identificador, projeto e campos do servidor não mudam pelo cliente, nem para o proprietário
+  ---
+  duration_ms: 0.783107
+  type: 'test'
+  ...
+# Subtest: invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo cliente nunca tem efeito
+ok 7 - invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo cliente nunca tem efeito
+  ---
+  duration_ms: 1.130065
+  type: 'test'
+  ...
+# Subtest: invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz
+ok 8 - invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz
+  ---
+  duration_ms: 0.646858
+  type: 'test'
+  ...
+# Subtest: isolamento: sem papel no projeto, todo caso da matriz é 404 (nada vaza) (papéis sem vínculo ao projeto)
+ok 9 - isolamento: sem papel no projeto, todo caso da matriz é 404 (nada vaza) (papéis sem vínculo ao projeto)
+  ---
+  duration_ms: 34.74609
+  type: 'test'
+  ...
+# (node:17059) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+ok 10 - completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+  ---
+  duration_ms: 1.615361
+  type: 'test'
+  ...
+# Subtest: completude: cada campo de estado lista todas as transições possíveis, uma única vez, inclusive a partir de ausente
+ok 11 - completude: cada campo de estado lista todas as transições possíveis, uma única vez, inclusive a partir de ausente
+  ---
+  duration_ms: 0.89962
+  type: 'test'
+  ...
+# Subtest: completude: a semente e uma importação do GitHub só usam campos e campos aninhados declarados
+ok 12 - completude: a semente e uma importação do GitHub só usam campos e campos aninhados declarados
+  ---
+  duration_ms: 158.207016
+  type: 'test'
+  ...
+# Subtest: Default Deny: coleção, campo e campo aninhado desconhecidos são negados a todos, inclusive ao proprietário
+ok 13 - Default Deny: coleção, campo e campo aninhado desconhecidos são negados a todos, inclusive ao proprietário
+  ---
+  duration_ms: 1.926604
+  type: 'test'
+  ...
+# Subtest: Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração
+ok 14 - Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração
+  ---
+  duration_ms: 58.505164
+  type: 'test'
+  ...
+# Subtest: pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+ok 15 - pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+  ---
+  duration_ms: 21.644518
+  type: 'test'
+  ...
+# Subtest: pares gerados: identificador, campo fixo e campo do servidor nunca mudam pelo cliente
+ok 16 - pares gerados: identificador, campo fixo e campo do servidor nunca mudam pelo cliente
+  ---
+  duration_ms: 14.563131
+  type: 'test'
+  ...
+# Subtest: pares gerados: autoria do servidor descarta o valor enviado pelo cliente
+ok 17 - pares gerados: autoria do servidor descarta o valor enviado pelo cliente
+  ---
+  duration_ms: 0.627864
+  type: 'test'
+  ...
+# Subtest: pares gerados: cada transição de estado, por papel, inclusive na criação
+ok 18 - pares gerados: cada transição de estado, por papel, inclusive na criação
+  ---
+  duration_ms: 27.235348
+  type: 'test'
+  ...
+# Subtest: pares gerados: criação e exclusão por papel
+ok 19 - pares gerados: criação e exclusão por papel
+  ---
+  duration_ms: 1.674894
+  type: 'test'
+  ...
+# Subtest: equivalências: cada mutação aceita como equivalente cumpre a precondição estrutural na tabela vigente
+ok 20 - equivalências: cada mutação aceita como equivalente cumpre a precondição estrutural na tabela vigente
+  ---
+  duration_ms: 4.200801
+  type: 'test'
+  ...
+# Subtest: equivalências: mutações com efeito real nunca recebem justificativa (controles negativos)
+ok 21 - equivalências: mutações com efeito real nunca recebem justificativa (controles negativos)
+  ---
+  duration_ms: 0.157435
+  type: 'test'
+  ...
+# (node:17079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controle: a semente íntegra continua aceita em todas as entradas
+ok 22 - controle: a semente íntegra continua aceita em todas as entradas
+  ---
+  duration_ms: 102.845801
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: enum execution
+ok 23 - I1 restauração por arquivo recusa por inteiro — nodes: enum execution
+  ---
+  duration_ms: 11.559028
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum execution
+ok 24 - I2 migração (prévia e aplicação) recusa e não grava — nodes: enum execution
+  ---
+  duration_ms: 26.401491
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: enum execution
+ok 25 - I3 gravação interna direta é atômica — nodes: enum execution
+  ---
+  duration_ms: 92.881732
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum execution
+ok 26 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum execution
+  ---
+  duration_ms: 49.169217
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: enum review
+ok 27 - I1 restauração por arquivo recusa por inteiro — nodes: enum review
+  ---
+  duration_ms: 11.721628
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum review
+ok 28 - I2 migração (prévia e aplicação) recusa e não grava — nodes: enum review
+  ---
+  duration_ms: 18.319889
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: enum review
+ok 29 - I3 gravação interna direta é atômica — nodes: enum review
+  ---
+  duration_ms: 64.416205
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum review
+ok 30 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum review
+  ---
+  duration_ms: 47.709698
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: enum approval
+ok 31 - I1 restauração por arquivo recusa por inteiro — nodes: enum approval
+  ---
+  duration_ms: 9.406341
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum approval
+ok 32 - I2 migração (prévia e aplicação) recusa e não grava — nodes: enum approval
+  ---
+  duration_ms: 18.086544
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: enum approval
+ok 33 - I3 gravação interna direta é atômica — nodes: enum approval
+  ---
+  duration_ms: 61.815986
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum approval
+ok 34 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum approval
+  ---
+  duration_ms: 43.660406
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: enum requiresReview
+ok 35 - I1 restauração por arquivo recusa por inteiro — nodes: enum requiresReview
+  ---
+  duration_ms: 10.822088
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum requiresReview
+ok 36 - I2 migração (prévia e aplicação) recusa e não grava — nodes: enum requiresReview
+  ---
+  duration_ms: 19.208157
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: enum requiresReview
+ok 37 - I3 gravação interna direta é atômica — nodes: enum requiresReview
+  ---
+  duration_ms: 62.77722
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum requiresReview
+ok 38 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum requiresReview
+  ---
+  duration_ms: 44.878172
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — decisions: enum status
+ok 39 - I1 restauração por arquivo recusa por inteiro — decisions: enum status
+  ---
+  duration_ms: 9.545604
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — decisions: enum status
+ok 40 - I2 migração (prévia e aplicação) recusa e não grava — decisions: enum status
+  ---
+  duration_ms: 22.800027
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — decisions: enum status
+ok 41 - I3 gravação interna direta é atômica — decisions: enum status
+  ---
+  duration_ms: 61.423845
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: enum status
+ok 42 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: enum status
+  ---
+  duration_ms: 45.539557
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — approvals: enum status
+ok 43 - I1 restauração por arquivo recusa por inteiro — approvals: enum status
+  ---
+  duration_ms: 13.001427
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — approvals: enum status
+ok 44 - I2 migração (prévia e aplicação) recusa e não grava — approvals: enum status
+  ---
+  duration_ms: 18.710693
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — approvals: enum status
+ok 45 - I3 gravação interna direta é atômica — approvals: enum status
+  ---
+  duration_ms: 59.418337
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: enum status
+ok 46 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: enum status
+  ---
+  duration_ms: 44.514319
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — evidence: enum verification
+ok 47 - I1 restauração por arquivo recusa por inteiro — evidence: enum verification
+  ---
+  duration_ms: 9.705706
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — evidence: enum verification
+ok 48 - I2 migração (prévia e aplicação) recusa e não grava — evidence: enum verification
+  ---
+  duration_ms: 19.130905
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — evidence: enum verification
+ok 49 - I3 gravação interna direta é atômica — evidence: enum verification
+  ---
+  duration_ms: 61.225192
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: enum verification
+ok 50 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: enum verification
+  ---
+  duration_ms: 44.636609
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — events: enum nature
+ok 51 - I1 restauração por arquivo recusa por inteiro — events: enum nature
+  ---
+  duration_ms: 9.718825
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — events: enum nature
+ok 52 - I2 migração (prévia e aplicação) recusa e não grava — events: enum nature
+  ---
+  duration_ms: 20.054546
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — events: enum nature
+ok 53 - I3 gravação interna direta é atômica — events: enum nature
+  ---
+  duration_ms: 61.933047
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: enum nature
+ok 54 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: enum nature
+  ---
+  duration_ms: 45.378701
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — milestones: enum approval
+ok 55 - I1 restauração por arquivo recusa por inteiro — milestones: enum approval
+  ---
+  duration_ms: 11.399863
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — milestones: enum approval
+ok 56 - I2 migração (prévia e aplicação) recusa e não grava — milestones: enum approval
+  ---
+  duration_ms: 19.32906
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — milestones: enum approval
+ok 57 - I3 gravação interna direta é atômica — milestones: enum approval
+  ---
+  duration_ms: 60.430004
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: enum approval
+ok 58 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: enum approval
+  ---
+  duration_ms: 44.290109
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — agentRuns: enum state
+ok 59 - I1 restauração por arquivo recusa por inteiro — agentRuns: enum state
+  ---
+  duration_ms: 9.946821
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — agentRuns: enum state
+ok 60 - I2 migração (prévia e aplicação) recusa e não grava — agentRuns: enum state
+  ---
+  duration_ms: 20.752464
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — agentRuns: enum state
+ok 61 - I3 gravação interna direta é atômica — agentRuns: enum state
+  ---
+  duration_ms: 62.908322
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: enum state
+ok 62 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: enum state
+  ---
+  duration_ms: 44.753148
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: campo desconhecido
+ok 63 - I1 restauração por arquivo recusa por inteiro — nodes: campo desconhecido
+  ---
+  duration_ms: 9.051533
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: campo desconhecido
+ok 64 - I2 migração (prévia e aplicação) recusa e não grava — nodes: campo desconhecido
+  ---
+  duration_ms: 18.002496
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: campo desconhecido
+ok 65 - I3 gravação interna direta é atômica — nodes: campo desconhecido
+  ---
+  duration_ms: 60.264645
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: campo desconhecido
+ok 66 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: campo desconhecido
+  ---
+  duration_ms: 45.877446
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: campo desconhecido
+ok 67 - I1 restauração por arquivo recusa por inteiro — docs: campo desconhecido
+  ---
+  duration_ms: 9.324433
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: campo desconhecido
+ok 68 - I2 migração (prévia e aplicação) recusa e não grava — docs: campo desconhecido
+  ---
+  duration_ms: 18.478518
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: campo desconhecido
+ok 69 - I3 gravação interna direta é atômica — docs: campo desconhecido
+  ---
+  duration_ms: 58.208329
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: campo desconhecido
+ok 70 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: campo desconhecido
+  ---
+  duration_ms: 44.305521
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — decisions: campo desconhecido
+ok 71 - I1 restauração por arquivo recusa por inteiro — decisions: campo desconhecido
+  ---
+  duration_ms: 11.06699
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — decisions: campo desconhecido
+ok 72 - I2 migração (prévia e aplicação) recusa e não grava — decisions: campo desconhecido
+  ---
+  duration_ms: 17.78727
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — decisions: campo desconhecido
+ok 73 - I3 gravação interna direta é atômica — decisions: campo desconhecido
+  ---
+  duration_ms: 59.798976
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: campo desconhecido
+ok 74 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: campo desconhecido
+  ---
+  duration_ms: 51.660306
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — events: campo desconhecido
+ok 75 - I1 restauração por arquivo recusa por inteiro — events: campo desconhecido
+  ---
+  duration_ms: 9.655453
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — events: campo desconhecido
+ok 76 - I2 migração (prévia e aplicação) recusa e não grava — events: campo desconhecido
+  ---
+  duration_ms: 19.159439
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — events: campo desconhecido
+ok 77 - I3 gravação interna direta é atômica — events: campo desconhecido
+  ---
+  duration_ms: 61.689445
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: campo desconhecido
+ok 78 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: campo desconhecido
+  ---
+  duration_ms: 56.031506
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — approvals: campo desconhecido
+ok 79 - I1 restauração por arquivo recusa por inteiro — approvals: campo desconhecido
+  ---
+  duration_ms: 13.284868
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — approvals: campo desconhecido
+ok 80 - I2 migração (prévia e aplicação) recusa e não grava — approvals: campo desconhecido
+  ---
+  duration_ms: 18.844008
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — approvals: campo desconhecido
+ok 81 - I3 gravação interna direta é atômica — approvals: campo desconhecido
+  ---
+  duration_ms: 61.020496
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: campo desconhecido
+ok 82 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: campo desconhecido
+  ---
+  duration_ms: 44.380865
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — evidence: campo desconhecido
+ok 83 - I1 restauração por arquivo recusa por inteiro — evidence: campo desconhecido
+  ---
+  duration_ms: 9.762882
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — evidence: campo desconhecido
+ok 84 - I2 migração (prévia e aplicação) recusa e não grava — evidence: campo desconhecido
+  ---
+  duration_ms: 20.07876
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — evidence: campo desconhecido
+ok 85 - I3 gravação interna direta é atômica — evidence: campo desconhecido
+  ---
+  duration_ms: 63.51431
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: campo desconhecido
+ok 86 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: campo desconhecido
+  ---
+  duration_ms: 44.273978
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — milestones: campo desconhecido
+ok 87 - I1 restauração por arquivo recusa por inteiro — milestones: campo desconhecido
+  ---
+  duration_ms: 10.890881
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — milestones: campo desconhecido
+ok 88 - I2 migração (prévia e aplicação) recusa e não grava — milestones: campo desconhecido
+  ---
+  duration_ms: 18.266808
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — milestones: campo desconhecido
+ok 89 - I3 gravação interna direta é atômica — milestones: campo desconhecido
+  ---
+  duration_ms: 61.75766
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: campo desconhecido
+ok 90 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: campo desconhecido
+  ---
+  duration_ms: 45.05893
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — agentRuns: campo desconhecido
+ok 91 - I1 restauração por arquivo recusa por inteiro — agentRuns: campo desconhecido
+  ---
+  duration_ms: 9.429705
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — agentRuns: campo desconhecido
+ok 92 - I2 migração (prévia e aplicação) recusa e não grava — agentRuns: campo desconhecido
+  ---
+  duration_ms: 19.191303
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — agentRuns: campo desconhecido
+ok 93 - I3 gravação interna direta é atômica — agentRuns: campo desconhecido
+  ---
+  duration_ms: 59.990554
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: campo desconhecido
+ok 94 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: campo desconhecido
+  ---
+  duration_ms: 43.427991
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — snapshots: campo desconhecido
+ok 95 - I1 restauração por arquivo recusa por inteiro — snapshots: campo desconhecido
+  ---
+  duration_ms: 10.843394
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — snapshots: campo desconhecido
+ok 96 - I2 migração (prévia e aplicação) recusa e não grava — snapshots: campo desconhecido
+  ---
+  duration_ms: 19.082595
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — snapshots: campo desconhecido
+ok 97 - I3 gravação interna direta é atômica — snapshots: campo desconhecido
+  ---
+  duration_ms: 59.253029
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — links: campo desconhecido
+ok 98 - I1 restauração por arquivo recusa por inteiro — links: campo desconhecido
+  ---
+  duration_ms: 9.134069
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — links: campo desconhecido
+ok 99 - I2 migração (prévia e aplicação) recusa e não grava — links: campo desconhecido
+  ---
+  duration_ms: 20.317545
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — links: campo desconhecido
+ok 100 - I3 gravação interna direta é atômica — links: campo desconhecido
+  ---
+  duration_ms: 72.891719
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — syncRuns: campo desconhecido
+ok 101 - I1 restauração por arquivo recusa por inteiro — syncRuns: campo desconhecido
+  ---
+  duration_ms: 9.81767
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — syncRuns: campo desconhecido
+ok 102 - I2 migração (prévia e aplicação) recusa e não grava — syncRuns: campo desconhecido
+  ---
+  duration_ms: 20.4659
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — syncRuns: campo desconhecido
+ok 103 - I3 gravação interna direta é atômica — syncRuns: campo desconhecido
+  ---
+  duration_ms: 68.352455
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — connections: campo desconhecido
+ok 104 - I1 restauração por arquivo recusa por inteiro — connections: campo desconhecido
+  ---
+  duration_ms: 12.369634
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — connections: campo desconhecido
+ok 105 - I2 migração (prévia e aplicação) recusa e não grava — connections: campo desconhecido
+  ---
+  duration_ms: 18.787318
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — connections: campo desconhecido
+ok 106 - I3 gravação interna direta é atômica — connections: campo desconhecido
+  ---
+  duration_ms: 72.19171
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: chave __proto__ própria
+ok 107 - I1 restauração por arquivo recusa por inteiro — nodes: chave __proto__ própria
+  ---
+  duration_ms: 8.963795
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: chave __proto__ própria
+ok 108 - I2 migração (prévia e aplicação) recusa e não grava — nodes: chave __proto__ própria
+  ---
+  duration_ms: 18.154082
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: chave __proto__ própria
+ok 109 - I3 gravação interna direta é atômica — nodes: chave __proto__ própria
+  ---
+  duration_ms: 58.755398
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: chave __proto__ própria
+ok 110 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: chave __proto__ própria
+  ---
+  duration_ms: 43.808365
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: chave __proto__ própria
+ok 111 - I1 restauração por arquivo recusa por inteiro — docs: chave __proto__ própria
+  ---
+  duration_ms: 9.299115
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: chave __proto__ própria
+ok 112 - I2 migração (prévia e aplicação) recusa e não grava — docs: chave __proto__ própria
+  ---
+  duration_ms: 17.986085
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: chave __proto__ própria
+ok 113 - I3 gravação interna direta é atômica — docs: chave __proto__ própria
+  ---
+  duration_ms: 69.019687
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: chave __proto__ própria
+ok 114 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: chave __proto__ própria
+  ---
+  duration_ms: 46.730051
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: aninhado criteria[].oculto
+ok 115 - I1 restauração por arquivo recusa por inteiro — nodes: aninhado criteria[].oculto
+  ---
+  duration_ms: 9.360359
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado criteria[].oculto
+ok 116 - I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado criteria[].oculto
+  ---
+  duration_ms: 33.396144
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: aninhado criteria[].oculto
+ok 117 - I3 gravação interna direta é atômica — nodes: aninhado criteria[].oculto
+  ---
+  duration_ms: 73.138987
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado criteria[].oculto
+ok 118 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado criteria[].oculto
+  ---
+  duration_ms: 57.049652
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: aninhado blocked.zzz
+ok 119 - I1 restauração por arquivo recusa por inteiro — nodes: aninhado blocked.zzz
+  ---
+  duration_ms: 10.314033
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado blocked.zzz
+ok 120 - I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado blocked.zzz
+  ---
+  duration_ms: 25.201885
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: aninhado blocked.zzz
+ok 121 - I3 gravação interna direta é atômica — nodes: aninhado blocked.zzz
+  ---
+  duration_ms: 75.530012
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado blocked.zzz
+ok 122 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado blocked.zzz
+  ---
+  duration_ms: 46.566631
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: aninhado external.zzz
+ok 123 - I1 restauração por arquivo recusa por inteiro — nodes: aninhado external.zzz
+  ---
+  duration_ms: 8.763098
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado external.zzz
+ok 124 - I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado external.zzz
+  ---
+  duration_ms: 18.2496
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: aninhado external.zzz
+ok 125 - I3 gravação interna direta é atômica — nodes: aninhado external.zzz
+  ---
+  duration_ms: 61.085984
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado external.zzz
+ok 126 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado external.zzz
+  ---
+  duration_ms: 45.314324
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — approvals: aninhado history[].x
+ok 127 - I1 restauração por arquivo recusa por inteiro — approvals: aninhado history[].x
+  ---
+  duration_ms: 9.767006
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — approvals: aninhado history[].x
+ok 128 - I2 migração (prévia e aplicação) recusa e não grava — approvals: aninhado history[].x
+  ---
+  duration_ms: 20.140872
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — approvals: aninhado history[].x
+ok 129 - I3 gravação interna direta é atômica — approvals: aninhado history[].x
+  ---
+  duration_ms: 66.047188
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: aninhado history[].x
+ok 130 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: aninhado history[].x
+  ---
+  duration_ms: 62.766017
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: aninhado revisions[].x
+ok 131 - I1 restauração por arquivo recusa por inteiro — docs: aninhado revisions[].x
+  ---
+  duration_ms: 10.23688
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: aninhado revisions[].x
+ok 132 - I2 migração (prévia e aplicação) recusa e não grava — docs: aninhado revisions[].x
+  ---
+  duration_ms: 18.822895
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: aninhado revisions[].x
+ok 133 - I3 gravação interna direta é atômica — docs: aninhado revisions[].x
+  ---
+  duration_ms: 62.157254
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: aninhado revisions[].x
+ok 134 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: aninhado revisions[].x
+  ---
+  duration_ms: 46.222961
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: tipo título lista
+ok 135 - I1 restauração por arquivo recusa por inteiro — docs: tipo título lista
+  ---
+  duration_ms: 9.540814
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: tipo título lista
+ok 136 - I2 migração (prévia e aplicação) recusa e não grava — docs: tipo título lista
+  ---
+  duration_ms: 18.819808
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: tipo título lista
+ok 137 - I3 gravação interna direta é atômica — docs: tipo título lista
+  ---
+  duration_ms: 58.610055
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo título lista
+ok 138 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo título lista
+  ---
+  duration_ms: 44.78012
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: tipo criteria texto
+ok 139 - I1 restauração por arquivo recusa por inteiro — nodes: tipo criteria texto
+  ---
+  duration_ms: 8.707694
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo criteria texto
+ok 140 - I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo criteria texto
+  ---
+  duration_ms: 18.898265
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: tipo criteria texto
+ok 141 - I3 gravação interna direta é atômica — nodes: tipo criteria texto
+  ---
+  duration_ms: 60.947953
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo criteria texto
+ok 142 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo criteria texto
+  ---
+  duration_ms: 44.321738
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: tipo blocked escalar
+ok 143 - I1 restauração por arquivo recusa por inteiro — nodes: tipo blocked escalar
+  ---
+  duration_ms: 8.760234
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo blocked escalar
+ok 144 - I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo blocked escalar
+  ---
+  duration_ms: 17.53821
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: tipo blocked escalar
+ok 145 - I3 gravação interna direta é atômica — nodes: tipo blocked escalar
+  ---
+  duration_ms: 60.80806
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo blocked escalar
+ok 146 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo blocked escalar
+  ---
+  duration_ms: 44.687324
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: tipo labels mapa
+ok 147 - I1 restauração por arquivo recusa por inteiro — nodes: tipo labels mapa
+  ---
+  duration_ms: 9.024538
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo labels mapa
+ok 148 - I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo labels mapa
+  ---
+  duration_ms: 18.425877
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: tipo labels mapa
+ok 149 - I3 gravação interna direta é atômica — nodes: tipo labels mapa
+  ---
+  duration_ms: 59.17087
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo labels mapa
+ok 150 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo labels mapa
+  ---
+  duration_ms: 44.20637
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: tipo nodes escalar
+ok 151 - I1 restauração por arquivo recusa por inteiro — docs: tipo nodes escalar
+  ---
+  duration_ms: 8.978989
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: tipo nodes escalar
+ok 152 - I2 migração (prévia e aplicação) recusa e não grava — docs: tipo nodes escalar
+  ---
+  duration_ms: 17.362452
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: tipo nodes escalar
+ok 153 - I3 gravação interna direta é atômica — docs: tipo nodes escalar
+  ---
+  duration_ms: 58.190582
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo nodes escalar
+ok 154 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo nodes escalar
+  ---
+  duration_ms: 46.382438
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — events: tipo escalar com objeto
+ok 155 - I1 restauração por arquivo recusa por inteiro — events: tipo escalar com objeto
+  ---
+  duration_ms: 10.386523
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — events: tipo escalar com objeto
+ok 156 - I2 migração (prévia e aplicação) recusa e não grava — events: tipo escalar com objeto
+  ---
+  duration_ms: 19.830557
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — events: tipo escalar com objeto
+ok 157 - I3 gravação interna direta é atômica — events: tipo escalar com objeto
+  ---
+  duration_ms: 60.101592
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: tipo escalar com objeto
+ok 158 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: tipo escalar com objeto
+  ---
+  duration_ms: 69.823782
+  type: 'test'
+  ...
+# Subtest: I4 atualização com autoridade do servidor também respeita enum e campos declarados
+ok 159 - I4 atualização com autoridade do servidor também respeita enum e campos declarados
+  ---
+  duration_ms: 48.87672
+  type: 'test'
+  ...
+# Subtest: isolamento: registro de outro projeto, referência pendente e projeto ausente do arquivo
+ok 160 - isolamento: registro de outro projeto, referência pendente e projeto ausente do arquivo
+  ---
+  duration_ms: 75.434126
+  type: 'test'
+  ...
+# Subtest: HTTP: POST /replace e /migration/apply com arquivo malformado recusam com 4xx e preservam o estado
+ok 161 - HTTP: POST /replace e /migration/apply com arquivo malformado recusam com 4xx e preservam o estado
+  ---
+  duration_ms: 134.268837
+  type: 'test'
+  ...
+# Subtest: I5 arquivo de banco corrompido ou de esquema mais novo é recusado e o banco atual fica intacto
+ok 162 - I5 arquivo de banco corrompido ou de esquema mais novo é recusado e o banco atual fica intacto
+  ---
+  duration_ms: 45.665831
+  type: 'test'
+  ...
+# Subtest: I6 migrações de esquema do banco não reescrevem registros
+ok 163 - I6 migrações de esquema do banco não reescrevem registros
+  ---
+  duration_ms: 67.221003
+  type: 'test'
+  ...
+1..163
+# tests 163
+# suites 0
+# pass 163
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5399.030646

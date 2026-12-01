@@ -1,0 +1,138 @@
+# Fase vermelha: tests/v05-ingestion-integrity.test.mjs contra o commit original 727e36f
+# (cópia isolada; schemaIssues substituído por stub vazio só para o arquivo carregar; nenhuma correção aplicada)
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: enum execution
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum execution
+FALHOU: I3 gravação interna direta é atômica — nodes: enum execution
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: enum review
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum review
+FALHOU: I3 gravação interna direta é atômica — nodes: enum review
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: enum approval
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum approval
+FALHOU: I3 gravação interna direta é atômica — nodes: enum approval
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: enum requiresReview
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum requiresReview
+FALHOU: I3 gravação interna direta é atômica — nodes: enum requiresReview
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum requiresReview
+FALHOU: I1 restauração por arquivo recusa por inteiro — decisions: enum status
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — decisions: enum status
+FALHOU: I3 gravação interna direta é atômica — decisions: enum status
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: enum status
+FALHOU: I1 restauração por arquivo recusa por inteiro — approvals: enum status
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — approvals: enum status
+FALHOU: I3 gravação interna direta é atômica — approvals: enum status
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: enum status
+FALHOU: I1 restauração por arquivo recusa por inteiro — evidence: enum verification
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — evidence: enum verification
+FALHOU: I3 gravação interna direta é atômica — evidence: enum verification
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: enum verification
+FALHOU: I1 restauração por arquivo recusa por inteiro — events: enum nature
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — events: enum nature
+FALHOU: I3 gravação interna direta é atômica — events: enum nature
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: enum nature
+FALHOU: I1 restauração por arquivo recusa por inteiro — milestones: enum approval
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — milestones: enum approval
+FALHOU: I3 gravação interna direta é atômica — milestones: enum approval
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: enum approval
+FALHOU: I1 restauração por arquivo recusa por inteiro — agentRuns: enum state
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — agentRuns: enum state
+FALHOU: I3 gravação interna direta é atômica — agentRuns: enum state
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: enum state
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — nodes: campo desconhecido
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — docs: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — docs: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — docs: campo desconhecido
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — decisions: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — decisions: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — decisions: campo desconhecido
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — events: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — events: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — events: campo desconhecido
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — approvals: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — approvals: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — approvals: campo desconhecido
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — evidence: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — evidence: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — evidence: campo desconhecido
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — milestones: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — milestones: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — milestones: campo desconhecido
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — agentRuns: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — agentRuns: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — agentRuns: campo desconhecido
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — snapshots: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — snapshots: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — snapshots: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — links: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — links: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — links: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — syncRuns: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — syncRuns: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — syncRuns: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — connections: campo desconhecido
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — connections: campo desconhecido
+FALHOU: I3 gravação interna direta é atômica — connections: campo desconhecido
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: chave __proto__ própria
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: chave __proto__ própria
+FALHOU: I3 gravação interna direta é atômica — nodes: chave __proto__ própria
+FALHOU: I1 restauração por arquivo recusa por inteiro — docs: chave __proto__ própria
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — docs: chave __proto__ própria
+FALHOU: I3 gravação interna direta é atômica — docs: chave __proto__ própria
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: aninhado criteria[].oculto
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado criteria[].oculto
+FALHOU: I3 gravação interna direta é atômica — nodes: aninhado criteria[].oculto
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado criteria[].oculto
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: aninhado blocked.zzz
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado blocked.zzz
+FALHOU: I3 gravação interna direta é atômica — nodes: aninhado blocked.zzz
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado blocked.zzz
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: aninhado external.zzz
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado external.zzz
+FALHOU: I3 gravação interna direta é atômica — nodes: aninhado external.zzz
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado external.zzz
+FALHOU: I1 restauração por arquivo recusa por inteiro — approvals: aninhado history[].x
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — approvals: aninhado history[].x
+FALHOU: I3 gravação interna direta é atômica — approvals: aninhado history[].x
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: aninhado history[].x
+FALHOU: I1 restauração por arquivo recusa por inteiro — docs: aninhado revisions[].x
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — docs: aninhado revisions[].x
+FALHOU: I3 gravação interna direta é atômica — docs: aninhado revisions[].x
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: aninhado revisions[].x
+FALHOU: I1 restauração por arquivo recusa por inteiro — docs: tipo título lista
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — docs: tipo título lista
+FALHOU: I3 gravação interna direta é atômica — docs: tipo título lista
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo título lista
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: tipo criteria texto
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo criteria texto
+FALHOU: I3 gravação interna direta é atômica — nodes: tipo criteria texto
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo criteria texto
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: tipo blocked escalar
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo blocked escalar
+FALHOU: I3 gravação interna direta é atômica — nodes: tipo blocked escalar
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo blocked escalar
+FALHOU: I1 restauração por arquivo recusa por inteiro — nodes: tipo labels mapa
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo labels mapa
+FALHOU: I3 gravação interna direta é atômica — nodes: tipo labels mapa
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo labels mapa
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — docs: tipo nodes escalar
+FALHOU: I3 gravação interna direta é atômica — docs: tipo nodes escalar
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo nodes escalar
+FALHOU: I1 restauração por arquivo recusa por inteiro — events: tipo escalar com objeto
+FALHOU: I2 migração (prévia e aplicação) recusa e não grava — events: tipo escalar com objeto
+FALHOU: I3 gravação interna direta é atômica — events: tipo escalar com objeto
+FALHOU: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: tipo escalar com objeto
+FALHOU: I4 atualização com autoridade do servidor também respeita enum e campos declarados
+FALHOU: HTTP: POST /replace e /migration/apply com arquivo malformado recusam com 4xx e preservam o estado
+FALHOU: I6 migrações de esquema do banco não reescrevem registros
+# tests 142
+# pass 9
+# fail 133
