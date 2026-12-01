@@ -15,12 +15,12 @@ related_documents: [CP-V05-B1, ADR-V05-001, G1-REVIEW-V05]
 ## Objetivo
 Confirmar ou refutar **somente** o que foi alterado na remediação dos achados A-01 a A-04 da sua auditoria (`audit/v0.5-g1-core`, `78c3238`) e decidir se o parecer "NÃO APTO" para o **G1 parcial: núcleo** pode mudar. Sem merge, sem B2, sem credenciais reais, sem G1 integral.
 
-## Onde olhar (código final candidato: `9d92271`; depois dele só documentação)
+## Onde olhar (código final candidato: `e15b7a0`; depois dele só documentação)
 ```
 git fetch origin
-git diff 727e36f 9d92271 -- server dist tests scripts
+git diff 727e36f e15b7a0 -- server dist tests scripts
 ```
-Atualização: código final candidato agora é `9d92271` (ver seção "Segunda remediação" abaixo). Leia primeiro `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md` (rastreabilidade A-01 a A-04, defeitos, lacunas, riscos).
+Atualização: código final candidato agora é `e15b7a0` (ver as seções "Segunda remediação" e "Terceira rodada" abaixo). Leia primeiro `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md` (rastreabilidade A-01 a A-04, defeitos, lacunas, riscos).
 
 ## O que verificar, por achado
 
@@ -52,5 +52,32 @@ Leia `docs/evidence/remediation-v05-b1-ci/`.
 |---|---|
 | Falhas do Windows | Eram 3 testes do implementador (CRLF na lista de IDs; banco SQLite aberto ao remover a pasta). Corrigidos na origem; reproduza com `detector-arquivo-aberto.mjs` (`node --import … --test tests/v05-ingestion-integrity.test.mjs` no commit `a10ff31` e no atual). Seus testes seguem idênticos (blobs). |
 | Verificação de bancos | `server/persistence/inspect.mjs` + `hermes verify`: confirme que é somente leitura (os testes comparam SHA-256 e listagem) e se a cobertura de achados basta; confira o aviso não bloqueante no `restore`. |
-| `imported → declared` | **Decisão sua pendente.** Patch e impacto em `IMPACTO_imported-declared.md`. Aplicá-lo exige atualizar o seu teste `Risco 4` (hoje exige que o colaborador consiga a reclassificação): prefiro que **você** o atualize ou confirme a política (opções A/B/C). |
+| `imported → declared` | **Decidido pelo proprietário (opção A, condicionada à sua revisão)** e implementado na terceira rodada abaixo. |
 | Política de arquivo inválido | Confirmada pelo proprietário: recusa integral. |
+
+
+## Terceira rodada: política `imported → declared`, inspeção de bancos e seis estados sintéticos
+Código final candidato: **`e15b7a0`**. Evidência: `docs/evidence/remediation-v05-b1-policy/` (relatório, execuções e campanha). Decisão: `vault/03 - Decisions/DA-V05-B1-01-IMPORTED-DECLARED.md`.
+
+### 1. Nova política (`DA-V05-B1-01`) — peça a sua revisão
+- **O que mudou:** uma linha em `server/auth/permission-table.mjs`; `imported → declared` é de proprietário e administração. Matriz golden: 1 de 6.680 decisões muda (colaborador `A → N`).
+- **Seu teste "Risco 4" está preservado byte a byte** (blob `52b4589…`) como evidência da política anterior. Ele falha contra a política vigente **por construção**. Mecanismo: `tests/v05-policy-imported-declared.test.mjs` (a) roda o teste original, sem edição, sob a política anterior via `--import ./tests/helpers/legacy-policy-imported-declared.mjs` e confere que passa; (b) confere que falha sob a política vigente; `npm test` e o grupo `independentes-codex` do executor o excluem **apenas pelo nome** (`--test-skip-pattern`, em `scripts/test.mjs` e `scripts/meta-audit/table-mutations.mjs`). Os outros 11 testes seus rodam normalmente.
+- **Decida:** (1) concorda com a política? (2) prefere atualizar o próprio teste (então retiro a exclusão e o pré-carregamento no mesmo commit) ou mantê-lo como histórico? (3) a exclusão por nome é aceitável?
+- **Proveniência/histórico:** teste dedicado (origem fixa; selo `evidenceImported` mantido; mudança registrada com a conta; criação original no histórico). Confirme se "histórico" no sentido do proprietário é o registro de mudanças (evidência não tem lista de histórico própria).
+
+### 2. Mecanismo de inspeção de bancos
+`server/persistence/inspect.mjs` + `npm run hermes -- verify [arquivo.db]` (`restore` mostra o relatório da cópia como aviso, sem bloquear). Confirme: somente leitura (`readOnly`, sem migrar nem criar arquivos auxiliares; testes comparam SHA-256 e listagem da pasta), cobertura dos achados (esquema/enum/tipo, identidade, projeto, integridade e chaves estrangeiras do SQLite, domínio fatal) e se aceita o aviso não bloqueante no `restore`. Testes: `tests/v05-database-inspection.test.mjs` (5) e a demonstração com banco criado pelo código antigo (`remediation-v05-b1-ci/verify-banco-criado-pelo-codigo-antigo.txt`). **Não** há reparo, quarentena de dados já gravados nem varredura na abertura do servidor — decisão a tomar, se desejar.
+
+### 3. Os seis estados sintéticos da matriz golden
+Interpretei "seis estados sintéticos inválidos" como as **seis decisões `A` do agente em contextos `sem-<campo>`** (registro sem o campo de estado; transição "ausente → valor" na alteração). Se você se referia a outros, avise. Lista e alcançabilidade (reproduzidas em `tests/v05-golden-synthetic-states.test.mjs`):
+
+| Estado | Alcançável? | Efeito |
+|---|---|---|
+| `events.nature: null>agent_claim` e `null>operation` | **Não.** O repositório recusa qualquer alteração de evento ("só acréscimos") antes do verificador. | nenhum |
+| `evidence.verification: null>declared` | Sim: o agente cria evidência sem `verification` e a declara depois. `→ verified` continua 403. | sem escalada |
+| `agentRuns.state: null>started`, `null>interrupted`, `null>finished` | Sim, na **própria** sessão sem `state`. | sem escalada; a sessão alheia/encerrada continua fora do alcance |
+
+O `validate` de domínio não acusa inconsistência nesses registros. **Comportamento não foi alterado** (não houve pedido de política). Pergunta ao Codex: aceitar como está, ou exigir o campo de estado na criação (isso fecharia os quatro, mas é mudança de política e de compatibilidade com registros antigos).
+
+### 4. Evidência desta rodada
+`npm test`, navegador, smoke e campanha: ver `remediation-v05-b1-policy/RELATORIO.md`. CI Windows: causas e correções em `remediation-v05-b1-ci/`.

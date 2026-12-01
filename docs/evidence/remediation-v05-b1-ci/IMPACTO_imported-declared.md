@@ -1,6 +1,6 @@
 # Impacto da proposta: `imported → declared` só para quem aprova
 
-**Estado: avaliada, NÃO implementada.** A avaliação mostrou um conflito com a restrição de preservar os testes independentes do Codex; a decisão de como resolvê-lo é do proprietário e do revisor (seção 4).
+**Estado: avaliada e, depois, IMPLEMENTADA** — o proprietário escolheu a opção A (condicionada à revisão independente do Codex). Registro da decisão: `vault/03 - Decisions/DA-V05-B1-01-IMPORTED-DECLARED.md`. O teste original do Codex foi preservado inalterado como evidência da política anterior. O texto abaixo é a avaliação feita antes da decisão.
 
 ## 1. A proposta
 Hoje `imported → declared` é de quem escreve (proprietário, administração, colaborador), como na v0.4. Proposta: restringir a proprietário e administração, preservando proveniência e histórico.
