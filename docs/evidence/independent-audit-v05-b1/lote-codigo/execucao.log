@@ -1,0 +1,81 @@
+controle: tabela reescrita passa em todos os grupos (17s)
+MORTA          codigo:01:origem
+MORTA          codigo:02:origem
+MORTA          codigo:03:origem
+MORTA          codigo:04:autoria
+MORTA          codigo:05:autoria
+MORTA          codigo:06:historico
+MORTA          codigo:07:historico
+MORTA          codigo:08:historico
+MORTA          codigo:09:completude
+MORTA          codigo:10:completude
+MORTA          codigo:12:completude
+MORTA          codigo:13:completude
+MORTA          codigo:14:transicao
+MORTA          codigo:16:papel
+MORTA          codigo:17:papel
+MORTA          codigo:18:papel
+MORTA          codigo:19:selo
+MORTA          codigo:20:servidor
+MORTA          codigo:21:servidor
+MORTA          codigo:22:servidor
+MORTA          codigo:24:condicao
+MORTA          codigo:25:condicao
+MORTA          codigo:26:condicao
+MORTA          codigo:27:condicao
+MORTA          codigo:28:condicao
+MORTA          codigo:29:condicao
+MORTA          codigo:30:condicao
+MORTA          codigo:31:condicao
+MORTA          codigo:32:condicao
+MORTA          codigo:33:condicao
+MORTA          codigo:34:condicao
+MORTA          codigo:35:condicao
+{
+ "total": 32,
+ "byStatus": {
+  "MORTA": 32
+ },
+ "byKind": {
+  "origem": {
+   "MORTA": 3
+  },
+  "autoria": {
+   "MORTA": 2
+  },
+  "historico": {
+   "MORTA": 3
+  },
+  "completude": {
+   "MORTA": 4
+  },
+  "transicao": {
+   "MORTA": 1
+  },
+  "papel": {
+   "MORTA": 3
+  },
+  "selo": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "MORTA": 3
+  },
+  "condicao": {
+   "MORTA": 11
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 0,
+  "E1Matriz": 21,
+  "ambos": 6,
+  "outros": 5
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}

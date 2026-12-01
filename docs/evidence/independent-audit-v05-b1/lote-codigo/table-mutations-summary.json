@@ -1,0 +1,48 @@
+{
+ "total": 32,
+ "byStatus": {
+  "MORTA": 32
+ },
+ "byKind": {
+  "origem": {
+   "MORTA": 3
+  },
+  "autoria": {
+   "MORTA": 2
+  },
+  "historico": {
+   "MORTA": 3
+  },
+  "completude": {
+   "MORTA": 4
+  },
+  "transicao": {
+   "MORTA": 1
+  },
+  "papel": {
+   "MORTA": 3
+  },
+  "selo": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "MORTA": 3
+  },
+  "condicao": {
+   "MORTA": 11
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 0,
+  "E1Matriz": 21,
+  "ambos": 6,
+  "outros": 5
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}

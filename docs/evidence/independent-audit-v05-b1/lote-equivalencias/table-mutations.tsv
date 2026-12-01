@@ -1,0 +1,22 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+min:approvals.history:historico	papel-minimo	EQUIVALENTE		15	acréscimo ao histórico approvals.history passa a quem escreve	
+min:decisions.status:Aprovada>Rejeitada	transicao-indevida	EQUIVALENTE		8	decisions.status Aprovada → Rejeitada passa a quem escreve	
+min:decisions.status:Aprovada>Substituída	transicao-indevida	EQUIVALENTE		6	decisions.status Aprovada → Substituída passa a quem escreve	
+min:decisions.status:Rejeitada>Aprovada	transicao-indevida	EQUIVALENTE		6	decisions.status Rejeitada → Aprovada passa a quem escreve	
+min:decisions.status:Rejeitada>Substituída	transicao-indevida	EQUIVALENTE		7	decisions.status Rejeitada → Substituída passa a quem escreve	
+min:decisions.status:Substituída>Aprovada	transicao-indevida	EQUIVALENTE		6	decisions.status Substituída → Aprovada passa a quem escreve	
+min:decisions.status:Substituída>Rejeitada	transicao-indevida	EQUIVALENTE		6	decisions.status Substituída → Rejeitada passa a quem escreve	
+min:evidence.verification:verified>declared	transicao-indevida	EQUIVALENTE		7	evidence.verification verified → declared passa a quem escreve	
+obs:snapshots.campos	ampliacao-observador	EQUIVALENTE		5	observador altera os campos comuns de snapshots	
+agente:snapshots.campos	ampliacao-agente	EQUIVALENTE		9	agente altera os campos comuns de snapshots	
+obs:syncRuns.campos	ampliacao-observador	EQUIVALENTE		17	observador altera os campos comuns de syncRuns	
+agente:syncRuns.campos	ampliacao-agente	EQUIVALENTE		14	agente altera os campos comuns de syncRuns	
+rm-trava:connections:always:create+update+delete	remocao-selo	EQUIVALENTE		13	remove a trava always (create, update, delete) de connections	
+abre:connections.create	servidor-para-cliente	EQUIVALENTE		12	create de connections passa a quem escreve	
+agente:connections.create	ampliacao-agente	EQUIVALENTE		16	agente ganha create em connections	
+abre:connections.delete	servidor-para-cliente	EQUIVALENTE		10	delete de connections passa a quem escreve	
+agente:connections.delete	ampliacao-agente	EQUIVALENTE		9	agente ganha delete em connections	
+abre-trava:connections:always:create+update+delete	remocao-selo	EQUIVALENTE		6	trava always de connections passa a aceitar quem escreve	
+codigo:11:completude	completude	EQUIVALENTE		6	criação aceita campo desconhecido	
+codigo:15:papel	papel	EQUIVALENTE		6	qualquer um cria projeto	
+codigo:23:servidor	servidor	EQUIVALENTE		6	identificador e origem mudam	

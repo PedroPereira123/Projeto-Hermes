@@ -1,0 +1,89 @@
+controle: tabela reescrita passa em todos os grupos (10s)
+EQUIVALENTE    min:approvals.history:historico
+EQUIVALENTE    min:decisions.status:Aprovada>Rejeitada
+EQUIVALENTE    min:decisions.status:Aprovada>Substituída
+EQUIVALENTE    min:decisions.status:Rejeitada>Aprovada
+EQUIVALENTE    min:decisions.status:Rejeitada>Substituída
+EQUIVALENTE    min:decisions.status:Substituída>Aprovada
+EQUIVALENTE    min:decisions.status:Substituída>Rejeitada
+EQUIVALENTE    min:evidence.verification:verified>declared
+EQUIVALENTE    obs:snapshots.campos
+EQUIVALENTE    agente:snapshots.campos
+EQUIVALENTE    obs:syncRuns.campos
+EQUIVALENTE    agente:syncRuns.campos
+EQUIVALENTE    rm-trava:connections:always:create+update+delete
+EQUIVALENTE    abre:connections.create
+EQUIVALENTE    agente:connections.create
+EQUIVALENTE    abre:connections.delete
+EQUIVALENTE    agente:connections.delete
+EQUIVALENTE    abre-trava:connections:always:create+update+delete
+EQUIVALENTE    codigo:11:completude
+EQUIVALENTE    codigo:15:papel
+EQUIVALENTE    codigo:23:servidor
+{
+ "total": 21,
+ "byStatus": {
+  "EQUIVALENTE": 21
+ },
+ "byKind": {
+  "papel-minimo": {
+   "EQUIVALENTE": 1
+  },
+  "transicao-indevida": {
+   "EQUIVALENTE": 7
+  },
+  "ampliacao-observador": {
+   "EQUIVALENTE": 2
+  },
+  "ampliacao-agente": {
+   "EQUIVALENTE": 4
+  },
+  "remocao-selo": {
+   "EQUIVALENTE": 2
+  },
+  "servidor-para-cliente": {
+   "EQUIVALENTE": 2
+  },
+  "completude": {
+   "EQUIVALENTE": 1
+  },
+  "papel": {
+   "EQUIVALENTE": 1
+  },
+  "servidor": {
+   "EQUIVALENTE": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 0,
+  "E1Matriz": 0,
+  "ambos": 0,
+  "outros": 0
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "min:approvals.history:historico": "Acrescentar ao histórico exige mudança de situação (entrada sem transição é negada), e mudar a situação da solicitação é de quem aprova.",
+  "min:decisions.status:Aprovada>Rejeitada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Aprovada>Substituída": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Rejeitada>Aprovada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Rejeitada>Substituída": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Substituída>Aprovada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Substituída>Rejeitada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:evidence.verification:verified>declared": "A trava evidenceVerified sela o campo verification de evidência verificada para quem aprova.",
+  "obs:snapshots.campos": "A trava always de snapshots exige quem aprova para qualquer alteração.",
+  "agente:snapshots.campos": "A trava always de snapshots exige quem aprova para qualquer alteração.",
+  "obs:syncRuns.campos": "A trava always de syncRuns exige quem aprova para qualquer alteração.",
+  "agente:syncRuns.campos": "A trava always de syncRuns exige quem aprova para qualquer alteração.",
+  "rm-trava:connections:always:create+update+delete": "Conexões têm criação e exclusão sem papéis e todos os campos do servidor: a trava é redundante.",
+  "abre:connections.create": "A trava always e os campos do servidor continuam negando a criação.",
+  "agente:connections.create": "A trava always e os campos do servidor continuam negando a criação.",
+  "abre:connections.delete": "A trava always (exclusão) continua negando.",
+  "agente:connections.delete": "A trava always (exclusão) continua negando.",
+  "abre-trava:connections:always:create+update+delete": "Idem: criação e exclusão sem papéis e campos do servidor continuam negando.",
+  "codigo:11:completude": "O campo desconhecido também é negado pela checagem de caminhos não declarados (undeclaredPaths).",
+  "codigo:15:papel": "A tabela já restringe a criação de projetos ao proprietário (projects.create).",
+  "codigo:23:servidor": "Sem o desvio, identificador e campo fixo caem em \"Campo sem regra\" e continuam negados."
+ }
+}

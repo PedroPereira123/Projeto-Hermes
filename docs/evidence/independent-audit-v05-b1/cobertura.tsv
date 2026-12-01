@@ -226,7 +226,7 @@ min:approvals.status:Aprovada>Rejeitada	transicao-indevida	MORTA	table-mutations
 min:approvals.status:Rejeitada>Aguardando aprovação	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
 min:approvals.status:Rejeitada>Revisão solicitada	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
 min:approvals.status:Rejeitada>Aprovada	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
-min:approvals.history:historico	papel-minimo	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
+min:approvals.history:historico	papel-minimo	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
 stamp:approvals.account	autoria	MORTA	table-mutations-partial.tsv	MORTA
 obs:approvals.campos	ampliacao-observador	MORTA	table-mutations-partial.tsv	MORTA
 agente:approvals.campos	ampliacao-agente	MORTA	table-mutations-partial.tsv	MORTA
@@ -298,12 +298,12 @@ min:decisions.status:Proposta>Substituída	transicao-indevida	MORTA	table-mutati
 min:decisions.status:Em análise>Aprovada	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
 min:decisions.status:Em análise>Rejeitada	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
 min:decisions.status:Em análise>Substituída	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
-min:decisions.status:Aprovada>Rejeitada	transicao-indevida	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
-min:decisions.status:Aprovada>Substituída	transicao-indevida	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
-min:decisions.status:Rejeitada>Aprovada	transicao-indevida	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
-min:decisions.status:Rejeitada>Substituída	transicao-indevida	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
-min:decisions.status:Substituída>Aprovada	transicao-indevida	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
-min:decisions.status:Substituída>Rejeitada	transicao-indevida	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
+min:decisions.status:Aprovada>Rejeitada	transicao-indevida	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+min:decisions.status:Aprovada>Substituída	transicao-indevida	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+min:decisions.status:Rejeitada>Aprovada	transicao-indevida	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+min:decisions.status:Rejeitada>Substituída	transicao-indevida	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+min:decisions.status:Substituída>Aprovada	transicao-indevida	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+min:decisions.status:Substituída>Rejeitada	transicao-indevida	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
 min:decisions.approver:preencher	papel-minimo	MORTA	table-mutations-partial.tsv	MORTA
 stamp:decisions.proposer	autoria	MORTA	table-mutations-partial.tsv	MORTA
 stamp:decisions.account	autoria	MORTA	table-mutations-partial.tsv	MORTA
@@ -363,7 +363,7 @@ min:evidence.verification:null>verified	transicao-indevida	MORTA	table-mutations
 abre:evidence.verification:declared>imported	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
 min:evidence.verification:declared>verified	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
 min:evidence.verification:imported>verified	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
-min:evidence.verification:verified>declared	transicao-indevida	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
+min:evidence.verification:verified>declared	transicao-indevida	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
 abre:evidence.verification:verified>imported	transicao-indevida	MORTA	table-mutations-partial.tsv	MORTA
 stamp:evidence.verifiedBy	autoria	MORTA	table-mutations-partial.tsv	MORTA
 stamp:evidence.verifiedAt	autoria	MORTA	table-mutations-partial.tsv	MORTA
@@ -642,8 +642,8 @@ agente:snapshots.delete	ampliacao-agente	MORTA	table-mutations-partial.tsv	MORTA
 obs:snapshots.delete	ampliacao-observador	MORTA	table-mutations-partial.tsv	MORTA
 abre:snapshots.id	servidor-para-cliente	MORTA	table-mutations-partial.tsv	MORTA
 abre:snapshots.p	servidor-para-cliente	MORTA	table-mutations-partial.tsv	MORTA
-obs:snapshots.campos	ampliacao-observador	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
-agente:snapshots.campos	ampliacao-agente	EQUIVALENTE	table-mutations-partial.tsv	EQUIVALENTE
+obs:snapshots.campos	ampliacao-observador	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+agente:snapshots.campos	ampliacao-agente	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
 abre-trava:snapshots:always:update	remocao-selo	MORTA	table-mutations-partial.tsv	MORTA
 rm:syncRuns.id	remocao-linha	MORTA	table-mutations-partial.tsv	MORTA
 rm:syncRuns.p	remocao-linha	MORTA	table-mutations-partial.tsv	MORTA
@@ -664,8 +664,8 @@ agente:syncRuns.delete	ampliacao-agente	MORTA	table-mutations-partial.tsv	MORTA
 obs:syncRuns.delete	ampliacao-observador	MORTA	lote-tabela-00/table-mutations.tsv	MORTA
 abre:syncRuns.id	servidor-para-cliente	MORTA	lote-tabela-00/table-mutations.tsv	MORTA
 abre:syncRuns.p	servidor-para-cliente	MORTA	lote-tabela-00/table-mutations.tsv	MORTA
-obs:syncRuns.campos	ampliacao-observador	PENDENTE		EQUIVALENTE
-agente:syncRuns.campos	ampliacao-agente	PENDENTE		EQUIVALENTE
+obs:syncRuns.campos	ampliacao-observador	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+agente:syncRuns.campos	ampliacao-agente	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
 abre-trava:syncRuns:always:update	remocao-selo	MORTA	lote-tabela-00/table-mutations.tsv	MORTA
 rm:links.id	remocao-linha	MORTA	lote-tabela-00/table-mutations.tsv	MORTA
 rm:links.p	remocao-linha	MORTA	lote-tabela-00/table-mutations.tsv	MORTA
@@ -780,11 +780,11 @@ rm:connections.lastAttempt	remocao-linha	MORTA	lote-tabela-02/table-mutations.ts
 rm:connections.lastObservedAt	remocao-linha	MORTA	lote-tabela-02/table-mutations.tsv	MORTA
 rm:connections.lastSuccess	remocao-linha	MORTA	lote-tabela-02/table-mutations.tsv	MORTA
 rm:connections.projectClosed	remocao-linha	MORTA	lote-tabela-02/table-mutations.tsv	MORTA
-rm-trava:connections:always:create+update+delete	remocao-selo	PENDENTE		EQUIVALENTE
-abre:connections.create	servidor-para-cliente	PENDENTE		EQUIVALENTE
-agente:connections.create	ampliacao-agente	PENDENTE		EQUIVALENTE
-abre:connections.delete	servidor-para-cliente	PENDENTE		EQUIVALENTE
-agente:connections.delete	ampliacao-agente	PENDENTE		EQUIVALENTE
+rm-trava:connections:always:create+update+delete	remocao-selo	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+abre:connections.create	servidor-para-cliente	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+agente:connections.create	ampliacao-agente	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+abre:connections.delete	servidor-para-cliente	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+agente:connections.delete	ampliacao-agente	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
 abre:connections.id	servidor-para-cliente	MORTA	lote-tabela-02/table-mutations.tsv	MORTA
 abre:connections.p	servidor-para-cliente	MORTA	lote-tabela-02/table-mutations.tsv	MORTA
 abre:connections.provider	servidor-para-cliente	MORTA	lote-tabela-02/table-mutations.tsv	MORTA
@@ -801,7 +801,7 @@ abre:connections.lastAttempt	servidor-para-cliente	MORTA	lote-tabela-03/table-mu
 abre:connections.lastObservedAt	servidor-para-cliente	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
 abre:connections.lastSuccess	servidor-para-cliente	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
 abre:connections.projectClosed	servidor-para-cliente	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
-abre-trava:connections:always:create+update+delete	remocao-selo	PENDENTE		EQUIVALENTE
+abre-trava:connections:always:create+update+delete	remocao-selo	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
 rm:presets.id	remocao-linha	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
 rm:presets.p	remocao-linha	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
 abre:presets.create	servidor-para-cliente	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
@@ -819,38 +819,38 @@ autoria:evidence.create	autoria	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
 autoria:evidence.become	autoria	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
 autoria:links.create	autoria	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
 autoria:agentRuns.create	autoria	MORTA	lote-tabela-03/table-mutations.tsv	MORTA
-codigo:01:origem	origem	PENDENTE		MORTA
-codigo:02:origem	origem	PENDENTE		MORTA
-codigo:03:origem	origem	PENDENTE		MORTA
-codigo:04:autoria	autoria	PENDENTE		MORTA
-codigo:05:autoria	autoria	PENDENTE		MORTA
-codigo:06:historico	historico	PENDENTE		MORTA
-codigo:07:historico	historico	PENDENTE		MORTA
-codigo:08:historico	historico	PENDENTE		MORTA
-codigo:09:completude	completude	PENDENTE		MORTA
-codigo:10:completude	completude	PENDENTE		MORTA
-codigo:11:completude	completude	PENDENTE		EQUIVALENTE
-codigo:12:completude	completude	PENDENTE		MORTA
-codigo:13:completude	completude	PENDENTE		MORTA
-codigo:14:transicao	transicao	PENDENTE		MORTA
-codigo:15:papel	papel	PENDENTE		EQUIVALENTE
-codigo:16:papel	papel	PENDENTE		MORTA
-codigo:17:papel	papel	PENDENTE		MORTA
-codigo:18:papel	papel	PENDENTE		MORTA
-codigo:19:selo	selo	PENDENTE		MORTA
-codigo:20:servidor	servidor	PENDENTE		MORTA
-codigo:21:servidor	servidor	PENDENTE		MORTA
-codigo:22:servidor	servidor	PENDENTE		MORTA
-codigo:23:servidor	servidor	PENDENTE		EQUIVALENTE
-codigo:24:condicao	condicao	PENDENTE		MORTA
-codigo:25:condicao	condicao	PENDENTE		MORTA
-codigo:26:condicao	condicao	PENDENTE		MORTA
-codigo:27:condicao	condicao	PENDENTE		MORTA
-codigo:28:condicao	condicao	PENDENTE		MORTA
-codigo:29:condicao	condicao	PENDENTE		MORTA
-codigo:30:condicao	condicao	PENDENTE		MORTA
-codigo:31:condicao	condicao	PENDENTE		MORTA
-codigo:32:condicao	condicao	PENDENTE		MORTA
-codigo:33:condicao	condicao	PENDENTE		MORTA
-codigo:34:condicao	propriedade	PENDENTE		MORTA
-codigo:35:condicao	condicao	PENDENTE		MORTA
+codigo:01:origem	origem	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:02:origem	origem	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:03:origem	origem	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:04:autoria	autoria	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:05:autoria	autoria	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:06:historico	historico	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:07:historico	historico	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:08:historico	historico	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:09:completude	completude	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:10:completude	completude	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:11:completude	completude	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+codigo:12:completude	completude	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:13:completude	completude	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:14:transicao	transicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:15:papel	papel	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+codigo:16:papel	papel	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:17:papel	papel	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:18:papel	papel	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:19:selo	selo	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:20:servidor	servidor	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:21:servidor	servidor	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:22:servidor	servidor	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:23:servidor	servidor	EQUIVALENTE	lote-equivalencias/table-mutations.tsv	EQUIVALENTE
+codigo:24:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:25:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:26:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:27:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:28:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:29:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:30:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:31:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:32:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:33:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:34:condicao	propriedade	MORTA	lote-codigo/table-mutations.tsv	MORTA
+codigo:35:condicao	condicao	MORTA	lote-codigo/table-mutations.tsv	MORTA

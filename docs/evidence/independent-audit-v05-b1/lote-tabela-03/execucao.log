@@ -1,0 +1,61 @@
+controle: tabela reescrita passa em todos os grupos (16s)
+MORTA          abre:connections.mode
+MORTA          abre:connections.status
+MORTA          abre:connections.externalProjectId
+MORTA          abre:connections.scope
+MORTA          abre:connections.mapping
+MORTA          abre:connections.available
+MORTA          abre:connections.counts
+MORTA          abre:connections.errors
+MORTA          abre:connections.failure
+MORTA          abre:connections.lastAttempt
+MORTA          abre:connections.lastObservedAt
+MORTA          abre:connections.lastSuccess
+MORTA          abre:connections.projectClosed
+MORTA          rm:presets.id
+MORTA          rm:presets.p
+MORTA          abre:presets.create
+MORTA          agente:presets.create
+MORTA          abre:presets.delete
+MORTA          agente:presets.delete
+MORTA          abre:presets.id
+MORTA          abre:presets.p
+MORTA          autoria:events.create
+MORTA          autoria:approvals.create
+MORTA          autoria:approvals.historyEntry
+MORTA          autoria:decisions.create
+MORTA          autoria:decisions.set
+MORTA          autoria:evidence.create
+MORTA          autoria:evidence.become
+MORTA          autoria:links.create
+MORTA          autoria:agentRuns.create
+{
+ "total": 30,
+ "byStatus": {
+  "MORTA": 30
+ },
+ "byKind": {
+  "servidor-para-cliente": {
+   "MORTA": 17
+  },
+  "remocao-linha": {
+   "MORTA": 2
+  },
+  "ampliacao-agente": {
+   "MORTA": 2
+  },
+  "autoria": {
+   "MORTA": 9
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 14,
+  "E1Matriz": 15,
+  "ambos": 1,
+  "outros": 0
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}

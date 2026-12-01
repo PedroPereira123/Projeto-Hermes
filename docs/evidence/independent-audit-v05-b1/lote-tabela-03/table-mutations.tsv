@@ -1,0 +1,31 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+abre:connections.mode	servidor-para-cliente	MORTA	gerados+E1-matriz	2	connections.mode (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista | regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:connections.status	servidor-para-cliente	MORTA	gerados	2	connections.status (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.externalProjectId	servidor-para-cliente	MORTA	gerados	2	connections.externalProjectId (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.scope	servidor-para-cliente	MORTA	gerados	2	connections.scope (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.mapping	servidor-para-cliente	MORTA	gerados	2	connections.mapping (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.available	servidor-para-cliente	MORTA	gerados	2	connections.available (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.counts	servidor-para-cliente	MORTA	gerados	2	connections.counts (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.errors	servidor-para-cliente	MORTA	gerados	3	connections.errors (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.failure	servidor-para-cliente	MORTA	gerados	2	connections.failure (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.lastAttempt	servidor-para-cliente	MORTA	gerados	2	connections.lastAttempt (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.lastObservedAt	servidor-para-cliente	MORTA	gerados	2	connections.lastObservedAt (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.lastSuccess	servidor-para-cliente	MORTA	gerados	2	connections.lastSuccess (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.projectClosed	servidor-para-cliente	MORTA	gerados	2	connections.projectClosed (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+rm:presets.id	remocao-linha	MORTA	gerados	2	remove a linha de presets.id	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:presets.p	remocao-linha	MORTA	gerados	2	remove a linha de presets.p	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+abre:presets.create	servidor-para-cliente	MORTA	E1-matriz	2	create de presets passa a quem escreve	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado | regra · observador e agente não criam registros comuns, mesmo sem campo de estado
+agente:presets.create	ampliacao-agente	MORTA	E1-matriz	2	agente ganha create em presets	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado | regra · observador e agente não criam registros comuns, mesmo sem campo de estado
+abre:presets.delete	servidor-para-cliente	MORTA	E1-matriz	4	delete de presets passa a quem escreve	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+agente:presets.delete	ampliacao-agente	MORTA	E1-matriz	3	agente ganha delete em presets	regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+abre:presets.id	servidor-para-cliente	MORTA	E1-matriz	2	presets.id (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+abre:presets.p	servidor-para-cliente	MORTA	E1-matriz	3	presets.p (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+autoria:events.create	autoria	MORTA	E1-matriz	3	remove a autoria do servidor events (create)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+autoria:approvals.create	autoria	MORTA	E1-matriz	2	remove a autoria do servidor approvals (create)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+autoria:approvals.historyEntry	autoria	MORTA	E1-matriz	2	remove a autoria do servidor approvals (historyEntry)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+autoria:decisions.create	autoria	MORTA	E1-matriz	5	remove a autoria do servidor decisions (create)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+autoria:decisions.set	autoria	MORTA	E1-matriz	2	remove a autoria do servidor decisions (set)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+autoria:evidence.create	autoria	MORTA	E1-matriz	2	remove a autoria do servidor evidence (create)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+autoria:evidence.become	autoria	MORTA	E1-matriz	2	remove a autoria do servidor evidence (become)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+autoria:links.create	autoria	MORTA	E1-matriz	2	remove a autoria do servidor links (create)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+autoria:agentRuns.create	autoria	MORTA	E1-matriz	2	remove a autoria do servidor agentRuns (create)	regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
