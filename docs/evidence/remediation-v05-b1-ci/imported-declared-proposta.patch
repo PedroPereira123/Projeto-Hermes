@@ -1,0 +1,13 @@
+diff --git aserver/auth/permission-table.mjs bserver/auth/permission-table.mjs
+index a61edc8..c3ca366 100644
+--- aserver/auth/permission-table.mjs
++++ bserver/auth/permission-table.mjs
+@@ -96,7 +96,7 @@ export const PERMISSIONS = {
+       verification: {transitions: pairs(VERIF, (from, to) => to === 'imported' ? NONE
+         : to === 'verified' ? A
+         : from === null ? WA                          // declarar (to = declared)
+-        : from === 'verified' ? A : W)},              // rebaixar o verificado é de quem verifica
++        : from === 'verified' || from === 'imported' ? A : W)},              // rebaixar o verificado é de quem verifica
+       verifiedBy: 'stamp', verifiedAt: 'stamp', verifiedAccount: 'stamp', account: 'stamp'
+     },
+     locks: [
