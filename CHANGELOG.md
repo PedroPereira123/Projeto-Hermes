@@ -1,6 +1,39 @@
 # Registro de alterações
 
-## 0.3.2 · em preparação (não publicada)
+## 0.4.0 · em preparação (não publicada)
+
+Infraestrutura, persistência e conectividade. Local First, Cloud Optional.
+
+### Mudanças que exigem atenção
+- **Node mínimo passa a 22.13** (antes 20.6), por causa do SQLite embutido (ADR-V04-009).
+- `npm start` liga a persistência central em `~/.hermes` e pede uma conta; `ATLAS_PERSISTENCE=off` mantém o modo do navegador.
+- No modo central, a chave `ATLAS_ACCESS_KEY` deixa de ser usada: `/api/session` responde 410.
+
+### Persistência, concorrência e identidade
+- SQLite com migrações versionadas, chaves estrangeiras por projeto, transações e backup verificado.
+- Migração do `localStorage` e de backups com prévia, quarentena, idempotência e sem apagar a origem.
+- Versão por registro, mesclagem por campo, campos acoplados, conflitos explícitos, identidade do estado e envios idempotentes.
+- Contas, sessões revogáveis, papéis por projeto e isolamento; autorização por registro no servidor, com a autoridade do GitHub preservada.
+
+### Ponte, memória e Git
+- Hermes Local Bridge: conexão iniciada pelo dispositivo, assinaturas Ed25519, lista fechada de leitura, limites, revogação e registro de atividade.
+- Leitura com `git cat-file --batch` (1.000 documentos: de 46 s para 0,4 s na máquina de desenvolvimento), orçamento de tempo e cancelamento.
+- Modo estrito para repositórios não confiáveis; ocultação de segredos unificada nas exportações.
+- Commits exclusivos por ancestralidade, histórico paginado, proveniência das referências. CLA-AUD-008, 009, 010, 012, 013 e 014 tratados; 002 e 003 só em parte.
+
+### Reauditoria (V04-REMEDIATION)
+- Node 22.13 no Windows: o vault no modo worktree não lia nenhuma nota (o `stat` por caminho devolvia `dev 0`). Corrigido.
+- Só quem enviou uma alteração reaplica o próprio conflito; antes, outra conta podia reaplicá-lo com a própria autoridade.
+- Checkpoints e sessões de agente encerradas passam a exigir papel de aprovação para serem alterados.
+- Testes: contrato entre consultas GraphQL e fixtures, testes negativos novos e meta-auditoria por mutação (30/30 detectadas).
+- Sincronização do GitHub sem mudança na origem não grava mais nada: nem versão de item, nem histórico, nem revisão (antes, 67 linhas por consulta na sandbox). As horas da conexão (tentativa, última sincronização completa, última leitura recebida) ficam fora do versionamento; o item que deixa de vir guarda a última leitura em que ainda veio. Migração 4 do banco: `sync_state.last_observed`.
+
+### GitHub e interface
+- Sincronização no servidor, sem sobreposição, com último sucesso e falha persistidos.
+- Paginação das listas truncadas; transferência de Issue (não homologada); resultados de CI como evidência importada; remoção justificada de bloqueio legado.
+- Entrada, primeiro uso, área Infraestrutura (sessões, contas, conflitos, dispositivos, fontes, migração e backup) e indicador de sincronização.
+
+## 0.3.2 · 30 de novembro de 2026
 
 Encerra a estabilização da série 0.3.
 

@@ -92,7 +92,8 @@ function reconcileEvidence(s, node, item, now) {
   }
   // O vínculo sumiu na origem: o registro permanece no histórico, marcado como desvinculado.
   if (item.relationsComplete !== false && !item.truncated?.some(k => k === 'closedByPullRequestsReferences' || k === 'timelineItems')) {
-    for (const e of s.evidence) if (e.node === node.id && e.origin === 'GitHub' && !incoming.some(x => x.ref === e.ref)) e.linked = false
+    // Evidências de CI têm importação própria e não dependem da lista de PRs e commits.
+    for (const e of s.evidence) if (e.node === node.id && e.origin === 'GitHub' && !e.ci && !incoming.some(x => x.ref === e.ref)) e.linked = false
   }
   return created
 }
@@ -111,11 +112,33 @@ const projectIdFor = (s, snap) => s.connections.find(c => c.externalProjectId ==
 const fingerprint = (title, body) => slug(title + '\u0000' + body) + ':' + (title.length + body.length)
 const tracked = n => JSON.stringify([n.title, n.parent, n.execution, n.progress, n.blocked, n.description, n.fields, n.labels, n.assignees, n.pullRequests, n.commits, n.external, n.kind, n.parentOutside, n.childrenOutside, n.priority, n.due])
 
+// Metadados de execução: horas da conexão e o registro de cada consulta. Não são versionamento operacional;
+// sozinhos não justificam uma gravação central (REM-014).
+export const SYNC_TIMES = ['lastAttempt', 'lastSuccess', 'lastObservedAt']
+// Registro igual ao anterior, exceto pela hora: mantém a hora anterior.
+const withoutTime = ({checkedAt, ...rest}) => JSON.stringify(rest)
+const unchangedSince = (old, fresh) => old?.checkedAt && withoutTime(old) === withoutTime(fresh) ? old.checkedAt : fresh.checkedAt
+
+// Tudo menos os metadados de execução: base para saber se uma consulta mudou algo.
+const semantic = s => JSON.stringify(Object.entries(s).filter(([key]) => key !== 'syncRuns')
+  .map(([key, value]) => key === 'connections' ? value.map(c => ({...c, lastAttempt: null, lastSuccess: null, lastObservedAt: null})) : value))
+export const isSyncBookkeeping = op => op.collection === 'syncRuns' ||
+  (op.collection === 'connections' && op.type === 'update' && Object.keys(op.fields).every(name => SYNC_TIMES.includes(name)))
+// Última vez em que o item veio da origem: a leitura da conexão, se veio na última; senão, a hora guardada
+// quando deixou de vir.
+export const lastObservation = (node, connection) => node.sync?.state === 'current' || node.sync?.state === 'archived'
+  ? connection?.lastObservedAt || connection?.lastSuccess || node.sync?.lastSeen || null
+  : node.sync?.lastSeen || null
+
 export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
   const mapping = withDefaults(requested)
   delete mapping.available
   const p = projectIdFor(s, snap), now = snap.fetchedAt || new Date().toISOString()
   s.connections ??= []; s.syncRuns ??= []; s.milestones ??= []
+  const semanticBefore = semantic(s)
+  const known = s.connections.find(c => c.p === p)
+  // Item que deixa de vir guarda a última leitura em que ainda veio, nunca a desta consulta.
+  const seenBefore = node => node.sync?.state === 'current' || node.sync?.state === 'archived' ? lastObservation(node, known) : node.sync?.lastSeen || null
   let project = s.projects.find(x => x.id === p)
   if (!project) s.projects.push(project = {id: p, type: 'GitHub Project', color: '#9fb4c8', code: 'GH', team: [], origin: snap.origin === 'demo' ? 'github-demo' : 'github'})
   project.name = snap.project.title
@@ -128,6 +151,19 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
   // Remoção só pode ser concluída quando tudo foi consultado e nada está oculto.
   const conclusive = snap.complete === true && !redacted
   const byExternal = new Map(s.nodes.filter(n => n.p === p).map(n => [n.external.nodeId, n]))
+  // Issue transferida entre repositórios pode voltar com outro nodeId no mesmo item do Project:
+  // o nó local é reaproveitado, com seus registros (comportamento não homologado com a API real).
+  const present = new Set(visible.map(i => i.nodeId))
+  const byItem = new Map([...byExternal.values()].filter(n => n.external.projectItemId && !present.has(n.external.nodeId)).map(n => [n.external.projectItemId, n]))
+  const transferred = new Map()
+  for (const item of visible) {
+    const old = !byExternal.has(item.nodeId) && item.itemId ? byItem.get(item.itemId) : null
+    if (!old) continue
+    transferred.set(item.nodeId, {nodeId: old.external.nodeId, repository: old.external.repository || null, issueNumber: old.external.issueNumber ?? null, until: now})
+    byExternal.delete(old.external.nodeId)
+    byExternal.set(item.nodeId, old)
+    byItem.delete(item.itemId)
+  }
   const ids = new Map(visible.map(i => [i.nodeId, byExternal.get(i.nodeId)?.id || p + '-' + slug(i.nodeId)]))
   let added = 0, updated = 0
   const changes = []
@@ -174,7 +210,14 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
 
     const print = fingerprint(node.title, body)
     const previousMilestone = node.external.milestoneId
+    const moved = transferred.get(item.nodeId)
+    const identities = [...(node.external.previousIdentities || []), ...(moved ? [moved] : [])]
     node.external = {nodeId: item.nodeId, projectId: snap.project.nodeId, projectItemId: item.itemId, repositoryId: item.repositoryId || null, repository: item.repository || null, issueId: item.databaseId ?? null, issueNumber: item.number ?? null, milestoneId: item.milestone?.id || null, parentIssueId: item.parentNodeId || null, url: safeUrl(item.url), createdAt: item.createdAt || null, updatedAt: item.updatedAt, connectionId: 'conn-' + p, type: item.type, state: item.state || null, stateReason: item.stateReason || null, status: keepState ? known.status : statusOf(item, mapping), mappedExecution: state.execution, ownedFields: owned, fingerprint: print, subIssuesTotal: item.subIssuesTotal || 0}
+    if (identities.length) node.external.previousIdentities = identities
+    if (moved) {
+      node.external.nodeId = item.nodeId
+      logEvent(s, {p, node: node.id, title: 'Identidade externa alterada (transferência) · ' + node.title, by: 'Atlas Connect', source: 'GitHub', nature: 'sync', date: now, before: (moved.repository || '?') + '#' + (moved.issueNumber ?? '?'), after: (item.repository || '?') + '#' + (item.number ?? '?')})
+    }
     // Resposta incompleta sem marco não prova que ele foi removido.
     if (!whole && !item.milestone) node.external.milestoneId = previousMilestone || null
     node.fields = structuredClone(fieldList(item.fields))
@@ -182,7 +225,9 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     node.assignees = [...(item.assignees || [])]
     node.pullRequests = (item.pullRequests || []).map(x => ({...x, url: safeUrl(x.url)}))
     node.commits = (item.commits || []).map(x => ({...x, url: safeUrl(x.url)}))
-    node.sync = {state: item.archived ? 'archived' : 'current', lastSeen: now}
+    // Item recebido segue a hora da conexão: nada a regravar quando o estado não muda (REM-014).
+    const observed = item.archived ? 'archived' : 'current'
+    if (node.sync?.state !== observed) node.sync = {state: observed}
     node.reviewStale ??= null
     const newEvidence = reconcileEvidence(s, node, item, now)
 
@@ -209,8 +254,8 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
   const seen = new Set(visible.map(i => i.nodeId))
   for (const node of mine) {
     if (seen.has(node.external.nodeId)) continue
-    if (conclusive) node.sync = {...node.sync, state: 'removed'}
-    else if (node.sync.state === 'current') node.sync = {...node.sync, state: 'stale', reason: 'partial'}
+    if (conclusive) { if (node.sync.state !== 'removed') node.sync = {state: 'removed', lastSeen: seenBefore(node)} }
+    else if (node.sync.state === 'current') node.sync = {state: 'stale', reason: 'partial', lastSeen: seenBefore(node)}
   }
   for (const node of mine) {
     const inside = mine.filter(x => x.external.parentIssueId === node.external.nodeId && x.sync.state !== 'removed').length
@@ -223,14 +268,16 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
   const complete = snap.complete === true
   const demo = snap.origin === 'demo'
   const connection = s.connections.find(c => c.p === p) || s.connections[s.connections.push({id: 'conn-' + p, p, provider: 'github', externalProjectId: snap.project.nodeId}) - 1]
-  Object.assign(connection, {mode: demo ? 'demo' : 'readonly', status: complete ? (demo ? 'Modo demonstração' : 'Conectado') : 'Sincronização parcial', failure: null, lastAttempt: now, lastSuccess: complete ? now : connection.lastSuccess || null,
+  Object.assign(connection, {mode: demo ? 'demo' : 'readonly', status: complete ? (demo ? 'Modo demonstração' : 'Conectado') : 'Sincronização parcial', failure: null, lastAttempt: now, lastSuccess: complete ? now : connection.lastSuccess || null, lastObservedAt: now,
     counts: {items: visible.length, redacted, outOfScope: snap.items.filter(i => i.outOfScope).length, dependencies: s.dependencies.filter(d => d.p === p && d.source === 'github').length, hierarchyOutside: mine.filter(n => n.parentOutside || n.childrenOutside).length},
     errors: snap.errors || [], mapping, available: suggestMapping(snap).available, scope: safeUrl(snap.project.url), projectClosed: !!snap.project.closed})
-  s.syncRuns.push({id: uid('sync'), p, at: now, complete, added, updated, redacted, errors: snap.errors || [], changes})
+  // Consulta sem mudança semântica não entra no histórico operacional; fica só no registro de execuções.
+  const changed = semantic(s) !== semanticBefore
+  s.syncRuns.push({id: uid('sync'), p, at: now, complete, added, updated, redacted, errors: snap.errors || [], changes, changed})
   s.syncRuns = s.syncRuns.slice(-100)
-  logEvent(s, {p, node: p, title: 'Sincronização ' + (complete ? '' : 'parcial ') + '· ' + added + ' novos, ' + updated + ' atualizados', by: 'Atlas Connect', source: 'GitHub', nature: 'sync', date: now})
+  if (changed) logEvent(s, {p, node: p, title: 'Sincronização ' + (complete ? '' : 'parcial ') + '· ' + added + ' novos, ' + updated + ' atualizados', by: 'Atlas Connect', source: 'GitHub', nature: 'sync', date: now})
   for (const id of changes.slice(0, 20)) logEvent(s, {p, node: id, title: 'Alteração externa detectada · ' + byId.get(id).title, by: 'GitHub', source: 'GitHub', nature: 'external_change', date: now})
-  return {projectId: p, added, updated, redacted, complete}
+  return {projectId: p, added, updated, redacted, complete, changed}
 }
 
 function reconcileDependencies(s, snap, p, visible, ids, conclusive, now) {
@@ -248,6 +295,10 @@ function reconcileDependencies(s, snap, p, visible, ids, conclusive, now) {
     }
     if (item.hiddenBlockers > 0) incoming.push({from: 'ext:oculta/' + slug(item.nodeId), to, source: 'github', p, external: true, resolution: 'unknown', resolved: false, title: item.hiddenBlockers + ' bloqueador(es) sem acesso', checkedAt: now})
   }
+  // A hora de conferência só avança quando a dependência muda: consulta igual não regrava (REM-014).
+  const key = d => d.from + '|' + d.to + '|' + d.source + '|' + d.p
+  const previous = new Map(s.dependencies.filter(d => d.source === 'github' && d.p === p).map(d => [key(d), d]))
+  for (const d of incoming) if (d.checkedAt) d.checkedAt = unchangedSince(previous.get(key(d)), d)
   // Um item consultado por inteiro tem a lista autoritativa; itens ausentes só são limpos em consulta conclusiva.
   s.dependencies = s.dependencies.filter(d => !(d.source === 'github' && d.p === p && (conclusive || replace.has(d.to))))
   for (const d of incoming) {
@@ -270,7 +321,9 @@ function reconcileMilestones(s, snap, p, visible, ids, byId, conclusive, now) {
     let m = s.milestones.find(x => x.id === id)
     if (!m) s.milestones.push(m = {id, p, approval: 'not_required', node: null, members: []})
     const data = item.milestone
+    const before = structuredClone(m)
     Object.assign(m, {title: data.title, description: data.description || '', due: data.dueOn || null, url: safeUrl(data.url), externalId: data.id, externalState: data.state ? data.state.toLowerCase() : null, closedAt: data.closedAt || null, externalProgress: data.progressPercentage ?? null, availability: 'available', checkedAt: now})
+    m.checkedAt = unchangedSince(before, m)
     if (!m.members.includes(ids.get(item.nodeId))) m.members.push(ids.get(item.nodeId))
   }
   for (const m of marks()) {
@@ -289,8 +342,11 @@ export function markSyncFailure(s, p, error) {
   const at = new Date().toISOString()
   const [failure, status] = FAILURES[error.code] || ['error', 'Erro']
   const repeated = connection.failure === failure
+  for (const n of s.nodes) {
+    if (n.p !== p || !n.sync || ['removed', 'archived'].includes(n.sync.state) || (n.sync.state === 'stale' && n.sync.reason === failure)) continue
+    n.sync = {state: 'stale', reason: failure, lastSeen: n.sync.state === 'current' ? lastObservation(n, connection) : n.sync.lastSeen || null}
+  }
   Object.assign(connection, {status, failure, lastAttempt: at, errors: [String(error.message)]})
-  for (const n of s.nodes) if (n.p === p && n.sync && !['removed', 'archived'].includes(n.sync.state)) n.sync = {...n.sync, state: 'stale', reason: failure}
   // A atualização automática não deve encher o histórico com a mesma falha.
   if (!repeated) logEvent(s, {p, node: p, title: 'Falha de sincronização · ' + status, by: 'Atlas Connect', source: 'GitHub', nature: 'sync'})
 }

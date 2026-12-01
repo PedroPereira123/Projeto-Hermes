@@ -1,0 +1,19 @@
+.hz-gate{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;margin:0}
+.hz-card{width:min(760px,100%);min-width:0}
+.hz-form{display:grid;gap:12px;max-width:420px;margin:12px 0}
+.hz-form label{display:grid;gap:4px;min-width:0}
+.hz-form input,.hz-form select{width:100%;min-width:0;min-height:40px}
+.hz .panel,.hz-card .evidence{min-width:0;overflow-wrap:anywhere}
+.hz .panel{margin-bottom:16px}
+.hz .preview,.hz-card .preview{white-space:pre-wrap;overflow-wrap:anywhere}
+.hz .tablewrap,.hz-card .tablewrap{max-width:100%;overflow-x:auto}
+.hz-chip{font-size:12px;padding:6px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;color:inherit;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.hz-chip[data-phase="offline"],.hz-chip[data-phase="conflict"],.hz-chip[data-phase="denied"]{border-style:dashed;font-weight:700}
+/* Em telas estreitas vira um símbolo; o texto continua disponível para leitores de tela. */
+@media (max-width:600px){.hz-chip{flex:0 0 28px;width:28px;height:28px;padding:0;font-size:0;display:inline-flex;align-items:center;justify-content:center}
+.hz-chip::after{content:"✓";font-size:13px}
+.hz-chip[data-phase="saving"]::after{content:"…"}
+.hz-chip[data-phase="offline"]::after,.hz-chip[data-phase="conflict"]::after,.hz-chip[data-phase="denied"]::after{content:"!"}}
+
+/* O seletor de projeto encolhe em vez de assumir a largura do nome mais longo. */
+@media (max-width:600px){header .topright{min-width:0;flex:1 1 0;justify-content:flex-end}header .topright .switcher{flex:0 1 auto;min-width:0}header .topright .switcher select{min-width:0;width:100%;text-overflow:ellipsis}}

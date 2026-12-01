@@ -86,22 +86,34 @@ test('CLA-AUD-011: sessões expiradas são descartadas e o total de sessões é 
 })
 
 test('coexistência: GitHub readonly e Atlas Memory no mesmo servidor e na mesma sessão local', async t => {
-  const {mkdtempSync, mkdirSync, writeFileSync, rmSync} = await import('node:fs')
+  const {mkdtempSync, mkdirSync, writeFileSync} = await import('node:fs')
+  const {rm} = await import('node:fs/promises')
   const {execFileSync} = await import('node:child_process')
   const {tmpdir} = await import('node:os')
   const path = await import('node:path')
   const {fixtureFetch} = await import('./fixtures/github.mjs')
   const root = mkdtempSync(path.join(tmpdir(), 'atlas-coexist-'))
-  t.after(() => rmSync(root, {recursive: true, force: true}))
+  // REM-001: os hooks "after" rodam na ordem de registro. Remover a pasta antes de fechar o servidor falhava
+  // no Windows (EBUSY: o repositório ainda em uso), o hook lançava, o servidor ficava escutando e o processo
+  // do arquivo não terminava até o limite do CI. Agora: fecha o servidor, depois remove com novas tentativas.
+  // IND-V04-012: no Node 22.13 do Windows o rmSync ignora maxRetries em EBUSY (falha em milissegundos); a
+  // remoção assíncrona repete de fato. A causa (processo Git vivo depois da leitura) foi corrigida no produto;
+  // a falha da remoção continua lançando.
+  let app = null
+  t.after(async () => {
+    if (app) await new Promise(resolve => app.close(resolve))
+    const started = Date.now()
+    await rm(root, {recursive: true, force: true, maxRetries: 50, retryDelay: 100})
+    if (Date.now() - started > 1000) console.log('[limpeza] pasta da coexistência liberada em ' + (Date.now() - started) + ' ms')
+  })
   const git = (...args) => execFileSync('git', ['-C', root, ...args], {env: {...process.env, GIT_CONFIG_GLOBAL: '/dev/null'}})
   git('init', '-q', '-b', 'main'); git('config', 'user.email', 'a@example.test'); git('config', 'user.name', 'Auditoria'); git('config', 'commit.gpgsign', 'false')
   mkdirSync(path.join(root, 'vault')); writeFileSync(path.join(root, 'vault/nota.md'), '---\nissues:\n  - repository: acme/web\n    number: 1\n---\n# Nota vinculada\n')
   git('add', '.'); git('commit', '-qm', 'vault')
   const key = 'chave-ficticia-coexistencia', token = 'token-ficticio-coexistencia'
-  const app = createApp(readConfig({ATLAS_GITHUB_MODE: 'readonly', GITHUB_TOKEN: token, ATLAS_ACCESS_KEY: key,
+  app = createApp(readConfig({ATLAS_GITHUB_MODE: 'readonly', GITHUB_TOKEN: token, ATLAS_ACCESS_KEY: key,
     ATLAS_MEMORY_BINDINGS: JSON.stringify({hermes: {directory: root, projects: ['atlas'], roots: ['vault']}})}), {fetch: fixtureFetch()})
   app.listen(0, '127.0.0.1'); await once(app, 'listening')
-  t.after(() => new Promise(resolve => app.close(resolve)))
   const base = 'http://127.0.0.1:' + app.address().port, headers = {'x-atlas-request': '1'}
   assert.equal((await fetch(base + '/api/integrations/github/capabilities', {headers})).status, 401)
   assert.equal((await fetch(base + '/api/memory/sources?project=atlas', {headers})).status, 401)

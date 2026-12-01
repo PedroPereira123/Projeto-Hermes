@@ -1,0 +1,68 @@
+{
+  "executadoEm": "2026-12-01T04:38:42.383Z",
+  "modo": "descoberta",
+  "passos": [
+    {
+      "step": "capacidades",
+      "ok": true,
+      "ms": 313,
+      "scopes": [
+        "read:project"
+      ],
+      "readProjects": true,
+      "writeEnabled": false,
+      "excessive": []
+    },
+    {
+      "step": "descobrir Projects (user)",
+      "ok": true,
+      "ms": 308,
+      "owner": "<conta do token>",
+      "projects": [
+        {
+          "id": "PVT_kwHOCYNJ6M4Bt8ni",
+          "number": 2,
+          "closed": false
+        },
+        {
+          "id": "PVT_kwHOCYNJ6M4Bt8hA",
+          "number": 1,
+          "closed": false
+        }
+      ]
+    },
+    {
+      "step": "descobrir Projects (organization)",
+      "ok": false,
+      "ms": 235,
+      "code": "not_found",
+      "status": null
+    }
+  ],
+  "pedidos": {
+    "total": 3,
+    "graphql": 2,
+    "rest": [
+      "GET /user → 200"
+    ],
+    "metodos": [
+      "GET",
+      "POST"
+    ],
+    "status": [
+      200
+    ],
+    "porTipo": [
+      {
+        "kind": "Q_PROJECTS",
+        "count": 2,
+        "errors": [
+          {
+            "type": "NOT_FOUND",
+            "message": "Could not resolve to an Organization with the login of '<login>'."
+          }
+        ]
+      }
+    ]
+  }
+}

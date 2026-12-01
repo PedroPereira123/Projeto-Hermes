@@ -122,7 +122,8 @@ test('CLA-AUD-006: snapshot commitado inclui nota removida só no worktree e ign
   const result = await call('catalog', 'POST', {}, {roots: ['vault']})
   assert.deepEqual(result.documents.map(item => item.path), ['vault/a.md', 'vault/gone.md'])
   const gone = result.documents.find(item => item.path === 'vault/gone.md')
-  assert.deepEqual([gone.source, gone.commit, gone.state], ['git', head, 'removed'])
+  // CLA-AUD-013 (v0.4): a origem do documento e o estado do worktree são campos separados.
+  assert.deepEqual([gone.source, gone.commit, gone.state, gone.worktreeState], ['git', head, 'tracked', 'removed'])
   assert.ok(!result.unavailable.some(item => item.path === 'vault/gone.md'))
   const document = await call('document', 'POST', {}, {roots: ['vault'], path: 'vault/gone.md'})
   assert.equal(document.document.content, run('show', 'HEAD:vault/gone.md') + '\n')

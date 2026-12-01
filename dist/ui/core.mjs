@@ -16,6 +16,9 @@ const loaded = store.load()
 let savedPref = {}
 try { savedPref = JSON.parse(storage.getItem('atlas-ui')) || {} } catch {}
 
+// Horas da conexão com o GitHub. No modo central, uma consulta sem mudança não grava nada; a sessão que
+// a pediu guarda as horas recebidas em app.view.syncTimes (REM-014).
+export const connectionTimes = p => ({...app.s.connections?.find(c => c.p === p), ...app.view?.syncTimes?.[p]})
 export const app = {s: loaded.state, loadStatus: loaded.status, backupSaved: loaded.backupSaved, pref: savedPref, p: null, project: null, area: 'portfolio', id: '', view: {}, trail: []}
 
 export function savePref() {
@@ -23,6 +26,8 @@ export function savePref() {
 }
 
 export function save() {
+  // No modo central o servidor é a gravação. O estado do navegador fica intacto, como origem da migração.
+  if (app.remote) { savePref(); app.remote.save(); return }
   try {
     store.save(app.s)
     savePref()

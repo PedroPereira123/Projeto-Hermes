@@ -22,6 +22,15 @@ export function inside(root, candidate) {
   return relative === '' || (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep))
 }
 
+// Confere se o descritor aberto é o mesmo arquivo verificado pelo caminho (REM-002).
+// No Node 22.13 do Windows, stat/lstat por caminho devolvem dev 0 enquanto o fstat traz o volume real;
+// ali dev 0 significa "desconhecido" e a identidade fica no índice do arquivo, no tamanho e na nova
+// verificação do caminho feita por quem chama. Nos demais sistemas o volume continua obrigatório.
+export function sameFile(byPath, opened, platform = process.platform) {
+  const device = byPath.dev === opened.dev || (platform === 'win32' && byPath.dev === 0)
+  return device && byPath.ino === opened.ino && byPath.size === opened.size
+}
+
 export const isMarkdown = name => /\.md$/i.test(name)
 export const limit = 512 * 1024
 export const failure = (message, status = 400) => Object.assign(Error(message), {status})

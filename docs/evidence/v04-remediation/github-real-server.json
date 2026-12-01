@@ -1,0 +1,63 @@
+{
+  "executadoEm": "2026-12-01T04:38:43.980Z",
+  "passos": [
+    {
+      "step": "importação pelo servidor",
+      "ok": true,
+      "status": 200,
+      "complete": true
+    },
+    {
+      "step": "itens importados com identidade externa",
+      "ok": true,
+      "nodes": 6,
+      "unique": 6,
+      "dependencies": {
+        "github/?": 1
+      },
+      "parents": 6
+    },
+    {
+      "step": "ressincronização idempotente",
+      "ok": true,
+      "status": 200,
+      "updated": 0
+    },
+    {
+      "step": "estado da sincronização persistido",
+      "ok": true,
+      "status": "success",
+      "lastSuccess": true
+    },
+    {
+      "step": "autoridade do GitHub preservada",
+      "ok": true,
+      "collaborator": 403,
+      "owner": 403
+    },
+    {
+      "step": "CI só para commit vinculado ao item",
+      "ok": true,
+      "status": 404
+    },
+    {
+      "step": "itens com commit ou PR vinculado (para importar CI)",
+      "ok": true,
+      "linked": 0,
+      "note": "sem vínculo nos dados de teste: importar CI real exige vincular um PR (mutação externa)"
+    },
+    {
+      "step": "token ausente do banco, dos arquivos e das respostas",
+      "ok": true,
+      "filesChecked": 2
+    },
+    {
+      "step": "somente leitura",
+      "ok": true,
+      "requests": 2,
+      "distinct": [
+        "POST /graphql → 200"
+      ]
+    }
+  ]
+}

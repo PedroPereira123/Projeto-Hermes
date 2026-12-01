@@ -24,8 +24,9 @@ test('handoff exporta somente documentos selecionados da revisão confirmada', (
 
 test('relatório inclui somente o diff da comparação selecionada e declara a proveniência', () => {
   const from = 'a'.repeat(40), to = 'b'.repeat(40)
-  const comparison = {from, right: to, mode: 'snapshot', ahead: 1, behind: 0, changes: [], before: [],
-    after: [{commit: to, subject: 'Checkpoint de teste'}]}
+  // CLA-AUD-009 (v0.4): os commits candidatos vêm da ancestralidade (base..destino).
+  const comparison = {from, right: to, mode: 'snapshot', ahead: 1, behind: 0, changes: [],
+    exclusive: {total: 1, hasMore: false, commits: [{commit: to, subject: 'Checkpoint de teste'}]}}
   const input = {project: 'atlas', ref: 'main', commit: to, profile: 'merge', comparison, includeCommits: true}
   const selectedDiff = {from, to, change: {path: 'vault/NOTE.md'}, patch: '+linha adicionada'}
   const valid = branchPackage({...input, selectedDiff})

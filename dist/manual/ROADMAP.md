@@ -11,8 +11,8 @@ Vault Markdown por projeto (compatível com o Obsidian) como memória técnica p
 ## v0.3.1 — entregue
 Consolidação das duas auditorias da v0.3.0 e duas correções de homologação. Integrada pelo PR #5, verificada na `main` e marcada com a tag `v0.3.1`.
 
-## v0.3.2 — em preparação (encerra a estabilização da série 0.3)
-HOM-031-003 a 010 corrigidos (006 e 010 já estavam na `main`), CI no GitHub Actions e compatibilidade verificada com as versões de Node declaradas. Falta: integrar pela PR, verificar a `main` e só então criar a tag. As limitações que permanecem estão no [relatório da 0.3.2](vault/11%20-%20Releases/RELEASE_REPORT_V032.md).
+## v0.3.2 — entregue (encerra a estabilização da série 0.3)
+HOM-031-003 a 010 corrigidos (006 e 010 já estavam na `main`), CI no GitHub Actions e compatibilidade verificada com as versões de Node declaradas. Integrada pelo PR #9 e verificada na `main`; a tag `v0.3.2` aguarda autorização para publicação. As limitações que permanecem estão no [relatório da 0.3.2](vault/11%20-%20Releases/RELEASE_REPORT_V032.md).
 
 ## v0.3.0 — entregue
 Atlas Memory (vault Markdown local) e Branch Intelligence (comparação Git somente leitura), integrados à estabilização 0.2.1.
@@ -20,10 +20,13 @@ Atlas Memory (vault Markdown local) e Branch Intelligence (comparação Git some
 ## Plano original da v0.3 (Knowledge Integration)
 Substituído pela estratégia acima: sincronização documental com o Notion deixa de ser prioridade. Seguem em aberto os vínculos reais entre Issues e documentos e o Context Builder com outras fontes locais.
 
-## v0.4 — Operational Integration
-Escrita controlada no GitHub; aprovações vinculadas a operações; webhooks; resolução de conflitos; histórico persistente. O backlog levantado nas auditorias está no [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md). A v0.4 não foi iniciada.
+## v0.4 — Infrastructure, Persistence & Connectivity — em preparação
+Substitui o plano anterior "Operational Integration": persistência central, migração, concorrência, contas e papéis, Hermes Local Bridge, otimização de memória e Git, e integração do GitHub **somente leitura**. Estado e pendências no [relatório da 0.4](vault/11%20-%20Releases/RELEASE_REPORT_V04.md). Falta: revisão independente, validação autorizada na API real, merge humano, CI na `main` e tag.
+
+Ficaram fora, para versões futuras: escrita controlada no GitHub, aprovações vinculadas a operações externas, webhooks, GitHub App, acesso remoto (TLS, segundo fator, implantação) e adaptador PostgreSQL.
 
 ## v0.5 — Agent Integration
+Ponto de partida em [HANDOFF_V05](vault/09%20-%20Handoffs/HANDOFF_V05.md).
 Servidores MCP; sessões e eventos reais de agentes; handoffs automatizados; protocolos de execução; supervisão operacional.
 
 ## v1.0 — Production

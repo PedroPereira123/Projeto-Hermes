@@ -141,6 +141,41 @@ export function removeLink(s, id) {
   return link
 }
 
+// Bloqueio em item importado que não veio do GitHub (por exemplo, trazido por um backup antigo).
+// A sincronização o preserva, então a remoção é um ato local, justificado e registrado.
+export function removeLegacyBlock(s, nodeId, reason) {
+  const node = s.nodes.find(n => n.id === nodeId)
+  if (!node?.external?.connectionId || !node.blocked || node.blocked.source === 'github') throw Error('Este item não tem um bloqueio sem origem no GitHub.')
+  const why = required(reason, 'Informe por que o bloqueio pode ser removido.')
+  const before = node.blocked.reason
+  node.blocked = null
+  logEvent(s, {p: node.p, node: node.id, title: 'Bloqueio sem origem no GitHub removido · ' + node.title, nature: 'human_decision', before, after: 'sem bloqueio', reason: why})
+  return node
+}
+
+const CI_URL = /^https:\/\/github\.com\/[^\s"<>]+$/
+
+// Resultado de CI é evidência importada: não é declaração de agente, verificação nem aprovação.
+export function importCiResults(s, nodeId, {repository, sha, pullRequest = null, runs, at = new Date().toISOString()}) {
+  const node = s.nodes.find(n => n.id === nodeId)
+  if (!node) throw Error('Etapa inexistente.')
+  let added = 0, updated = 0, skipped = 0
+  for (const run of runs) {
+    if (!CI_URL.test(run.url || '')) { skipped++; continue }
+    const state = run.conclusion || run.status || 'desconhecido'
+    const known = s.evidence.find(e => e.node === node.id && e.ref === run.url)
+    if (known) {
+      if (known.externalState !== state) { Object.assign(known, {externalState: state, date: run.completedAt || at}); updated++ }
+      continue
+    }
+    s.evidence.push({id: uid('evd'), p: node.p, node: node.id, criterion: null, doc: null, type: 'Teste automatizado', origin: run.app === 'github-actions' ? 'GitHub Actions' : 'GitHub', author: run.app || 'GitHub', date: run.completedAt || at,
+      verification: 'imported', ref: run.url, externalState: state, title: 'CI · ' + run.name + ' · ' + sha.slice(0, 7), commit: sha, repository, pullRequest, linked: true, ci: true})
+    added++
+  }
+  if (added || updated) logEvent(s, {p: node.p, node: node.id, title: 'Resultados de CI importados · ' + added + ' novos, ' + updated + ' atualizados', by: 'Atlas Connect', source: 'GitHub', nature: 'evidence_import', date: at})
+  return {added, updated, skipped}
+}
+
 export function markReviewed(s, node) {
   if (!node.reviewStale) return
   logEvent(s, {p: node.p, node: node.id, title: 'Aviso de aceite desatualizado resolvido · ' + node.title, nature: 'human_decision', reason: node.reviewStale.reason})

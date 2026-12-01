@@ -82,6 +82,7 @@ export function mountV03() {
   }
   async function loadGit() {
     state.git = await req('git')
+    state.git.moreCommits = state.git.commits.length === 50
   }
   async function loadCatalog(force = false) {
     state.catalog = await withVault('catalog', {ref: state.ref || null, query: state.query || '', force})
@@ -97,6 +98,11 @@ export function mountV03() {
   }
   const buttons = {
     'load-sources': loadSources, 'load-git': loadGit,
+    'more-commits': async () => {
+      const page = await req('commits', {params: {ref: state.git.commit, offset: String(state.git.commits.length), limit: '50'}})
+      state.git.commits = [...state.git.commits, ...page.commits]
+      state.git.moreCommits = page.hasMore
+    },
     reconcile: () => loadCatalog(true), note: openNote,
     reading: () => { state.reading = !state.reading },
     'clear-issue': () => { state.issue = null; location.hash = linkHash(project, 'memory') },
@@ -191,7 +197,8 @@ export function mountV03() {
         case 'manifest': download(base + '-manifesto.json', manifest, 'application/json'); break
         case 'zip': download(base + '.zip', zip([{name: 'context.md', text: result.markdown}, {name: 'context.json', text: json}, {name: 'manifest.json', text: manifest}]), 'application/zip'); break
       }
-      state.notice = 'Contexto exportado · ' + result.manifest.documents.length + ' incluídos · ' + result.manifest.omitted.length + ' omitidos.'
+      state.notice = 'Contexto exportado · ' + result.manifest.documents.length + ' incluídos · ' + result.manifest.omitted.length + ' omitidos · ' +
+        result.manifest.redactions + ' ocultação(ões) de padrões de segredo, sem garantia de que não reste nenhum.'
     }
   }
   root.addEventListener('click', event => {

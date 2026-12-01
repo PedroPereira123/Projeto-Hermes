@@ -1,0 +1,879 @@
+{
+ "repos": {
+  "a": "hermes-sandbox-a",
+  "b": "hermes-sandbox-b"
+ },
+ "issues": {
+  "A-epic": {
+   "repo": "a",
+   "number": 1,
+   "id": 6712833461,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB21tQ",
+   "project": true
+  },
+  "A-feature": {
+   "repo": "a",
+   "number": 2,
+   "id": 6712833959,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB23pw",
+   "project": true
+  },
+  "A-task": {
+   "repo": "a",
+   "number": 3,
+   "id": 6712834457,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB25mQ",
+   "project": true
+  },
+  "A-ext-child": {
+   "repo": "a",
+   "number": 4,
+   "id": 6712834944,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB27gA",
+   "project": true
+  },
+  "A-labels": {
+   "repo": "a",
+   "number": 5,
+   "id": 6712835494,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB29pg",
+   "project": true
+  },
+  "A-events": {
+   "repo": "a",
+   "number": 6,
+   "id": 6712836032,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB2_wA",
+   "project": true
+  },
+  "A-blocked": {
+   "repo": "a",
+   "number": 7,
+   "id": 6712836518,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3Bpg",
+   "project": true
+  },
+  "A-blocker": {
+   "repo": "a",
+   "number": 8,
+   "id": 6712837016,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3DmA",
+   "project": true
+  },
+  "A-done": {
+   "repo": "a",
+   "number": 9,
+   "id": 6712837520,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3FkA",
+   "project": true,
+   "closed": "completed"
+  },
+  "A-notplanned": {
+   "repo": "a",
+   "number": 10,
+   "id": 6712837969,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3HUQ",
+   "project": true,
+   "closed": "not_planned"
+  },
+  "A-duplicate": {
+   "repo": "a",
+   "number": 11,
+   "id": 6712838467,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3JQw",
+   "project": true,
+   "closed": "duplicate"
+  },
+  "A-reopened": {
+   "repo": "a",
+   "number": 12,
+   "id": 6712839008,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3LYA",
+   "project": true,
+   "closed": "completed → reopened"
+  },
+  "A-milestone-open": {
+   "repo": "a",
+   "number": 13,
+   "id": 6712839507,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3NUw",
+   "project": true
+  },
+  "A-milestone-closed": {
+   "repo": "a",
+   "number": 14,
+   "id": 6712840053,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3PdQ",
+   "project": true
+  },
+  "A-many-prs": {
+   "repo": "a",
+   "number": 15,
+   "id": 6712840626,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3Rsg",
+   "project": true
+  },
+  "A-pr-open": {
+   "repo": "a",
+   "number": 16,
+   "id": 6712841138,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3Tsg",
+   "project": true
+  },
+  "A-pr-merged": {
+   "repo": "a",
+   "number": 17,
+   "id": 6712841610,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3Vig",
+   "project": true
+  },
+  "A-pr-closed": {
+   "repo": "a",
+   "number": 18,
+   "id": 6712842070,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3XVg",
+   "project": true
+  },
+  "A-transfer": {
+   "repo": "a",
+   "number": 19,
+   "id": 6712842586,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3ZWg",
+   "project": true
+  },
+  "A-archive": {
+   "repo": "a",
+   "number": 20,
+   "id": 6712843138,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3bgg",
+   "project": true
+  },
+  "A-fill-1": {
+   "repo": "a",
+   "number": 21,
+   "id": 6712843666,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3dkg",
+   "project": true
+  },
+  "A-fill-2": {
+   "repo": "a",
+   "number": 22,
+   "id": 6712844212,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3ftA",
+   "project": true
+  },
+  "A-fill-3": {
+   "repo": "a",
+   "number": 23,
+   "id": 6712844734,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3hvg",
+   "project": true
+  },
+  "A-fill-4": {
+   "repo": "a",
+   "number": 24,
+   "id": 6712845262,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3jzg",
+   "project": true
+  },
+  "A-fill-5": {
+   "repo": "a",
+   "number": 25,
+   "id": 6712845779,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3l0w",
+   "project": true
+  },
+  "A-fill-6": {
+   "repo": "a",
+   "number": 26,
+   "id": 6712846299,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3n2w",
+   "project": true
+  },
+  "A-fill-7": {
+   "repo": "a",
+   "number": 27,
+   "id": 6712846773,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3ptQ",
+   "project": true
+  },
+  "A-fill-8": {
+   "repo": "a",
+   "number": 28,
+   "id": 6712847258,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3rmg",
+   "project": true
+  },
+  "A-fill-9": {
+   "repo": "a",
+   "number": 29,
+   "id": 6712847788,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3trA",
+   "project": true
+  },
+  "A-fill-10": {
+   "repo": "a",
+   "number": 30,
+   "id": 6712848317,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3vvQ",
+   "project": true
+  },
+  "A-fill-11": {
+   "repo": "a",
+   "number": 31,
+   "id": 6712848763,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3xew",
+   "project": true
+  },
+  "A-fill-12": {
+   "repo": "a",
+   "number": 32,
+   "id": 6712849240,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3zWA",
+   "project": true
+  },
+  "A-fill-13": {
+   "repo": "a",
+   "number": 33,
+   "id": 6712849734,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB31Rg",
+   "project": true
+  },
+  "A-fill-14": {
+   "repo": "a",
+   "number": 34,
+   "id": 6712850254,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB33Tg",
+   "project": true
+  },
+  "A-fill-15": {
+   "repo": "a",
+   "number": 35,
+   "id": 6712850803,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB35cw",
+   "project": true
+  },
+  "A-fill-16": {
+   "repo": "a",
+   "number": 36,
+   "id": 6712851307,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB37aw",
+   "project": true
+  },
+  "A-fill-17": {
+   "repo": "a",
+   "number": 37,
+   "id": 6712851763,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB39Mw",
+   "project": true
+  },
+  "A-fill-18": {
+   "repo": "a",
+   "number": 38,
+   "id": 6712852292,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB3_RA",
+   "project": true
+  },
+  "A-fill-19": {
+   "repo": "a",
+   "number": 39,
+   "id": 6712852805,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4BRQ",
+   "project": true
+  },
+  "A-fill-20": {
+   "repo": "a",
+   "number": 40,
+   "id": 6712853282,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4DIg",
+   "project": true
+  },
+  "A-fill-21": {
+   "repo": "a",
+   "number": 41,
+   "id": 6712853799,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4FJw",
+   "project": true
+  },
+  "A-fill-22": {
+   "repo": "a",
+   "number": 42,
+   "id": 6712854249,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4G6Q",
+   "project": true
+  },
+  "A-fill-23": {
+   "repo": "a",
+   "number": 43,
+   "id": 6712854740,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4I1A",
+   "project": true
+  },
+  "A-fill-24": {
+   "repo": "a",
+   "number": 44,
+   "id": 6712855268,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4K5A",
+   "project": true
+  },
+  "A-fill-25": {
+   "repo": "a",
+   "number": 45,
+   "id": 6712855832,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4NGA",
+   "project": true
+  },
+  "A-fill-26": {
+   "repo": "a",
+   "number": 46,
+   "id": 6712856237,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4OrQ",
+   "project": true
+  },
+  "A-fill-27": {
+   "repo": "a",
+   "number": 47,
+   "id": 6712856740,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4QpA",
+   "project": true
+  },
+  "A-fill-28": {
+   "repo": "a",
+   "number": 48,
+   "id": 6712857254,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4Spg",
+   "project": true
+  },
+  "A-fill-29": {
+   "repo": "a",
+   "number": 49,
+   "id": 6712857763,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4Uow",
+   "project": true
+  },
+  "A-fill-30": {
+   "repo": "a",
+   "number": 50,
+   "id": 6712858292,
+   "nodeId": "I_kwDOWCT5MM8AAAABkB4WtA",
+   "project": true
+  },
+  "B-parent": {
+   "repo": "b",
+   "number": 1,
+   "id": 6712858786,
+   "nodeId": "I_kwDOWCT5ks8AAAABkB4Yog",
+   "project": false
+  },
+  "B-blocker": {
+   "repo": "b",
+   "number": 2,
+   "id": 6712859294,
+   "nodeId": "I_kwDOWCT5ks8AAAABkB4ang",
+   "project": false
+  },
+  "B-item-1": {
+   "repo": "b",
+   "number": 3,
+   "id": 6712859849,
+   "nodeId": "I_kwDOWCT5ks8AAAABkB4cyQ",
+   "project": true
+  },
+  "B-item-2": {
+   "repo": "b",
+   "number": 4,
+   "id": 6712860373,
+   "nodeId": "I_kwDOWCT5ks8AAAABkB4e1Q",
+   "project": true
+  },
+  "B-item-3": {
+   "repo": "b",
+   "number": 5,
+   "id": 6712860932,
+   "nodeId": "I_kwDOWCT5ks8AAAABkB4hBA",
+   "project": true
+  },
+  "B-item-4": {
+   "repo": "b",
+   "number": 6,
+   "id": 6712861396,
+   "nodeId": "I_kwDOWCT5ks8AAAABkB4i1A",
+   "project": true
+  },
+  "B-item-5": {
+   "repo": "b",
+   "number": 7,
+   "id": 6712861890,
+   "nodeId": "I_kwDOWCT5ks8AAAABkB4kwg",
+   "project": true
+  },
+  "B-item-6": {
+   "repo": "b",
+   "number": 8,
+   "id": 6712862512,
+   "nodeId": "I_kwDOWCT5ks8AAAABkB4nMA",
+   "project": true
+  }
+ },
+ "labels": [
+  "sintetico-01",
+  "sintetico-02",
+  "sintetico-03",
+  "sintetico-04",
+  "sintetico-05",
+  "sintetico-06",
+  "sintetico-07",
+  "sintetico-08",
+  "sintetico-09",
+  "sintetico-10",
+  "sintetico-11",
+  "sintetico-12",
+  "sintetico-13",
+  "sintetico-14",
+  "sintetico-15",
+  "sintetico-16",
+  "sintetico-17",
+  "sintetico-18",
+  "sintetico-19",
+  "sintetico-20",
+  "sintetico-21",
+  "sintetico-22",
+  "sintetico-23",
+  "sintetico-24",
+  "sintetico-25",
+  "sintetico-26",
+  "sintetico-27",
+  "sintetico-28",
+  "sintetico-29",
+  "sintetico-30",
+  "sintetico-31",
+  "sintetico-32",
+  "sintetico-33",
+  "sintetico-34",
+  "sintetico-35"
+ ],
+ "milestones": {
+  "Marco sintético 1": 1,
+  "Marco sintético 2": 2
+ },
+ "prs": {
+  "pr-open": {
+   "number": 51,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI40sA",
+   "issue": "A-pr-open",
+   "end": "open"
+  },
+  "pr-merged": {
+   "number": 52,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI45Ew",
+   "issue": "A-pr-merged",
+   "end": "merge"
+  },
+  "pr-closed": {
+   "number": 53,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI5Rtg",
+   "issue": "A-pr-closed",
+   "end": "close"
+  },
+  "pr-ref-1": {
+   "number": 54,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI5YRg",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-2": {
+   "number": 55,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI5c6A",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-3": {
+   "number": 56,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI5h4w",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-4": {
+   "number": 57,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI5mgw",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-5": {
+   "number": 58,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI5rWw",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-6": {
+   "number": 59,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI5wxg",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-7": {
+   "number": 60,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI51wA",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-8": {
+   "number": 61,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI57TQ",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-9": {
+   "number": 62,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6ANg",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-10": {
+   "number": 63,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6FEw",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-11": {
+   "number": 64,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6LMg",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-12": {
+   "number": 65,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6RmQ",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-13": {
+   "number": 66,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6Vyw",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-14": {
+   "number": 67,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6atQ",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-15": {
+   "number": 68,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6fOA",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-16": {
+   "number": 69,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6j2A",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-17": {
+   "number": 70,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6oOA",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-18": {
+   "number": 71,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6ssg",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-19": {
+   "number": 72,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI6xJw",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-20": {
+   "number": 73,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI618A",
+   "issue": "A-many-prs",
+   "end": "open"
+  },
+  "pr-ref-21": {
+   "number": 74,
+   "nodeId": "PR_kwDOWCT5MM8AAAABTI66KQ",
+   "issue": "A-many-prs",
+   "end": "open"
+  }
+ },
+ "project": {
+  "number": 3,
+  "id": "PVT_kwHOCYNJ6M4BuBnI",
+  "items": {
+   "A-epic": "PVTI_lAHOCYNJ6M4BuBnIzhNTDMg",
+   "A-feature": "PVTI_lAHOCYNJ6M4BuBnIzhNTDOs",
+   "A-task": "PVTI_lAHOCYNJ6M4BuBnIzhNTDQQ",
+   "A-ext-child": "PVTI_lAHOCYNJ6M4BuBnIzhNTDVA",
+   "A-labels": "PVTI_lAHOCYNJ6M4BuBnIzhNTDYA",
+   "A-events": "PVTI_lAHOCYNJ6M4BuBnIzhNTDbM",
+   "A-blocked": "PVTI_lAHOCYNJ6M4BuBnIzhNTDd8",
+   "A-blocker": "PVTI_lAHOCYNJ6M4BuBnIzhNTDhk",
+   "A-done": "PVTI_lAHOCYNJ6M4BuBnIzhNTDlQ",
+   "A-notplanned": "PVTI_lAHOCYNJ6M4BuBnIzhNTDn8",
+   "A-duplicate": "PVTI_lAHOCYNJ6M4BuBnIzhNTDrM",
+   "A-reopened": "PVTI_lAHOCYNJ6M4BuBnIzhNTDu8",
+   "A-milestone-open": "PVTI_lAHOCYNJ6M4BuBnIzhNTDyI",
+   "A-milestone-closed": "PVTI_lAHOCYNJ6M4BuBnIzhNTD0Y",
+   "A-many-prs": "PVTI_lAHOCYNJ6M4BuBnIzhNTD30",
+   "A-pr-open": "PVTI_lAHOCYNJ6M4BuBnIzhNTD7c",
+   "A-pr-merged": "PVTI_lAHOCYNJ6M4BuBnIzhNTD-w",
+   "A-pr-closed": "PVTI_lAHOCYNJ6M4BuBnIzhNTECo",
+   "A-transfer": "PVTI_lAHOCYNJ6M4BuBnIzhNTEFw",
+   "A-archive": "PVTI_lAHOCYNJ6M4BuBnIzhNTEH4",
+   "A-fill-1": "PVTI_lAHOCYNJ6M4BuBnIzhNTEMI",
+   "A-fill-2": "PVTI_lAHOCYNJ6M4BuBnIzhNTEQM",
+   "A-fill-3": "PVTI_lAHOCYNJ6M4BuBnIzhNTETg",
+   "A-fill-4": "PVTI_lAHOCYNJ6M4BuBnIzhNTEYI",
+   "A-fill-5": "PVTI_lAHOCYNJ6M4BuBnIzhNTEbo",
+   "A-fill-6": "PVTI_lAHOCYNJ6M4BuBnIzhNTEe8",
+   "A-fill-7": "PVTI_lAHOCYNJ6M4BuBnIzhNTEhY",
+   "A-fill-8": "PVTI_lAHOCYNJ6M4BuBnIzhNTEks",
+   "A-fill-9": "PVTI_lAHOCYNJ6M4BuBnIzhNTEoo",
+   "A-fill-10": "PVTI_lAHOCYNJ6M4BuBnIzhNTEsQ",
+   "A-fill-11": "PVTI_lAHOCYNJ6M4BuBnIzhNTEvo",
+   "A-fill-12": "PVTI_lAHOCYNJ6M4BuBnIzhNTEyE",
+   "A-fill-13": "PVTI_lAHOCYNJ6M4BuBnIzhNTE1c",
+   "A-fill-14": "PVTI_lAHOCYNJ6M4BuBnIzhNTE4s",
+   "A-fill-15": "PVTI_lAHOCYNJ6M4BuBnIzhNTE7c",
+   "A-fill-16": "PVTI_lAHOCYNJ6M4BuBnIzhNTE-U",
+   "A-fill-17": "PVTI_lAHOCYNJ6M4BuBnIzhNTFCc",
+   "A-fill-18": "PVTI_lAHOCYNJ6M4BuBnIzhNTFFI",
+   "A-fill-19": "PVTI_lAHOCYNJ6M4BuBnIzhNTFH4",
+   "A-fill-20": "PVTI_lAHOCYNJ6M4BuBnIzhNTFKg",
+   "A-fill-21": "PVTI_lAHOCYNJ6M4BuBnIzhNTFNo",
+   "A-fill-22": "PVTI_lAHOCYNJ6M4BuBnIzhNTFQE",
+   "A-fill-23": "PVTI_lAHOCYNJ6M4BuBnIzhNTFSo",
+   "A-fill-24": "PVTI_lAHOCYNJ6M4BuBnIzhNTFWE",
+   "A-fill-25": "PVTI_lAHOCYNJ6M4BuBnIzhNTFZY",
+   "A-fill-26": "PVTI_lAHOCYNJ6M4BuBnIzhNTFck",
+   "A-fill-27": "PVTI_lAHOCYNJ6M4BuBnIzhNTFgQ",
+   "A-fill-28": "PVTI_lAHOCYNJ6M4BuBnIzhNTFic",
+   "A-fill-29": "PVTI_lAHOCYNJ6M4BuBnIzhNTFlk",
+   "A-fill-30": "PVTI_lAHOCYNJ6M4BuBnIzhNTFoE",
+   "B-item-1": "PVTI_lAHOCYNJ6M4BuBnIzhNTFqM",
+   "B-item-2": "PVTI_lAHOCYNJ6M4BuBnIzhNTFuA",
+   "B-item-3": "PVTI_lAHOCYNJ6M4BuBnIzhNTFxU",
+   "B-item-4": "PVTI_lAHOCYNJ6M4BuBnIzhNTF0U",
+   "B-item-5": "PVTI_lAHOCYNJ6M4BuBnIzhNTF3U",
+   "B-item-6": "PVTI_lAHOCYNJ6M4BuBnIzhNTF6g",
+   "pr-open": "PVTI_lAHOCYNJ6M4BuBnIzhNTF9k",
+   "pr-merged": "PVTI_lAHOCYNJ6M4BuBnIzhNTGAk",
+   "pr-closed": "PVTI_lAHOCYNJ6M4BuBnIzhNTGDc",
+   "draft-1": "PVTI_lAHOCYNJ6M4BuBnIzhNTGFg",
+   "draft-2": "PVTI_lAHOCYNJ6M4BuBnIzhNTGIM",
+   "draft-3": "PVTI_lAHOCYNJ6M4BuBnIzhNTGLM",
+   "draft-4": "PVTI_lAHOCYNJ6M4BuBnIzhNTGM4"
+  },
+  "fields": {
+   "Title": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+    "type": "ProjectV2Field"
+   },
+   "Assignees": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICl0",
+    "type": "ProjectV2Field"
+   },
+   "Status": {
+    "id": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+    "type": "ProjectV2SingleSelectField",
+    "options": [
+     {
+      "id": "f75ad846",
+      "name": "Todo"
+     },
+     {
+      "id": "47fc9ee4",
+      "name": "In Progress"
+     },
+     {
+      "id": "98236657",
+      "name": "Done"
+     }
+    ]
+   },
+   "Labels": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICl8",
+    "type": "ProjectV2Field"
+   },
+   "Linked pull requests": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmA",
+    "type": "ProjectV2Field"
+   },
+   "Milestone": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmE",
+    "type": "ProjectV2Field"
+   },
+   "Repository": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmI",
+    "type": "ProjectV2Field"
+   },
+   "Reviewers": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmQ",
+    "type": "ProjectV2Field"
+   },
+   "Parent issue": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmU",
+    "type": "ProjectV2Field"
+   },
+   "Sub-issues progress": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmY",
+    "type": "ProjectV2Field"
+   },
+   "Created": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmc",
+    "type": "ProjectV2Field"
+   },
+   "Updated": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmg",
+    "type": "ProjectV2Field"
+   },
+   "Closed": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmk",
+    "type": "ProjectV2Field"
+   },
+   "Pontos": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICpk",
+    "type": "ProjectV2Field"
+   },
+   "Progresso (%)": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICrw",
+    "type": "ProjectV2Field"
+   },
+   "Notas": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICtk",
+    "type": "ProjectV2Field"
+   },
+   "Entrega": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICvY",
+    "type": "ProjectV2Field"
+   },
+   "Prioridade": {
+    "id": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICxM",
+    "type": "ProjectV2SingleSelectField",
+    "options": [
+     {
+      "id": "eb69d081",
+      "name": "Alta"
+     },
+     {
+      "id": "1123daec",
+      "name": "Média"
+     },
+     {
+      "id": "1060b762",
+      "name": "Baixa"
+     }
+    ]
+   }
+  },
+  "values": {
+   "A-epic:Pontos": "13",
+   "A-epic:Progresso (%)": "45.5",
+   "A-epic:Notas": "Texto sintético",
+   "A-epic:Entrega": "2027-01-15",
+   "A-epic:Prioridade": "eb69d081",
+   "A-feature:Status": "47fc9ee4",
+   "A-done:Status": "98236657",
+   "A-task:Pontos": "0",
+   "draft-1:Progresso (%)": "100"
+  },
+  "archived": [
+   "A-archive"
+  ]
+ },
+ "log": [
+  {
+   "at": "2026-12-01T04:52:24.814Z",
+   "text": "repositório criado: hermes-sandbox-a"
+  },
+  {
+   "at": "2026-12-01T04:52:31.993Z",
+   "text": "repositório criado: hermes-sandbox-b"
+  },
+  {
+   "at": "2026-12-01T04:53:49.381Z",
+   "text": "fase repos concluída"
+  },
+  {
+   "at": "2026-12-01T04:56:39.172Z",
+   "text": "fase issues concluída: 58 Issues"
+  },
+  {
+   "at": "2026-12-01T04:57:44.380Z",
+   "text": "fase relations concluída: {\"ok\":25}"
+  },
+  {
+   "at": "2026-12-01T04:58:02.998Z",
+   "text": "fase commits concluída"
+  },
+  {
+   "at": "2026-12-01T05:01:09.473Z",
+   "text": "fase prs concluída: 24 PRs"
+  },
+  {
+   "at": "2026-12-01T05:05:26.703Z",
+   "text": "Project criado: número 3"
+  },
+  {
+   "at": "2026-12-01T05:10:26.171Z",
+   "text": "fase project concluída: 63 itens"
+  },
+  {
+   "at": "2026-12-01T05:12:44.539Z",
+   "text": "fase changes concluída: {\"transfer\":{\"from\":\"a#19\",\"to\":\"b#9\"},\"rename\":\"A-fill-21\",\"close\":\"A-fill-22\",\"status\":[\"A-fill-23 → Done\",\"A-epic Pontos 13 → 21\"],\"label\":\"A-fill-24\",\"archive\":\"A-fill-25\"}"
+  }
+ ],
+ "relations": {
+  "sub:A-epic>A-feature": "ok",
+  "sub:A-feature>A-task": "ok",
+  "sub:B-parent>A-ext-child": "ok",
+  "blocked:A-blocked<A-blocker": "ok",
+  "blocked:A-blocked<B-blocker": "ok",
+  "blocked:A-blocked<A-fill-1": "ok",
+  "blocked:A-blocked<A-fill-2": "ok",
+  "blocked:A-blocked<A-fill-3": "ok",
+  "blocked:A-blocked<A-fill-4": "ok",
+  "blocked:A-blocked<A-fill-5": "ok",
+  "blocked:A-blocked<A-fill-6": "ok",
+  "blocked:A-blocked<A-fill-7": "ok",
+  "blocked:A-blocked<A-fill-8": "ok",
+  "blocked:A-blocked<A-fill-9": "ok",
+  "blocked:A-blocked<A-fill-10": "ok",
+  "blocked:A-blocked<A-fill-11": "ok",
+  "blocked:A-blocked<A-fill-12": "ok",
+  "blocked:A-blocked<A-fill-13": "ok",
+  "blocked:A-blocked<A-fill-14": "ok",
+  "blocked:A-blocked<A-fill-15": "ok",
+  "blocked:A-blocked<A-fill-16": "ok",
+  "blocked:A-blocked<A-fill-17": "ok",
+  "blocked:A-blocked<A-fill-18": "ok",
+  "blocked:A-blocked<A-fill-19": "ok",
+  "blocked:A-blocked<A-fill-20": "ok"
+ },
+ "commits": {
+  "workflow": true,
+  "references": 32,
+  "head": "852cb4ac59459110db15fab0de3382310931977b"
+ },
+ "changes": {
+  "transfer": {
+   "from": "a#19",
+   "to": "b#9"
+  },
+  "rename": "A-fill-21",
+  "close": "A-fill-22",
+  "status": [
+   "A-fill-23 → Done",
+   "A-epic Pontos 13 → 21"
+  ],
+  "label": "A-fill-24",
+  "archive": "A-fill-25",
+  "progress": "A-feature Progresso (%) → 60 (em andamento)"
+ }
+}

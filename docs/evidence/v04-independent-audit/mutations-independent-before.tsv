@@ -1,0 +1,38 @@
+I01	SOBREVIVEU	30s	projeto importado do GitHub editável pela interface	
+I02	SOBREVIVEU	33s	colaborador altera o registro do projeto	
+I03	SOBREVIVEU	26s	sessão encerrada sem 'end' deixa de ser selada	
+I04	MORTA	28s	identidade de agente escreve qualquer coleção	identidade de agente só declara e não exporta
+I05	MORTA	32s	interface cria evidência 'importada'	a autoridade do GitHub é preservada mesmo para o proprietário
+I06	SOBREVIVEU	32s	colaborador define o aprovador de uma decisão	
+I07	SOBREVIVEU	33s	colaborador retira a exigência de revisão	
+I08	MORTA	27s	administrador exclui solicitação ou decisão	colaborador não exclui o que registra decisão, aceite ou verificação
+I09	INVALIDA (0 ocorrências)	-	histórico de outro projeto legível
+I10	SOBREVIVEU	27s	exportação inclui projetos em que a conta não exporta (agente)	
+I11	SOBREVIVEU	28s	observador dispara sincronização	
+I12	MORTA	28s	observador importa CI	o CI só é consultado para commits e PRs já vinculados ao item
+I13	MORTA	26s	qualquer conta define papéis (escalada)	um usuário não enxerga nem altera projetos sem associação
+I14	SOBREVIVEU	27s	qualquer conta cria usuários	
+I15	SOBREVIVEU	28s	qualquer conta gera código de pareamento	
+I16	MORTA	29s	envio para estado substituído aceito (epoch)	resposta pedida a um estado substituído é recusada e não recria nada | a atualização traz mudanças alheias; um estado substituído não é recriado
+I17	SOBREVIVEU	27s	chave do registro muda na edição	
+I18	MORTA	28s	conflito resolvido é reaplicado de novo	um conflito pode ser descartado ou reaplicado sobre a versão atual
+I19	MORTA	28s	sincronização grava sobre estado restaurado durante a consulta	resposta de sincronização pedida antes de uma restauração é descartada
+I20	MORTA	25s	REM-014 desfeito: consulta sem mudança grava	REM-014: sincronização idêntica não altera nós, não cria eventos e só avança as horas da conexão | REM-014: resposta parcial não atribui observação recente ao item que não veio | REM-014: item ausente de consulta completa vira removido com a última observação real
+I21	SOBREVIVEU	133s	ponte sem limite de pedidos	
+I22	MORTA	132s	executor aceita job de outro dispositivo ou expirado	o executor recusa pedidos fora do protocolo, mesmo assinados
+I23	MORTA	155s	executor aceita job repetido	o executor recusa pedidos fora do protocolo, mesmo assinados
+I24	MORTA	140s	executor aceita parâmetro fora da lista	o executor recusa pedidos fora do protocolo, mesmo assinados
+I25	SOBREVIVEU	146s	memória de outro projeto acessível	
+I26	SOBREVIVEU	130s	fonte da ponte anunciada para outro projeto aparece	
+I27	SOBREVIVEU	29s	conta desativada mantém sessão	
+I28	MORTA	23s	papel de agente para humano e vice-versa	identidade de agente só declara e não exporta
+I29	MORTA	27s	limite por usuário afrouxado	tentativas repetidas são limitadas, mesmo com a senha certa
+I30	SOBREVIVEU	105s	rotas da ponte sem verificação de Host/Origin	
+I31	SOBREVIVEU	94s	colaborador inicializa vault	
+I32	MORTA	21s	restauração sem verificar a cópia	backup é íntegro e a restauração preserva o banco substituído
+I33	MORTA	21s	configuração inicial sem código	sem o código correto ou com senha curta o proprietário não é criado
+I34	MORTA	101s	código de pareamento não expira	código de pareamento expira
+I35	MORTA	22s	integridade do domínio não é conferida no envio	um conjunto de alterações é atômico: uma falha desfaz tudo
+I36	MORTA	22s	IND-V04-002 desfeito	IND-V04-002: colaborador não acrescenta nem cria entradas de histórico de decisão ou de aceite
+I37	MORTA	22s	IND-V04-001 desfeito	IND-V04-001: colaborador não apaga uma rejeição tornando a aprovação dispensada
+I38	MORTA	22s	IND-V04-003 desfeito	IND-V04-003: registro de execuções de sincronização só recebe acréscimos de quem não aprova

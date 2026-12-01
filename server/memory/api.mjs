@@ -21,8 +21,11 @@ export function parseMemoryBindings(raw) {
       !binding.projects.length || !binding.projects.every(project => typeof project === 'string' && id.test(project)) ||
       (binding.initialize && !binding.roots.includes(binding.initialize))) throw Error('Vínculo inválido em ATLAS_MEMORY_BINDINGS: ' + source)
     if (binding.repository !== undefined && !/^[\w.-]+\/[\w.-]+$/.test(binding.repository)) throw Error('Identificador de repositório inválido.')
-    return [source, {source, label: String(binding.label || source).slice(0, 100), directory: binding.directory, roots: [...new Set(binding.roots)],
-      projects: binding.projects, exclude: binding.exclude || [], initialize: binding.initialize, repository: binding.repository || null, includeUncommitted: binding.includeUncommitted === true}]
+    const trust = binding.trust === undefined ? 'local' : binding.trust
+    // Estrito: sem conteúdo não commitado e sem escrita.
+    if (!['local', 'strict'].includes(trust) || (trust === 'strict' && binding.includeUncommitted === true)) throw Error('Vínculo inválido em ATLAS_MEMORY_BINDINGS: ' + source + ' (trust).')
+    return [source, {source, label: String(binding.label || source).slice(0, 100), directory: binding.directory, roots: [...new Set(binding.roots)], trust,
+      projects: binding.projects, exclude: binding.exclude || [], initialize: trust === 'strict' ? undefined : binding.initialize, repository: binding.repository || null, includeUncommitted: binding.includeUncommitted === true}]
   }))
 }
 
@@ -30,7 +33,7 @@ export function createMemoryApi(bindings = new Map()) {
   const providers = new Map(), snapshots = new Map()
   async function provider(binding) {
     if (!providers.has(binding.source)) {
-      const pending = createGitProvider(binding.directory).catch(error => { providers.delete(binding.source); throw error })
+      const pending = createGitProvider(binding.directory, {strict: binding.trust === 'strict'}).catch(error => { providers.delete(binding.source); throw error })
       providers.set(binding.source, pending)
     }
     return providers.get(binding.source)
@@ -42,7 +45,7 @@ export function createMemoryApi(bindings = new Map()) {
   async function vault(binding, selected, git) {
     const key = JSON.stringify([binding.source, selected])
     if (!snapshots.has(key)) {
-      const pending = createLocalVault(binding.directory, selected.roots, {...selected, git, includeUncommitted: binding.includeUncommitted})
+      const pending = createLocalVault(binding.directory, selected.roots, {...selected, git, includeUncommitted: binding.includeUncommitted, strict: binding.trust === 'strict'})
         .catch(error => { snapshots.delete(key); throw error })
       if (snapshots.size >= 3) snapshots.delete(snapshots.keys().next().value)
       snapshots.set(key, pending)
@@ -53,7 +56,10 @@ export function createMemoryApi(bindings = new Map()) {
     if (!binding.initialize) throw failure('Inicialização não autorizada para esta fonte.', 403)
     const root = await realpath(binding.directory)
     const folder = path.join(root, binding.initialize), parent = path.dirname(folder)
-    const actual = await realpath(parent)
+    const actual = await realpath(parent).catch(error => {
+      if (error.code === 'ENOENT') throw failure('A pasta-pai de ' + binding.initialize + ' não existe. Crie-a antes de inicializar o vault.', 409)
+      throw error
+    })
     if (!inside(root, actual) || path.relative(parent, actual)) throw failure('Pasta fora da raiz autorizada.')
     try { await mkdir(folder) } catch (error) { if (error.code !== 'EEXIST') throw error }
     const info = await lstat(folder)
@@ -71,24 +77,30 @@ export function createMemoryApi(bindings = new Map()) {
     result.classificationsLimited = changes.length > 40
     const tree = async commit => new Map((await git.tree(commit, binding.roots)).map(entry => [entry.path, entry]))
     const [before, after] = await Promise.all([tree(result.from), tree(result.right)])
-    async function type(entries, file) {
-      if (!inVault(file)) return null
-      const entry = entries.get(file)
-      if (!entry || entry.size > 64 * 1024) return null
-      const content = await git.readBlob(entry).catch(() => null)
-      return content ? parseNote(file, content).type : null
+    const pick = (entries, file) => {
+      const entry = inVault(file) ? entries.get(file) : null
+      return entry && entry.size <= 64 * 1024 ? entry : null
     }
-    for (const change of changes.slice(0, 40)) {
-      const values = await Promise.all([type(before, change.previousPath || change.path), type(after, change.path)])
-      change.documentTypes = [...new Set(values.filter(Boolean))]
+    // Uma leitura em lote por lado da comparação.
+    const sample = changes.slice(0, 40).map(change => ({change, left: pick(before, change.previousPath || change.path), right: pick(after, change.path)}))
+    const [leftContents, rightContents] = await Promise.all(['left', 'right'].map(side => git.readBlobs(sample.map(item => item[side]).filter(Boolean))))
+    const type = (contents, entry) => {
+      const content = entry && contents.get(entry.path)?.content
+      return content ? parseNote(entry.path, content).type : null
     }
+    for (const {change, left, right} of sample) change.documentTypes = [...new Set([type(leftContents, left), type(rightContents, right)].filter(Boolean))]
   }
-  return async function memory(route, method, params, readBody) {
+  const pageNumber = (value, fallback, min, max) => {
+    const number = value === undefined || value === null || value === '' ? fallback : Number(value)
+    if (!Number.isInteger(number) || number < min || number > max) throw failure('Paginação inválida.')
+    return number
+  }
+  return async function memory(route, method, params, readBody, {signal} = {}) {
     const project = params.get('project'), source = params.get('source')
     if (!id.test(project || '')) throw failure('Projeto inválido.')
     const configured = [...bindings.values()].filter(binding => binding.projects.includes(project))
-    if (route === 'sources' && method === 'GET') return {sources: configured.map(({source, label, roots, initialize, repository, includeUncommitted}) =>
-      ({source, label, roots, initialize: initialize || null, repository, includeUncommitted}))}
+    if (route === 'sources' && method === 'GET') return {sources: configured.map(({source, label, roots, initialize, repository, includeUncommitted, trust}) =>
+      ({source, label, roots, initialize: initialize || null, repository, includeUncommitted, trust: trust || 'local'}))}
     const binding = configured.find(item => item.source === source)
     if (!binding) throw failure('Fonte não autorizada para o projeto.', 404)
     const git = await provider(binding)
@@ -99,7 +111,12 @@ export function createMemoryApi(bindings = new Map()) {
       return result
     }
     if (route === 'checkpoint' && method === 'GET') return git.checkpoint(params.get('commit'))
-    if (route === 'commits' && method === 'GET') return {commits: await git.history(params.get('ref') || 'HEAD')}
+    const paging = () => ({offset: pageNumber(params.get('offset'), 0, 0, 1000000), limit: pageNumber(params.get('limit'), 50, 1, 200)})
+    if (route === 'commits' && method === 'GET') {
+      const page = paging()
+      const commits = await git.history(params.get('ref') || 'HEAD', undefined, page)
+      return {commits, ...page, hasMore: commits.length === page.limit}
+    }
     if (route === 'initialize' && method === 'POST') return init(binding)
     if (route === 'compare' && method === 'GET') {
       const result = await git.compare(params.get('base'), params.get('target'), params.get('mode') || undefined)
@@ -107,8 +124,10 @@ export function createMemoryApi(bindings = new Map()) {
       // Itens ocultos pela política continuam contados para que a lista não aparente completude.
       result.restricted = (result.restricted || 0) + result.changes.length - visible.length
       result.changes = visible
-      const [before, after] = await Promise.all([git.history(result.left), git.history(result.right), documentTypes(result, git, binding, allowedCode)])
-      return {...result, before, after}
+      const [before, after, exclusive] = await Promise.all([git.history(result.left), git.history(result.right), git.exclusive(result.left, result.right, {offset: params.get('offset') ?? 0, limit: params.get('limit') ?? 200}), documentTypes(result, git, binding, allowedCode)])
+      const lastFetch = await git.lastFetch()
+      return {...result, before, after, exclusive,
+        provenance: {repository: binding.repository, source: binding.source, trust: binding.trust || 'local', baseRef: params.get('base'), targetRef: params.get('target'), computedAt: new Date().toISOString(), lastFetch}}
     }
     if (route === 'change' && method === 'GET') {
       const result = await git.compare(params.get('base'), params.get('target'), params.get('mode') || undefined)
@@ -134,16 +153,20 @@ export function createMemoryApi(bindings = new Map()) {
     const revision = body.ref ? await git.resolve(body.ref) : null
     if (route === 'history') {
       if (!local.allowed(body.path) || !isMarkdown(body.path)) throw failure('Documento indisponível.', 404)
-      return {commits: await git.history(revision || 'HEAD', body.path)}
+      const page = {offset: pageNumber(body.offset, 0, 0, 1000000), limit: pageNumber(body.limit, 50, 1, 200)}
+      const commits = await git.history(revision || 'HEAD', body.path, page)
+      return {commits, ...page, hasMore: commits.length === page.limit}
     }
-    const snapshot = revision ? await local.revision(revision) : await local.refresh({force: body.force === true})
+    const offset = pageNumber(body.offset, 0, 0, 1000000), size = pageNumber(body.limit, 1000, 1, 1000)
+    const snapshot = revision ? await local.revision(revision, {signal}) : await local.refresh({force: body.force === true, signal})
     if (route === 'document') {
       const note = snapshot.documents.find(note => note.path === body.path)
       if (!note) throw failure('Documento indisponível.', 404)
       return {document: note}
     }
     if (body.query !== undefined && (typeof body.query !== 'string' || body.query.length > 300)) throw failure('Pesquisa inválida.')
-    return {documents: searchNotes(snapshot.documents, body.query).map(cleanDocument), commit: revision,
+    const matches = searchNotes(snapshot.documents, body.query)
+    return {documents: matches.slice(offset, offset + size).map(cleanDocument), total: matches.length, offset, hasMore: offset + size < matches.length, commit: revision,
       unavailable: snapshot.unavailable, truncated: snapshot.truncated, parsed: snapshot.parsed}
   }
 }

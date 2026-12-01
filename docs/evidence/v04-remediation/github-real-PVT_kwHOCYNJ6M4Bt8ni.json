@@ -1,0 +1,259 @@
+{
+  "executadoEm": "2026-12-01T04:38:39.223Z",
+  "modo": "homologação",
+  "passos": [
+    {
+      "step": "capacidades",
+      "ok": true,
+      "ms": 338,
+      "scopes": [
+        "read:project"
+      ],
+      "readProjects": true,
+      "writeEnabled": false,
+      "excessive": []
+    },
+    {
+      "step": "Project",
+      "ok": true,
+      "ms": 246,
+      "found": true
+    },
+    {
+      "step": "campos",
+      "ok": true,
+      "ms": 315,
+      "fields": 13,
+      "complete": true
+    },
+    {
+      "step": "sincronização completa (Q_ITEMS + continuações)",
+      "ok": true,
+      "ms": 943,
+      "items": 6,
+      "complete": true,
+      "errors": [],
+      "types": [
+        "ISSUE",
+        "DRAFT_ISSUE"
+      ],
+      "archived": 0,
+      "truncated": 0,
+      "redacted": 0,
+      "relationsIncomplete": 0,
+      "totals": {
+        "labels": 0,
+        "assignees": 0,
+        "pullRequests": 0,
+        "commits": 0,
+        "blockedBy": 1
+      },
+      "repositories": 1
+    },
+    {
+      "step": "filtro de repositórios sobre os dados reais (COD-AUD-006)",
+      "ok": true,
+      "ms": 0,
+      "itemsWithRepository": 5,
+      "redacted": 5,
+      "leakedFields": []
+    },
+    {
+      "step": "continuação labels",
+      "ok": true,
+      "ms": 250,
+      "errors": [],
+      "returned": 0,
+      "hasNextPage": false,
+      "endCursorPresent": true
+    },
+    {
+      "step": "continuação assignees",
+      "ok": true,
+      "ms": 254,
+      "errors": [],
+      "returned": 0,
+      "hasNextPage": false,
+      "endCursorPresent": true
+    },
+    {
+      "step": "continuação assignees (rascunho)",
+      "ok": true,
+      "ms": 293,
+      "errors": [],
+      "returned": 0
+    },
+    {
+      "step": "continuação closedByPullRequestsReferences",
+      "ok": true,
+      "ms": 279,
+      "errors": [],
+      "returned": 0,
+      "hasNextPage": false,
+      "endCursorPresent": true
+    },
+    {
+      "step": "continuação timelineItems",
+      "ok": true,
+      "ms": 323,
+      "errors": [],
+      "returned": 0,
+      "hasNextPage": false,
+      "endCursorPresent": true
+    },
+    {
+      "step": "continuação fieldValues",
+      "ok": true,
+      "ms": 286,
+      "errors": [],
+      "returned": 4,
+      "hasNextPage": false,
+      "endCursorPresent": true
+    },
+    {
+      "step": "check-runs",
+      "ok": true,
+      "ms": 400,
+      "runs": 6,
+      "complete": true,
+      "conclusions": [
+        "success"
+      ],
+      "apps": [
+        "github-actions"
+      ]
+    },
+    {
+      "step": "cabeça do Pull Request",
+      "ok": true,
+      "ms": 369,
+      "sha": true
+    },
+    {
+      "step": "pedido de escrita é bloqueado antes do envio",
+      "ok": true,
+      "ms": 1,
+      "blocked": true,
+      "sent": false
+    },
+    {
+      "step": "formas: real × fixtures",
+      "ok": true,
+      "comparison": [
+        {
+          "kind": "Q_ITEMS",
+          "onlyInReal": [
+            ".node.items.nodes[].content.assignees.pageInfo",
+            ".node.items.nodes[].content.assignees.pageInfo.endCursor",
+            ".node.items.nodes[].content.assignees.pageInfo.hasNextPage",
+            ".node.items.nodes[].content.assignees.totalCount",
+            ".node.items.nodes[].content.blockedBy.pageInfo.endCursor",
+            ".node.items.nodes[].content.body",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.pageInfo",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.pageInfo.endCursor",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.pageInfo.hasNextPage",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.totalCount",
+            ".node.items.nodes[].content.createdAt",
+            ".node.items.nodes[].content.labels",
+            ".node.items.nodes[].content.labels.nodes",
+            ".node.items.nodes[].content.labels.pageInfo",
+            ".node.items.nodes[].content.labels.pageInfo.endCursor",
+            ".node.items.nodes[].content.labels.pageInfo.hasNextPage",
+            ".node.items.nodes[].content.labels.totalCount",
+            ".node.items.nodes[].content.milestone.closedAt",
+            ".node.items.nodes[].content.milestone.description",
+            ".node.items.nodes[].content.milestone.progressPercentage",
+            ".node.items.nodes[].content.milestone.state",
+            ".node.items.nodes[].content.timelineItems",
+            ".node.items.nodes[].content.timelineItems.nodes",
+            ".node.items.nodes[].content.timelineItems.nodes[].__typename",
+            ".node.items.nodes[].content.timelineItems.nodes[].closer",
+            ".node.items.nodes[].content.timelineItems.nodes[].createdAt",
+            ".node.items.nodes[].content.timelineItems.pageInfo",
+            ".node.items.nodes[].content.timelineItems.pageInfo.endCursor",
+            ".node.items.nodes[].content.timelineItems.pageInfo.hasNextPage",
+            ".node.items.nodes[].content.timelineItems.totalCount",
+            ".node.items.nodes[].fieldValues.nodes[].field.id",
+            ".node.items.nodes[].fieldValues.nodes[].optionId",
+            ".node.items.nodes[].fieldValues.nodes[].text",
+            ".node.items.nodes[].fieldValues.pageInfo",
+            ".node.items.nodes[].fieldValues.pageInfo.endCursor",
+            ".node.items.nodes[].fieldValues.pageInfo.hasNextPage",
+            ".node.items.nodes[].fieldValues.totalCount"
+          ],
+          "onlyInFixture": [
+            ".node.items.nodes[].content.assignees.nodes[].login",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].id",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].number",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].state",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].title",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].url"
+          ]
+        },
+        {
+          "kind": "Q_FIELDS",
+          "onlyInReal": [],
+          "onlyInFixture": []
+        }
+      ]
+    }
+  ],
+  "pedidos": {
+    "total": 12,
+    "graphql": 9,
+    "rest": [
+      "GET /user → 200",
+      "GET /repos/<login>/Projeto-Hermes/commits/:sha/check-runs → 200",
+      "GET /repos/<login>/Projeto-Hermes/pulls/:n → 200"
+    ],
+    "metodos": [
+      "GET",
+      "POST"
+    ],
+    "status": [
+      200
+    ],
+    "porTipo": [
+      {
+        "kind": "Q_PROJECT",
+        "count": 1,
+        "errors": []
+      },
+      {
+        "kind": "Q_FIELDS",
+        "count": 1,
+        "errors": []
+      },
+      {
+        "kind": "Q_ITEMS",
+        "count": 1,
+        "errors": []
+      },
+      {
+        "kind": "continuação:labels",
+        "count": 1,
+        "errors": []
+      },
+      {
+        "kind": "continuação:assignees",
+        "count": 2,
+        "errors": []
+      },
+      {
+        "kind": "continuação:closedByPullRequestsReferences",
+        "count": 1,
+        "errors": []
+      },
+      {
+        "kind": "continuação:timelineItems",
+        "count": 1,
+        "errors": []
+      },
+      {
+        "kind": "continuação:fieldValues",
+        "count": 1,
+        "errors": []
+      }
+    ]
+  }
+}

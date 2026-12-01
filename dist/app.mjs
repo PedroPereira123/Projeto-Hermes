@@ -17,10 +17,12 @@ import {docs, docResults, sourceView, decisions, timeline, contextBuilder, build
 import {portfolio, cards, overview, quickSummary, agentsPage, approvals, settings, wizardHtml, projectStatus} from './ui/operations.mjs'
 
 import {featurePage, mountV03, relatedMemoryLink} from './features/v03/index.mjs'
+import {bootHermes, hermesPage, mountHermes, statusChip, hz} from './features/hermes/index.mjs'
+import {removeLegacyBlock} from './domain/ops.mjs'
 
 const $ = s => document.querySelector(s)
 const NAV = [['portfolio', 'Portfólio'], ['overview', 'Visão geral'], ['road', 'Roadmap'], ['docs', 'Documentação'], ['decisions', 'Decisões'], ['time', 'Linha do tempo'], ['context', 'Context Builder', 'layers'], ['memory', 'Atlas Memory', 'docs'], ['branches', 'Branch Intelligence', 'graph'], ['agents', 'Agentes de IA'], ['approval', 'Aprovações'], ['settings', 'Integrações']]
-const PAGES = {portfolio, overview, road: roadmap, focus, docs, source: sourceView, decisions, time: timeline, context: contextBuilder, memory: featurePage, branches: featurePage, agents: agentsPage, approval: approvals, settings}
+const PAGES = {portfolio, overview, road: roadmap, focus, docs, source: sourceView, decisions, time: timeline, context: contextBuilder, memory: featurePage, branches: featurePage, agents: agentsPage, approval: approvals, settings, hermes: hermesPage}
 let mobile = false
 
 function parseRoute() {
@@ -49,17 +51,19 @@ function restorePreferences() {
 
 function render() {
   parseRoute()
-  const title = NAV.find(x => x[0] === app.area)?.[1] || (app.area === 'focus' ? 'Modo Focus' : 'Fonte simulada')
+  const title = NAV.find(x => x[0] === app.area)?.[1] || (app.area === 'focus' ? 'Modo Focus' : app.area === 'hermes' ? 'Infraestrutura' : 'Fonte simulada')
   document.title = title + ' · Project Atlas'
   document.documentElement.dataset.theme = app.pref.light ? 'light' : 'dark'
   document.body.className = [mobile ? 'mobileNav' : '', app.pref.mini ? 'mini' : '', app.area === 'focus' || (app.area === 'docs' && app.view.reading && app.id) ? 'distraction-free' : ''].join(' ')
   const pending = own('approvals').filter(a => OPEN_APPROVAL.includes(a.status)).length
   const navlink = ([key, text, icon]) => '<a title="' + text + '" class="navlink ' + (app.area === key ? 'active' : '') + '" ' + (app.area === key ? 'aria-current="page" ' : '') + 'href="' + url(key) + '">' + I(icon || key) + '<span>' + text + '</span>' + (key === 'approval' && pending ? '<b>' + pending + '</b>' : '') + '</a>'
   const connected = app.s.connections.some(c => c.mode === 'readonly')
+  const operations = [...NAV.slice(9), ...(app.remote ? [['hermes', 'Infraestrutura', 'settings']] : [])]
   const keep = document.activeElement?.id, scroll = $('.graph') ? [$('.graph').scrollLeft, $('.graph').scrollTop] : null
-  $('#app').innerHTML = '<button type="button" class="skip" data-act="skip">Pular para o conteúdo</button><aside class="sidebar" aria-label="Navegação principal"><a class="brand" href="' + url('portfolio') + '"><svg viewBox="0 0 38 36" width="34" height="34" aria-hidden="true"><path d="M2 30 18 3l5 9-11 18zm15 0 9-15 10 15z" fill="#80e1be"/></svg><strong>Project <b>Atlas</b></strong></a><div class="sidegroup"><small>WORKSPACE</small>' + navlink(NAV[0]) + '</div><div class="sidegroup"><small>PROJETO · ' + esc(app.project.name) + '</small>' + NAV.slice(1, 9).map(navlink).join('') + '</div><div class="sidegroup"><small>OPERAÇÕES</small>' + NAV.slice(9).map(navlink).join('') + '</div><div class="sidebottom"><div class="sim"><i class="dot ' + (connected ? '' : 'idle') + '"></i> ' + (connected ? 'Com dados importados' : 'Ambiente simulado') + '</div><div class="profile"><b>DI</b><span>Diretor<small>Supervisão do workspace</small></span></div></div></aside>' +
-    (mobile ? button('menu', '', 'veil', 'aria-label="Fechar navegação"') : '') + '<main><header>' + button('menu', I('menu'), 'mobilebutton icon', 'aria-label="Menu"') + button('collapse', I('panel', 17), 'desktopbutton icon', 'aria-label="Recolher navegação"') + '<span class="topcrumb">Workspace <i>/</i> <b>' + title + '</b></span><div class="topright"><a class="btn nextbtn" href="' + url('focus') + '" title="Ir para a próxima ação">◎ <span>Próxima ação</span></a><label class="switcher">' + I('layers', 16) + '<select id="project" aria-label="Selecionar projeto">' + options([...(app.area === 'portfolio' ? [['', 'Todos os projetos']] : []), ...app.s.projects.map(p => [p.id, p.name])], app.area === 'portfolio' ? '' : app.p) + '</select></label>' + button('theme', I('sun', 18), 'icon', 'aria-label="Alternar tema"') + '</div></header><div class="content" id="conteudo" tabindex="-1">' + PAGES[app.area]() + (app.area === 'road' ? relatedMemoryLink(nodeOf(app.id)) : app.area === 'context' ? '<p>' + link('memory', 'Montar contexto de uma revisão Git', '', 'textlink') + '</p>' : '') + '</div></main>'
+  $('#app').innerHTML = '<button type="button" class="skip" data-act="skip">Pular para o conteúdo</button><aside class="sidebar" aria-label="Navegação principal"><a class="brand" href="' + url('portfolio') + '"><svg viewBox="0 0 38 36" width="34" height="34" aria-hidden="true"><path d="M2 30 18 3l5 9-11 18zm15 0 9-15 10 15z" fill="#80e1be"/></svg><strong>Project <b>Atlas</b></strong></a><div class="sidegroup"><small>WORKSPACE</small>' + navlink(NAV[0]) + '</div><div class="sidegroup"><small>PROJETO · ' + esc(app.project.name) + '</small>' + NAV.slice(1, 9).map(navlink).join('') + '</div><div class="sidegroup"><small>OPERAÇÕES</small>' + operations.map(navlink).join('') + '</div><div class="sidebottom"><div class="sim"><i class="dot ' + (connected ? '' : 'idle') + '"></i> ' + (connected ? 'Com dados importados' : 'Ambiente simulado') + '</div><div class="profile"><b>' + (app.user ? esc(app.user.displayName.slice(0, 2).toUpperCase()) : 'DI') + '</b><span>' + (app.user ? esc(app.user.displayName) + '<small>Conta do Hermes</small>' : 'Diretor<small>Supervisão do workspace</small>') + '</span></div></div></aside>' +
+    (mobile ? button('menu', '', 'veil', 'aria-label="Fechar navegação"') : '') + '<main><header>' + button('menu', I('menu'), 'mobilebutton icon', 'aria-label="Menu"') + button('collapse', I('panel', 17), 'desktopbutton icon', 'aria-label="Recolher navegação"') + '<span class="topcrumb">Workspace <i>/</i> <b>' + title + '</b></span><div class="topright">' + statusChip(url('hermes')) + '<a class="btn nextbtn" href="' + url('focus') + '" title="Ir para a próxima ação">◎ <span>Próxima ação</span></a><label class="switcher">' + I('layers', 16) + '<select id="project" aria-label="Selecionar projeto">' + options([...(app.area === 'portfolio' ? [['', 'Todos os projetos']] : []), ...app.s.projects.map(p => [p.id, p.name])], app.area === 'portfolio' ? '' : app.p) + '</select></label>' + button('theme', I('sun', 18), 'icon', 'aria-label="Alternar tema"') + '</div></header><div class="content" id="conteudo" tabindex="-1">' + PAGES[app.area]() + (app.area === 'road' ? relatedMemoryLink(nodeOf(app.id)) : app.area === 'context' ? '<p>' + link('memory', 'Montar contexto de uma revisão Git', '', 'textlink') + '</p>' : '') + '</div></main>'
   mountV03()
+  mountHermes()
   if (scroll && $('.graph')) { $('.graph').scrollLeft = scroll[0]; $('.graph').scrollTop = scroll[1] }
   if (keep) document.getElementById(keep)?.focus({preventScroll: true})
   rememberPlace()
@@ -73,6 +77,26 @@ function refresh() {
   window.scrollTo(0, y)
 }
 const commit = message => { save(); refresh(); if (message) toast(message) }
+
+// Modo central: a escrita que vem do GitHub é feita pelo servidor; a tela relê o resultado.
+async function serverSync(request) {
+  await app.remote.idle()
+  try {
+    const result = await api('/api/hermes/sync', request)
+    if (result?.projectId && result.times) app.view.syncTimes = {...app.view.syncTimes, [result.projectId]: Object.fromEntries(Object.entries(result.times).filter(([, v]) => v))}
+    return result
+  } finally { await app.remote.refresh() }
+}
+async function importCi(input) {
+  toast('Consultando o CI…')
+  try {
+    await app.remote.idle()
+    const result = await api('/api/hermes/ci', {project: app.p, node: app.id, ...input})
+    await app.remote.refresh()
+    refresh()
+    toast('CI importado como evidência: ' + result.added + ' novos, ' + result.updated + ' atualizados' + (result.complete ? '' : ' (lista parcial)') + '. Não verifica nem aprova.')
+  } catch (error) { toast(error.message) }
+}
 
 function editForm(id) {
   const n = nodeOf(id), leaf = !kids(id).length
@@ -138,6 +162,11 @@ async function connectReal() {
 const running = new Map()
 function resyncProject(p) {
   if (running.has(p)) return running.get(p)
+  if (app.remote) {
+    const request = serverSync({project: p}).finally(() => running.delete(p))
+    running.set(p, request)
+    return request
+  }
   const work = (async () => {
     const connection = app.s.connections.find(c => c.p === p), epoch = app.s.epoch
     // Restaurar ou importar, aqui ou em outra aba, invalida a resposta pedida ao estado anterior.
@@ -248,11 +277,25 @@ const actions = {
   'wizard-demo': () => guarded(async () => { Object.assign(wizard, {demo: true, capabilities: {login: 'demonstração', scopes: null, readProjects: true, excessive: []}, projects: [demoSnapshot().project], step: 2}) }),
   'wizard-check': () => guarded(async () => { wizard.status = app.view.server = await api('/api/integrations/github/status'); if (wizard.status.mode === 'readonly' && wizard.status.authenticated) await connectReal() }),
   'wizard-project': v => guarded(async () => { wizard.snapshot = wizard.demo ? demoSnapshot() : await api('/api/integrations/github/sync', {projectId: v}); wizard.mapping = structuredClone(app.s.connections.find(c => c.externalProjectId === v)?.mapping || DEFAULT_MAPPING); updatePreview(); wizard.step = 3 }),
-  'wizard-confirm': () => { const r = applyImport(app.s, wizard.snapshot, wizard.mapping); wizard = null; save(); closeModal(); location.hash = url('overview', '', r.projectId); toast('Projeto importado localmente') },
+  'wizard-confirm': () => {
+    if (app.remote) return guarded(async () => {
+      const r = await serverSync({externalProjectId: wizard.snapshot.project.nodeId, mapping: wizard.mapping})
+      wizard = null; closeModal(); location.hash = url('overview', '', r.projectId); toast('Projeto importado no Hermes')
+    })
+    const r = applyImport(app.s, wizard.snapshot, wizard.mapping); wizard = null; save(); closeModal(); location.hash = url('overview', '', r.projectId); toast('Projeto importado localmente')
+  },
+  'ci-pr': v => importCi({pullRequest: Number(v)}),
+  'ci-commit': v => importCi({commit: v}),
+  'legacy-block': v => modal('Remover bloqueio sem origem no GitHub', '<p>A sincronização preserva este bloqueio porque ele não veio do GitHub. A remoção fica registrada no histórico.</p><form id="legacyform" ' + data('node', v) + '><label>Justificativa<textarea required name="reason" rows="3"></textarea></label><button class="primary">Remover bloqueio</button></form>'),
   'download-original': () => download('atlas-estado-original.txt', store.unrecovered() ?? ''),
-  backup: () => download('atlas-backup-' + new Date().toISOString().slice(0, 10) + '.json', store.exportBackup(app.s), 'application/json'),
-  reset: () => modal('Restaurar demonstração', '<p>Isso substitui todo o estado deste navegador, inclusive projetos importados e decisões registradas. Exporte um backup antes, se precisar.</p>' + button('reset-confirm', 'Restaurar e descartar o estado atual', 'primary') + ' ' + button('close', 'Cancelar')),
-  'reset-confirm': () => { app.s = store.reset(); app.view = {}; app.trail = []; for (const k of ['lastNode', 'lastRoute', 'trail', 'expanded', 'tree', 'autoSync']) delete app.pref[k]; savePref(); configureAutoSync(); closeModal(); location.hash = '#/atlas/portfolio'; render(); toast('Demonstração restaurada') }
+  backup: () => {
+    const name = 'atlas-backup-' + new Date().toISOString().slice(0, 10) + '.json'
+    if (!app.remote) return download(name, store.exportBackup(app.s), 'application/json')
+    // O servidor limita a exportação aos projetos que a conta pode ler.
+    hz('export').then(content => download(name, JSON.stringify(content, null, 2), 'application/json'), error => toast(error.message))
+  },
+  reset: () => modal('Restaurar demonstração', '<p>Isso substitui todo o estado ' + (app.remote ? 'central do Hermes (uma cópia do banco é feita antes)' : 'deste navegador') + ', inclusive projetos importados e decisões registradas. Exporte um backup antes, se precisar.</p>' + button('reset-confirm', 'Restaurar e descartar o estado atual', 'primary') + ' ' + button('close', 'Cancelar')),
+  'reset-confirm': () => { if (app.remote) return hz('replace', {body: {demo: true}}).then(() => { closeModal(); location.hash = '#/atlas/portfolio'; location.reload() }, error => toast(error.message)); app.s = store.reset(); app.view = {}; app.trail = []; for (const k of ['lastNode', 'lastRoute', 'trail', 'expanded', 'tree', 'autoSync']) delete app.pref[k]; savePref(); configureAutoSync(); closeModal(); location.hash = '#/atlas/portfolio'; render(); toast('Demonstração restaurada') }
 }
 
 document.addEventListener('click', e => {
@@ -270,13 +313,14 @@ document.addEventListener('submit', e => {
     if (form.id === 'sessionform') return guarded(async () => { await api('/api/session', {key: values.get('key')}); wizard.status = await api('/api/integrations/github/status'); await connectReal() })
     if (form.id === 'ownerform') return guarded(async () => { wizard.owner = values.get('owner').trim(); wizard.ownerType = values.get('type'); const r = await api('/api/integrations/github/projects?' + new URLSearchParams({...(wizard.owner ? {owner: wizard.owner} : {}), type: wizard.ownerType})); wizard.projects = r.projects; wizard.step = 2 })
     if (form.id === 'editform' && !submitEdit(form, values)) return
+    if (form.id === 'legacyform') removeLegacyBlock(app.s, form.dataset.node, values.get('reason'))
     if (form.id === 'reviewform') decideApproval(app.s, form.dataset.request, form.dataset.val, values.get('reason'))
     if (form.id === 'newform') {
       const input = {...Object.fromEntries(values), p: app.p, gate: values.has('gate')}
       ;({approval: createApproval, decision: createDecision, link: createLink})[form.dataset.kind](app.s, input)
     }
     if (form.id === 'evidenceform') { const n = nodeOf(form.dataset.node); addEvidence(app.s, {p: n.p, node: n.id, type: values.get('type'), title: values.get('title'), ref: values.get('ref').trim(), criterion: values.get('criterion') || null, author: 'Diretor'}) }
-    closeModal(); commit('Alteração salva neste navegador')
+    closeModal(); commit(app.remote ? 'Alteração enviada ao Hermes' : 'Alteração salva neste navegador')
   } catch (error) { toast(error.message) }
 })
 
@@ -307,7 +351,10 @@ document.addEventListener('change', e => {
     t.files[0].text().then(text => {
       const next = store.importBackup(text)
       modal('Importar backup', '<p>' + next.projects.length + ' projeto(s) e ' + next.nodes.length + ' elementos. O estado atual será substituído.</p>' + button('import-confirm', 'Substituir estado', 'primary'))
-      actions['import-confirm'] = () => { store.discardUnrecovered(); app.s = next; app.view = {}; app.trail = []; closeModal(); location.hash = '#/atlas/portfolio'; commit('Backup importado') }
+      actions['import-confirm'] = () => {
+        if (app.remote) return hz('replace', {body: {content: text}}).then(() => { closeModal(); location.hash = '#/atlas/portfolio'; location.reload() }, error => toast(error.message))
+        store.discardUnrecovered(); app.s = next; app.view = {}; app.trail = []; closeModal(); location.hash = '#/atlas/portfolio'; commit('Backup importado')
+      }
     }).catch(error => toast('Backup recusado: ' + error.message))
     t.value = ''
   }
@@ -316,6 +363,7 @@ document.addEventListener('change', e => {
 // Outra aba gravou o estado: esta aba passa a usá-lo antes da próxima gravação, para não apagá-lo.
 // Continua valendo a última gravação; a persistência central fica para a v0.4.
 window.addEventListener('storage', event => {
+  if (app.remote || app.gate) return
   if (event.key !== STATE_KEY || event.newValue === null || event.storageArea !== window.localStorage) return
   const loaded = store.load()
   if (loaded.status !== 'loaded') return
@@ -326,6 +374,7 @@ window.addEventListener('storage', event => {
 
 let previous = null
 window.addEventListener('hashchange', () => {
+  if (app.gate) return
   closeModal(); mobile = false; document.body.classList.remove('drawer'); app.view.tab = undefined; app.view.reading = false
   // Histórico de navegação contextual, usado em "voltar ao último ponto".
   if (previous) app.trail = [...app.trail, previous].slice(-30)
@@ -356,9 +405,14 @@ document.addEventListener('pointerdown', e => { const g = e.target.closest('.gra
 document.addEventListener('pointermove', e => { if (drag) { const [g, x, y, left, top] = drag; g.scrollLeft = left + x - e.clientX; g.scrollTop = top + y - e.clientY } })
 document.addEventListener('pointerup', () => { drag = null })
 
-restorePreferences()
-if (!location.hash && app.pref.lastRoute) history.replaceState(null, '', app.pref.lastRoute)
-render(); remember()
-configureAutoSync()
-if (app.loadStatus === 'migrated') { save(); toast('Dados da versão anterior migrados. A cópia original foi mantida.') }
-if (app.loadStatus === 'recovered') toast(app.backupSaved ? 'O estado salvo estava corrompido. Uma cópia foi guardada e a demonstração carregada.' : 'O estado salvo está corrompido e não há espaço para copiá-lo. Gravação suspensa: baixe o original em Integrações.')
+const mode = await bootHermes({onData: () => repaint()})
+if (mode !== 'gate') {
+  restorePreferences()
+  if (!location.hash && app.pref.lastRoute) history.replaceState(null, '', app.pref.lastRoute)
+  render(); remember()
+  configureAutoSync()
+  if (mode === 'local') {
+    if (app.loadStatus === 'migrated') { save(); toast('Dados da versão anterior migrados. A cópia original foi mantida.') }
+    if (app.loadStatus === 'recovered') toast(app.backupSaved ? 'O estado salvo estava corrompido. Uma cópia foi guardada e a demonstração carregada.' : 'O estado salvo está corrompido e não há espaço para copiá-lo. Gravação suspensa: baixe o original em Integrações.')
+  }
+}

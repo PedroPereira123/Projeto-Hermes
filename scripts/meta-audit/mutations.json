@@ -1,0 +1,363 @@
+[
+ {
+  "id": "M01",
+  "what": "Q_ITEMS desequilibrada (chave removida)",
+  "file": "server/github/provider.mjs",
+  "from": "items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes {",
+  "to": "items(first: 50, after: $cursor) pageInfo { hasNextPage endCursor } nodes {",
+  "tests": [
+   "tests/v04-github-queries.test.mjs",
+   "tests/v04-github.test.mjs",
+   "tests/github.test.mjs"
+  ]
+ },
+ {
+  "id": "M02",
+  "what": "Q_ITEMS sem endCursor (paginação quebra na API real)",
+  "file": "server/github/provider.mjs",
+  "from": "items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes {",
+  "to": "items(first: 50, after: $cursor) { pageInfo { hasNextPage } nodes {",
+  "tests": [
+   "tests/v04-github-queries.test.mjs",
+   "tests/v04-github.test.mjs",
+   "tests/github.test.mjs"
+  ]
+ },
+ {
+  "id": "M03",
+  "what": "Q_ITEMS declara $cursor sem usar (erro de validação na API real)",
+  "file": "server/github/provider.mjs",
+  "from": "items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes {",
+  "to": "items(first: 50) { pageInfo { hasNextPage endCursor } nodes {",
+  "tests": [
+   "tests/v04-github-queries.test.mjs",
+   "tests/v04-github.test.mjs",
+   "tests/github.test.mjs"
+  ]
+ },
+ {
+  "id": "M04",
+  "what": "ponte aceita nonce repetido",
+  "file": "server/bridge/hub.mjs",
+  "from": "if (nonces.has(id + nonce)) throw",
+  "to": "if (false) throw",
+  "tests": [
+   "tests/v04-bridge.test.mjs"
+  ]
+ },
+ {
+  "id": "M05",
+  "what": "ponte autentica dispositivo revogado",
+  "file": "server/bridge/hub.mjs",
+  "from": "const device = repo.one('SELECT * FROM devices WHERE id = ? AND revoked_at IS NULL', id)",
+  "to": "const device = repo.one('SELECT * FROM devices WHERE id = ?', id)",
+  "tests": [
+   "tests/v04-bridge.test.mjs"
+  ]
+ },
+ {
+  "id": "M06",
+  "what": "ponte ignora relógio (assinatura antiga aceita)",
+  "file": "server/bridge/hub.mjs",
+  "from": "Math.abs(now() - time) > LIMITS.clockSkewMs",
+  "to": "Math.abs(now() - time) > Infinity",
+  "tests": [
+   "tests/v04-bridge.test.mjs"
+  ]
+ },
+ {
+  "id": "M07",
+  "what": "ponte aceita método diferente do da operação",
+  "file": "server/bridge/hub.mjs",
+  "from": "if (!operation || operation.method !== method)",
+  "to": "if (!operation)",
+  "tests": [
+   "tests/v04-bridge.test.mjs"
+  ]
+ },
+ {
+  "id": "M08",
+  "what": "cliente da ponte aceita job sem assinatura válida",
+  "file": "server/bridge/protocol.mjs",
+  "from": "try { return verify(null, jobText(job), publicKey",
+  "to": "try { return true || verify(null, jobText(job), publicKey",
+  "tests": [
+   "tests/v04-bridge.test.mjs"
+  ]
+ },
+ {
+  "id": "M09",
+  "what": "núcleo aceita requisição sem assinatura válida",
+  "file": "server/bridge/protocol.mjs",
+  "from": "    return verify(null, Buffer.from(requestText(",
+  "to": "    return true || verify(null, Buffer.from(requestText(",
+  "tests": [
+   "tests/v04-bridge.test.mjs"
+  ]
+ },
+ {
+  "id": "M10",
+  "what": "sem papel no projeto vira administrador",
+  "file": "server/auth/permissions.mjs",
+  "from": "const role = user.isOwner ? 'owner' : roleOf(op.project)",
+  "to": "const role = user.isOwner ? 'owner' : (roleOf(op.project) || 'admin')",
+  "tests": [
+   "tests/v04-auth.test.mjs",
+   "tests/v04-security.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M11",
+  "what": "históricos podem ser reescritos",
+  "file": "server/auth/permissions.mjs",
+  "from": "function guardHistory(op, current, next) {\n  if (!current) return",
+  "to": "function guardHistory(op, current, next) {\n  return",
+  "tests": [
+   "tests/v04-auth.test.mjs",
+   "tests/v04-security.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M12",
+  "what": "autoridade do GitHub desligada",
+  "file": "server/auth/permissions.mjs",
+  "from": "function guardExternal(op, current, next) {",
+  "to": "function guardExternal(op, current, next) { return",
+  "tests": [
+   "tests/v04-auth.test.mjs",
+   "tests/v04-security.test.mjs",
+   "tests/v04-github.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M13",
+  "what": "aprovação não exigida",
+  "file": "server/auth/permissions.mjs",
+  "from": "if (requiresApproval(op.collection, current, next) && !canApprove(role))",
+  "to": "if (false && requiresApproval(op.collection, current, next) && !canApprove(role))",
+  "tests": [
+   "tests/v04-auth.test.mjs",
+   "tests/v04-security.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M14",
+  "what": "registro de outro projeto aceito",
+  "file": "server/persistence/repository.mjs",
+  "from": "if (owner === undefined ? op.collection !== 'dependencies' : owner !== op.project)",
+  "to": "if (false)",
+  "tests": [
+   "tests/v04-persistence.test.mjs",
+   "tests/v04-security.test.mjs",
+   "tests/v04-auth.test.mjs",
+   "tests/v04-concurrency.test.mjs"
+  ]
+ },
+ {
+  "id": "M15",
+  "what": "sessão revogada continua válida",
+  "file": "server/auth/auth.mjs",
+  "from": "if (!row || row.revoked_at || row.disabled_at",
+  "to": "if (!row || row.disabled_at",
+  "tests": [
+   "tests/v04-auth.test.mjs"
+  ]
+ },
+ {
+  "id": "M16",
+  "what": "sessão ociosa não expira",
+  "file": "server/auth/auth.mjs",
+  "from": " || time - row.last_seen >= SESSION_IDLE_MS) return null",
+  "to": ") return null",
+  "tests": [
+   "tests/v04-auth.test.mjs"
+  ]
+ },
+ {
+  "id": "M17",
+  "what": "commits exclusivos por diferença simétrica",
+  "file": "server/git/local.mjs",
+  "from": "LOG_FORMAT, left + '..' + right, '--'])",
+  "to": "LOG_FORMAT, left + '...' + right, '--'])",
+  "tests": [
+   "tests/v04-memory-git.test.mjs",
+   "tests/v04-branch-ui.test.mjs",
+   "tests/v03-context.test.mjs",
+   "tests/v03-api.test.mjs"
+  ]
+ },
+ {
+  "id": "M18",
+  "what": "exclusões sensíveis a caixa",
+  "file": "server/memory/paths.mjs",
+  "from": "const name = String(file).toLowerCase()",
+  "to": "const name = String(file)",
+  "tests": [
+   "tests/claude-audit-v030.test.mjs",
+   "tests/v04-memory-git.test.mjs"
+  ]
+ },
+ {
+  "id": "M19",
+  "what": "arquivo .key deixa de ser sensível",
+  "file": "server/memory/paths.mjs",
+  "from": "(?:pem|key|p12|",
+  "to": "(?:pem|p12|",
+  "tests": [
+   "tests/claude-audit-v030.test.mjs",
+   "tests/v04-memory-git.test.mjs",
+   "tests/v03-api.test.mjs"
+  ]
+ },
+ {
+  "id": "M20",
+  "what": "troca de arquivo entre verificação e abertura aceita",
+  "file": "server/memory/paths.mjs",
+  "from": "  return device && byPath.ino === opened.ino && byPath.size === opened.size",
+  "to": "  return true",
+  "tests": [
+   "tests/v03-core.test.mjs",
+   "tests/claude-audit-v030.test.mjs",
+   "tests/v04-memory-git.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M21",
+  "what": "REM-009 desfeito",
+  "file": "server/hermes/api.mjs",
+  "from": "if (input.choice === 'reapply' && conflict.userId !== user.id)",
+  "to": "if (false)",
+  "tests": [
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M22",
+  "what": "conflito visível com acesso a um só projeto do envio",
+  "file": "server/hermes/api.mjs",
+  "from": ".every(p => canWrite(auth.roleOf(user, p)))",
+  "to": ".some(p => canWrite(auth.roleOf(user, p)))",
+  "tests": [
+   "tests/v04-auth.test.mjs",
+   "tests/v04-concurrency.test.mjs",
+   "tests/v04-remote.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M23",
+  "what": "segredo AWS não é ocultado",
+  "file": "dist/domain/redact.mjs",
+  "from": "|AKIA[0-9A-Z]{16})",
+  "to": ")",
+  "tests": [
+   "tests/v03-context.test.mjs",
+   "tests/v04-branch-ui.test.mjs",
+   "tests/v04-memory-git.test.mjs",
+   "tests/claude-audit-v030.test.mjs",
+   "tests/v03-core.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M24",
+  "what": "chave privada não é ocultada",
+  "file": "dist/domain/redact.mjs",
+  "from": "  /-----BEGIN [A-Z ]*PRIVATE KEY-----[\\s\\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g,\n",
+  "to": "",
+  "tests": [
+   "tests/v03-context.test.mjs",
+   "tests/v04-branch-ui.test.mjs",
+   "tests/v04-memory-git.test.mjs",
+   "tests/claude-audit-v030.test.mjs",
+   "tests/v03-core.test.mjs"
+  ]
+ },
+ {
+  "id": "M25",
+  "what": "proveniência commitada marcada como worktree (CLA-AUD-013)",
+  "file": "server/memory/local.mjs",
+  "from": "source: 'git', commit: head, modified: date}",
+  "to": "source: 'worktree', commit: head, modified: date}",
+  "tests": [
+   "tests/v04-memory-git.test.mjs",
+   "tests/claude-audit-v030.test.mjs"
+  ]
+ },
+ {
+  "id": "M26",
+  "what": "documento ilegível some em silêncio (CLA-AUD-014)",
+  "file": "server/memory/local.mjs",
+  "from": "        } catch { unavailable.push({path: file, state: 'unavailable'}) }",
+  "to": "        } catch {}",
+  "tests": [
+   "tests/v04-memory-git.test.mjs",
+   "tests/claude-audit-v030.test.mjs",
+   "tests/v03-core.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M27",
+  "what": "filtro de repositórios desligado (COD-AUD-006)",
+  "file": "server/github/provider.mjs",
+  "from": "  if (!allowed?.length) return snapshot\n",
+  "to": "  return snapshot\n",
+  "tests": [
+   "tests/v04-github.test.mjs",
+   "tests/claude-github-audit-v030.test.mjs",
+   "tests/github.test.mjs"
+  ]
+ },
+ {
+  "id": "M28",
+  "what": "concorrência otimista ignora versão base",
+  "file": "server/persistence/repository.mjs",
+  "from": "row.version === op.base ? [] : concurrentFields(op, current)",
+  "to": "[]",
+  "tests": [
+   "tests/v04-concurrency.test.mjs",
+   "tests/v04-remote.test.mjs"
+  ]
+ },
+ {
+  "id": "M29",
+  "what": "opId de outra conta tratado como duplicado",
+  "file": "server/persistence/repository.mjs",
+  "from": "if (seen.user_id !== userId) throw new Rejected('Identificador de envio já usado.')",
+  "to": "",
+  "tests": [
+   "tests/v04-concurrency.test.mjs",
+   "tests/v04-persistence.test.mjs",
+   "tests/v04-auth.test.mjs",
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M30",
+  "what": "REM-010 desfeito",
+  "file": "server/auth/permissions.mjs",
+  "from": "  snapshots: {when: () => true, fields: null},",
+  "to": "",
+  "tests": [
+   "tests/v04-remediation.test.mjs"
+  ]
+ },
+ {
+  "id": "M31",
+  "what": "truncamento pela presença de pageInfo (REM-012)",
+  "file": "server/github/provider.mjs",
+  "from": "filter(k => c[k]?.pageInfo?.hasNextPage)",
+  "to": "filter(k => c[k]?.pageInfo)",
+  "tests": [
+   "tests/v04-github-queries.test.mjs",
+   "tests/v04-github.test.mjs",
+   "tests/github.test.mjs"
+  ]
+ }
+]

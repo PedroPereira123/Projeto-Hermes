@@ -1,0 +1,17 @@
+I01	MORTA	25s	projeto importado do GitHub editável pela interface	I01/I02: o registro do projeto muda só com administração, e o importado só pela sincronização
+I02	MORTA	25s	colaborador altera o registro do projeto	I01/I02: o registro do projeto muda só com administração, e o importado só pela sincronização
+I03	MORTA	26s	sessão encerrada sem 'end' deixa de ser selada	I03: sessão de agente encerrada é selada mesmo sem horário de fim
+I06	MORTA	26s	colaborador define o aprovador de uma decisão	I06/I07: colaborador não define aprovador nem retira a exigência de revisão
+I07	MORTA	26s	colaborador retira a exigência de revisão	I06/I07: colaborador não define aprovador nem retira a exigência de revisão
+I09	MORTA	27s	histórico de outro projeto legível	um usuário não enxerga nem altera projetos sem associação
+I10	SOBREVIVEU	26s	exportação inclui projetos em que a conta não exporta (agente)	
+I11	MORTA	24s	observador dispara sincronização	I11: observador não dispara a sincronização de um projeto conectado
+I14	MORTA	25s	qualquer conta cria usuários	I14/I15: só o proprietário cria usuários e gera código de pareamento
+I15	MORTA	24s	qualquer conta gera código de pareamento	I14/I15: só o proprietário cria usuários e gera código de pareamento
+I17	SOBREVIVEU	25s	chave do registro muda na edição	
+I21	MORTA	102s	ponte sem limite de pedidos	I21: a fila da ponte recusa pedidos acima do limite por dispositivo
+I25	MORTA	106s	memória de outro projeto acessível	I25: a memória não serve fonte vinculada a outro projeto
+I26	MORTA	104s	fonte da ponte anunciada para outro projeto aparece	I26: fonte anunciada pela ponte só aparece no projeto declarado
+I27	SOBREVIVEU	29s	conta desativada mantém sessão	
+I30	MORTA	95s	rotas da ponte sem verificação de Host/Origin	I30: rotas da ponte recusam Origin e Host forjados
+I31	MORTA	96s	colaborador inicializa vault	I31: inicializar o vault exige administração do projeto

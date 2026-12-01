@@ -1,7 +1,8 @@
 // Blocos da v0.2.1: painel contextual, dados do GitHub, vínculos e formulários locais.
-import {app, esc, url, link, button, data, tag, empty, fields, bullets, options, date, dateTime, modal, nodeOf, nodeTitle, nodeLink, own, projectOf} from './core.mjs'
+import {app, esc, url, link, button, data, tag, empty, fields, bullets, options, date, dateTime, modal, nodeOf, nodeTitle, nodeLink, own, projectOf, connectionTimes} from './core.mjs'
 import {renderMarkdown} from './markdown.mjs'
 import {APPROVAL_KINDS} from '../domain/ops.mjs'
+import {lastObservation} from '../domain/sync.mjs'
 import {RELATIONS} from '../domain/memory.mjs'
 
 // Etapa que dá contexto às telas sem etapa própria: a última consultada neste projeto.
@@ -38,16 +39,25 @@ export function description(node) {
   return '<h3>Descrição na origem</h3>' + (html ? '<div class="prose external">' + html + '</div>' : empty('Sem descrição na origem.')) + (node.descriptionTruncated ? '<p class="muted">Descrição truncada no limite de importação. Abra a origem para o texto completo.</p>' : '')
 }
 
+// Resultados de CI são lidos pelo servidor, só para o que o GitHub já vinculou ao item.
+function ciControls(node) {
+  const connection = app.s.connections.find(c => c.p === node.p)
+  if (!app.remote || connection?.mode !== 'readonly') return ''
+  const items = [...(node.pullRequests || []).map(p => button('ci-pr', 'Importar CI do PR #' + esc(p.number), 'btn small', data('val', p.number))), ...(node.commits || []).slice(0, 10).map(c => button('ci-commit', 'Importar CI de ' + esc(c.oid.slice(0, 7)), 'btn small', data('val', c.oid)))]
+  return items.length ? '<div class="toolbar">' + items.join('') + '</div><p class="muted">Resultado de CI é evidência importada: não equivale a verificação nem a aprovação.</p>' : ''
+}
+const legacyBlock = node => node.blocked && node.blocked.source !== 'github' ? '<p class="errorbox" role="note">Bloqueio sem origem no GitHub: ' + esc(node.blocked.reason) + '</p><p>' + button('legacy-block', 'Remover bloqueio…', 'btn small', data('val', node.id)) + '</p>' : ''
+
 export function githubDetails(node) {
   if (!node.external?.connectionId) return ''
   const e = node.external, marks = own('milestones').filter(m => m.members?.includes(node.id))
   const fieldRows = (Array.isArray(node.fields) ? node.fields : []).map(f => '<tr><th scope="row">' + esc(f.name) + '</th><td>' + esc(f.value ?? '—') + '</td><td>' + esc({text: 'texto', date: 'data', number: 'número', single_select: 'seleção', iteration: 'iteração'}[f.type] || f.type) + '</td></tr>').join('')
   const links = [...(node.pullRequests || []).map(p => external(p.url, 'PR #' + p.number + ' · ' + p.title) + ' — ' + esc(p.state === 'MERGED' ? 'mesclado · encerra a Issue' : p.state === 'CLOSED' ? 'fechado sem merge · não encerrou a Issue' : 'aberto · encerrará a Issue se for mesclado')),
     ...(node.commits || []).map(c => external(c.url, c.oid.slice(0, 7) + ' · ' + c.message) + ' — ' + (c.relation === 'closes' ? 'encerrou a Issue' : 'citou a Issue'))]
-  return '<details class="github" open><summary>Dados do GitHub</summary>' + fields([['Tipo', esc(KIND[node.kind] || 'Issue')], ['Repositório', esc(e.repository || '—')], ['Origem', e.url ? external(e.url, 'Issue #' + e.issueNumber) : 'Sem URL'], ['Estado', esc([e.state, e.stateReason].filter(Boolean).join(' · ') || '—')], ['Criada', dateTime(e.createdAt)], ['Última atualização', dateTime(e.updatedAt)], ['Última consulta', dateTime(node.sync?.lastSeen)], ['Responsáveis', esc((node.assignees || []).join(', ') || '—')], ['Labels', (node.labels || []).map(l => '<span class="chip">' + esc(l.name) + '</span>').join(' ') || '—'], node.estimate != null ? ['Estimativa', esc(node.estimate)] : null,
+  return '<details class="github" open><summary>Dados do GitHub</summary>' + fields([['Tipo', esc(KIND[node.kind] || 'Issue')], ['Repositório', esc(e.repository || '—')], ['Origem', e.url ? external(e.url, 'Issue #' + e.issueNumber) : 'Sem URL'], ['Estado', esc([e.state, e.stateReason].filter(Boolean).join(' · ') || '—')], ['Criada', dateTime(e.createdAt)], ['Última atualização', dateTime(e.updatedAt)], ['Última observação', dateTime(lastObservation(node, connectionTimes(node.p)))], ['Responsáveis', esc((node.assignees || []).join(', ') || '—')], ['Labels', (node.labels || []).map(l => '<span class="chip">' + esc(l.name) + '</span>').join(' ') || '—'], node.estimate != null ? ['Estimativa', esc(node.estimate)] : null,
     ['Marcos', marks.map(m => (m.url ? external(m.url, m.title) : esc(m.title)) + ' (' + esc(m.externalState === 'closed' ? 'encerrado' : m.externalState === 'open' ? 'aberto' : 'estado não informado') + (m.externalProgress != null ? ', ' + esc(Math.round(m.externalProgress)) + '% na origem' : '') + '; aprovação local: ' + esc(m.approval === 'approved' ? 'aprovada' : 'não registrada') + ')').join('<br>') || 'Nenhum']]) +
     (fieldRows ? '<h3>Campos do Project</h3><div class="tablewrap"><table class="datatable"><thead><tr><th>Campo</th><th>Valor</th><th>Tipo</th></tr></thead><tbody>' + fieldRows + '</tbody></table></div>' : '') +
-    '<h3>Pull Requests e commits vinculados</h3>' + (links.length ? '<ul>' + links.map(x => '<li>' + x + '</li>').join('') + '</ul>' : empty('Nenhum vínculo registrado pelo GitHub.')) + '<p class="muted">Merge ou commit não comprova os critérios de aceite. Só vínculos que o GitHub registra são importados.</p></details>'
+    '<h3>Pull Requests e commits vinculados</h3>' + (links.length ? '<ul>' + links.map(x => '<li>' + x + '</li>').join('') + '</ul>' : empty('Nenhum vínculo registrado pelo GitHub.')) + ciControls(node) + legacyBlock(node) + '<p class="muted">Merge ou commit não comprova os critérios de aceite. Só vínculos que o GitHub registra são importados.</p></details>'
 }
 
 // Relações explícitas por identificador. Registros removidos saem da lista e ficam no histórico.
