@@ -30,7 +30,8 @@
 | GitHub (sobrescritos a cada leitura) | title, description, kind, execution, progress, hierarquia (parent, parentOutside, childrenOutside), external, fields, labels, assignees, pullRequests, commits, dependências com source `github`, bloqueio com source `github`, dados do marco |
 | GitHub quando mapeados | priority, due, estimate, progress percentual |
 | Atlas (preservados) | id, weight, priority e due sem mapeamento, agent, review, approval, requiresReview, criteria, acceptanceHistory, reviewStale, aprovação local do marco, vínculos, decisões, solicitações, evidências manuais e verificação |
-| Notion (futuro) | conteúdo, revisões e metadados de páginas |
+| Vault Markdown local | conteúdo e metadados da documentação técnica; o índice é reconstruível e não é gravado no estado |
+| Notion (memória estratégica) | conteúdo das páginas; o Atlas guarda apenas referências por link |
 | Derivados (nunca gravados) | percentuais agregados, situação operacional, próximas ações, estado dos agentes |
 
 Exceção explícita: `review` e `approval` são do Atlas, mas o aceite é **invalidado** (com registro em `acceptanceHistory`) quando a Issue é reaberta, o título ou a descrição mudam, ou a execução deixa de ser "executada". Evidência nova só sinaliza. O status "In review" da origem apenas inicia a revisão quando nenhuma foi solicitada.
@@ -54,3 +55,17 @@ No nó: kind, description, labels, assignees, fields (lista com fieldId, name, t
 ## Identidade externa
 
 Itens do GitHub guardam `nodeId` (Issue ou rascunho), `projectId`, `projectItemId` (diferente do ID da Issue), `repositoryId`, `issueId`, `issueNumber`, `milestoneId`, `parentIssueId`, `url`, `updatedAt` e `connectionId`.
+
+## Estados vindos do GitHub
+
+| Origem | Execução no Atlas |
+|---|---|
+| Issue fechada como concluída | executada |
+| Issue fechada como não planejada ou duplicada | cancelada |
+| Pull Request mesclado | executada |
+| Pull Request fechado sem merge | cancelada |
+| Aberto | segue o mapeamento do campo Status |
+
+Pai em repositório não autorizado: o nó guarda `parentOutside.hidden`, sem título, referência, URL nem ID do pai.
+
+A tabela detalhada de fonte da verdade por campo, como observada na auditoria, está em `vault/06 - Audits/CODEX_AUDIT_V030.md`. As afirmações dela sobre preservação de bloqueio e dependência manuais têm exceções abertas: HOM-031-006 e HOM-031-008 no relatório da 0.3.1.

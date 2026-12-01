@@ -35,6 +35,9 @@ export function suggestMapping(snap) {
 // Fechamento, campo Status, progresso, aprovação e bloqueio são tratados separadamente.
 function mapState(item, mapping) {
   const status = statusOf(item, mapping), target = status ? mapping.statuses[String(status).toLowerCase()] : undefined
+  // Pull Request: mesclado conclui; fechado sem merge não entrega o trabalho.
+  if (item.type === 'PULL_REQUEST' && item.state === 'MERGED') return {execution: 'executed', blocked: false}
+  if (item.type === 'PULL_REQUEST' && item.state === 'CLOSED') return {execution: 'cancelled', blocked: false}
   if (item.state === 'CLOSED') return {execution: ['NOT_PLANNED', 'DUPLICATE'].includes(item.stateReason) ? 'cancelled' : 'executed', blocked: false}
   if (target === 'blocked') return {execution: 'in_progress', blocked: true}
   if (target === 'in_review') return {execution: 'executed', blocked: false, review: 'awaiting'}
@@ -157,6 +160,8 @@ export function applyImport(s, snap, requested = DEFAULT_MAPPING) {
     const parentId = ids.get(item.parentNodeId)
     if (parentId) { node.parent = parentId; node.parentOutside = null }
     else if (item.parentNodeId) { node.parent = p; node.parentOutside = {ref: item.parent?.ref || null, title: item.parent?.title || null, url: safeUrl(item.parent?.url), state: item.parent?.state || null} }
+    // Pai em repositório não autorizado: registra que existe, sem título nem referência.
+    else if (item.parentHidden) { node.parent = p; node.parentOutside = {ref: null, title: null, url: null, state: null, hidden: true} }
     else if (whole || fresh) { node.parent = p; node.parentOutside = null }
 
     const print = fingerprint(node.title, body)

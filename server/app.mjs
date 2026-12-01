@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), D
 const LOOPBACK = ['127.0.0.1', '::1', 'localhost']
 const TYPES = {'.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css', '.md': 'text/markdown', '.json': 'application/json', '.svg': 'image/svg+xml'}
 const DOCS = ['README', 'ARCHITECTURE', 'DESIGN_SYSTEM', 'INTEGRATION_PLAN', 'CHANGELOG', 'AGENTS', 'PROJECT_MANAGEMENT', 'GITHUB_INTEGRATION', 'NOTION_INTEGRATION', 'DATA_MODEL', 'SECURITY', 'TEST_REPORT', 'IMPLEMENTATION_REPORT', 'ROADMAP']
-const SESSION_MS = 8 * 3600e3
+const SESSION_MS = 8 * 3600e3, MAX_SESSIONS = 20
 
 const list = text => (text || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean)
 
@@ -38,7 +38,7 @@ const digest = x => createHash('sha256').update(String(x)).digest()
 const ownerOf = url => /github\.com\/(?:orgs|users)\/([^/]+)\//.exec(url || '')?.[1]?.toLowerCase()
 const STATUS = {auth: 502, permission: 403, not_found: 404, rate_limit: 429, timeout: 504, unavailable: 502, invalid_path: 400, write_disabled: 405, read_only: 405}
 
-export function createApp(config, {fetch} = {}) {
+export function createApp(config, {fetch, now = Date.now} = {}) {
   const provider = config.mode === 'readonly' ? new RealGitHubProvider(new GitHubClient({token: config.token, fetch})) : new MockGitHubProvider()
   const sessions = new Map()
   const memory = createMemoryApi(config.memoryBindings || undefined)
@@ -60,9 +60,19 @@ export function createApp(config, {fetch} = {}) {
     req.on('error', reject)
   })
 
+  const sessionId = req => /(?:^|;\s*)atlas_session=([\w-]+)/.exec(req.headers.cookie || '')?.[1]
+  // Sessões expiradas saem do mapa; acima do limite, as mais antigas são encerradas.
+  const prune = () => {
+    const time = now()
+    for (const [id, expires] of sessions) if (expires <= time) sessions.delete(id)
+    while (sessions.size > MAX_SESSIONS) sessions.delete(sessions.keys().next().value)
+  }
   const authenticated = req => {
-    const id = /(?:^|;\s*)atlas_session=([\w-]+)/.exec(req.headers.cookie || '')?.[1]
-    return !!id && sessions.get(id) > Date.now()
+    const id = sessionId(req)
+    if (!id || !sessions.has(id)) return false
+    if (sessions.get(id) > now()) return true
+    sessions.delete(id)
+    return false
   }
   const allowOwner = owner => !config.allowedOwners.length || config.allowedOwners.includes(String(owner || '').toLowerCase())
   const denyOwner = () => { throw new GitHubError('permission', 'Proprietário fora do escopo autorizado em ATLAS_GITHUB_ALLOWED_OWNERS.') }
@@ -78,14 +88,20 @@ export function createApp(config, {fetch} = {}) {
 
     if (route === '/api/integrations/github/status' && req.method === 'GET') return send(res, 200, {provider: 'github', mode: config.mode, configured: config.mode === 'readonly', authenticated: authenticated(req), writeEnabled: false})
     if (route === '/api/session' && req.method === 'POST') {
-      const now = Date.now()
-      attempts = attempts.filter(t => now - t < 60000)
+      const time = now()
+      attempts = attempts.filter(t => time - t < 60000)
       if (attempts.length >= 10) return error(res, 429, 'too_many_attempts', 'Aguarde um minuto.')
       const {key} = await readBody(req)
-      if (!timingSafeEqual(digest(key), digest(config.accessKey))) { attempts.push(now); return error(res, 401, 'invalid_key', 'Chave de acesso local incorreta.') }
+      if (!timingSafeEqual(digest(key), digest(config.accessKey))) { attempts.push(time); return error(res, 401, 'invalid_key', 'Chave de acesso local incorreta.') }
       const id = randomBytes(24).toString('base64url')
-      sessions.set(id, now + SESSION_MS)
+      sessions.set(id, time + SESSION_MS)
+      prune()
       return send(res, 200, {ok: true}, {'Set-Cookie': 'atlas_session=' + id + '; HttpOnly; SameSite=Strict; Path=/api; Max-Age=' + SESSION_MS / 1000})
+    }
+    if (route === '/api/session' && req.method === 'DELETE') {
+      const id = sessionId(req)
+      if (id) sessions.delete(id)
+      return send(res, 200, {ok: true}, {'Set-Cookie': 'atlas_session=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0'})
     }
     if (route.startsWith('/api/memory/')) {
       if (!config.memoryBindings) return error(res, 404, 'memory_disabled', 'Memória local desabilitada.')

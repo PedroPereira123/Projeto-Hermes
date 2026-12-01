@@ -19,6 +19,19 @@ type: index
 - [[CP-HERMES-V03|Checkpoint]]
 - [[REPORT-V03|Relatório]]
 - [[INTEGRATION-V03|Plano de integração]]
+- [[ADR-LOCAL-FIRST-001|Local First, Cloud Optional]]
+- [[COD-AUDIT-V030|Auditoria cruzada da v0.3.0 — Frente A]]
+- [[COD-AUDIT-TESTS-V030|Testes da auditoria — Frente A]]
+- [[HANDOFF-COD-AUDIT-V030|Handoff da auditoria — Frente A]]
+- [[CP-COD-AUDIT|Checkpoint da auditoria — Frente A]]
+- [[CLA-AUDIT-V030|Auditoria cruzada da v0.3.0 — Frente B]]
+- [[CLA-AUDIT-TESTS-V030|Testes da auditoria — Frente B]]
+- [[HANDOFF-CLA-AUDIT-V030|Handoff da auditoria — Frente B]]
+- [[CP-CLA-AUDIT|Checkpoint da auditoria — Frente B]]
+- [[REPORT-V031|Relatório consolidado da v0.3.1]]
+- [[CP-HERMES-V031|Checkpoint da v0.3.1]]
 - [[STRATEGIC-POLICY|Referências estratégicas]]
+
+A Frente A foi executada pelo Claude em substituição ao Codex; os nomes `CODEX_*` e `COD-*` identificam a frente, não a autoria.
 
 O vault é uma demonstração técnica do próprio repositório, com documentação escrita para publicação nesta branch.

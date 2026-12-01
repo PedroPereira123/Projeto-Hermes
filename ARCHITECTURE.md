@@ -9,6 +9,7 @@
 | Dados demonstrativos | `dist/model.mjs`, `dist/data/` |
 | Servidor protegido | `server/app.mjs` |
 | Integrações (Connect) | `server/github/`, `server/notion/` |
+| Memória local e Git (somente leitura) | `server/memory/`, `server/git/`, `dist/features/v03/` |
 
 As regras ficam em `dist/domain/` porque navegador e servidor podem importar os mesmos módulos. Elas não usam DOM nem rede.
 
@@ -27,7 +28,7 @@ Na interface, `ui/panel.mjs` reúne painel contextual, dados do GitHub, vínculo
 
 **Contexto.** A v0.1 usa módulos ES, DOM, SVG e Web Storage. A especificação pede avaliar TypeScript, React, Vite ou Next.js, Octokit, Zod, SQLite, React Flow e Playwright.
 
-**Decisão.** Manter módulos ES, sem build e sem dependências. No servidor, usar `http`, `fetch` e `node:test` do próprio Node.
+**Decisão.** Manter módulos ES, sem build e sem dependências (desde a 0.3.0, `yaml` é a única dependência de execução). No servidor, usar `http`, `fetch` e `node:test` do próprio Node.
 
 | Alternativa | Por que não agora | Quando reavaliar |
 |---|---|---|
@@ -53,6 +54,10 @@ Na interface, `ui/panel.mjs` reúne painel contextual, dados do GitHub, vínculo
 
 `@playwright/test` como única dependência de desenvolvimento, usando Edge ou Chrome já presentes. Evita baixar navegadores; em contrapartida, a versão do navegador não é fixada.
 
+## ADR-004 · Local First, Cloud Optional (aceita na consolidação 0.3.1)
+
+O vault Markdown de cada projeto é a memória técnica primária, e o Notion é a memória estratégica, ligado por referências. Registro completo em `vault/03 - Decisions/ADR-LOCAL-FIRST-001.md`.
+
 ## Rotas
 
 `#/projeto/area/id`. As áreas da v0.1 permanecem; foram acrescentadas `context` e `focus`. Há teste de estabilidade dos IDs da v0.1.
@@ -65,7 +70,7 @@ A execução pondera os filhos ativos pelo peso. A conclusão efetiva usa os mes
 
 ## Persistência
 
-Chave `atlas-v2`; preferências em `atlas-ui`. A chave `atlas-v1` é migrada e mantida. Estado ilegível é copiado para `atlas-corrupt-backup` antes de carregar a demonstração. `createStore` aceita qualquer objeto com `getItem`, `setItem` e `removeItem`.
+Chave `atlas-v2`; preferências em `atlas-ui`. Ao receber o evento `storage`, a aba adota o estado gravado por outra aba; não há controle de versão por registro, então vale a última gravação. A chave `atlas-v1` é migrada e mantida. Estado ilegível é copiado para `atlas-corrupt-backup` antes de carregar a demonstração. `createStore` aceita qualquer objeto com `getItem`, `setItem` e `removeItem`.
 
 ## Desempenho
 

@@ -1,6 +1,19 @@
 // Atualização periódica enquanto o aplicativo está aberto. Desligada por padrão.
 export const MIN_MINUTES = 1, MAX_BACKOFF_MS = 3600e3
 
+// Sincroniza todos os Projects mesmo quando um deles falha. A falha mais grave decide o próximo passo.
+const SEVERITY = ['auth', 'unauthenticated', 'permission', 'not_found', 'rate_limit']
+export async function syncAll(projects, run) {
+  const failures = []
+  for (const p of projects) {
+    try { await run(p) } catch (error) { failures.push({p, error}) }
+  }
+  if (!failures.length) return
+  const rank = error => { const i = SEVERITY.indexOf(error.code); return i < 0 ? SEVERITY.length : i }
+  const worst = failures.map(f => f.error).sort((a, b) => rank(a) - rank(b))[0]
+  throw Object.assign(worst, {failures})
+}
+
 export function createAutoSync({run, isOnline = () => true, setTimer = setTimeout, clearTimer = clearTimeout, onChange = () => {}}) {
   let timer = null, current = null, enabled = false, interval = 5 * 60000, delay = interval, status = 'off'
   const set = value => { status = value; onChange(value) }

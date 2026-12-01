@@ -330,3 +330,16 @@ test('contraste do texto nos dois temas', async ({page}) => {
   }
   expect([...new Set(low)]).toEqual([])
 })
+
+test('duas abas: a segunda não apaga a importação feita na primeira (COD-AUD-004)', async ({page, context}) => {
+  const other = await context.newPage()
+  other.on('pageerror', e => problems.push(e.message))
+  await go(other, 'atlas/road/atlas-16')
+  const project = await importDemo(page)
+  await act(other, 'new-form', 'decision').click()
+  await other.fill('#newform [name="title"]', 'Decisão criada na segunda aba')
+  await other.locator('#newform button.primary').click()
+  const saved = await state(page)
+  expect(saved.projects.some(p => p.id === project)).toBe(true)
+  expect(saved.decisions.some(d => d.title === 'Decisão criada na segunda aba')).toBe(true)
+})

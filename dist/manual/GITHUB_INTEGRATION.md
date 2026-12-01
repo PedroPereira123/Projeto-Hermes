@@ -1,6 +1,6 @@
 # Integração com o GitHub (somente leitura)
 
-**Estado:** implementada e testada com fixtures. Servidor e interface foram verificados com um Project real de teste, **só nos casos que ele contém** (ver docs/V021_RELEASE_REPORT.md).
+**Estado:** implementada e testada com fixtures. Servidor e interface foram verificados com um Project real de teste, **só nos casos que ele contém** (ver docs/V021_RELEASE_REPORT.md e o [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md)).
 
 ## Modos
 
@@ -70,7 +70,7 @@ Exclua o token no GitHub (Settings → Developer settings), apague-o do `.env` e
 
 ## Rotas do Atlas (não são do GitHub)
 
-`GET /api/integrations/github/status`, `capabilities`, `repositories`, `projects?owner=&type=user|organization` e `projects/:id`; `POST /api/integrations/github/sync`; `POST /api/session`.
+`GET /api/integrations/github/status`, `capabilities`, `repositories`, `projects?owner=&type=user|organization` e `projects/:id`; `POST /api/integrations/github/sync`; `POST /api/session` e `DELETE /api/session` (encerra a sessão local).
 
 ## APIs usadas
 
@@ -92,14 +92,15 @@ Páginas de docs.github.com consultadas na v0.2: Projects via API, sub-issues, d
 | Campos | metadados; mapeamento opcional de prioridade, prazo, estimativa e percentual |
 | PR que encerra e commit vinculado | evidência **importada**, nunca verificada |
 
-Fechada como concluída vira "executada"; como não planejada ou duplicada, "cancelada". Nenhuma vira revisada ou aprovada. O fechamento prevalece sobre o Status. Status sem correspondência fica com progresso desconhecido. Um número só vira percentual se você mapear o campo e a escala. Uma dependência externa só é "resolvida" quando a Issue foi fechada sem ser descartada. Dependência interna continua exigindo conclusão efetiva no Atlas (inclusive revisão).
+Issue fechada como concluída vira "executada"; como não planejada ou duplicada, "cancelada". Pull Request mesclado vira "executada"; fechado sem merge, "cancelada"; aberto segue o Status. PRs continuam fora do progresso. Nenhuma vira revisada ou aprovada. O fechamento prevalece sobre o Status. Status sem correspondência fica com progresso desconhecido. Um número só vira percentual se você mapear o campo e a escala. Uma dependência externa só é "resolvida" quando a Issue foi fechada sem ser descartada. Dependência interna continua exigindo conclusão efetiva no Atlas (inclusive revisão).
 
 ## Reconciliação e atualização
 
 - Repetir não duplica e preserva IDs internos.
 - Um item consultado por inteiro atualiza suas próprias relações. Itens ausentes só viram "não encontrados" em consulta completa e sem itens ocultos; em consulta parcial ficam desatualizados. Nada é apagado.
 - Marco sem itens fica como "sem vínculo" ou "indisponível": isso não prova que foi excluído.
-- Atualização automática: desligada por padrão, intervalo mínimo de 1 minuto, uma consulta por vez, recuo após falha temporária e parada após falha de credencial ou acesso. Só funciona com a página aberta e o servidor rodando.
+- Atualização automática: desligada por padrão, intervalo mínimo de 1 minuto, uma consulta por vez, recuo após falha temporária e parada após falha de credencial ou acesso. A falha de um Project não impede os demais no mesmo ciclo; a falha mais grave decide o próximo passo.
+- Pai em repositório fora de `ATLAS_GITHUB_ALLOWED_REPOS`: o item vira raiz e o painel avisa que a hierarquia é parcial, sem identificar o pai. Só funciona com a página aberta e o servidor rodando.
 
 ## Limitações conhecidas
 
@@ -108,7 +109,8 @@ Fechada como concluída vira "executada"; como não planejada ou duplicada, "can
 - Descrições são cortadas em 20.000 caracteres. Imagens não são exibidas.
 - Campos de outros tipos (usuários, repositório, revisores) não são lidos como valor.
 - Sem fila de conflitos. Issue transferida não foi testada.
-- `ATLAS_GITHUB_ALLOWED_REPOS` filtra no servidor **depois** da consulta; para restringir o acesso em si, restrinja o token.
+- `ATLAS_GITHUB_ALLOWED_REPOS` filtra no servidor **depois** da consulta; para restringir o acesso em si, restrinja o token. Com o filtro ativo, os diagnósticos viram um aviso genérico. Rascunhos não são filtrados.
+- Há defeitos de reconciliação abertos (listas truncadas, resposta parcial, bloqueio manual): ver HOM-031-003 a 010 no relatório da 0.3.1.
 
 ## Webhooks (preparação; não implementados nem registrados)
 

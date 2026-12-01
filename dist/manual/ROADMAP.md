@@ -5,14 +5,23 @@
 - Aparelhos físicos, leitor de tela e auditoria de acessibilidade.
 - Persistência fora do `localStorage` (necessária antes do Notion e dos agentes).
 
+## Estratégia: Local First, Cloud Optional
+Vault Markdown por projeto (compatível com o Obsidian) como memória técnica primária. Notion como memória estratégica, restrito a referências por link, sem sincronização de conteúdo. A API do Notion só entra depois de persistência central e autenticação.
+
+## v0.3.1 — em preparação
+Consolidação das duas auditorias da v0.3.0 e duas correções de homologação. Falta: integrar pela PR, verificar a `main` após o merge e só então criar a tag.
+
+## Defeitos abertos (correção antes de ampliar a integração)
+HOM-031-003 a 010 no [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md): reconciliação em resposta parcial, preservação de bloqueio manual e de dependências locais, e sincronização em andamento durante restauração.
+
 ## v0.3.0 — entregue
 Atlas Memory (vault Markdown local) e Branch Intelligence (comparação Git somente leitura), integrados à estabilização 0.2.1.
 
-## Pendências do plano original da v0.3 (Knowledge Integration)
-Notion real; sincronização documental; vínculos reais entre Issues e páginas; Context Builder conectado a fontes reais além do vault local.
+## Plano original da v0.3 (Knowledge Integration)
+Substituído pela estratégia acima: sincronização documental com o Notion deixa de ser prioridade. Seguem em aberto os vínculos reais entre Issues e documentos e o Context Builder com outras fontes locais.
 
 ## v0.4 — Operational Integration
-Escrita controlada no GitHub; aprovações vinculadas a operações; webhooks; resolução de conflitos; histórico persistente.
+Escrita controlada no GitHub; aprovações vinculadas a operações; webhooks; resolução de conflitos; histórico persistente. O backlog levantado nas auditorias está no [relatório da 0.3.1](vault/11%20-%20Releases/RELEASE_REPORT_V031.md). A v0.4 não foi iniciada.
 
 ## v0.5 — Agent Integration
 Servidores MCP; sessões e eventos reais de agentes; handoffs automatizados; protocolos de execução; supervisão operacional.

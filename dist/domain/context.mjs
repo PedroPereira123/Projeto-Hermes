@@ -184,5 +184,5 @@ export function compile(s, {p, scope, profile = 'execution', sections, include =
   json.omitted = omitted; json.warnings = warnings; json.manifest = manifest
   // A remoção de segredos vale também para o JSON e para os documentos exportados no ZIP.
   const clean = JSON.parse(JSON.stringify(json, (_, v) => typeof v === 'string' ? redact(v) : v))
-  return {markdown, json: clean, manifest, omitted, warnings: [...new Set(warnings)], chars: markdown.length, tokensApprox: Math.ceil(markdown.length / 4), candidates: [...candidates.values()].filter(c => canAccess(c.doc)).map(c => ({id: c.doc.id, title: c.doc.title, relation: RELATION[c.relation]}))}
+  return {markdown, json: clean, manifest: clean.manifest, omitted: clean.omitted, warnings: [...new Set(clean.warnings)], chars: markdown.length, tokensApprox: Math.ceil(markdown.length / 4), candidates: [...candidates.values()].filter(c => canAccess(c.doc)).map(c => ({id: c.doc.id, title: c.doc.title, relation: RELATION[c.relation]}))}
 }
