@@ -43,11 +43,12 @@ Restrições respeitadas: sem merge, sem tag, sem alteração da `main`, sem v0.
 | 15 | Investigação do REM-001 (Node 22.13.0 oficial, SHA-256 conferido) | `rmSync` ignora `maxRetries` em `EBUSY` no 22.13; sob carga 13/25 ocupadas, controle sem servidor 0/25; causa: `git cat-file --batch` vivo depois de `readBlobs` (IND-V04-012); com a correção 0/25; coexistência 20/20 isolada e 20/20 sob carga; suítes completas 22.13.0 e 26: 303, 301 aprovados, 0 falhas | `631874e` |
 | 16 | CI [46684534610](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46684534610), tentativas 1, 2, 3 | **6/6 nas três**, Chrome incluído; 16 testes novos em todos os jobs; Windows sem `EBUSY` nem limpeza acima de 1 s | `631874e` |
 | 17 | Default Deny e riscos residuais | [[ADR-V05-001]], [[RISKS-V04]], requisitos no [[HANDOFF-V05]] | `631874e` |
-| 18 | Consolidação | parecer definitivo, checkpoint, testes, handoff | commit de consolidação |
+| 18 | Consolidação | parecer definitivo, checkpoint, testes, handoff | `3889fd5` |
+| 19 | Encerramento da v0.4 | merge pelo responsável (`cdbff56`); CI pós-merge 6/6; homologação local aprovada; tag `v0.4.0` publicada | `docs/v0.4.0-publicacao` |
 
 ## Pendências
 
-- GATE 6: aprovação do responsável para o merge.
+- GATE 6: cumprido (merge pelo responsável em 2026-12-01).
 - REM-004 aberto (sem causa; não reproduzido).
 - REM-001: corrigido com causa confirmada (IND-V04-012); acompanhamento pela limpeza instrumentada.
 

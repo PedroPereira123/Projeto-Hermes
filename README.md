@@ -2,7 +2,7 @@
 
 Gestão de projetos para trabalho conduzido por agentes de IA: o humano dirige, supervisiona e decide. A interface é em português brasileiro. O objetivo do repositório continua sendo rastrear e documentar outros projetos.
 
-Versão 0.4.0, **em preparação** (não integrada à `main`): persistência central, contas, controle de concorrência e ponte local. Veja o [relatório da 0.4](vault/11%20-%20Releases/RELEASE_REPORT_V04.md). A última versão integrada é a 0.3.2 (`9e12b6c`); a tag `v0.3.2` está preparada e aguarda autorização para ser publicada. **Não é um sistema pronto para ser publicado na internet.** Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
+Versão 0.4.0 (tag `v0.4.0`, `cdbff56`), **apta para uso local com ressalvas**: persistência central, contas, controle de concorrência e ponte local. Veja o [relatório da 0.4](vault/11%20-%20Releases/RELEASE_REPORT_V04.md) e a [auditoria independente](vault/06%20-%20Audits/INDEPENDENT_AUDIT_V04.md). **Não é um sistema pronto para produção pública nem para ser exposto na internet:** servidor e ponte só no ambiente local. Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
 
 ## Executar
 
@@ -52,4 +52,4 @@ Veja [Atlas Memory e Branch Intelligence](vault/00%20-%20Overview/ATLAS_MEMORY_V
 
 ## Limitações
 
-O servidor só atende em endereço local: **celular e outros computadores não acessam** o Hermes, e a ponte foi testada apenas em conexão local. Não há TLS, segundo fator, adaptador PostgreSQL nem revisão de segurança independente. No modo do navegador continua valendo a última gravação. A leitura real do GitHub foi homologada só em parte, e as consultas novas da 0.4 não foram validadas na API real. Riscos e pendências no [relatório da 0.4](vault/11%20-%20Releases/RELEASE_REPORT_V04.md) e na [revisão de segurança](vault/06%20-%20Audits/SECURITY_REVIEW_V04.md). Os arquivos [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) e [TEST_REPORT.md](TEST_REPORT.md) são registros históricos.
+O servidor só atende em endereço local: **celular e outros computadores não acessam** o Hermes, e a ponte foi testada apenas em conexão local. Não há TLS, segundo fator, cifragem em repouso nem adaptador PostgreSQL. No modo do navegador continua valendo a última gravação. A leitura real do GitHub foi homologada numa sandbox com 20 cenários, com limites declarados. Os riscos que impedem qualquer exposição remota estão em [riscos residuais](vault/06%20-%20Audits/RESIDUAL_RISKS_V04.md); credenciais reais de agentes dependem do [Default Deny](vault/03%20-%20Decisions/ADR-V05-001-DEFAULT-DENY.md). Os arquivos [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) e [TEST_REPORT.md](TEST_REPORT.md) são registros históricos.

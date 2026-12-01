@@ -17,9 +17,9 @@ related_documents: [REPORT-V04, SEC-REVIEW-V04, AUTH-ARCH, CONCURRENCY-ARCH, REA
 
 ## Antes de começar
 
-A v0.4 só está concluída depois de: revisão independente, validação das consultas novas no GitHub real (autorizada), merge humano, CI na `main` e tag.
+A v0.4 está **concluída e publicada** (tag `v0.4.0`, `cdbff56`, 2026-12-01): revisão independente, homologação no GitHub real, merge humano, CI na `main` e tag. REM-001 corrigido (IND-V04-012); REM-004 continua aberto, sem causa identificada.
 
-**Não inicie a v0.5** antes dos gates de [[REAUDIT-V04]]. Em aberto ali: travamento intermitente do CI no Windows (REM-001) e falha intermitente do primeiro acesso (REM-004), ambos sem causa identificada.
+**Não inicie a v0.5** sem a especificação do responsável.
 
 ## O que a v0.4 deixa pronto
 

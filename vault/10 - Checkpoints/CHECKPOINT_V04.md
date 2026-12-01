@@ -12,7 +12,7 @@ related_documents: [PLAN-V04, REPORT-V04, HANDOFF-V05, CP-V04-REMEDIATION]
 
 # Checkpoint da v0.4
 
-> **Retomada atual:** a operação V04-REMEDIATION continua a partir deste ponto. Comece por [[CP-V04-REMEDIATION]] (estado por bloco) e [[REAUDIT-V04]] (parecer).
+> **Estado final (2026-12-01): v0.4 publicada.** PR #10 integrado à `main` em `cdbff56`; tag `v0.4.0`; CI pós-merge 6/6; homologação local aprovada. Histórico: [[CP-V04-REMEDIATION]], [[REAUDIT-V04]], [[CP-IND-AUDIT-V04]] e [[IND-AUDIT-V04]]. Próxima versão: [[HANDOFF-V05]], aguardando especificação.
 
 **Branch:** `feature/v0.4-infrastructure`, criada a partir da `main` homologada (`9e12b6c`) mais o commit `67ae15e`, que registra a homologação da 0.3.2. **Worktree local:** `Projeto-Hermes-v04`, ao lado do repositório principal.
 

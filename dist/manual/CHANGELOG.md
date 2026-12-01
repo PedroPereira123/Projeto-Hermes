@@ -1,6 +1,6 @@
 # Registro de alterações
 
-## 0.4.0 · em preparação (não publicada)
+## 0.4.0 · 1 de dezembro de 2026
 
 Infraestrutura, persistência e conectividade. Local First, Cloud Optional.
 
@@ -27,6 +27,12 @@ Infraestrutura, persistência e conectividade. Local First, Cloud Optional.
 - Checkpoints e sessões de agente encerradas passam a exigir papel de aprovação para serem alterados.
 - Testes: contrato entre consultas GraphQL e fixtures, testes negativos novos e meta-auditoria por mutação (30/30 detectadas).
 - Sincronização do GitHub sem mudança na origem não grava mais nada: nem versão de item, nem histórico, nem revisão (antes, 67 linhas por consulta na sandbox). As horas da conexão (tentativa, última sincronização completa, última leitura recebida) ficam fora do versionamento; o item que deixa de vir guarda a última leitura em que ainda veio. Migração 4 do banco: `sync_state.last_observed`.
+
+### Auditoria independente
+- Colaborador não dispensa mais a aprovação de item rejeitado ou aprovado (antes, apagava a rejeição e concluía o item sem aceite).
+- Históricos de decisão e de aceite só recebem entradas de quem aprova; o registro de execuções de sincronização só recebe acréscimos.
+- REM-001 corrigido: a leitura em lote esperava pouco; o processo Git continuava vivo depois dela e, no Windows, prendia a pasta do repositório.
+- 16 testes novos e mutações independentes (35/38 detectadas). Requisito para a v0.5: autorização Default Deny antes de credenciais reais de agentes.
 
 ### GitHub e interface
 - Sincronização no servidor, sem sobreposição, com último sucesso e falha persistidos.

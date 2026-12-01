@@ -2,17 +2,33 @@
 id: REPORT-V04
 title: Relatório da v0.4 · Infrastructure, Persistence & Connectivity
 type: release-report
-status: recorded
+status: published
 authors: [claude]
 created: 2026-11-30
 base_commit: 9e12b6c1f6457e5ec421bd9621f477561fa2370a
 branch: feature/v0.4-infrastructure
-related_documents: [CP-HERMES-V04, TEST-V04, SEC-REVIEW-V04, HANDOFF-V05, ATLAS-INFRA-V04, REAUDIT-V04]
+related_documents: [CP-HERMES-V04, TEST-V04, SEC-REVIEW-V04, HANDOFF-V05, ATLAS-INFRA-V04, REAUDIT-V04, IND-AUDIT-V04, RISKS-V04, ADR-V05-001]
 ---
 
 # Relatório da v0.4
 
-**Estado: preparada para revisão. Não integrada, sem tag, não pronta para produção pública.** O commit final e o resultado do CI estão no Pull Request.
+## Publicação (2026-12-01)
+
+**Publicada: tag `v0.4.0` no commit de merge `cdbff56` (PR #10). Apta para uso local com ressalvas; não pronta para produção pública.**
+
+| Verificação | Resultado |
+|---|---|
+| Merge do PR #10 | feito pelo responsável; `cdbff56` integra `3889fd5`, árvore idêntica à homologada |
+| CI pós-merge na `main` | [46689071472](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46689071472): 6/6 (Ubuntu 22.13/24/26, Windows 22.13/24, Chrome e smoke) |
+| CI do PR antes do merge | `631874e`: três execuções 6/6; `3889fd5`: 6/6 |
+| Homologação local (Windows, Node 26.13.1) | `npm ci`; `npm test` 303: 301 aprovados, 2 pulados, 0 falhas; navegador 37/37; smoke aprovado |
+| Versão | `package.json` 0.4.0 |
+
+Parecer: [[IND-AUDIT-V04]]. Riscos: [[RISKS-V04]]. **REM-001: corrigido** (causa confirmada, IND-V04-012). **REM-004: risco aberto.** Requisito antes de credenciais reais de agentes: [[ADR-V05-001]]. Servidor e ponte só no ambiente local.
+
+## Histórico deste relatório
+
+Estado anterior: preparada para revisão, não integrada.
 
 > **Reauditoria (2026-12-01):** este relatório descreve a v0.4 até `4424c6d`. O CI desse commit **falhou** no Windows (não estava aprovado como a seção abaixo previa) e a reauditoria encontrou um defeito no Node 22.13 do Windows e duas brechas de autorização, já corrigidos. O parecer vigente é o de [[REAUDIT-V04]]: **não integrar** enquanto os GATES 4 e 6 estiverem abertos. A integração com o GitHub foi depois homologada com dados reais (leitura e sandbox, [[GH-HOMOLOG-V04]]); ficou aberto um defeito de gravação na ressincronização (REM-014).
 
@@ -59,7 +75,7 @@ Estado do domínio: continua na versão 2, com campos opcionais novos. Banco: tr
 
 | # | Critério | Situação |
 |---|---|---|
-| 1 | v0.3.2 homologada e preservada | atendido; tag local, **publicação pendente de autorização** |
+| 1 | v0.3.2 homologada e preservada | atendido; a tag `v0.3.2` segue só local, sem autorização de publicação |
 | 2–4 | persistência, migração testada, concorrência tratada | atendidos no modo central |
 | 5–6 | autenticação, autorização e isolamento | atendidos, sem revisão independente |
 | 7–8 | ponte funcional e acesso restrito | atendidos **em conexão local no Windows**; CI cobre Linux se aprovado |
@@ -68,7 +84,7 @@ Estado do domínio: continua na versão 2, com campos opcionais novos. Banco: tr
 | 12 | proteção do exportado | aprimorada; detecção por padrões, sem garantia |
 | 13 | GitHub somente leitura | atendido |
 | 14 | riscos corrigidos ou documentados | atendido ([[SEC-REVIEW-V04]]) |
-| 15 | CI aprovado | **verificar no Pull Request** |
+| 15 | CI aprovado | atendido: PR e `main` 6/6 |
 | 16 | testes anteriores passando | atendido, com duas asserções atualizadas de propósito ([[TEST-V04]]) |
 | 17–19 | documentação, checkpoints e recuperação | atendidos; os checkpoints foram escritos ao final, não a cada bloco |
 | 20 | limites de acesso remoto documentados | atendido |
