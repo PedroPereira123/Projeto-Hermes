@@ -7,6 +7,7 @@ import {spawn} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
+import {classify} from './equivalences.mjs'
 
 // No Windows, antivírus e indexação seguram arquivos por instantes (EBUSY, EPERM, UNKNOWN): grava com novas tentativas.
 function writeFileSync(file, text, options) {
@@ -189,6 +190,27 @@ const wanted = only?.includes(',') ? new Set(only.split(',')) : null
 const selected = mutations.filter(m => !only || (wanted ? wanted.has(m.id) : m.kind === only || m.id.startsWith(only)))
 // MUTATION_LIST=1 só lista os identificadores selecionados (nada é alterado nem executado).
 if (process.env.MUTATION_LIST) { for (const m of selected) console.log(m.id + '\t' + m.kind); process.exit(0) }
+// MUTATION_EQUIV=1: para cada mutação de TABELA, mede em processo quantas das decisões da matriz de comportamento
+// (golden-authorization.mjs: coleção x campo/transição x contexto x papel) mudam. Zero = a mutação não altera nenhum
+// comportamento do espaço enumerado (candidata a equivalente; a justificativa estrutural é conferida à parte).
+// Não grava arquivos nem roda testes; altera só os objetos em memória e os restaura.
+if (process.env.MUTATION_EQUIV) {
+  const golden = await import('./golden-authorization.mjs')
+  const baseline = golden.cases().map(c => c.expected)
+  const originalParts = {PERMISSIONS: {...PERMISSIONS}, AUTHORSHIP: {...AUTHORSHIP}}
+  for (const m of selected) {
+    if (m.apply.file) continue
+    const mutated = clone()
+    m.apply(mutated)
+    for (const part of ['PERMISSIONS', 'AUTHORSHIP']) { for (const k of Object.keys(originalParts[part])) delete (part === 'PERMISSIONS' ? PERMISSIONS : AUTHORSHIP)[k]; Object.assign(part === 'PERMISSIONS' ? PERMISSIONS : AUTHORSHIP, mutated[part]) }
+    let changed = 0, first = ''
+    try { golden.cases().forEach((c, i) => { if (c.expected !== baseline[i]) { changed++; first ||= c.id } }) } finally {
+      for (const part of ['PERMISSIONS', 'AUTHORSHIP']) { const live = part === 'PERMISSIONS' ? PERMISSIONS : AUTHORSHIP; for (const k of Object.keys(live)) delete live[k]; Object.assign(live, originalParts[part]) }
+    }
+    console.log([m.id, m.kind, changed, first].join('\t'))
+  }
+  process.exit(0)
+}
 const results = []
 const tsv = path.join(out, 'table-mutations.tsv')
 writeFileSync(tsv, 'id\ttipo\tresultado\tdetectada_por\tsegundos\tdescricao\ttestes\n')
@@ -236,13 +258,13 @@ if (!process.exitCode) for (const m of selected) {
     writeFileSync(TABLE, moduleFor(mutated))
     try { result = await evaluate(m.id) } finally { restoreTable() }
   }
-  const status = result.invalid ? 'INVALIDA' : result.killers.length ? 'MORTA' : result.timeout ? 'TEMPO ESGOTADO' : EQUIVALENT[m.id] ? 'EQUIVALENTE' : 'SOBREVIVEU'
+  const status = result.invalid ? 'INVALIDA' : result.killers.length ? 'MORTA' : result.timeout ? 'TEMPO ESGOTADO' : (EQUIVALENT[m.id] || (m.kind === 'campo-papel' && classify(m.id))) ? 'EQUIVALENTE' : 'SOBREVIVEU'
   results.push({id: m.id, kind: m.kind, status, killers: result.killers || [], what: m.what})
   writeFileSync(tsv, [m.id, m.kind, status + (result.invalid ? ' (' + result.invalid + ')' : ''), (result.killers || []).join('+'), result.seconds ?? '-', m.what, (result.names || []).join(' | ')].join('\t') + '\n', {flag: 'a'})
   console.error(status.padEnd(14), m.id)
 }
 
-const summary = {total: results.length, byStatus: {}, byKind: {}, killedBy: {geradosApenas: 0, E1Matriz: 0, ambos: 0, outros: 0}, survivors: results.filter(r => r.status === 'SOBREVIVEU').map(r => r.id), timeouts: results.filter(r => r.status === 'TEMPO ESGOTADO').map(r => r.id), invalid: results.filter(r => r.status === 'INVALIDA').map(r => r.id), equivalent: Object.fromEntries(results.filter(r => r.status === 'EQUIVALENTE').map(r => [r.id, EQUIVALENT[r.id]]))}
+const summary = {total: results.length, byStatus: {}, byKind: {}, killedBy: {geradosApenas: 0, E1Matriz: 0, ambos: 0, outros: 0}, survivors: results.filter(r => r.status === 'SOBREVIVEU').map(r => r.id), timeouts: results.filter(r => r.status === 'TEMPO ESGOTADO').map(r => r.id), invalid: results.filter(r => r.status === 'INVALIDA').map(r => r.id), equivalent: Object.fromEntries(results.filter(r => r.status === 'EQUIVALENTE').map(r => [r.id, EQUIVALENT[r.id] || (() => { const c = classify(r.id); return c.klass + ': ' + c.why })()]))}
 for (const r of results) {
   summary.byStatus[r.status] = (summary.byStatus[r.status] || 0) + 1
   summary.byKind[r.kind] ??= {}

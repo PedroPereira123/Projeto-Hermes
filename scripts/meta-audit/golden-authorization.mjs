@@ -65,14 +65,35 @@ export const decide = (role, op, current, next) => {
 const operation = (collection, type) => ({type, collection, project: 'p1', key: 'k'})
 const row = (descriptor, evaluate) => ({...descriptor, expected: ROLES.map(role => evaluate(role)).join('')})
 
+// Registros antigos ou criados sem um campo de estado: a tabela enumera a transição "ausente → valor" também na
+// alteração (null na origem). Cada campo de enum ganha um contexto "sem-<campo>".
+const contextsOf = (collection, fields) => ({
+  ...(CONTEXTS[collection] || {base: {}}),
+  ...Object.fromEntries(Object.entries(fields).filter(([, spec]) => spec.type === 'enum').map(([field]) => ['sem-' + field, {[field]: undefined}]))
+})
+// Histórico de atos (ADR-V05-001, item 3): a entrada acompanha a mudança real do campo ligado.
+const HISTORY = {approvals: {field: 'history', link: 'status'}}
+
 export function cases() {
   const out = []
   for (const [collection, fields] of Object.entries(SCHEMA)) {
-    for (const [context, patch] of Object.entries(CONTEXTS[collection] || {base: {}})) {
+    for (const [context, patch] of Object.entries(contextsOf(collection, fields))) {
+      const semCampo = context.startsWith('sem-')
       const current = {...BASE[collection], ...patch}
       const id = (kind, name) => collection + '.' + kind + (name ? ':' + name : '') + '@' + context
       const push = (descriptor, op, from, to) => out.push(row({id: descriptor, collection, context, op: op.type, current: from, next: to},
         role => decide(role, op, from === null ? null : structuredClone(from), to === null ? null : structuredClone(to))))
+      const link = HISTORY[collection]
+      const entry = (from, to) => ({at: 'agora', by: 'x', from, to, reason: 'motivo'})
+      if (semCampo) {
+        // Só a alteração a partir de "ausente": o restante do contexto repete o contexto base.
+        const field = Object.keys(patch)[0]
+        for (const to of fields[field].values) {
+          push(id('estado', field + ':null>' + to), operation(collection, 'update'), current, {...current, [field]: to})
+          if (link?.link === field) push(id('estado+historico', field + ':null>' + to), operation(collection, 'update'), {...current, [link.field]: []}, {...current, [field]: to, [link.field]: [entry(null, to)]})
+        }
+        continue
+      }
       push(id('criar'), operation(collection, 'create'), null, current)
       push(id('excluir'), operation(collection, 'delete'), current, null)
       for (const [field, spec] of Object.entries(fields)) {
@@ -82,7 +103,11 @@ export function cases() {
           for (const from of [null, ...values]) for (const to of values) {
             if (from === to) continue
             if (from === null) push(id('criar', field + '=' + to), operation(collection, 'create'), null, {...current, [field]: to})
-            else { const start = {...current, [field]: from}; push(id('estado', field + ':' + from + '>' + to), operation(collection, 'update'), start, {...start, [field]: to}) }
+            else {
+              const start = {...current, [field]: from}
+              push(id('estado', field + ':' + from + '>' + to), operation(collection, 'update'), start, {...start, [field]: to})
+              if (link?.link === field) push(id('estado+historico', field + ':' + from + '>' + to), operation(collection, 'update'), {...start, [link.field]: []}, {...start, [field]: to, [link.field]: [entry(from, to)]})
+            }
           }
         } else {
           push(id('campo', field), operation(collection, 'update'), current, {...current, [field]: fill(spec)})

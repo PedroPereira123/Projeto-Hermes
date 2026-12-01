@@ -45,11 +45,14 @@ test('invariante ADR: agente só declara eventos e evidências, e só age nas pr
   assert.deepEqual([...new Set(allowed.map(c => parts(c).collection))].sort(), ['agentRuns', 'events', 'evidence'])
   for (const c of allowed) {
     const {collection, kind} = parts(c)
-    if (collection === 'events' || collection === 'evidence') assert.equal(kind, 'criar', c.id)
+    // Eventos e evidências: criar, ou declarar o estado de um registro que ainda não o tinha (null > valor declarado).
+    // Eventos nem chegam ao verificador numa alteração (repositório: só acréscimos); a evidência "declared" é do agente.
+    if (collection === 'events') assert.ok(kind === 'criar' || /null>(agent_claim|operation)@sem-nature$/.test(c.id), c.id)
+    if (collection === 'evidence') assert.ok(kind === 'criar' || /null>declared@sem-verification$/.test(c.id), c.id)
     // A evidência de base já é "declared"; criada como verificada ou importada, o agente não pode.
-    if (collection === 'evidence') assert.match(c.id, /^evidence\.criar@base$|verification=declared/, c.id)
+    if (collection === 'evidence') assert.match(c.id, /^evidence\.criar@base$|verification=declared|null>declared@sem-verification$/, c.id)
     // Criar sessão é sempre da conta autenticada (ownerAccount é carimbo); alterar só a própria, não encerrada.
-    if (collection === 'agentRuns' && kind !== 'criar') assert.match(c.id, /@(base|interrompida)$/, 'sessão encerrada ou alheia: ' + c.id)
+    if (collection === 'agentRuns' && kind !== 'criar') assert.match(c.id, /@(base|interrompida|sem-state)$/, 'sessão encerrada ou alheia: ' + c.id)
   }
   // Sessão alheia, legada (sem proprietário) ou encerrada: nenhuma alteração do agente.
   for (const c of golden.cases.filter(c => c.collection === 'agentRuns' && /@(alheia|legada|encerrada|comFim)$/.test(c.id) && c.op === 'update')) {
@@ -102,4 +105,22 @@ test('invariante: os papéis são monotônicos — o que um papel menor faz, o m
     if (effective(collab)) assert.ok(effective(admin), c.id + ' colaborador > admin')
     if (effective(agent)) assert.ok(effective(collab), c.id + ' agente > colaborador')
   }
+})
+
+test('isolamento: sem papel no projeto, todo caso da matriz é 404 (nada vaza) (papéis sem vínculo ao projeto)', async () => {
+  const {authorizeChange} = await import('../server/auth/permissions.mjs')
+  const {actorFor} = await import('../scripts/meta-audit/golden-authorization.mjs')
+  let checked = 0
+  for (const c of golden.cases) {
+    for (const role of ['admin', 'collaborator', 'observer', 'agent']) {
+      const verify = authorizeChange(actorFor(role), () => null)
+      assert.throws(() => verify(op(c.collection, c.op), c.current && structuredClone(c.current), c.next && structuredClone(c.next)), {status: 404}, `${c.id} por ${role}`)
+      checked++
+    }
+  }
+  assert.ok(checked > 5000)
+  // O papel num projeto não vale em outro: quem escreve em p1 não escreve em p2.
+  const verify = authorizeChange(actorFor('collaborator'), project => project === 'p1' ? 'collaborator' : null)
+  const current = {id: 'd', p: 'p2', title: 'T'}
+  assert.throws(() => verify({type: 'update', collection: 'docs', project: 'p2', key: 'd'}, current, {...current, title: 'X'}), {status: 404})
 })
