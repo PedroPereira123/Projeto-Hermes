@@ -46,6 +46,8 @@ created: 2026-12-01
 8. **Revisão independente da tabela,** de preferência por outro fornecedor (por exemplo o Codex) ou por humano. As limitações de independência ficam registradas.
 9. O gate não pode ser dispensado por agente. Antes dele, só identidades e dados artificiais.
 
+**Aprovação integral (decisão do proprietário, 2026-12-01).** O G1 não é considerado integralmente aprovado enquanto houver critério cuja comprovação dependa de funcionalidade ainda não implementada, como as rotas de agentes do B3. Ao fim do B1, a aprovação possível é **"G1 parcial: núcleo"**, que não libera credenciais reais. O revisor independente do G1 é o Codex.
+
 ## Gate do piloto (G3) — dados reais do Capital SP ERP
 
 1. G1 e G2 aprovados.

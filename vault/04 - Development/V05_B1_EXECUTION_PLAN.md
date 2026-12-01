@@ -11,7 +11,7 @@ related_documents: [PLAN-V05, ADR-V05-001, ACCEPT-V05, SPIKES-V05, AUTH-ARCH, RI
 
 # Plano de execução do B1 — Default Deny e remediação local
 
-**Situação:** proposto. **O B1 depende de autorização separada do proprietário e do G0** (B0 mesclado). Nada deste plano habilita credenciais reais, cria rotas de agentes ou muda a forma do estado sem migração.
+**Situação:** proposto, com decisões do proprietário registradas (ver "Decisões do proprietário"). **O B1 ainda depende de autorização de início e do G0** (B0 mesclado). Nada deste plano habilita credenciais reais, cria rotas de agentes ou muda a forma do estado sem migração.
 
 **Branch:** `feature/v0.5-agent-integration`, a partir da `main` com o B0 mesclado. **Saída:** gate G1 ([[ACCEPT-V05]], itens 1 a 9).
 
@@ -96,7 +96,7 @@ related_documents: [PLAN-V05, ADR-V05-001, ACCEPT-V05, SPIKES-V05, AUTH-ARCH, RI
 | 3 Completude por esquema | teste de completude, incluindo coleções vazias |
 | 4 Pares, selos, autoria, AgentRun, isolamento | testes gerados e específicos; CI completo nas plataformas da matriz |
 | 5 Mutações | relatório: todas mortas, sem tempo esgotado contado |
-| 6 Agentes sem `changes` livre ou estado integral | no B1, limitado às regras do papel `agent`; o teste da rota fica no B3 |
+| 6 Agentes sem `changes` livre ou estado integral | no B1, limitado às regras do papel `agent`; o teste da rota fica no B3 (**pendente de B3**) |
 | 7 R-01, R-03, R-13 | linhas atualizadas no registro de riscos com evidência |
 | 8 Revisão independente | parecer anexado |
 | 9 Sem dispensa por agente | regra e teste |
@@ -111,6 +111,65 @@ related_documents: [PLAN-V05, ADR-V05-001, ACCEPT-V05, SPIKES-V05, AUTH-ARCH, RI
 | Desvio de escopo para o B2 | A lista "Fora do B1" é critério de revisão do PR |
 | Mesmo fornecedor na revisão | Revisão do G1 por outro fornecedor ou humano |
 
-## Decisões que o proprietário toma ao autorizar o B1
-1. Indicar o revisor independente do G1 (recomendado: Codex ou humano).
-2. Aprovar a política de CI das mutações (recomendado: no PR do B1 e antes do G1).
+## Decisões do proprietário (2026-12-01)
+1. **Implementação:** Claude Opus.
+2. **Revisor independente do G1:** Codex.
+3. **Mutações:** executadas no PR do B1 e antes da aprovação do G1.
+4. **Credenciais reais de agentes:** permanecem bloqueadas.
+
+## Exigências adicionais do proprietário (2026-12-01)
+
+### E1 · Testes de comportamento com expectativas independentes da tabela
+Os testes gerados a partir da tabela não bastam, porque uma tabela errada gera testes que confirmam o erro. Um arquivo próprio (`tests/v05-authorization-behavior.test.mjs`) escreve **à mão** as expectativas dos cenários críticos, derivadas do ADR-V05-001, das decisões humanas e dos achados da v0.4, sem importar a tabela:
+- observador nunca escreve;
+- colaborador não aprova, não decide, não verifica e não remove exigência de aceite (IND-V04-001);
+- ninguém reescreve históricos (IND-V04-002);
+- agente não altera a sessão alheia (R-13) nem cria evento de natureza do servidor (R-03);
+- dado do GitHub não muda pela interface;
+- projeto não autorizado responde como inexistente.
+
+Se a tabela e esses testes divergirem, prevalece a decisão documentada, e a divergência é registrada.
+
+### E2 · Mutações semânticas, além da remoção de linhas
+O conjunto de mutações inclui, para as regras obrigatórias:
+- **ampliação de privilégio:** papel mínimo rebaixado (por exemplo, `admin` → `collaborator` ou `observer`) e papel `agent` incluído onde não cabe;
+- **alteração de papel mínimo** em transições de aprovação, decisão e verificação;
+- **eliminação da condição de propriedade** do AgentRun;
+- **remoção de selos** (registro aprovado, decidido, verificado ou sessão encerrada);
+- **transições indevidas** permitidas (por exemplo, `not_required` a partir de `rejected`, `verified` por quem escreve);
+- **remoção de linhas** e da lista fechada de origens.
+
+Cada mutação precisa ser detectada por pelo menos um teste. Tempo esgotado não conta. O relatório separa as mutações detectadas pelos testes gerados das detectadas pelos testes independentes de E1.
+
+### E3 · Fronteira entre clientes autenticados e operações internas do servidor
+Verificação explícita, com testes, de que:
+- toda operação que chega por HTTP de cliente (cookie hoje; Bearer no B3) passa pelo verificador e pela tabela, qualquer que seja o `origin` informado;
+- as operações internas confiáveis (sincronização, importação, restauração, semente) só são alcançáveis por código do servidor, nunca por parâmetro, rota ou corpo de requisição, e ficam listadas com o ponto de entrada de cada uma;
+- a resolução de conflitos reaplica as alterações do cliente com a autorização do cliente.
+
+A lista de pontos de entrada fica no checkpoint do B1 e entra na revisão do Codex.
+
+### E4 · Controles implementados no B1 × controles que só o B3 permite homologar
+O checkpoint e o parecer do B1 trazem a tabela abaixo, atualizada com evidência. **O G1 não é considerado integralmente aprovado enquanto houver critério cuja comprovação dependa de funcionalidade ainda não implementada.** A aprovação possível ao fim do B1 é **"G1 parcial: núcleo"**, que não libera credenciais reais.
+
+| Item do G1 | Comprovável no B1 | Depende do B3 |
+|---|---|---|
+| 1 Tabela única | sim | — |
+| 2 Sem desvio por origem | sim, no verificador e nas rotas atuais | teste nas rotas `agents/v1` |
+| 3 Completude por esquema | sim | revalidar com as coleções e campos novos do B2/B3 |
+| 4 Pares, selos, autoria, AgentRun, isolamento | sim, com o papel `agent` atual | propriedade por credencial e identidade persistida (B2/B3) |
+| 5 Mutações | sim, para as regras do B1 | mutações das regras novas do B2/B3 |
+| 6 Agentes sem `changes` livre ou estado integral | só as regras do papel | testes das rotas de agentes |
+| 7 R-01, R-03, R-13 | R-01, R-03; R-13 no modelo atual | R-13 com credencial real de agente |
+| 8 Revisão independente (Codex) | sim, do núcleo | revisão complementar das rotas |
+| 9 Sem dispensa por agente | sim | — |
+
+### E5 · Estado dos ADRs ao serem aceitos
+Quando o proprietário mesclar o B0 (G0), o **primeiro commit do B1** atualiza os ADR-V05-002 a 005:
+- `status: proposed` → `accepted`;
+- `previous_status: proposed`;
+- `accepted_at: <data do merge>`;
+- `accepted_by: proprietário (merge do PR do B0)`;
+- uma linha de histórico no corpo.
+
+O texto da decisão não muda. As partes condicionadas à homologação (transporte no 002, tecnologia de cifragem no 005) continuam marcadas como pendentes até a evidência. O índice [[ADRS-V05]] é atualizado no mesmo commit. A aceitação nunca é presumida antes do merge.
