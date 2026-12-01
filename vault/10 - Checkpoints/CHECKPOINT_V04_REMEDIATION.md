@@ -206,3 +206,15 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Riscos mantidos abertos:** REM-001 e REM-004, sem causa identificada.
 
 **Próximo passo:** publicar, conferir o CI e entregar o parecer.
+
+## Bloco 8 · Homologação avançada com dados reais na sandbox (2026-12-01)
+
+**Autorização:** dada pelo responsável em 2026-12-01 para criar dados sintéticos reais em dois repositórios exclusivos (`hermes-sandbox-a`, `hermes-sandbox-b`) e no Project "Hermes Sandbox — Integration Testing". Repositórios públicos, permissões novas, credenciais adicionais e custos exigem autorização específica.
+
+**Estado inicial:** `114a61c` publicado, CI aprovado (run 46577507040). Os repositórios de sandbox não existem. Credencial de preparação (GitHub CLI, separada da do Hermes): escopos `repo`, `workflow`, `read:org`, `gist`, **sem `project`**. Credencial de homologação do Hermes (`.env`): só `read:project`, que não lê o conteúdo de repositórios privados.
+
+**Bloqueio:** criar o Project v2 e adicionar itens exige o escopo `project` na credencial de preparação; o Hermes ler Issues de repositórios privados exige uma credencial nova ou repositórios públicos. Ambos dependem de autorização específica, solicitada antes de qualquer criação.
+
+**Preparação feita (credencial de preparação, GitHub CLI; nenhuma chamada do Hermes):** repositórios **públicos** `hermes-sandbox-a` e `hermes-sandbox-b` (autorizados como públicos); 35 rótulos; 2 marcos (um fechado); 58 Issues (52 em A, 6+2 em B) com estados aberta, concluída, não planejada, duplicada e reaberta; hierarquia de 3 níveis e pai no repositório B; 22 bloqueios (1 interno, 1 externo em B, 20 de preenchimento); workflow de CI sintético e 32 commits referenciando uma Issue (32 eventos `referenced` conferidos na API, processados de forma assíncrona: 14 logo após o push); 24 PRs (1 mesclado, 1 fechado sem merge, 22 abertos, 21 deles fechando a mesma Issue); 26 execuções de CI aprovadas. Ferramenta: `scripts/sandbox/prepare.mjs`; manifesto sem login em `docs/evidence/v04-remediation/sandbox-manifest.json`.
+
+**Aguardando:** o escopo `project` na credencial de preparação (o responsável roda `gh auth refresh -s project`) para criar o Project, os campos, os rascunhos e os itens arquivados.
