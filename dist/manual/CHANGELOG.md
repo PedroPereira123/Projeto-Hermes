@@ -1,6 +1,6 @@
 # Registro de alterações
 
-## 0.3.2 · em preparação (não publicada)
+## 0.3.2 · 30 de novembro de 2026
 
 Encerra a estabilização da série 0.3.
 

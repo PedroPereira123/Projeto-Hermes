@@ -11,8 +11,8 @@ Vault Markdown por projeto (compatível com o Obsidian) como memória técnica p
 ## v0.3.1 — entregue
 Consolidação das duas auditorias da v0.3.0 e duas correções de homologação. Integrada pelo PR #5, verificada na `main` e marcada com a tag `v0.3.1`.
 
-## v0.3.2 — em preparação (encerra a estabilização da série 0.3)
-HOM-031-003 a 010 corrigidos (006 e 010 já estavam na `main`), CI no GitHub Actions e compatibilidade verificada com as versões de Node declaradas. Falta: integrar pela PR, verificar a `main` e só então criar a tag. As limitações que permanecem estão no [relatório da 0.3.2](vault/11%20-%20Releases/RELEASE_REPORT_V032.md).
+## v0.3.2 — entregue (encerra a estabilização da série 0.3)
+HOM-031-003 a 010 corrigidos (006 e 010 já estavam na `main`), CI no GitHub Actions e compatibilidade verificada com as versões de Node declaradas. Integrada pelo PR #9 e verificada na `main`; a tag `v0.3.2` aguarda autorização para publicação. As limitações que permanecem estão no [relatório da 0.3.2](vault/11%20-%20Releases/RELEASE_REPORT_V032.md).
 
 ## v0.3.0 — entregue
 Atlas Memory (vault Markdown local) e Branch Intelligence (comparação Git somente leitura), integrados à estabilização 0.2.1.

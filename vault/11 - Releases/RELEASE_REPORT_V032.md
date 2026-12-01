@@ -12,7 +12,7 @@ related_documents: [CP-HERMES-V032, REVIEW-CODEX-V032, REPORT-V031]
 
 # Relatório da v0.3.2
 
-**Estado: preparada, não publicada.** Sem merge e sem tag.
+**Estado: integrada e homologada.** Merge pelo PR #9 (`9e12b6c`). A tag `v0.3.2` foi criada localmente e aguarda autorização para ser publicada. O restante deste relatório descreve a preparação; o resultado pós-merge está em "Homologação pós-merge".
 
 ## Parecer
 
@@ -101,11 +101,27 @@ Paginação das listas truncadas; persistência central com versão por registro
 | Versões de Node declaradas validadas | atendido para 20.6.0, 22, 24 e 26 |
 | Relatórios e checkpoints anteriores preservados | atendido |
 | Versão 0.3.2 preparada, sem tag | atendido |
-| Merge autorizado por uma pessoa | **pendente** |
-| Verificação pós-merge e tag `v0.3.2` | **pendente** |
+| Merge autorizado por uma pessoa | atendido (PR #9) |
+| Verificação pós-merge | atendido |
+| Publicação da tag `v0.3.2` | **pendente** de autorização |
 
 ## Depois do merge
 
 1. Conferir a CI da `main`.
 2. `git switch main`, `git pull`, `npm ci`, `npm test`, `npm run test:browser` e o smoke.
 3. Só então criar a tag `v0.3.2`, marcar a versão como publicada no README, CHANGELOG e ROADMAP (com as cópias em `dist/manual/`) e atualizar o checkpoint. Isso encerra a série 0.3.
+
+## Homologação pós-merge
+
+Sobre `9e12b6c` (merge do PR #9), sem diferenças de conteúdo em relação a `2714240`.
+
+| Verificação | Resultado |
+|---|---|
+| CI na `main` (execução 46550323309) | aprovada |
+| `npm ci` | aprovado, 0 vulnerabilidades |
+| `npm test` (Windows 11, Node 26.13.1) | 167 aprovados, 2 pulados (symlink indisponível) |
+| `npm run test:browser` (Edge) | 28 aprovados |
+| Smoke da v0.3 (Edge) | aprovado |
+| Versão em `package.json` | 0.3.2 |
+
+Nenhuma regressão impeditiva. O roteiro com o Project real **não** foi repetido nesta etapa: nenhuma credencial foi usada.

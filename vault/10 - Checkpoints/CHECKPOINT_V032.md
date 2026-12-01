@@ -14,7 +14,7 @@ related_documents: [REPORT-V032, REVIEW-CODEX-V032]
 
 **Branch:** `release/v0.3.2-stabilization-ci`, a partir de `b40472a`. **Commit verificado pela primeira CI completa:** `eb97029`; os seguintes trazem documentação, a versão e o ajuste do gatilho do workflow.
 
-**Estado:** preparada, com ressalvas ([[REPORT-V032]]). Sem merge e sem tag. A v0.4 não foi iniciada.
+**Estado:** integrada pelo PR #9 (`9e12b6c`) e homologada na `main`, com as ressalvas de [[REPORT-V032]]. Tag `v0.3.2` local, aguardando autorização para publicação. A retomada abaixo é histórica.
 
 **Trabalho do Codex:** `recovery/codex-audit-v030` (`929000e`), só para consulta. O worktree original está intacto; os logs de `.audit/` são apenas locais.
 

@@ -2,7 +2,7 @@
 
 Gestão de projetos para trabalho conduzido por agentes de IA: o humano dirige, supervisiona e decide. A interface é em português brasileiro. O objetivo do repositório continua sendo rastrear e documentar outros projetos.
 
-Versão 0.3.2, **em preparação**: encerra a estabilização da série 0.3 e ainda não foi integrada nem marcada com tag. A última publicada é a 0.3.1. Veja o [relatório da 0.3.2](vault/11%20-%20Releases/RELEASE_REPORT_V032.md). Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
+Versão 0.3.2: encerra a estabilização da série 0.3. Integrada pelo PR #9 e homologada na `main` (`9e12b6c`); a tag `v0.3.2` está preparada e aguarda autorização para ser publicada. Veja o [relatório da 0.3.2](vault/11%20-%20Releases/RELEASE_REPORT_V032.md). Os quatro projetos iniciais (Atlas ERP, Orion, Alexandria e Horizon) são **fictícios**. Nenhum agente real está conectado.
 
 ## Executar
 
