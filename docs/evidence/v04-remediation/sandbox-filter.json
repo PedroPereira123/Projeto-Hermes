@@ -1,0 +1,53 @@
+{
+ "etapa": "filter",
+ "executadoEm": "2026-12-01T05:12:00.424Z",
+ "cenarios": {
+  "sincronizacao": {
+   "status": 200,
+   "ms": 4598,
+   "complete": true,
+   "resumo": {
+    "projectId": "gh-cynj6m4bubni1u8tdg4",
+    "added": 0,
+    "updated": 0,
+    "redacted": 6,
+    "complete": true,
+    "revision": 2
+   }
+  },
+  "itens": {
+   "nos": 56,
+   "externos": 56,
+   "rascunhos": 4,
+   "pedidos": [
+    "REST  200 ×1",
+    "Q_ITEMS 200 ×2",
+    "continuação 200 ×3",
+    "REST issues/dependencies/blocked_by 200 ×1"
+   ]
+  },
+  "14-filtro": {
+   "repositorios": [
+    "hermes-sandbox-a"
+   ],
+   "doB": 0,
+   "vazamentos": [],
+   "paiExterno": {
+    "ref": null,
+    "title": null,
+    "url": null,
+    "state": null,
+    "hidden": true
+   },
+   "dependenciasDoBloqueado": 22
+  },
+  "seguranca": {
+   "tokenEmArquivos": false,
+   "metodos": [
+    "GET",
+    "POST"
+   ],
+   "escritasBloqueadas": 0
+  }
+ }
+}

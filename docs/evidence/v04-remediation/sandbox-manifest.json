@@ -602,7 +602,191 @@
    "end": "open"
   }
  },
- "project": null,
+ "project": {
+  "number": 3,
+  "id": "PVT_kwHOCYNJ6M4BuBnI",
+  "items": {
+   "A-epic": "PVTI_lAHOCYNJ6M4BuBnIzhNTDMg",
+   "A-feature": "PVTI_lAHOCYNJ6M4BuBnIzhNTDOs",
+   "A-task": "PVTI_lAHOCYNJ6M4BuBnIzhNTDQQ",
+   "A-ext-child": "PVTI_lAHOCYNJ6M4BuBnIzhNTDVA",
+   "A-labels": "PVTI_lAHOCYNJ6M4BuBnIzhNTDYA",
+   "A-events": "PVTI_lAHOCYNJ6M4BuBnIzhNTDbM",
+   "A-blocked": "PVTI_lAHOCYNJ6M4BuBnIzhNTDd8",
+   "A-blocker": "PVTI_lAHOCYNJ6M4BuBnIzhNTDhk",
+   "A-done": "PVTI_lAHOCYNJ6M4BuBnIzhNTDlQ",
+   "A-notplanned": "PVTI_lAHOCYNJ6M4BuBnIzhNTDn8",
+   "A-duplicate": "PVTI_lAHOCYNJ6M4BuBnIzhNTDrM",
+   "A-reopened": "PVTI_lAHOCYNJ6M4BuBnIzhNTDu8",
+   "A-milestone-open": "PVTI_lAHOCYNJ6M4BuBnIzhNTDyI",
+   "A-milestone-closed": "PVTI_lAHOCYNJ6M4BuBnIzhNTD0Y",
+   "A-many-prs": "PVTI_lAHOCYNJ6M4BuBnIzhNTD30",
+   "A-pr-open": "PVTI_lAHOCYNJ6M4BuBnIzhNTD7c",
+   "A-pr-merged": "PVTI_lAHOCYNJ6M4BuBnIzhNTD-w",
+   "A-pr-closed": "PVTI_lAHOCYNJ6M4BuBnIzhNTECo",
+   "A-transfer": "PVTI_lAHOCYNJ6M4BuBnIzhNTEFw",
+   "A-archive": "PVTI_lAHOCYNJ6M4BuBnIzhNTEH4",
+   "A-fill-1": "PVTI_lAHOCYNJ6M4BuBnIzhNTEMI",
+   "A-fill-2": "PVTI_lAHOCYNJ6M4BuBnIzhNTEQM",
+   "A-fill-3": "PVTI_lAHOCYNJ6M4BuBnIzhNTETg",
+   "A-fill-4": "PVTI_lAHOCYNJ6M4BuBnIzhNTEYI",
+   "A-fill-5": "PVTI_lAHOCYNJ6M4BuBnIzhNTEbo",
+   "A-fill-6": "PVTI_lAHOCYNJ6M4BuBnIzhNTEe8",
+   "A-fill-7": "PVTI_lAHOCYNJ6M4BuBnIzhNTEhY",
+   "A-fill-8": "PVTI_lAHOCYNJ6M4BuBnIzhNTEks",
+   "A-fill-9": "PVTI_lAHOCYNJ6M4BuBnIzhNTEoo",
+   "A-fill-10": "PVTI_lAHOCYNJ6M4BuBnIzhNTEsQ",
+   "A-fill-11": "PVTI_lAHOCYNJ6M4BuBnIzhNTEvo",
+   "A-fill-12": "PVTI_lAHOCYNJ6M4BuBnIzhNTEyE",
+   "A-fill-13": "PVTI_lAHOCYNJ6M4BuBnIzhNTE1c",
+   "A-fill-14": "PVTI_lAHOCYNJ6M4BuBnIzhNTE4s",
+   "A-fill-15": "PVTI_lAHOCYNJ6M4BuBnIzhNTE7c",
+   "A-fill-16": "PVTI_lAHOCYNJ6M4BuBnIzhNTE-U",
+   "A-fill-17": "PVTI_lAHOCYNJ6M4BuBnIzhNTFCc",
+   "A-fill-18": "PVTI_lAHOCYNJ6M4BuBnIzhNTFFI",
+   "A-fill-19": "PVTI_lAHOCYNJ6M4BuBnIzhNTFH4",
+   "A-fill-20": "PVTI_lAHOCYNJ6M4BuBnIzhNTFKg",
+   "A-fill-21": "PVTI_lAHOCYNJ6M4BuBnIzhNTFNo",
+   "A-fill-22": "PVTI_lAHOCYNJ6M4BuBnIzhNTFQE",
+   "A-fill-23": "PVTI_lAHOCYNJ6M4BuBnIzhNTFSo",
+   "A-fill-24": "PVTI_lAHOCYNJ6M4BuBnIzhNTFWE",
+   "A-fill-25": "PVTI_lAHOCYNJ6M4BuBnIzhNTFZY",
+   "A-fill-26": "PVTI_lAHOCYNJ6M4BuBnIzhNTFck",
+   "A-fill-27": "PVTI_lAHOCYNJ6M4BuBnIzhNTFgQ",
+   "A-fill-28": "PVTI_lAHOCYNJ6M4BuBnIzhNTFic",
+   "A-fill-29": "PVTI_lAHOCYNJ6M4BuBnIzhNTFlk",
+   "A-fill-30": "PVTI_lAHOCYNJ6M4BuBnIzhNTFoE",
+   "B-item-1": "PVTI_lAHOCYNJ6M4BuBnIzhNTFqM",
+   "B-item-2": "PVTI_lAHOCYNJ6M4BuBnIzhNTFuA",
+   "B-item-3": "PVTI_lAHOCYNJ6M4BuBnIzhNTFxU",
+   "B-item-4": "PVTI_lAHOCYNJ6M4BuBnIzhNTF0U",
+   "B-item-5": "PVTI_lAHOCYNJ6M4BuBnIzhNTF3U",
+   "B-item-6": "PVTI_lAHOCYNJ6M4BuBnIzhNTF6g",
+   "pr-open": "PVTI_lAHOCYNJ6M4BuBnIzhNTF9k",
+   "pr-merged": "PVTI_lAHOCYNJ6M4BuBnIzhNTGAk",
+   "pr-closed": "PVTI_lAHOCYNJ6M4BuBnIzhNTGDc",
+   "draft-1": "PVTI_lAHOCYNJ6M4BuBnIzhNTGFg",
+   "draft-2": "PVTI_lAHOCYNJ6M4BuBnIzhNTGIM",
+   "draft-3": "PVTI_lAHOCYNJ6M4BuBnIzhNTGLM",
+   "draft-4": "PVTI_lAHOCYNJ6M4BuBnIzhNTGM4"
+  },
+  "fields": {
+   "Title": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+    "type": "ProjectV2Field"
+   },
+   "Assignees": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICl0",
+    "type": "ProjectV2Field"
+   },
+   "Status": {
+    "id": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+    "type": "ProjectV2SingleSelectField",
+    "options": [
+     {
+      "id": "f75ad846",
+      "name": "Todo"
+     },
+     {
+      "id": "47fc9ee4",
+      "name": "In Progress"
+     },
+     {
+      "id": "98236657",
+      "name": "Done"
+     }
+    ]
+   },
+   "Labels": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICl8",
+    "type": "ProjectV2Field"
+   },
+   "Linked pull requests": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmA",
+    "type": "ProjectV2Field"
+   },
+   "Milestone": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmE",
+    "type": "ProjectV2Field"
+   },
+   "Repository": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmI",
+    "type": "ProjectV2Field"
+   },
+   "Reviewers": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmQ",
+    "type": "ProjectV2Field"
+   },
+   "Parent issue": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmU",
+    "type": "ProjectV2Field"
+   },
+   "Sub-issues progress": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmY",
+    "type": "ProjectV2Field"
+   },
+   "Created": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmc",
+    "type": "ProjectV2Field"
+   },
+   "Updated": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmg",
+    "type": "ProjectV2Field"
+   },
+   "Closed": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICmk",
+    "type": "ProjectV2Field"
+   },
+   "Pontos": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICpk",
+    "type": "ProjectV2Field"
+   },
+   "Progresso (%)": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICrw",
+    "type": "ProjectV2Field"
+   },
+   "Notas": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICtk",
+    "type": "ProjectV2Field"
+   },
+   "Entrega": {
+    "id": "PVTF_lAHOCYNJ6M4BuBnIzhsICvY",
+    "type": "ProjectV2Field"
+   },
+   "Prioridade": {
+    "id": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICxM",
+    "type": "ProjectV2SingleSelectField",
+    "options": [
+     {
+      "id": "eb69d081",
+      "name": "Alta"
+     },
+     {
+      "id": "1123daec",
+      "name": "Média"
+     },
+     {
+      "id": "1060b762",
+      "name": "Baixa"
+     }
+    ]
+   }
+  },
+  "values": {
+   "A-epic:Pontos": "13",
+   "A-epic:Progresso (%)": "45.5",
+   "A-epic:Notas": "Texto sintético",
+   "A-epic:Entrega": "2027-01-15",
+   "A-epic:Prioridade": "eb69d081",
+   "A-feature:Status": "47fc9ee4",
+   "A-done:Status": "98236657",
+   "A-task:Pontos": "0",
+   "draft-1:Progresso (%)": "100"
+  },
+  "archived": [
+   "A-archive"
+  ]
+ },
  "log": [
   {
    "at": "2026-12-01T04:52:24.814Z",
@@ -631,6 +815,18 @@
   {
    "at": "2026-12-01T05:01:09.473Z",
    "text": "fase prs concluída: 24 PRs"
+  },
+  {
+   "at": "2026-12-01T05:05:26.703Z",
+   "text": "Project criado: número 3"
+  },
+  {
+   "at": "2026-12-01T05:10:26.171Z",
+   "text": "fase project concluída: 63 itens"
+  },
+  {
+   "at": "2026-12-01T05:12:44.539Z",
+   "text": "fase changes concluída: {\"transfer\":{\"from\":\"a#19\",\"to\":\"b#9\"},\"rename\":\"A-fill-21\",\"close\":\"A-fill-22\",\"status\":[\"A-fill-23 → Done\",\"A-epic Pontos 13 → 21\"],\"label\":\"A-fill-24\",\"archive\":\"A-fill-25\"}"
   }
  ],
  "relations": {
@@ -664,5 +860,20 @@
   "workflow": true,
   "references": 32,
   "head": "852cb4ac59459110db15fab0de3382310931977b"
+ },
+ "changes": {
+  "transfer": {
+   "from": "a#19",
+   "to": "b#9"
+  },
+  "rename": "A-fill-21",
+  "close": "A-fill-22",
+  "status": [
+   "A-fill-23 → Done",
+   "A-epic Pontos 13 → 21"
+  ],
+  "label": "A-fill-24",
+  "archive": "A-fill-25",
+  "progress": "A-feature Progresso (%) → 60 (em andamento)"
  }
 }

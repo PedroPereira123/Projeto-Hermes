@@ -158,3 +158,21 @@ test('REM-011/M29: o identificador de envio de outra conta não faz a alteraçã
   assert.equal(send('usr-b', 2).status, 'invalid')
   assert.ok(client)
 })
+
+// REM-014 (homologação real, 2026-12-01): uma ressincronização sem nenhuma mudança na origem regrava
+// sync.lastSeen em todos os nós importados. No modo central isso cria uma versão nova de cada nó e cerca de
+// uma linha de "changes" por item a cada execução (62 itens: +67 linhas por sincronização na sandbox).
+// Corrigir exige decidir o que "Última consulta" significa por item; até essa decisão o teste fica como
+// pendente ("todo"): roda em toda execução e aparece no relatório, sem derrubar a suíte.
+test('REM-014: ressincronização sem mudanças na origem não altera nenhum nó', {todo: 'aguarda decisão sobre a semântica de "Última consulta" (ver REAUDIT-V04)'}, async () => {
+  const {seed} = await import('../dist/model.mjs')
+  const {applyImport} = await import('../dist/domain/sync.mjs')
+  const {diffStates} = await import('../dist/domain/changes.mjs')
+  const {demoSnapshot} = await import('../dist/data/github-demo.mjs')
+  const state = seed()
+  applyImport(state, {...demoSnapshot(), fetchedAt: '2026-12-01T00:00:00Z'})
+  const before = structuredClone(state)
+  applyImport(state, {...demoSnapshot(), fetchedAt: '2026-12-01T00:05:00Z'})
+  const changedNodes = diffStates(before, state, {}).filter(op => op.collection === 'nodes')
+  assert.deepEqual(changedNodes.map(op => Object.keys(op.fields || {})), [])
+})

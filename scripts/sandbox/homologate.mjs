@@ -57,7 +57,9 @@ try {
   await login()
   const projectId = manifest.project.id
   const t0 = Date.now()
-  const sync = await call('/api/hermes/sync', {externalProjectId: projectId})
+  // Na ressincronização o proprietário configura o mapeamento dos campos personalizados (cenário 11).
+  const mapping = stage === 'resync' ? {fields: {priority: 'Prioridade', due: 'Entrega', progress: 'Progresso (%)', estimate: 'Pontos'}} : undefined
+  const sync = await call('/api/hermes/sync', {externalProjectId: projectId, ...(mapping ? {mapping} : {})})
   record('sincronizacao', {status: sync.status, ms: Date.now() - t0, complete: sync.json?.complete, error: sync.json?.error?.code, resumo: sync.json && Object.fromEntries(Object.entries(sync.json).filter(([k, v]) => typeof v !== 'object' || v === null).concat(Object.entries(sync.json).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length])))})
   const loaded = await state(), s = loaded.state, p = sync.json?.projectId || s.connections?.find(c => c.externalProjectId === projectId)?.p
   const nodes = s.nodes.filter(n => n.p === p), byIssue = new Map()
@@ -68,7 +70,7 @@ try {
   const requestsBy = Object.entries(Object.groupBy(requests, r => r.kind + ' ' + r.status)).map(([k, v]) => k + ' ×' + v.length)
   record('itens', {nos: nodes.length, externos: nodes.filter(n => n.external?.connectionId).length, rascunhos: nodes.filter(n => n.kind === 'draft' || n.external?.type === 'DRAFT_ISSUE').length, pedidos: requestsBy})
   if (stage === 'filter') {
-    record('14-filtro', {repositorios: [...new Set(nodes.map(n => n.external?.repository?.split('/')[1]).filter(Boolean))], doB: nodes.filter(n => n.external?.repository?.endsWith('hermes-sandbox-b')).length, ocultosNoEstado: JSON.stringify(s).includes('Item do repositório B') ? 'título de B presente' : 'nenhum título de B'})
+    record('14-filtro', {repositorios: [...new Set(nodes.map(n => n.external?.repository?.split('/')[1]).filter(Boolean))], doB: nodes.filter(n => n.external?.repository?.endsWith('hermes-sandbox-b')).length, vazamentos: ['Item do repositório B', 'Pai externo', 'Bloqueio externo', 'hermes-sandbox-b'].filter(text => JSON.stringify(s).includes(text)), paiExterno: node('A-ext-child')?.parentOutside || null, dependenciasDoBloqueado: deps.filter(d => d.to === node('A-blocked')?.id || d.node === node('A-blocked')?.id || d.target === node('A-blocked')?.id).length})
   } else {
     for (const key of ['A-epic', 'A-feature', 'A-task', 'A-ext-child', 'A-labels', 'A-events', 'A-blocked', 'A-done', 'A-notplanned', 'A-duplicate', 'A-reopened', 'A-milestone-open', 'A-milestone-closed', 'A-many-prs', 'A-pr-open', 'A-pr-merged', 'A-pr-closed', 'A-archive', 'A-fill-21', 'A-fill-22', 'A-fill-23', 'A-fill-24', 'A-fill-25', 'B-item-1'])
       record('no:' + key, brief(node(key)) || 'ausente')
@@ -76,7 +78,7 @@ try {
     record('17-transferencia', transferred.map(brief))
     record('drafts', nodes.filter(n => !n.external?.issueNumber && n.external?.connectionId).map(n => ({title: n.title, kind: n.kind, fields: n.fields})))
     record('9-dependencias', {total: deps.length, origem: Object.fromEntries(Object.entries(Object.groupBy(deps, d => String(d.source))).map(([k, v]) => [k, v.length])), doBloqueado: deps.filter(d => d.to === node('A-blocked')?.id || d.target === node('A-blocked')?.id || d.node === node('A-blocked')?.id).length, hiddenBlockers: node('A-blocked')?.blocked})
-    record('10-marcos', s.milestones.filter(m => m.p === p).map(m => ({title: m.title, state: m.state, due: m.due, externalId: !!m.externalId})))
+    record('10-marcos', s.milestones.filter(m => m.p === p).map(m => ({title: m.title, externalState: m.externalState, due: m.due, members: m.members?.length, availability: m.availability || null})))
     const evidence = s.evidence.filter(e => e.p === p)
     record('evidencias', {total: evidence.length, importadas: evidence.filter(e => e.verification === 'imported').length, origens: [...new Set(evidence.map(e => e.origin))]})
     if (stage === 'import') {
@@ -98,6 +100,10 @@ try {
       record('19-registros-internos-criados', {status: applied.status, error: applied.json?.error?.message})
     } else {
       const has = (list, id) => !!s[list].find(x => x.id === id)
+      const events = node('A-events'), head = events?.commits?.find(c => c.oid === manifest.commits.head)
+      const ciCommit = head ? await call('/api/hermes/ci', {project: p, node: events.id, commit: head.oid}) : {status: 'commit de topo não vinculado'}
+      record('15-ci-commit', {status: ciCommit.status, complete: ciCommit.json?.complete, error: ciCommit.json?.error?.code, evidencias: (await state()).state.evidence.filter(e => e.p === p && e.node === events?.id && /verifica|CI|check/i.test(e.title + (e.type || ''))).length})
+      record('11-mapeamento', {priority: node('A-epic')?.priority, due: node('A-epic')?.due, progress: node('A-epic')?.progress, estimate: node('A-epic')?.estimate, rascunho100: nodes.find(n => n.title === 'Rascunho sintético 1')?.progress})
       record('19-registros-internos-preservados', {decisao: has('decisions', 'dec-sandbox-1'), evidencia: has('evidence', 'ev-sandbox-1'), vinculo: has('links', 'link-sandbox-1'), noAindaExiste: !!node('A-fill-21')})
     }
   }

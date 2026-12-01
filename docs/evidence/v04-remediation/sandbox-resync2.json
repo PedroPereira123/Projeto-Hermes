@@ -1,0 +1,1146 @@
+{
+ "etapa": "resync",
+ "executadoEm": "2026-12-01T05:13:36.943Z",
+ "cenarios": {
+  "sincronizacao": {
+   "status": 200,
+   "ms": 4925,
+   "complete": true,
+   "resumo": {
+    "projectId": "gh-cynj6m4bubni1u8tdg4",
+    "added": 0,
+    "updated": 1,
+    "redacted": 0,
+    "complete": true,
+    "revision": 6
+   }
+  },
+  "itens": {
+   "nos": 62,
+   "externos": 62,
+   "rascunhos": 4,
+   "pedidos": [
+    "Q_ITEMS 200 ×2",
+    "continuação 200 ×3",
+    "REST issues/dependencies/blocked_by 200 ×1"
+   ]
+  },
+  "no:A-epic": {
+   "title": "Épico sintético de nível 1",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Épico sintético de nível 1"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    },
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsICpk",
+     "name": "Pontos",
+     "type": "number",
+     "value": 21
+    },
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsICrw",
+     "name": "Progresso (%)",
+     "type": "number",
+     "value": 45.5
+    },
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsICtk",
+     "name": "Notas",
+     "type": "text",
+     "value": "Texto sintético"
+    },
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsICvY",
+     "name": "Entrega",
+     "type": "date",
+     "value": "2027-01-15"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICxM",
+     "name": "Prioridade",
+     "type": "single_select",
+     "value": "Alta",
+     "optionId": "eb69d081"
+    }
+   ],
+   "progress": 0,
+   "estimate": 21,
+   "due": "2027-01-15",
+   "priority": 2,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-feature": {
+   "title": "Funcionalidade sintética de nível 2",
+   "kind": "issue",
+   "execution": "in_progress",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "Épico sintético de nível 1",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Funcionalidade sintética de nível 2"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "In Progress",
+     "optionId": "47fc9ee4"
+    },
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsICrw",
+     "name": "Progresso (%)",
+     "type": "number",
+     "value": 60
+    }
+   ],
+   "progress": 60,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-task": {
+   "title": "Tarefa sintética de nível 3",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "Funcionalidade sintética de nível 2",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Tarefa sintética de nível 3"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    },
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsICpk",
+     "name": "Pontos",
+     "type": "number",
+     "value": 0
+    }
+   ],
+   "progress": 0,
+   "estimate": 0,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-ext-child": {
+   "title": "Tarefa cujo pai está fora do Project",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": {
+    "ref": "<login>/hermes-sandbox-b#1",
+    "title": "Pai externo, fora do Project",
+    "url": "https://github.com/<login>/hermes-sandbox-b/issues/1",
+    "state": "OPEN"
+   },
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Tarefa cujo pai está fora do Project"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-labels": {
+   "title": "Issue com 35 rótulos",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 35,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Issue com 35 rótulos"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-events": {
+   "title": "Issue referenciada por 32 commits",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 32,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Issue referenciada por 32 commits"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-blocked": {
+   "title": "Issue bloqueada por 22 Issues",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Issue bloqueada por 22 Issues"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-done": {
+   "title": "Fechada como concluída",
+   "kind": "issue",
+   "execution": "executed",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Fechada como concluída"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Done",
+     "optionId": "98236657"
+    }
+   ],
+   "progress": 100,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-notplanned": {
+   "title": "Fechada como não planejada",
+   "kind": "issue",
+   "execution": "cancelled",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Fechada como não planejada"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Done",
+     "optionId": "98236657"
+    }
+   ],
+   "progress": null,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-duplicate": {
+   "title": "Fechada como duplicada",
+   "kind": "issue",
+   "execution": "cancelled",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Fechada como duplicada"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Done",
+     "optionId": "98236657"
+    }
+   ],
+   "progress": null,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-reopened": {
+   "title": "Reaberta",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Reaberta"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-milestone-open": {
+   "title": "Com marco aberto",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Com marco aberto"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": "MI_kwDOWCT5MM4BMkC4",
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-milestone-closed": {
+   "title": "Com marco fechado",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Com marco fechado"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": "MI_kwDOWCT5MM4BMkC5",
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-many-prs": {
+   "title": "Referenciada por 21 Pull Requests",
+   "kind": "issue",
+   "execution": "in_progress",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN",
+    "OPEN"
+   ],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Referenciada por 21 Pull Requests"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "In Progress",
+     "optionId": "47fc9ee4"
+    }
+   ],
+   "progress": null,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-pr-open": {
+   "title": "Ligada a PR aberto",
+   "kind": "issue",
+   "execution": "in_progress",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [
+    "OPEN"
+   ],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Ligada a PR aberto"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "In Progress",
+     "optionId": "47fc9ee4"
+    }
+   ],
+   "progress": null,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-pr-merged": {
+   "title": "Ligada a PR mesclado",
+   "kind": "issue",
+   "execution": "executed",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [
+    "MERGED"
+   ],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Ligada a PR mesclado"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Done",
+     "optionId": "98236657"
+    }
+   ],
+   "progress": 100,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-pr-closed": {
+   "title": "Ligada a PR fechado sem merge",
+   "kind": "issue",
+   "execution": "in_progress",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [
+    "CLOSED"
+   ],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Ligada a PR fechado sem merge"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "In Progress",
+     "optionId": "47fc9ee4"
+    }
+   ],
+   "progress": null,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-archive": "ausente",
+  "no:A-fill-21": {
+   "title": "Tarefa sintética 21 (renomeada)",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Tarefa sintética 21 (renomeada)"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-fill-22": {
+   "title": "Tarefa sintética 22",
+   "kind": "issue",
+   "execution": "executed",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Tarefa sintética 22"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Done",
+     "optionId": "98236657"
+    }
+   ],
+   "progress": 100,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-fill-23": {
+   "title": "Tarefa sintética 23",
+   "kind": "issue",
+   "execution": "executed",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Tarefa sintética 23"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Done",
+     "optionId": "98236657"
+    }
+   ],
+   "progress": 100,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-fill-24": {
+   "title": "Tarefa sintética 24",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 1,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Tarefa sintética 24"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:A-fill-25": {
+   "title": "Tarefa sintética 25",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Tarefa sintética 25"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-a"
+  },
+  "no:B-item-1": {
+   "title": "Item do repositório B 1",
+   "kind": "issue",
+   "execution": "not_started",
+   "labels": 0,
+   "assignees": 0,
+   "commits": 0,
+   "pullRequests": [],
+   "parent": "gh-cynj6m4bubni1u8tdg4",
+   "parentOutside": null,
+   "blocked": null,
+   "fields": [
+    {
+     "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+     "name": "Title",
+     "type": "text",
+     "value": "Item do repositório B 1"
+    },
+    {
+     "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+     "name": "Status",
+     "type": "single_select",
+     "value": "Todo",
+     "optionId": "f75ad846"
+    }
+   ],
+   "progress": 0,
+   "estimate": null,
+   "due": null,
+   "priority": 3,
+   "milestone": null,
+   "removedAt": null,
+   "archived": null,
+   "truncated": null,
+   "previousIdentities": null,
+   "repository": "hermes-sandbox-b"
+  },
+  "17-transferencia": [
+   {
+    "title": "Será transferida para o repositório B",
+    "kind": "issue",
+    "execution": "not_started",
+    "labels": 0,
+    "assignees": 0,
+    "commits": 0,
+    "pullRequests": [],
+    "parent": "gh-cynj6m4bubni1u8tdg4",
+    "parentOutside": null,
+    "blocked": null,
+    "fields": [
+     {
+      "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+      "name": "Title",
+      "type": "text",
+      "value": "Será transferida para o repositório B"
+     },
+     {
+      "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+      "name": "Status",
+      "type": "single_select",
+      "value": "Todo",
+      "optionId": "f75ad846"
+     }
+    ],
+    "progress": 0,
+    "estimate": null,
+    "due": null,
+    "priority": 3,
+    "milestone": null,
+    "removedAt": null,
+    "archived": null,
+    "truncated": null,
+    "previousIdentities": [
+     {
+      "nodeId": "I_kwDOWCT5MM8AAAABkB3ZWg",
+      "repository": "<login>/hermes-sandbox-a",
+      "issueNumber": 19,
+      "until": "2026-12-01T05:12:54.811Z"
+     }
+    ],
+    "repository": "hermes-sandbox-b"
+   }
+  ],
+  "drafts": [
+   {
+    "title": "Rascunho sintético 1",
+    "kind": "draft",
+    "fields": [
+     {
+      "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+      "name": "Title",
+      "type": "text",
+      "value": "Rascunho sintético 1"
+     },
+     {
+      "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+      "name": "Status",
+      "type": "single_select",
+      "value": "Todo",
+      "optionId": "f75ad846"
+     },
+     {
+      "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsICrw",
+      "name": "Progresso (%)",
+      "type": "number",
+      "value": 100
+     }
+    ]
+   },
+   {
+    "title": "Rascunho sintético 2",
+    "kind": "draft",
+    "fields": [
+     {
+      "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+      "name": "Title",
+      "type": "text",
+      "value": "Rascunho sintético 2"
+     },
+     {
+      "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+      "name": "Status",
+      "type": "single_select",
+      "value": "Todo",
+      "optionId": "f75ad846"
+     }
+    ]
+   },
+   {
+    "title": "Rascunho sintético 3",
+    "kind": "draft",
+    "fields": [
+     {
+      "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+      "name": "Title",
+      "type": "text",
+      "value": "Rascunho sintético 3"
+     },
+     {
+      "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+      "name": "Status",
+      "type": "single_select",
+      "value": "Todo",
+      "optionId": "f75ad846"
+     }
+    ]
+   },
+   {
+    "title": "Rascunho sintético 4",
+    "kind": "draft",
+    "fields": [
+     {
+      "fieldId": "PVTF_lAHOCYNJ6M4BuBnIzhsIClw",
+      "name": "Title",
+      "type": "text",
+      "value": "Rascunho sintético 4"
+     },
+     {
+      "fieldId": "PVTSSF_lAHOCYNJ6M4BuBnIzhsICl4",
+      "name": "Status",
+      "type": "single_select",
+      "value": "Todo",
+      "optionId": "f75ad846"
+     }
+    ]
+   }
+  ],
+  "9-dependencias": {
+   "total": 22,
+   "origem": {
+    "github": 22
+   },
+   "doBloqueado": 22,
+   "hiddenBlockers": null
+  },
+  "10-marcos": [
+   {
+    "title": "Marco sintético 1",
+    "externalState": "open",
+    "due": "2027-01-30T00:00:00Z",
+    "members": 1,
+    "availability": "available"
+   },
+   {
+    "title": "Marco sintético 2",
+    "externalState": "closed",
+    "due": "2027-01-30T00:00:00Z",
+    "members": 1,
+    "availability": "available"
+   }
+  ],
+  "evidencias": {
+   "total": 59,
+   "importadas": 58,
+   "origens": [
+    "GitHub",
+    "GitHub Actions",
+    "Hermes"
+   ]
+  },
+  "15-ci-commit": {
+   "status": 200,
+   "complete": true,
+   "evidencias": 33
+  },
+  "11-mapeamento": {
+   "priority": 2,
+   "due": "2027-01-15",
+   "progress": 0,
+   "estimate": 21,
+   "rascunho100": 0
+  },
+  "19-registros-internos-preservados": {
+   "decisao": true,
+   "evidencia": true,
+   "vinculo": true,
+   "noAindaExiste": true
+  },
+  "seguranca": {
+   "tokenEmArquivos": false,
+   "metodos": [
+    "POST",
+    "GET"
+   ],
+   "escritasBloqueadas": 0
+  }
+ }
+}
