@@ -30,7 +30,7 @@ O TSV `revisao-169.tsv` registra a conclusão da revisão para cada ID. Nas **15
 
 ## Evidência operacional e condição de homologação
 
-- Linux local, Node 24.22.3. `npm test` 518/518, navegador 37/37 em Chromium, smoke aprovado e quatro contratos novos aprovados em execução separada.
+- Linux local, Node 24.22.3. `npm test` 518/518, navegador 37/37 em Chromium, smoke aprovado e cinco contratos novos aprovados em execução separada.
 - Em `a10ff31`, os três jobs Linux do PR passaram. Windows com Node 22.13.0 e 24 falhou. Navegador e mutações do CI foram pulados.
 - Antes de efetivar o parecer, conferir o SHA final corrigido, a matriz Windows e os jobs dependentes nesse SHA. Revisar qualquer diferença funcional frente a `2f329bf` antes de transferir as conclusões do presente relatório.
 

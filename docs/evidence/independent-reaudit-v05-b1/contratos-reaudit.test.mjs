@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import path from 'node:path'
 import test from 'node:test'
 import {authorizeChange} from '../../../server/auth/permissions.mjs'
+import {schemaIssues} from '../../../dist/domain/schema.mjs'
 import {readImport} from '../../../server/persistence/migration.mjs'
 import {openRepository, restoreDatabase, SERVER_AUTHORITY} from '../../../server/persistence/repository.mjs'
 import {temporaryRepository} from '../../../tests/helpers/v04.mjs'
@@ -79,4 +80,20 @@ test('A-03: recusa no campo remoto torna atômico o lote com alteração local l
     ]}), {status: 403})
   assert.equal(repo.revision(), before)
   assert.equal(repo.record('docs', project, 'doc-reaudit'), null)
+})
+
+test('A-03: o selo de snapshot se aplica também a dados aninhados que passam pelo esquema', () => {
+  const op = {type: 'update', collection: 'snapshots', project: 'p', key: 's'}
+  const node = {id: 'n', p: 'p', parent: 'p', title: 'Original',
+    blocked: {reason: 'Revisão', source: 'local'}, criteria: [{id: 'c', text: 'Validado', met: true}]}
+  const current = {id: 's', p: 'p', nodes: [node]}
+  const next = {...current, nodes: [{...node, title: 'Revisado'}]}
+  assert.deepEqual(schemaIssues('snapshots', current), [])
+  assert.deepEqual(schemaIssues('snapshots', next), [])
+  for (const role of ['collaborator', 'agent', 'observer']) {
+    const check = authorizeChange({userId: 'auditoria'}, () => role)
+    assert.throws(() => check(op, current, next), {status: 403}, role)
+  }
+  const approve = authorizeChange({userId: 'auditoria'}, () => 'admin')
+  assert.deepEqual(approve(op, current, next), next)
 })

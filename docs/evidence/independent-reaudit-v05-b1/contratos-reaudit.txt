@@ -1,12 +1,13 @@
-✔ A-02: alteração estruturalmente inválida desfaz todo o lote interno (133.777979ms)
-✔ A-02: SQLite restaurado preserva metadado legado; JSON aplica a validação integral (134.642979ms)
-✔ A-03: campo delegado ao GitHub fica protegido quando a origem o inclui explicitamente (5.771356ms)
-✔ A-03: recusa no campo remoto torna atômico o lote com alteração local legítima (93.524771ms)
-ℹ tests 4
+✔ A-02: alteração estruturalmente inválida desfaz todo o lote interno (117.14183ms)
+✔ A-02: SQLite restaurado preserva metadado legado; JSON aplica a validação integral (103.903676ms)
+✔ A-03: campo delegado ao GitHub fica protegido quando a origem o inclui explicitamente (2.119358ms)
+✔ A-03: recusa no campo remoto torna atômico o lote com alteração local legítima (84.465519ms)
+✔ A-03: o selo de snapshot se aplica também a dados aninhados que passam pelo esquema (1.423949ms)
+ℹ tests 5
 ℹ suites 0
-ℹ pass 4
+ℹ pass 5
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 592.859559
+ℹ duration_ms 422.823392
