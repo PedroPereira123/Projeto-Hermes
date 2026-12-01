@@ -62,10 +62,14 @@ function connectivity(d) {
     '<h3>Sincronizações com o GitHub registradas no servidor</h3>' + table(['Projeto', 'Situação', 'Última tentativa', 'Último sucesso', 'Última falha'], rows, 'Nenhuma sincronização registrada.'))
 }
 
+// Só o autor do envio reaplica (REM-009); para os demais, o conflito é de outra pessoa e só pode ser descartado.
 function conflicts(d) {
-  const items = (d.conflicts || []).map(c => '<article class="evidence"><h3>' + esc((COLLECTION[c.collection] || c.collection) + ' · ' + c.key) + '</h3><p>' + esc(d.projectName(c.project)) + ' · ' + esc(time(c.at)) + ' · ' + esc(c.details.reason) + '</p>' +
-    table(['Campo', 'Quando você leu', 'No servidor', 'Sua alteração'], Object.entries(c.details.fields).map(([name, v]) => [esc(name), esc(short(v.base)), esc(short(v.theirs)), esc(short(v.mine))]), '') +
-    '<div class="toolbar">' + btn('conflict-discard', 'Manter o servidor', c.id, 'btn') + btn('conflict-reapply', 'Aplicar a minha alteração inteira', c.id, 'btn') + '</div></article>').join('')
+  const items = (d.conflicts || []).map(c => {
+    const mine = c.userId === d.user?.id
+    return '<article class="evidence"><h3>' + esc((COLLECTION[c.collection] || c.collection) + ' · ' + c.key) + '</h3><p>' + esc(d.projectName(c.project)) + ' · ' + esc(time(c.at)) + ' · ' + esc(c.details.reason) + (mine ? '' : ' · enviado por outra conta') + '</p>' +
+      table(['Campo', mine ? 'Quando você leu' : 'Quando foi lido', 'No servidor', mine ? 'Sua alteração' : 'Alteração enviada'], Object.entries(c.details.fields).map(([name, v]) => [esc(name), esc(short(v.base)), esc(short(v.theirs)), esc(short(v.mine))]), '') +
+      '<div class="toolbar">' + btn('conflict-discard', 'Manter o servidor', c.id, 'btn') + (mine ? btn('conflict-reapply', 'Aplicar a minha alteração inteira', c.id, 'btn') : '') + '</div></article>'
+  }).join('')
   return panel('Conflitos (' + (d.conflicts?.length || 0) + ')', items || '<p class="empty">Nenhum conflito aberto.</p>')
 }
 

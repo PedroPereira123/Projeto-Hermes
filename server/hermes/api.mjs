@@ -101,7 +101,11 @@ export function createHermes(config, {provider, now = Date.now}) {
     if (route === 'conflicts' && method === 'GET') return [200, {conflicts: repo.listConflicts().filter(c => reachable(repo.conflictRequest(c.id)))}]
     if (head === 'conflicts' && id && method === 'POST') {
       const input = await body(SMALL)
-      if (!reachable(repo.conflictRequest(id))) throw fail(404, 'not_found', 'Conflito inexistente.')
+      const conflict = repo.conflictRequest(id)
+      if (!reachable(conflict)) throw fail(404, 'not_found', 'Conflito inexistente.')
+      // REM-009: reaplicar refaz o envio de outra pessoa com a autoridade de quem resolve. Na detecção, a
+      // autorização não viu os campos em conflito; só o autor reaplica, sob o próprio papel. Descartar é livre.
+      if (input.choice === 'reapply' && conflict.userId !== user.id) throw fail(403, 'forbidden', 'Só quem enviou a alteração pode reaplicá-la. Você pode descartar o conflito.')
       const result = repo.resolveConflict(id, input.choice, {userId: user.id, authorize: authorizer(user)})
       return [RESULT_STATUS[result.status], result]
     }

@@ -71,3 +71,22 @@ Nos dois jobs Windows o último teste concluído é `COD-AUD-002` em `tests/clau
 **Pendências:** REM-001 depende da evidência do CI com o reporter novo.
 
 **Próximo passo:** publicar na branch e ler o log do job Windows.
+
+## Bloco 2 · Segurança: reaplicação de conflito com a autoridade de outra conta (2026-11-30)
+
+**Estado inicial:** `abbc5b0` publicado; CI do commit em andamento (Ubuntu ×3 e Windows · Node 24 aprovados; Windows · Node 22.13.0 em execução). Publicação seguinte retida até o job terminar, porque o workflow usa `cancel-in-progress`.
+
+**Objetivo:** tentar reproduzir as brechas da revisão anterior por caminhos alternativos, começando pela resolução de conflitos.
+
+**Achado REM-009 (vulnerabilidade, alta, confirmada):** em `applyChanges`, a autorização de um `update` avalia o registro **mesclado**, no qual os campos em conflito ainda têm o valor do servidor. Um colaborador envia, com versão antiga, `status: 'Aprovada'` para uma solicitação cujo `status` mudou em paralelo: a autorização não vê a aprovação e o envio vira conflito. `POST /api/hermes/conflicts/:id {choice: 'reapply'}` aceitava qualquer conta que escreve no projeto e reaplicava o envio **com a autoridade de quem resolve**. Prova (teste temporário, removido): um administrador que reaplica deixa a solicitação `Aprovada`, registrada em `changes` com o `userId` do administrador e `origin: conflict-resolution`, sem entrada no histórico da solicitação. A interface chamava o conflito de outra pessoa de "Sua alteração" e oferecia "Aplicar a minha alteração inteira". Caminho alternativo da brecha "alteração de informações aprovadas / escalonamento de privilégio".
+
+**Correções:**
+
+- `server/hermes/api.mjs`: `reapply` só pelo autor do envio (`conflict.userId === user.id`), sob o próprio papel; `discard` continua permitido a quem escreve em todos os projetos do envio.
+- `dist/features/hermes/view.mjs`: conflitos de outra conta aparecem como "enviado por outra conta", com "Alteração enviada" e sem o botão de reaplicar.
+
+**Testes:** `tests/v04-remediation.test.mjs`: ataque pela API (administrador recebe 403; o autor reaplica e continua barrado pela própria autorização; descarte permitido) e renderização da interface. Ambos vermelhos antes da correção (a interface conferida revertendo só `view.mjs`). Suítes afetadas (`v04-auth`, `v04-concurrency`, `v04-remote`, `v04-security`, remediação): 42 aprovados.
+
+**Pendências:** continuar a reauditoria de segurança (ponte, sessões, coleções) e a meta-auditoria.
+
+**Próximo passo:** ler o log do job Windows · Node 22.13.0 com o reporter de progresso.
