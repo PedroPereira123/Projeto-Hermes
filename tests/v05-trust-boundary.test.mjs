@@ -51,16 +51,22 @@ test('E3 · origem e autoridade enviadas no corpo da requisição são ignoradas
 
 test('E3 · a reaplicação de um conflito usa a autorização atual de quem pediu', async t => {
   const hermes = await startHermes(t)
-  const worker = await hermes.member('caio', {atlas: 'collaborator'})
-  const stale = (await worker('/api/hermes/state')).json
-  assert.equal((await hermes.change(hermes.owner, s => { s.nodes.find(n => n.id === 'atlas-6').priority = 4 })).status, 200)
-  const conflicted = await worker('/api/hermes/changes', {body: {opId: 'e3-conflito', epoch: stale.epoch, ops: [{type: 'update', collection: 'nodes', project: 'atlas', key: 'atlas-6',
-    base: stale.versions['nodes\natlas\natlas-6'], fields: {priority: {before: stale.state.nodes.find(n => n.id === 'atlas-6').priority, after: 2}}}]}})
+  const admin = await hermes.member('ada', {atlas: 'admin'})
+  const stale = (await admin('/api/hermes/state')).json
+  const before = stale.state.nodes.find(n => n.id === 'atlas-6').approval
+  assert.equal((await hermes.change(hermes.owner, s => { s.nodes.find(n => n.id === 'atlas-6').approval = 'awaiting' })).status, 200)
+  // Enviado como administrador sobre uma versão antiga: vira conflito (o ato de aprovar foi autorizado na época).
+  const conflicted = await admin('/api/hermes/changes', {body: {opId: 'e3-conflito', epoch: stale.epoch, ops: [{type: 'update', collection: 'nodes', project: 'atlas', key: 'atlas-6',
+    base: stale.versions['nodes\natlas\natlas-6'], fields: {approval: {before, after: 'approved'}}}]}})
   assert.equal(conflicted.status, 409)
-  const id = (await worker('/api/hermes/conflicts')).json.conflicts[0].id
-  // O papel cai para observador antes da reaplicação: o pedido antigo não carrega a permissão de antes.
-  assert.equal((await hermes.owner('/api/hermes/members', {body: {project: 'atlas', userId: worker.userId, role: 'observer'}})).status, 200)
-  assert.equal((await worker('/api/hermes/conflicts/' + id, {body: {choice: 'reapply'}})).status, 403)
+  const id = (await admin('/api/hermes/conflicts')).json.conflicts[0].id
+  // O papel cai para colaborador (que ainda vê o conflito): o pedido antigo não carrega a permissão de antes.
+  assert.equal((await hermes.owner('/api/hermes/members', {body: {project: 'atlas', userId: admin.userId, role: 'collaborator'}})).status, 200)
+  assert.equal((await admin('/api/hermes/conflicts/' + id, {body: {choice: 'reapply'}})).status, 403)
+  assert.equal((await hermes.owner('/api/hermes/state')).json.state.nodes.find(n => n.id === 'atlas-6').approval, 'awaiting')
+  // Quem perdeu a escrita nem enxerga o conflito.
+  assert.equal((await hermes.owner('/api/hermes/members', {body: {project: 'atlas', userId: admin.userId, role: 'observer'}})).status, 200)
+  assert.equal((await admin('/api/hermes/conflicts/' + id, {body: {choice: 'reapply'}})).status, 404)
 })
 
 test('E3 · operações internas do servidor seguem funcionando e ficam registradas com a origem interna', async t => {

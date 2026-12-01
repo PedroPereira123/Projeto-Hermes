@@ -16,6 +16,10 @@ const stamp = () => new Date().toISOString().replace(/[:.]/g, '-') + '-' + rando
 const newEpoch = () => Date.now().toString(36) + '-' + randomBytes(6).toString('hex')
 class Rejected extends Error {}
 
+// Autoridade interna do servidor (sincronização, importação, restauração). Um símbolo só alcançável por
+// código que importa este módulo: nenhum corpo de requisição, rota ou texto o reproduz (E3, DA-03).
+export const SERVER_AUTHORITY = Symbol('hermes-server-authority')
+
 function verifyFile(file) {
   const db = new DatabaseSync(file, {readOnly: true})
   try {
@@ -160,10 +164,19 @@ export function openRepository(file, {now = Date.now} = {}) {
     return [...new Set(rows.flatMap(row => JSON.parse(row.fields)))]
   }
 
-  // authorize(op, registroAtual, registroResultante) lança para negar. Roda dentro da transação.
-  function applyChanges({opId, epoch, ops, userId = null, origin = 'ui', authorize, after}) {
+  // authorize(op, registroAtual, registroResultante) lança para negar e devolve o registro a gravar (com a autoria
+  // definida pelo servidor). Roda dentro da transação. Sem verificador, só a autoridade interna do servidor grava.
+  function applyChanges({opId, epoch, ops, userId = null, origin = 'ui', authorize, authority, after}) {
+    if (typeof authorize !== 'function' && authority !== SERVER_AUTHORITY) throw Error('Alteração sem autorização: informe o verificador ou a autoridade do servidor.')
     if (typeof opId !== 'string' || !opId || opId.length > 200 || !Array.isArray(ops) || ops.length > MAX_OPS) return {status: 'invalid', message: 'Envio malformado.'}
-    let conflicts = []
+    let conflicts = [], stamped = false
+    // O registro gravado é o que o verificador devolve; diferente do enviado = o servidor carimbou a autoria.
+    const decide = (op, current, record) => {
+      const decided = authorize?.(op, current, record)
+      if (!decided || !record) return record
+      if (!same(decided, record)) stamped = true
+      return decided
+    }
     try {
       return transaction(() => {
         const seen = one('SELECT revision, user_id FROM operations WHERE op_id = ?', opId)
@@ -184,25 +197,29 @@ export function openRepository(file, {now = Date.now} = {}) {
           const entry = {userId, origin, opId, project: op.project, collection: op.collection, key: op.key}
           if (op.type === 'create') {
             checkRecord(op, op.record)
-            authorize?.(op, current, op.record)
+            const record = decide(op, current, op.record)
             if (current) {
-              if (same(current, op.record)) continue
+              if (same(current, record)) continue
               conflicts.push({op, reason: 'já existe', fields: Object.keys(op.record).filter(f => !same(current[f], op.record[f])), details: name => ({base: undefined, theirs: current[name], mine: op.record[name]})})
               continue
             }
             const version = lastVersion(op.collection, op.project, op.key) + 1
-            write(op.collection, op.project, op.key, op.record, version, userId, false)
-            log({...entry, prev: 0, next: version, kind: 'create', fields: Object.keys(op.record)})
+            write(op.collection, op.project, op.key, record, version, userId, false)
+            log({...entry, prev: 0, next: version, kind: 'create', fields: Object.keys(record)})
             versions[id] = version
           } else if (op.type === 'update') {
             if (!current) {
-              authorize?.(op, null, null)
+              decide(op, null, null)
               conflicts.push({op, reason: 'excluído', fields: Object.keys(op.fields), details: name => ({base: op.fields[name].before, theirs: undefined, mine: op.fields[name].after})})
               continue
             }
             const merged = mergeRecord(op.collection, current, op.fields, row.version === op.base ? [] : concurrentFields(op, current))
             checkRecord(op, merged.record)
-            authorize?.(op, current, merged.record)
+            const record = decide(op, current, merged.record)
+            if (record !== merged.record) {
+              merged.record = record
+              merged.changed = [...new Set([...Object.keys(current), ...Object.keys(record)])].filter(f => !same(current[f], record[f]))
+            }
             if (merged.conflicts.length) {
               conflicts.push({op, reason: 'campo alterado em paralelo', fields: merged.conflicts, details: name => ({base: op.fields[name].before, theirs: current[name], mine: op.fields[name].after})})
               continue
@@ -213,7 +230,7 @@ export function openRepository(file, {now = Date.now} = {}) {
             log({...entry, prev: row.version, next: version, kind: 'update', fields: merged.changed})
             versions[id] = version
           } else {
-            authorize?.(op, current, null)
+            decide(op, current, null)
             if (!current) continue
             if (row.version !== op.base) {
               conflicts.push({op, reason: 'alterado antes da exclusão', fields: ['*'], details: () => ({base: op.record, theirs: current, mine: undefined})})
@@ -230,7 +247,7 @@ export function openRepository(file, {now = Date.now} = {}) {
         const revision = bumpRevision()
         run('INSERT INTO operations (op_id, user_id, at, revision) VALUES (?, ?, ?, ?)', opId, userId, at(), revision)
         after?.()
-        return {status: 'applied', revision, versions}
+        return {status: 'applied', revision, versions, ...(stamped ? {reload: true} : {})}
       })
     } catch (error) {
       if (conflicts.length && error instanceof Rejected) return recordConflicts({opId, epoch, ops, userId, origin}, conflicts)
@@ -259,7 +276,7 @@ export function openRepository(file, {now = Date.now} = {}) {
   }
 
   // "discard" mantém o que está no servidor; "reapply" refaz o envio inteiro sobre as versões atuais.
-  function resolveConflict(id, choice, {userId = null, authorize} = {}) {
+  function resolveConflict(id, choice, {userId = null, authorize, authority} = {}) {
     const found = conflictRequest(id)
     if (!found || found.status !== 'open') throw Object.assign(Error('Conflito inexistente ou já resolvido.'), {status: 404})
     if (!['discard', 'reapply'].includes(choice)) throw Object.assign(Error('Resolução inválida.'), {status: 400})
@@ -278,7 +295,7 @@ export function openRepository(file, {now = Date.now} = {}) {
         ops.push({...op, base: row.version, fields: Object.fromEntries(Object.entries(op.fields).map(([name, change]) => [name, {before: current[name], after: change.after}]))})
       }
     }
-    return applyChanges({opId: 'resolve-' + randomUUID(), epoch, ops, userId, origin: 'conflict-resolution', authorize, after: () => close('reapplied')})
+    return applyChanges({opId: 'resolve-' + randomUUID(), epoch, ops, userId, origin: 'conflict-resolution', authorize, authority, after: () => close('reapplied')})
   }
 
   function insertRecords(items, {userId, origin, opId}) {

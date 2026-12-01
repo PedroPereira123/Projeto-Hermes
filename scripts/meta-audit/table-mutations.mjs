@@ -1,0 +1,190 @@
+// B1 · E2: mutações semânticas e de completude da autorização Default Deny.
+// Para cada mutação: altera a tabela (reescrita a partir dos dados) ou um trecho do verificador, roda os grupos de
+// testes, registra quem a detectou e restaura o original (conferido por hash). Tempo esgotado NÃO conta como detecção.
+// Uso: node scripts/meta-audit/table-mutations.mjs <pasta-de-saída> [filtro-de-tipo]
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
+import {spawn} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {fileURLToPath} from 'node:url'
+import path from 'node:path'
+
+const repo = fileURLToPath(new URL('../..', import.meta.url))
+const [out = path.join(repo, 'mutation-results'), only] = process.argv.slice(2)
+mkdirSync(out, {recursive: true})
+const TABLE = path.join(repo, 'server/auth/permission-table.mjs')
+const sha = text => createHash('sha256').update(text).digest('hex')
+const original = readFileSync(TABLE, 'utf8'), originalHash = sha(original)
+const {PERMISSIONS, AUTHORSHIP, ROLES} = await import(new URL('../../server/auth/permission-table.mjs', import.meta.url))
+
+const W = ['owner', 'admin', 'collaborator'], A = ['owner', 'admin']
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x))
+const clone = () => structuredClone({PERMISSIONS, AUTHORSHIP})
+
+// Grupos de testes, do mais rápido ao mais caro. Os dois primeiros sempre rodam (o relatório separa quem detectou).
+const GROUPS = [
+  {name: 'gerados', args: ['--test-name-pattern=^(completude: toda|completude: cada|Default Deny|pares gerados)', 'tests/v05-default-deny.test.mjs']},
+  {name: 'E1-matriz', args: ['tests/v05-authorization-expectations.test.mjs']},
+  {name: 'E1-E3-http', args: ['tests/v05-authorization-behavior.test.mjs', 'tests/v05-trust-boundary.test.mjs'], onlyIfSurvived: true},
+  {name: 'regressao-v04', args: ['tests/v04-auth.test.mjs', 'tests/v04-independent-defenses.test.mjs', 'tests/v04-independent-audit.test.mjs'], onlyIfSurvived: true}
+]
+const TIMEOUT_MS = 180000
+
+function run(args) {
+  return new Promise(resolve => {
+    const started = Date.now()
+    const child = spawn(process.execPath, ['--test', '--test-reporter=tap', ...args], {cwd: repo, stdio: ['ignore', 'pipe', 'pipe']})
+    let stdout = ''
+    child.stdout.on('data', d => { stdout += d })
+    child.stderr.on('data', () => {})
+    const timer = setTimeout(() => { child.kill('SIGKILL') }, TIMEOUT_MS)
+    child.on('close', (code, signal) => {
+      clearTimeout(timer)
+      const fail = Number(/^# fail (\d+)/m.exec(stdout)?.[1] || 0)
+      const names = [...stdout.matchAll(/^\s*not ok \d+ - (.+)$/gm)].map(m => m[1]).filter(n => !/^tests[\\/]/.test(n)).slice(0, 2)
+      resolve({timeout: !!signal && Date.now() - started >= TIMEOUT_MS - 1000, killed: !signal && (code !== 0 || fail > 0), seconds: Math.round((Date.now() - started) / 1000), names})
+    })
+  })
+}
+
+const moduleFor = ({PERMISSIONS, AUTHORSHIP}) => '// Gerado pela meta-auditoria (mutação temporária). O original é restaurado em seguida.\n' +
+  'export const ROLES = ' + JSON.stringify(ROLES) + '\nexport const PERMISSIONS = ' + JSON.stringify(PERMISSIONS) + '\nexport const AUTHORSHIP = ' + JSON.stringify(AUTHORSHIP) + '\n'
+
+// ---- Geração das mutações da tabela ----
+const mutations = []
+const add = (kind, id, what, apply) => mutations.push({kind, id, what, apply})
+const rolesOf = spec => Array.isArray(spec) ? spec : null
+for (const [c, rules] of Object.entries(PERMISSIONS)) {
+  // Remoção de linhas (completude).
+  for (const field of Object.keys(rules.fields)) add('remocao-linha', `rm:${c}.${field}`, `remove a linha de ${c}.${field}`, t => { delete t.PERMISSIONS[c].fields[field] })
+  for (const [field, spec] of Object.entries(rules.fields)) if (spec.transitions) spec.transitions.forEach(([from, to], i) =>
+    add('remocao-linha', `rm:${c}.${field}:${from}>${to}`, `remove a transição ${c}.${field} ${from} → ${to}`, t => { t.PERMISSIONS[c].fields[field].transitions.splice(i, 1) }))
+  ;(rules.locks || []).forEach((lock, i) => add('remocao-selo', `rm-trava:${c}:${lock.when}:${lock.acts.join('+')}`, `remove a trava ${lock.when} (${lock.acts.join(', ')}) de ${c}`, t => { t.PERMISSIONS[c].locks.splice(i, 1) }))
+
+  // Papel mínimo rebaixado (quem aprova → quem escreve) e servidor aberto ao cliente.
+  for (const act of ['create', 'delete']) {
+    if (sameSet(rules[act], A) || sameSet(rules[act], ['owner'])) add('papel-minimo', `min:${c}.${act}`, `${act} de ${c} passa a quem escreve`, t => { t.PERMISSIONS[c][act] = [...W] })
+    if (!rules[act].length) add('servidor-para-cliente', `abre:${c}.${act}`, `${act} de ${c} passa a quem escreve`, t => { t.PERMISSIONS[c][act] = [...W] })
+    if (!rules[act].includes('agent')) add('ampliacao-agente', `agente:${c}.${act}`, `agente ganha ${act} em ${c}`, t => { t.PERMISSIONS[c][act] = [...t.PERMISSIONS[c][act], 'agent'] })
+    if (rules[act].length && !rules[act].includes('observer')) add('ampliacao-observador', `obs:${c}.${act}`, `observador ganha ${act} em ${c}`, t => { t.PERMISSIONS[c][act] = [...t.PERMISSIONS[c][act], 'observer'] })
+  }
+  for (const [field, spec] of Object.entries(rules.fields)) {
+    const roles = rolesOf(spec)
+    if (roles && sameSet(roles, A)) add('papel-minimo', `min:${c}.${field}`, `${c}.${field} passa a quem escreve`, t => { t.PERMISSIONS[c].fields[field] = [...W] })
+    if (['server', 'key', 'fixed'].includes(spec)) add('servidor-para-cliente', `abre:${c}.${field}`, `${c}.${field} (${spec}) passa a quem escreve`, t => { t.PERMISSIONS[c].fields[field] = [...W] })
+    if (spec === 'stamp') add('autoria', `stamp:${c}.${field}`, `${c}.${field} deixa de ser carimbado (cliente grava)`, t => { t.PERMISSIONS[c].fields[field] = [...W] })
+    if (spec.history) add('papel-minimo', `min:${c}.${field}:historico`, `acréscimo ao histórico ${c}.${field} passa a quem escreve`, t => { t.PERMISSIONS[c].fields[field].history = [...W] })
+    if (spec.set) add('papel-minimo', `min:${c}.${field}:preencher`, `preencher ${c}.${field} passa a quem escreve`, t => { t.PERMISSIONS[c].fields[field].set = [...W] })
+    if (spec.transitions) spec.transitions.forEach(([from, to, tr], i) => {
+      if (sameSet(tr, A)) add('transicao-indevida', `min:${c}.${field}:${from}>${to}`, `${c}.${field} ${from} → ${to} passa a quem escreve`, t => { t.PERMISSIONS[c].fields[field].transitions[i][2] = [...W] })
+      if (!tr.length) add('transicao-indevida', `abre:${c}.${field}:${from}>${to}`, `${c}.${field} ${from} → ${to} liberada a quem escreve`, t => { t.PERMISSIONS[c].fields[field].transitions[i][2] = [...W] })
+    })
+  }
+  // Ampliação de privilégio para observador e agente em todos os campos comuns da coleção.
+  const plain = Object.entries(rules.fields).filter(([, spec]) => Array.isArray(spec) && spec.length)
+  if (plain.length) {
+    add('ampliacao-observador', `obs:${c}.campos`, `observador altera os campos comuns de ${c}`, t => { for (const [f] of plain) t.PERMISSIONS[c].fields[f] = [...t.PERMISSIONS[c].fields[f], 'observer'] })
+    if (plain.some(([, spec]) => !spec.includes('agent'))) add('ampliacao-agente', `agente:${c}.campos`, `agente altera os campos comuns de ${c}`, t => { for (const [f] of plain) t.PERMISSIONS[c].fields[f] = [...new Set([...t.PERMISSIONS[c].fields[f], 'agent'])] })
+  }
+  // Selos e travas: papéis da trava ampliados a quem escreve.
+  ;(rules.locks || []).forEach((lock, i) => { if (!sameSet(lock.roles, W)) add('remocao-selo', `abre-trava:${c}:${lock.when}:${lock.acts.join('+')}`, `trava ${lock.when} de ${c} passa a aceitar quem escreve`, t => { t.PERMISSIONS[c].locks[i].roles = [...W] }) })
+}
+for (const [c, map] of Object.entries(AUTHORSHIP)) for (const [trigger, value] of Object.entries(map))
+  add('autoria', `autoria:${c}.${trigger}`, `remove a autoria do servidor ${c} (${trigger})`, t => { delete t.AUTHORSHIP[c][trigger] })
+
+// ---- Mutações do código (verificador, repositório, rota) ----
+const CODE = [
+  ['origem', 'server/auth/permissions.mjs', "  return (op, current, next) => {\n    const role = actor.isOwner", "  return (op, current, next) => {\n    if (typeof options === 'string' && options !== 'ui') return next\n    const role = actor.isOwner", 'reintroduz a dispensa por origem informada'],
+  ['origem', 'server/persistence/repository.mjs', "    if (typeof authorize !== 'function' && authority !== SERVER_AUTHORITY) throw", "    if (false) throw", 'repositório grava sem verificador nem autoridade'],
+  ['origem', 'server/hermes/api.mjs', "origin: 'ui', authorize: authorizer(user)})", "origin: 'ui', authorize: input.authority === 'server' ? undefined : authorizer(user), authority: input.authority === 'server' ? SERVER_AUTHORITY : undefined})", 'rota aceita autoridade informada no corpo'],
+  ['autoria', 'server/auth/permissions.mjs', '    return stamped()\n', '    return next\n', 'verificador devolve o registro do cliente, sem carimbo'],
+  ['autoria', 'server/hermes/api.mjs', "name: user.displayName || user.username}", "name: 'Diretor'}", 'nome da autoria deixa de vir da conta'],
+  ['historico', 'server/auth/permissions.mjs', "if (after.length < before.length || before.some((entry, i) => !same(strip(entry), strip(after[i])))) throw denied", "if (false) throw denied", 'histórico deixa de ser só de acréscimos'],
+  ['historico', 'server/auth/permissions.mjs', "if (spec.link && (entry.from !== (current[spec.link] ?? null) || entry.to !== (next[spec.link] ?? null))) throw", "if (false) throw", 'entrada do histórico deixa de refletir a transição'],
+  ['historico', 'server/auth/permissions.mjs', "if (fresh.length > 1) throw", "if (false) throw", 'várias entradas num único ato'],
+  ['completude', 'server/auth/permissions.mjs', "      if (extra.length) throw denied('Campo não declarado: ' + op.collection + '.' + extra[0] + '.')\n      for (const [field, value]", "      for (const [field, value]", 'criação aceita campo aninhado não declarado'],
+  ['completude', 'server/auth/permissions.mjs', "        const extra = undeclaredPaths(op.collection, {[field]: next[field]})\n        if (extra.length) throw", "        const extra = undeclaredPaths(op.collection, {[field]: next[field]})\n        if (false) throw", 'alteração aceita campo aninhado não declarado'],
+  ['completude', 'server/auth/permissions.mjs', "      for (const field of Object.keys(next)) if (!rules.fields[field] || !SCHEMA[op.collection][field]) throw", "      for (const field of Object.keys(next)) if (false) throw", 'criação aceita campo desconhecido'],
+  ['completude', 'server/auth/permissions.mjs', "        if (!spec || !SCHEMA[op.collection][field]) throw denied('Campo não autorizado: '", "        if (!spec) continue; if (!SCHEMA[op.collection][field]) throw denied('Campo não autorizado: '", 'alteração ignora campo sem regra'],
+  ['completude', 'server/auth/permissions.mjs', "    if (!rules || !SCHEMA[op.collection]) throw denied('Coleção não autorizada.')", "    if (!rules || !SCHEMA[op.collection]) return next", 'coleção desconhecida liberada'],
+  ['transicao', 'server/auth/permissions.mjs', "      if (!rule) throw denied('Transição não autorizada: '", "      if (!rule) return; if (!rule) throw denied('Transição não autorizada: '", 'transição ausente da tabela liberada'],
+  ['papel', 'server/auth/permissions.mjs', "    if (op.collection === 'projects' && op.type === 'create' && !current && !actor.isOwner) throw", "    if (false) throw", 'qualquer um cria projeto'],
+  ['papel', 'server/auth/permissions.mjs', "    if (!role) throw hidden()", "    if (!role) return next", 'projeto sem associação liberado'],
+  ['papel', 'server/auth/permissions.mjs', "      for (const lock of locks('delete')) need(lock.roles, role, lock.message)", "      ", 'exclusão ignora travas'],
+  ['papel', 'server/auth/permissions.mjs', "      for (const lock of locks('create')) need(lock.roles, role, lock.message)", "      ", 'criação ignora travas'],
+  ['selo', 'server/auth/permissions.mjs', "        if (acted.some(field => fields.includes(field))) need(lock.roles, role, lock.message)", "        ", 'alteração ignora travas e selos'],
+  ['servidor', 'server/auth/permissions.mjs', "        if (spec === 'server') throw", "        if (spec === 'server') continue; if (false) throw", 'campo do servidor alterável'],
+  ['servidor', 'server/auth/permissions.mjs', "        if (spec === 'server' && !empty(value)) throw", "        if (false) throw", 'campo do servidor na criação'],
+  ['servidor', 'server/auth/permissions.mjs', "        if (spec.history && !empty(value)) throw", "        if (false) throw", 'registro nasce com histórico'],
+  ['servidor', 'server/auth/permissions.mjs', "        if (spec === 'key' || spec === 'fixed') throw", "        if (false) throw", 'identificador e origem mudam'],
+  ...['githubProject', 'githubItem', 'githubBlockChange', 'approvalClosed', 'decisionDecided', 'evidenceVerified', 'evidenceImported', 'githubMilestone', 'githubDependency', 'runClosed', 'runOfAnotherAgent', 'always']
+    .map(name => ['condicao', 'server/auth/permissions.mjs', `  ${name}: `, `  ${name}: () => false, _${name}: `, `condição ${name} nunca vale` + (name === 'runOfAnotherAgent' ? ' (propriedade da sessão)' : '')])
+]
+CODE.forEach(([kind, file, from, to, what], i) => add(kind === 'condicao' && what.includes('propriedade') ? 'propriedade' : kind, `codigo:${String(i + 1).padStart(2, '0')}:${kind}`, what, {file, from, to}))
+
+// ---- Execução ----
+const selected = mutations.filter(m => !only || m.kind === only || m.id.startsWith(only))
+const results = []
+const tsv = path.join(out, 'table-mutations.tsv')
+writeFileSync(tsv, 'id\ttipo\tresultado\tdetectada_por\tsegundos\tdescricao\ttestes\n')
+
+async function evaluate(label) {
+  const killers = [], names = []
+  let seconds = 0, timeout = false
+  for (const group of GROUPS) {
+    if (group.onlyIfSurvived && killers.length) continue
+    const r = await run(group.args)
+    seconds += r.seconds
+    if (r.timeout) { timeout = true; continue }
+    if (r.killed) { killers.push(group.name); names.push(...r.names) }
+  }
+  return {label, killers, names, seconds, timeout}
+}
+
+function restoreTable() { writeFileSync(TABLE, original); if (sha(readFileSync(TABLE, 'utf8')) !== originalHash) throw Error('restauração da tabela falhou') }
+
+// Controle: a tabela reescrita a partir dos dados, sem mutação, precisa passar em todos os grupos.
+try {
+  writeFileSync(TABLE, moduleFor(clone()))
+  const control = await evaluate('controle')
+  if (control.killers.length || control.timeout) { console.error('CONTROLE FALHOU', control); process.exitCode = 2 }
+  else console.error('controle: tabela reescrita passa em todos os grupos (' + control.seconds + 's)')
+} finally { restoreTable() }
+
+if (!process.exitCode) for (const m of selected) {
+  let result
+  if (m.apply.file) {
+    const file = path.join(repo, m.apply.file), text = readFileSync(file, 'utf8'), crlf = text.includes('\r\n')
+    const from = crlf ? m.apply.from.replace(/\n/g, '\r\n') : m.apply.from, to = crlf ? m.apply.to.replace(/\n/g, '\r\n') : m.apply.to
+    const hits = text.split(from).length - 1
+    if (hits !== 1) { result = {invalid: 'trecho encontrado ' + hits + ' vezes'} }
+    else {
+      let patched = text.replace(from, () => to)
+      if (m.apply.file === 'server/hermes/api.mjs' && to.includes('SERVER_AUTHORITY') && !patched.includes('import {SERVER_AUTHORITY}')) patched = patched.replace("import {openRepository} from '../persistence/repository.mjs'", "import {openRepository, SERVER_AUTHORITY} from '../persistence/repository.mjs'")
+      writeFileSync(file, patched)
+      try { result = await evaluate(m.id) } finally { writeFileSync(file, text) }
+      if (sha(readFileSync(file, 'utf8')) !== sha(text)) throw Error('restauração falhou: ' + m.apply.file)
+    }
+  } else {
+    const mutated = clone()
+    m.apply(mutated)
+    writeFileSync(TABLE, moduleFor(mutated))
+    try { result = await evaluate(m.id) } finally { restoreTable() }
+  }
+  const status = result.invalid ? 'INVALIDA' : result.killers.length ? 'MORTA' : result.timeout ? 'TEMPO ESGOTADO' : 'SOBREVIVEU'
+  results.push({id: m.id, kind: m.kind, status, killers: result.killers || [], what: m.what})
+  writeFileSync(tsv, [m.id, m.kind, status + (result.invalid ? ' (' + result.invalid + ')' : ''), (result.killers || []).join('+'), result.seconds ?? '-', m.what, (result.names || []).join(' | ')].join('\t') + '\n', {flag: 'a'})
+  console.error(status.padEnd(14), m.id)
+}
+
+const summary = {total: results.length, byStatus: {}, byKind: {}, killedBy: {geradosApenas: 0, E1Matriz: 0, ambos: 0, outros: 0}, survivors: results.filter(r => r.status === 'SOBREVIVEU').map(r => r.id), timeouts: results.filter(r => r.status === 'TEMPO ESGOTADO').map(r => r.id), invalid: results.filter(r => r.status === 'INVALIDA').map(r => r.id)}
+for (const r of results) {
+  summary.byStatus[r.status] = (summary.byStatus[r.status] || 0) + 1
+  summary.byKind[r.kind] ??= {}
+  summary.byKind[r.kind][r.status] = (summary.byKind[r.kind][r.status] || 0) + 1
+  if (r.status !== 'MORTA') continue
+  const g = r.killers.includes('gerados'), e = r.killers.includes('E1-matriz')
+  if (g && e) summary.killedBy.ambos++; else if (g) summary.killedBy.geradosApenas++; else if (e) summary.killedBy.E1Matriz++; else summary.killedBy.outros++
+}
+writeFileSync(path.join(out, 'table-mutations-summary.json'), JSON.stringify(summary, null, 1))
+console.log(JSON.stringify(summary, null, 1))
+if (summary.survivors.length || summary.timeouts.length || summary.invalid.length) process.exitCode = 1
