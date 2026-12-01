@@ -50,6 +50,8 @@ const MORE = {
   fieldValues: {of: 'item', types: ['ProjectV2Item'], nodes: FIELD_VALUES}
 }
 const moreQuery = name => `query($id: ID!, $cursor: String) { node(id: $id) { ${MORE[name].types.map(type => `... on ${type} { ${name}(first: 100, after: $cursor${MORE[name].args || ''}) { pageInfo { hasNextPage endCursor } nodes { ${MORE[name].nodes} } } }`).join(' ')} } }`
+// Consultas de continuação expostas só para conferência estrutural e homologação somente leitura.
+export const CONTINUATIONS = Object.fromEntries(Object.keys(MORE).map(name => [name, {query: moreQuery(name), of: MORE[name].of, types: MORE[name].types}]))
 const MAX_LIST_PAGES = 20, MAX_EXTRA_PAGES = 200
 // Uma única consulta traz hierarquia, bloqueios (com estado), marcos, PRs e commits vinculados.
 const Q_ITEMS = `query($id: ID!, $cursor: String) { node(id: $id) { ... on ProjectV2 { ${SUMMARY} items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes {

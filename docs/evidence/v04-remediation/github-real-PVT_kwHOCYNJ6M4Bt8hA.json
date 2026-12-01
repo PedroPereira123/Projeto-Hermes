@@ -1,0 +1,231 @@
+{
+  "executadoEm": "2026-12-01T04:38:41.459Z",
+  "modo": "homologação",
+  "passos": [
+    {
+      "step": "capacidades",
+      "ok": true,
+      "ms": 366,
+      "scopes": [
+        "read:project"
+      ],
+      "readProjects": true,
+      "writeEnabled": false,
+      "excessive": []
+    },
+    {
+      "step": "Project",
+      "ok": true,
+      "ms": 269,
+      "found": true
+    },
+    {
+      "step": "campos",
+      "ok": true,
+      "ms": 306,
+      "fields": 13,
+      "complete": true
+    },
+    {
+      "step": "sincronização completa (Q_ITEMS + continuações)",
+      "ok": true,
+      "ms": 459,
+      "items": 0,
+      "complete": true,
+      "errors": [],
+      "types": [],
+      "archived": 0,
+      "truncated": 0,
+      "redacted": 0,
+      "relationsIncomplete": 0,
+      "totals": {
+        "labels": 0,
+        "assignees": 0,
+        "pullRequests": 0,
+        "commits": 0,
+        "blockedBy": 0
+      },
+      "repositories": 0
+    },
+    {
+      "step": "filtro de repositórios sobre os dados reais (COD-AUD-006)",
+      "ok": true,
+      "ms": 0,
+      "itemsWithRepository": 0,
+      "redacted": 0,
+      "leakedFields": []
+    },
+    {
+      "step": "continuação labels",
+      "ok": true,
+      "ms": 0,
+      "skipped": "sem nó de teste do tipo Issue"
+    },
+    {
+      "step": "continuação assignees",
+      "ok": true,
+      "ms": 0,
+      "skipped": "sem nó de teste do tipo Issue/DraftIssue"
+    },
+    {
+      "step": "continuação closedByPullRequestsReferences",
+      "ok": true,
+      "ms": 0,
+      "skipped": "sem nó de teste do tipo Issue"
+    },
+    {
+      "step": "continuação timelineItems",
+      "ok": true,
+      "ms": 0,
+      "skipped": "sem nó de teste do tipo Issue"
+    },
+    {
+      "step": "continuação fieldValues",
+      "ok": true,
+      "ms": 0,
+      "skipped": "sem nó de teste do tipo ProjectV2Item"
+    },
+    {
+      "step": "check-runs",
+      "ok": true,
+      "ms": 356,
+      "runs": 6,
+      "complete": true,
+      "conclusions": [
+        "success"
+      ],
+      "apps": [
+        "github-actions"
+      ]
+    },
+    {
+      "step": "cabeça do Pull Request",
+      "ok": true,
+      "ms": 410,
+      "sha": true
+    },
+    {
+      "step": "pedido de escrita é bloqueado antes do envio",
+      "ok": true,
+      "ms": 0,
+      "blocked": true,
+      "sent": false
+    },
+    {
+      "step": "formas: real × fixtures",
+      "ok": true,
+      "comparison": [
+        {
+          "kind": "Q_ITEMS",
+          "onlyInReal": [],
+          "onlyInFixture": [
+            ".node.items.nodes[].content",
+            ".node.items.nodes[].content.__typename",
+            ".node.items.nodes[].content.assignees",
+            ".node.items.nodes[].content.assignees.nodes",
+            ".node.items.nodes[].content.assignees.nodes[].login",
+            ".node.items.nodes[].content.blockedBy",
+            ".node.items.nodes[].content.blockedBy.nodes",
+            ".node.items.nodes[].content.blockedBy.nodes[].id",
+            ".node.items.nodes[].content.blockedBy.nodes[].number",
+            ".node.items.nodes[].content.blockedBy.nodes[].repository",
+            ".node.items.nodes[].content.blockedBy.nodes[].repository.id",
+            ".node.items.nodes[].content.blockedBy.nodes[].repository.nameWithOwner",
+            ".node.items.nodes[].content.blockedBy.nodes[].state",
+            ".node.items.nodes[].content.blockedBy.nodes[].stateReason",
+            ".node.items.nodes[].content.blockedBy.nodes[].title",
+            ".node.items.nodes[].content.blockedBy.nodes[].updatedAt",
+            ".node.items.nodes[].content.blockedBy.nodes[].url",
+            ".node.items.nodes[].content.blockedBy.pageInfo",
+            ".node.items.nodes[].content.blockedBy.pageInfo.hasNextPage",
+            ".node.items.nodes[].content.blockedBy.totalCount",
+            ".node.items.nodes[].content.closedByPullRequestsReferences",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].id",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].number",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].state",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].title",
+            ".node.items.nodes[].content.closedByPullRequestsReferences.nodes[].url",
+            ".node.items.nodes[].content.databaseId",
+            ".node.items.nodes[].content.id",
+            ".node.items.nodes[].content.milestone",
+            ".node.items.nodes[].content.milestone.dueOn",
+            ".node.items.nodes[].content.milestone.id",
+            ".node.items.nodes[].content.milestone.title",
+            ".node.items.nodes[].content.milestone.url",
+            ".node.items.nodes[].content.number",
+            ".node.items.nodes[].content.parent",
+            ".node.items.nodes[].content.parent.id",
+            ".node.items.nodes[].content.parent.number",
+            ".node.items.nodes[].content.parent.repository",
+            ".node.items.nodes[].content.parent.repository.id",
+            ".node.items.nodes[].content.parent.repository.nameWithOwner",
+            ".node.items.nodes[].content.parent.state",
+            ".node.items.nodes[].content.parent.stateReason",
+            ".node.items.nodes[].content.parent.title",
+            ".node.items.nodes[].content.parent.updatedAt",
+            ".node.items.nodes[].content.parent.url",
+            ".node.items.nodes[].content.repository",
+            ".node.items.nodes[].content.repository.id",
+            ".node.items.nodes[].content.repository.nameWithOwner",
+            ".node.items.nodes[].content.state",
+            ".node.items.nodes[].content.stateReason",
+            ".node.items.nodes[].content.subIssuesSummary",
+            ".node.items.nodes[].content.subIssuesSummary.total",
+            ".node.items.nodes[].content.title",
+            ".node.items.nodes[].content.updatedAt",
+            ".node.items.nodes[].content.url",
+            ".node.items.nodes[].fieldValues",
+            ".node.items.nodes[].fieldValues.nodes",
+            ".node.items.nodes[].fieldValues.nodes[].__typename",
+            ".node.items.nodes[].fieldValues.nodes[].field",
+            ".node.items.nodes[].fieldValues.nodes[].field.name",
+            ".node.items.nodes[].fieldValues.nodes[].name",
+            ".node.items.nodes[].id",
+            ".node.items.nodes[].isArchived",
+            ".node.items.nodes[].type",
+            ".node.items.nodes[].updatedAt"
+          ]
+        },
+        {
+          "kind": "Q_FIELDS",
+          "onlyInReal": [],
+          "onlyInFixture": []
+        }
+      ]
+    }
+  ],
+  "pedidos": {
+    "total": 6,
+    "graphql": 3,
+    "rest": [
+      "GET /user → 200",
+      "GET /repos/<login>/Projeto-Hermes/commits/:sha/check-runs → 200",
+      "GET /repos/<login>/Projeto-Hermes/pulls/:n → 200"
+    ],
+    "metodos": [
+      "GET",
+      "POST"
+    ],
+    "status": [
+      200
+    ],
+    "porTipo": [
+      {
+        "kind": "Q_PROJECT",
+        "count": 1,
+        "errors": []
+      },
+      {
+        "kind": "Q_FIELDS",
+        "count": 1,
+        "errors": []
+      },
+      {
+        "kind": "Q_ITEMS",
+        "count": 1,
+        "errors": []
+      }
+    ]
+  }
+}
