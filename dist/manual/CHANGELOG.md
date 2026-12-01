@@ -1,6 +1,6 @@
 # Registro de alterações
 
-## 0.3.1 · em preparação (não publicada)
+## 0.3.1 · 30 de novembro de 2026
 
 ### GitHub e operações (auditoria da Frente A, executada pelo Claude em substituição ao Codex)
 - PR mesclado aparece como executado; fechado sem merge, como cancelado. O painel deixou de dizer que um PR fechado sem merge encerra a Issue.
