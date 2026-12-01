@@ -79,7 +79,7 @@ export async function runBridge({directory, bindings, signal, retryMs = 5000, po
   const identity = JSON.parse(await readFile(path.join(directory, 'identity.json'), 'utf8'))
   const coreUrl = assertCoreUrl(identity.coreUrl)
   const execute = createExecutor({bindings, deviceId: identity.deviceId, serverPublicKey: identity.serverPublicKey})
-  const sources = [...(bindings || new Map()).values()].map(({source, label, projects, roots, repository, includeUncommitted, trust}) => ({source, label, projects, roots, repository, includeUncommitted, trust}))
+  const sources = [...(bindings || new Map()).values()].map(({source, label, projects, roots, repository, includeUncommitted, trust}) => ({source, label, projects, roots, repository, includeUncommitted, trust: trust || 'local'}))
   const logFile = path.join(directory, 'atividade.log')
   async function record(entry) {
     try {

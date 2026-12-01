@@ -38,10 +38,12 @@ export function branchView(state) {
   const info = fields([['Branch atual', esc(git.current || 'HEAD destacado')], ['Branch principal conhecida', esc(git.primary || 'Indisponível')], ['HEAD', esc(git.commit)]])
   const treeList = git.worktrees.map(tree => '<li>' + esc(tree.name + ' · ' + (tree.branch || 'HEAD destacado') + ' · ' + shortened(tree.commit)) + (tree.active ? ' · ativo' : '') + '</li>').join('')
   const stats = git.status.map(item => '<li><code>' + esc(item.code) + '</code> ' + esc(item.path) + '</li>').join('')
-  const details = '<details><summary>Worktrees e estado local</summary><ul>' + treeList + '</ul><ul>' + (stats || '<li>Sem alterações visíveis.</li>') + '</ul></details>' +
-    '<details><summary>Referências Git disponíveis</summary><p>As referências remotas refletem a última atualização local.</p><ul>' +
-    git.references.map(ref => '<li>' + ctl('pick-ref', ref.ref, ref.ref) + ' <small>' + esc(ref.date || shortened(ref.object)) + '</small></li>').join('') + '</ul></details>'
-  let content = topology(state.commitDetails || git.commits)
+  const local = git.statusAvailable === false ? '<p role="note">Modo estrito: o estado do worktree não é consultado.</p>' : '<ul>' + (stats || '<li>Sem alterações visíveis.</li>') + '</ul>'
+  const fetched = git.provenance?.lastFetch ? 'Última busca nesta cópia: ' + git.provenance.lastFetch + '.' : 'Nenhuma busca registrada nesta cópia.'
+  const details = '<details><summary>Worktrees e estado local</summary><ul>' + treeList + '</ul>' + local + '</details>' +
+    '<details><summary>Referências Git disponíveis</summary><p>' + esc((git.provenance?.note || 'As referências remotas refletem a última atualização local.') + ' ' + fetched) + '</p><ul>' +
+    git.references.map(ref => '<li>' + ctl('pick-ref', ref.ref, ref.ref) + ' <small>' + (ref.scope === 'remote-known' ? 'remota conhecida · ' : 'local · ') + esc(ref.date || shortened(ref.object)) + '</small></li>').join('') + '</ul></details>'
+  let content = topology(state.commitDetails || git.commits) + (!state.commitDetails && git.moreCommits ? '<p>' + ctl('more-commits', '', 'Carregar commits anteriores') + '</p>' : '')
   if (result) {
     const changes = result.changes
     const typed = pattern => changes.filter(item => item.documentTypes?.some(type => pattern.test(type))).length
@@ -53,8 +55,13 @@ export function branchView(state) {
       ['Ancestrais comuns', esc(result.mergeBases.join(', ') || 'Nenhum')]]) + '<p>' + (result.from ? 'Revisão efetiva de origem ' + esc(result.from) : 'Contribuição indisponível sem um único ancestral comum.') + '</p>' +
       '<p>' + ['A', 'M', 'D', 'R'].map((kind, index) => ['Adicionados', 'Modificados', 'Removidos', 'Renomeados'][index] + ' ' + changes.filter(item => item.change.startsWith(kind)).length).join(' · ') + '</p>'
     else if (tab === 'commits') {
-      const commits = [...new Map([...result.after, ...result.before].map(item => [item.commit, item])).values()]
-      content = state.commitDetails ? topology(state.commitDetails) : topology(commits)
+      const exclusive = result.exclusive
+      const own = exclusive ? '<h4>Exclusivos do destino (base..destino): ' + exclusive.total + '</h4>' +
+        (exclusive.hasMore ? '<p class="muted">Exibindo ' + exclusive.commits.length + ' de ' + exclusive.total + '.</p>' : '') + topology(exclusive.commits) : '<p role="note">Commits exclusivos indisponíveis.</p>'
+      content = state.commitDetails ? topology(state.commitDetails) : own + '<details><summary>Histórico recente das duas revisões</summary>' + topology([...new Map([...result.after, ...result.before].map(item => [item.commit, item])).values()]) + '</details>'
+    } else if (!result.from) {
+      // Sem um único ancestral comum não há o que listar: dizer "sem alterações" seria falso (CLA-AUD-014).
+      content = '<p role="alert">Contribuição indisponível: não há um único ancestral comum entre as revisões. Esta aba não pode afirmar que não houve alterações. Compare no modo Snapshots.</p>'
     } else {
       const filter = state.filter || ''
       const selected = changes.filter(item => tab === 'code' ? !docPath(item) : tab === 'memory' ? docPath(item) :

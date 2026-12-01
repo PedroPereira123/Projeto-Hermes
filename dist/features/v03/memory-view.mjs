@@ -7,6 +7,7 @@ const checkbox = (name, value, label, checked = false) => '<label class="inline"
 const sourceNames = {git: 'Revisão Git', worktree: 'Worktree local'}
 const states = {tracked: 'Versionado', modified: 'Modificado', untracked: 'Não rastreado', removed: 'Removido', ignored: 'Ignorado', unavailable: 'Indisponível'}
 const relationState = {ambiguous: 'ambíguo', missing: 'não encontrado', 'unsupported-attachment': 'anexo não disponível'}
+const worktreeStates = {...states, unchanged: 'Sem alteração local', not_consulted: 'Não consultado'}
 const ancestor = (file, ext) => file.endsWith(ext) ? file.slice(0, -ext.length) : file
 const textLink = (url, title) => safeHref(url) ? '<a class="textlink" target="_blank" rel="noopener noreferrer" href="' + safeHref(url) + '">' + esc(title) + '</a>' : esc(title)
 
@@ -26,7 +27,9 @@ export function sourceView(state) {
     options(choices, source.source) + '</select></label><fieldset><legend>Raízes autorizadas</legend>' + rootChoices +
     '</fieldset><label>Excluir caminhos relativos, separados por vírgula<input name="exclude" maxlength="3000" value="' + esc(state.exclude?.join(', ') || '') + '"></label>' +
     '<div class="row wrap"><button name="intent" value="preview">Prévia</button><button class="primary" name="intent" value="confirm">Associar e indexar</button></div></form>' +
-    '<p class="muted">Fonte ' + esc(source.repository || 'local') + ' · ' + (source.includeUncommitted ? 'alterações locais autorizadas' : 'conteúdo versionado') + '</p>' +
+    '<p class="muted">Fonte ' + esc(source.repository || 'local') + ' · ' + (source.includeUncommitted ? 'alterações locais autorizadas' : 'conteúdo versionado') +
+    (source.trust === 'strict' ? ' · modo estrito (só objetos Git)' : '') +
+    (source.via === 'bridge' ? ' · ponte local · ' + esc(source.device) + ' · ' + (source.connected ? 'conectada' : 'desconectada') : source.via === 'server' ? ' · lida pelo servidor' : '') + '</p>' +
     (state.preview ? '<p>Prévia · ' + state.preview.documents.length + ' documentos</p><ul>' + state.preview.documents.slice(0, 12).map(item => '<li>' + esc(item.path + ' · ' + item.category) + '</li>').join('') + '</ul>' : '') + initialize)
 }
 
@@ -78,7 +81,8 @@ function renderNote(note, state, nodes) {
     (ref.relation ? ' · ' + esc(ref.relation) : '') + '</small></li>').join('')
   const metadata = fields([['Caminho', esc(note.path)], ['ID', esc(note.id || '—')], ['Categoria', esc(note.category)],
     ['Tags', esc(note.tags.join(', ') || '—')], ['Origem', esc(sourceNames[note.source] || note.source)], ['Estado', esc(states[note.state] || '—')],
-    ['Commit', esc(note.commit || 'Indisponível')], ['Modificação no disco', esc(note.modified || '—')], ['Hash do conteúdo', esc(note.hash)]])
+    ['Commit', esc(note.commit || 'Indisponível')], [note.source === 'git' ? 'Data do commit consultado' : 'Modificação no disco', esc(note.modified || '—')],
+    ['Estado no worktree', esc(worktreeStates[note.worktreeState] || '—')], ['Hash do conteúdo', esc(note.hash)]])
   const history = state.history?.map(entry => '<li>' + control('historical', entry.commit, entry.commit.slice(0, 12)) + ' ' + esc(entry.subject) + '</li>').join('')
   const recovery = note.type === 'checkpoint' && typeof note.metadata.recoverable_commit === 'string' ?
     '<details open><summary>Recuperação do checkpoint</summary><p>Commit declarado <code>' + esc(note.metadata.recoverable_commit) +

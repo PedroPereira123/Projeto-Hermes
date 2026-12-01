@@ -146,7 +146,7 @@ export function createApp(config, {fetch, now = Date.now} = {}) {
       }
       if (!config.memoryBindings) return error(res, 404, 'memory_disabled', 'Memória local desabilitada.')
       if (!authenticated(req)) return error(res, 401, 'unauthenticated', 'Informe a chave de acesso local.')
-      return send(res, 200, await memory(name, req.method, url.searchParams, () => readBody(req)))
+      return localMemory(req, res, name, url)
     }
     if (!route.startsWith('/api/integrations/github/')) return error(res, 404, 'not_found', 'Rota inexistente.')
     if (config.mode === 'readonly' && !authenticated(req)) return error(res, 401, 'unauthenticated', hermes ? 'Entre para continuar.' : 'Informe a chave de acesso local.')
@@ -242,6 +242,13 @@ export function createApp(config, {fetch, now = Date.now} = {}) {
     }
     if (!config.memoryBindings && !bridged.length) return error(res, 404, 'memory_disabled', 'Memória local desabilitada.')
     if (name === 'initialize' && !['owner', 'admin'].includes(role)) return error(res, 403, 'forbidden', 'Inicializar o vault exige administração do projeto.')
+    return send(res, 200, await memory(name, req.method, url.searchParams, () => readBody(req), {signal: abort.signal}))
+  }
+
+  // Sem contas: o cancelamento do navegador também interrompe a consulta local.
+  async function localMemory(req, res, name, url) {
+    const abort = new AbortController()
+    res.on('close', () => { if (!res.writableEnded) abort.abort() })
     return send(res, 200, await memory(name, req.method, url.searchParams, () => readBody(req), {signal: abort.signal}))
   }
 
