@@ -70,7 +70,7 @@ node scripts/meta-audit/vault-links.mjs vault
 
 ## Pendências que o auditor deve conhecer
 
-- REM-001: travamento intermitente do CI no Windows, sem causa identificada.
+- REM-001: travamento intermitente do CI no Windows. Causa provável identificada em 2026-12-01 (hook de limpeza do teste de coexistência removia a pasta antes de fechar o servidor; EBUSY no Windows deixava o servidor escutando) e corrigida no teste; **aberto** até o CI do Windows passar em execuções repetidas. O processo que mantém a pasta em uso por alguns segundos depois do fechamento não foi identificado.
 - REM-004: falha intermitente do primeiro acesso, sem causa identificada.
 - REM-005: verificado com dados reais na sandbox; não cobertos: responsáveis > 20, campos > 50, iteração, Project de organização, token fine-grained em repositório privado.
 - REM-013: item arquivado no Project não vem da API e aparece como "não encontrado".

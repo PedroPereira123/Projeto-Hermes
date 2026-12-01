@@ -278,4 +278,18 @@ A importação inicial grava o mesmo nos dois casos (145 linhas, 61 nós). Evid�
 
 **CI de `17df9a3` (run 46655231942): falhou** em Node 22.13.0 (Ubuntu e Windows) e Node 24 (Ubuntu e Windows); Node 26 aprovado. Reproduzido localmente com Node 24.23.0 e 22.13.0 portáteis (zips oficiais de nodejs.org, SHA-256 conferido, autorizados pelo responsável): os testes de servidor de REM-014 chamam o serviço sem `userId`, e `note()` passava `undefined` ao SQLite; o Node 26 grava NULL, o 22 e o 24 recusam ("cannot be bound to SQLite parameter"). Na API real o usuário sempre existe, mas `note()` passou a converter `undefined` em NULL. Com isso, Node 22.13.0, 24.23.0 e 26.13.1 em modo CI: 287 testes, 285 aprovados, 0 falhas, 2 pulados. Lição registrada: a validação local deste bloco rodou só no Node 26; o mínimo declarado precisa ser exercitado antes de publicar.
 
-**Próximo passo:** publicar, CI completo e pacote definitivo para a auditoria independente.
+**CI de `78f47a3` (run 46657705002):** Ubuntu ×3 aprovados (REM-014 confirmado nos três Nodes); **os dois jobs Windows travaram de novo (REM-001) e foram cancelados pelo limite de 10 min**. O GitHub CLI foi instalado e autenticado pelo responsável nesta etapa, o que permitiu ler os logs.
+
+**REM-001, evidência nova (primeira vez com a falha visível):** nos dois jobs Windows, `tests/claude-github-audit-v030.test.mjs` imprimiu `✖ coexistência: GitHub readonly e Atlas Memory…` com `EBUSY: resource busy or locked, rmdir …tlas-coexist-…` no hook `after`, e o diagnóstico de processo vivo mostrou `TCPServerWrap` (servidor escutando em 127.0.0.1) e dois `PipeWrap` (stdout e stderr do próprio arquivo).
+
+**Causa identificada:** no teste de coexistência, o hook que remove a pasta temporária era registrado **antes** do hook que fecha o servidor. Os hooks `after` rodam na ordem de registro; no Windows, a remoção falha com EBUSY enquanto a pasta do repositório ainda está em uso, o hook lança, o hook seguinte (fechar o servidor) **não roda**, e o servidor mantém o processo do arquivo vivo até o cancelamento. A intermitência vem da corrida: se a pasta já estiver liberada, a remoção passa e nada trava. Mecanismo reproduzido localmente com um teste mínimo (pasta em uso por um processo filho + servidor): o hook 2 não roda e o processo só termina quando é morto; com a ordem corrigida, termina em 4 s.
+
+**Correção (só no teste, nenhum critério alterado):** um único hook fecha o servidor e depois remove a pasta com novas tentativas (`maxRetries`). Localmente o teste passou a levar 2 a 4 s (antes ~1 s): a pasta continua em uso por alguns segundos depois do fechamento do servidor; **o processo que a segura não foi identificado** (hipóteses: o `git cat-file --batch` terminando depois de entregar a resposta ou manutenção automática do Git disparada pelos commits do próprio teste). Os demais testes com remoção em `after` foram conferidos: nenhum registra servidor depois da remoção.
+
+**Estado de REM-001:** causa provável identificada e corrigida; **mantido como risco aberto** até o CI do Windows passar em execuções repetidas.
+
+**Observação:** com Node 22.13.0 local, a suíte completa em modo CI imprimiu `[processo-vivo]` para `tests/v04-memory-git.test.mjs` após 95 s, mas o arquivo terminou. Sozinho ele leva 76 s, todos dentro de testes (um de 32 s e outro de 18 s, de orçamento de tempo): é lentidão sob carga, não recurso preso.
+
+**Validação local depois das correções:** Node 22.13.0 em modo CI, 287 testes, 285 aprovados, 0 falhas, 2 pulados; teste de coexistência aprovado em 22.13.0, 24.23.0 e 26.13.1.
+
+**Próximo passo:** publicar, CI completo (com reexecução para amostrar REM-001) e pacote definitivo para a auditoria independente.
