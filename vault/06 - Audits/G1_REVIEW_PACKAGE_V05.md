@@ -66,7 +66,34 @@ O teste "inventário" falha se surgir outra chamada a `applyChanges` sem verific
 
 ## 4. Resultado das mutações (E2)
 
-RESULTADO_MUTACOES
+Campanha final em  (Windows 10, Node 26.13.1). Evidência em  (TSV por mutação e resumo JSON).
+
+| Resultado | Quantidade |
+|---|---|
+| Mutações geradas | 855 |
+| Mortas | 834 |
+| Equivalentes, com justificativa | 21 |
+| Sobreviventes | 0 |
+| Tempo esgotado (não conta como detecção) | 0 |
+| Inválidas | 0 |
+
+**Quem detectou as 834 mortas:**
+- só os testes gerados: 223;
+- só a matriz E1, independente da tabela: 354;
+- ambos: 252;
+- só os testes HTTP do E1, do E3 ou a regressão da v0.4: 5.
+
+**Tipos de mutação:**
+- remoção de linhas e transições;
+- papel mínimo rebaixado;
+- servidor aberto ao cliente;
+- ampliação a observador e a agente;
+- transições indevidas;
+- remoção e abertura de selos e travas;
+- autoria removida;
+- 35 mutações no código (origem, histórico, completude, condições, propriedade).
+
+**Histórico da campanha:** a primeira rodada (847 mutações) deixou 40 sobreviventes. Eles foram cobertos por testes novos e por duas regras (eventos imutáveis; histórico sem transição negado). As 21 restantes são equivalentes, com motivo registrado no executor e no resumo. **Revisor: confira se cada equivalência se sustenta.**
 
 ## 5. Riscos e limitações conhecidos (para confirmar ou refutar)
 1. **Carimbo com edição pendente.**

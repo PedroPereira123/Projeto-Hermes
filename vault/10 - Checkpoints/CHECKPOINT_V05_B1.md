@@ -37,9 +37,9 @@ Leia este checkpoint, o [[PLAN-V05-B1]] e o pacote de revisão [[G1-REVIEW-V05]]
 | E5: aceitação dos ADR-V05-002 a 005 | `9bd29e7` | feito (`proposed` → `accepted`, com estado anterior, data e autoria do aceite; texto das decisões inalterado) |
 | Esquema declarado, tabela, testes vermelhos (E1, E3) | `7df3eff` | feito; execução vermelha em `docs/evidence/v05-b1/01-red-before-implementation.txt` |
 | Verificador, autoridade do servidor, autoria do servidor, matriz E1, executor de mutações | `af4fc59` | feito; `npm test` 328 (326 aprovados, 2 pulados, 0 falhas); navegador 37/37 |
-| Mutações (E2) | — | em execução; resultado em `docs/evidence/v05-b1/mutations/` |
-| Documentação (AGENTS.md, AUTH-ARCH, DATA_MODEL, riscos, homologação) | — | pendente |
-| Pacote para o Codex | — | pendente |
+| Mutações (E2), cobertura dos sobreviventes | `5433393` | feito; campanha final: 855 mutações, 834 mortas, 21 equivalentes justificadas, 0 sobreviventes, 0 tempo esgotado |
+| Documentação (AGENTS.md, AUTH-ARCH, DATA_MODEL, riscos, homologação) | `5433393` | feito |
+| Pacote para o Codex ([[G1-REVIEW-V05]]) | este commit | pronto; npm test 352 (350/2/0) em `5433393`; navegador 37/37 medido em `af4fc59` (reexecutar no CI do PR) |
 
 ## Decisões de implementação tomadas no B1
 1. **Tabela com papéis explícitos por ato**, não "papel mínimo" ordenado: o papel `agent` é lateral, não fica abaixo de colaborador.
@@ -63,4 +63,7 @@ Leia este checkpoint, o [[PLAN-V05-B1]] e o pacote de revisão [[G1-REVIEW-V05]]
 | Repositório gravava sem verificador | Exige verificador ou autoridade interna | E3 |
 
 ## Próximo passo
-Concluir E2 (corrigir sobreviventes com testes), a documentação, a evidência de CI no PR e o pacote [[G1-REVIEW-V05]] para o Codex.
+1. Abrir o PR do B1 contra a `main`, quando o proprietário autorizar, para rodar o CI completo, incluindo o job de mutações.
+2. Entregar [[G1-REVIEW-V05]] ao Codex.
+
+O parecer máximo continua sendo "G1 parcial: núcleo". Sem merge, sem B2 e sem credenciais reais.

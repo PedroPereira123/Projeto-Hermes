@@ -1,0 +1,101 @@
+{
+ "total": 855,
+ "byStatus": {
+  "MORTA": 834,
+  "EQUIVALENTE": 21
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 443
+  },
+  "remocao-selo": {
+   "MORTA": 35,
+   "EQUIVALENTE": 2
+  },
+  "papel-minimo": {
+   "MORTA": 14,
+   "EQUIVALENTE": 1
+  },
+  "ampliacao-agente": {
+   "MORTA": 37,
+   "EQUIVALENTE": 4
+  },
+  "ampliacao-observador": {
+   "MORTA": 35,
+   "EQUIVALENTE": 2
+  },
+  "servidor-para-cliente": {
+   "MORTA": 101,
+   "EQUIVALENTE": 2
+  },
+  "transicao-indevida": {
+   "MORTA": 115,
+   "EQUIVALENTE": 7
+  },
+  "autoria": {
+   "MORTA": 24
+  },
+  "origem": {
+   "MORTA": 3
+  },
+  "historico": {
+   "MORTA": 3
+  },
+  "completude": {
+   "MORTA": 4,
+   "EQUIVALENTE": 1
+  },
+  "transicao": {
+   "MORTA": 1
+  },
+  "papel": {
+   "EQUIVALENTE": 1,
+   "MORTA": 3
+  },
+  "selo": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "MORTA": 3,
+   "EQUIVALENTE": 1
+  },
+  "condicao": {
+   "MORTA": 11
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 223,
+  "E1Matriz": 354,
+  "ambos": 252,
+  "outros": 5
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "min:approvals.history:historico": "Acrescentar ao histórico exige mudança de situação (entrada sem transição é negada), e mudar a situação da solicitação é de quem aprova.",
+  "min:decisions.status:Aprovada>Rejeitada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Aprovada>Substituída": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Rejeitada>Aprovada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Rejeitada>Substituída": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Substituída>Aprovada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:decisions.status:Substituída>Rejeitada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "min:evidence.verification:verified>declared": "A trava evidenceVerified sela o campo verification de evidência verificada para quem aprova.",
+  "obs:snapshots.campos": "A trava always de snapshots exige quem aprova para qualquer alteração.",
+  "agente:snapshots.campos": "A trava always de snapshots exige quem aprova para qualquer alteração.",
+  "obs:syncRuns.campos": "A trava always de syncRuns exige quem aprova para qualquer alteração.",
+  "agente:syncRuns.campos": "A trava always de syncRuns exige quem aprova para qualquer alteração.",
+  "rm-trava:connections:always:create+update+delete": "Conexões têm criação e exclusão sem papéis e todos os campos do servidor: a trava é redundante.",
+  "abre:connections.create": "A trava always e os campos do servidor continuam negando a criação.",
+  "agente:connections.create": "A trava always e os campos do servidor continuam negando a criação.",
+  "abre:connections.delete": "A trava always (exclusão) continua negando.",
+  "agente:connections.delete": "A trava always (exclusão) continua negando.",
+  "abre-trava:connections:always:create+update+delete": "Idem: criação e exclusão sem papéis e campos do servidor continuam negando.",
+  "codigo:11:completude": "O campo desconhecido também é negado pela checagem de caminhos não declarados (undeclaredPaths).",
+  "codigo:15:papel": "A tabela já restringe a criação de projetos ao proprietário (projects.create).",
+  "codigo:23:servidor": "Sem o desvio, identificador e campo fixo caem em \"Campo sem regra\" e continuam negados."
+ }
+}
