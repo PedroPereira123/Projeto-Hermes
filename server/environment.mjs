@@ -19,3 +19,11 @@ export function checkEnvironment({nodeVersion = process.versions.node, gitAvaila
   if (!gitAvailable) warnings.push('Git não encontrado no PATH: a memória Git fica indisponível nesta máquina. Instale o Git para usá-la.')
   return {ok: errors.length === 0, errors, warnings}
 }
+
+// Uso nos pontos de entrada (servidor e CLI): avisos no stderr; Node antigo encerra com mensagem clara antes de carregar o restante.
+export function requireEnvironment({exit = process.exit, error = console.error, warn = console.warn, ...options} = {}) {
+  const result = checkEnvironment(options)
+  for (const warning of result.warnings) warn('Aviso: ' + warning)
+  if (!result.ok) { for (const message of result.errors) error(message); exit(1) }
+  return result
+}

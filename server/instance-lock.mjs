@@ -4,7 +4,8 @@
 // Limitação: o PID pode ser reaproveitado pelo SO por outro processo; nesse caso a trava parece viva e é recusada (lado seguro).
 import os from 'node:os'
 import path from 'node:path'
-import {mkdirSync, openSync, writeSync, closeSync, readFileSync, rmSync} from 'node:fs'
+import {randomBytes} from 'node:crypto'
+import {mkdirSync, openSync, writeSync, closeSync, readFileSync, rmSync, linkSync} from 'node:fs'
 
 export const LOCK_NAME = 'hermes.lock'
 export const RECOVER_FLAG = '--recuperar-trava'
@@ -35,9 +36,19 @@ export function acquireInstanceLock(dir, {kind = 'server', recover = false, host
   if (!KINDS.includes(kind)) throw TypeError('kind inválido')
   mkdirSync(dir, {recursive: true})
   const file = lockPath(dir), info = {host, pid, startedAt: new Date(now()).toISOString(), kind}
+  // Criação atômica com conteúdo completo: grava um temporário exclusivo e o publica com link() (EEXIST se a trava já existe).
+  // Assim ninguém lê uma trava vazia. Fallback: em sistemas de arquivos sem hard link (por exemplo exFAT/FAT em SSD externo) usa
+  // 'wx' direto; nesse caso há uma janela mínima com a trava vazia, e um leitor a trata como inválida (recusa, lado seguro).
   const create = () => {
-    const fd = openSync(file, 'wx')
+    const temporary = file + '.' + pid + '.' + randomBytes(6).toString('hex')
+    const fd = openSync(temporary, 'wx')
     try { writeSync(fd, JSON.stringify(info)) } finally { closeSync(fd) }
+    try { linkSync(temporary, file) } catch (error) {
+      if (error.code === 'EEXIST') throw error
+      if (!['EPERM', 'ENOSYS', 'ENOTSUP', 'EOPNOTSUPP', 'EXDEV', 'EACCES'].includes(error.code)) throw error
+      const direct = openSync(file, 'wx')
+      try { writeSync(direct, JSON.stringify(info)) } finally { closeSync(direct) }
+    } finally { rmSync(temporary, {force: true}) }
   }
   try { create() } catch (error) {
     if (error.code !== 'EEXIST') throw error

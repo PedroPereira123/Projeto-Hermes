@@ -2,12 +2,16 @@
 import path from 'node:path'
 import {createInterface} from 'node:readline/promises'
 import {existsSync, rmSync} from 'node:fs'
-import {openRepository, restoreDatabase} from './persistence/repository.mjs'
-import {createAuth} from './auth/auth.mjs'
-import {dataDirectory} from './data-dir.mjs'
-import {inspectDatabase, formatReport} from './persistence/inspect.mjs'
-import {acquireInstanceLock, RECOVER_FLAG} from './instance-lock.mjs'
-import {encryptFile, restoreEncrypted, verifyEncrypted, MIN_PASSPHRASE} from './persistence/backup-crypto.mjs'
+const {requireEnvironment} = await import('./environment.mjs')
+
+// Node antigo: mensagem clara antes de carregar node:sqlite (os módulos abaixo são importados dinamicamente).
+requireEnvironment({warn: () => {}})
+const {openRepository, restoreDatabase} = await import('./persistence/repository.mjs')
+const {createAuth} = await import('./auth/auth.mjs')
+const {dataDirectory} = await import('./data-dir.mjs')
+const {inspectDatabase, formatReport} = await import('./persistence/inspect.mjs')
+const {acquireInstanceLock, RECOVER_FLAG} = await import('./instance-lock.mjs')
+const {encryptFile, restoreEncrypted, verifyEncrypted, MIN_PASSPHRASE} = await import('./persistence/backup-crypto.mjs')
 
 // --recuperar-trava confirma a recuperação de uma trava obsoleta (mesmo host, PID inexistente).
 const args = process.argv.slice(2), recover = args.includes(RECOVER_FLAG) || process.env.ATLAS_RECUPERAR_TRAVA === '1'
@@ -16,6 +20,7 @@ const [command, argument] = positional
 const dataDir = dataDirectory(process.env)
 const database = path.join(dataDir, 'hermes.db')
 const usage = 'Uso: npm run hermes -- backup | verify [arquivo.db] | restore <cópia.db> | reset-password <usuário>\n  backup-cifrado [destino.enc] | restore-cifrado <arquivo.enc> | verify-cifrado <arquivo.enc>  (frase em HERMES_BACKUP_PASSPHRASE ou na entrada padrão, mínimo ' + MIN_PASSPHRASE + ' caracteres)\nverify e restore só aceitam banco parado ou cópia autocontida (sem WAL/journal); verify não migra nem corrige.\nbackup, verify (do banco padrão), restore e os comandos cifrados recusam se o servidor estiver ativo (trava hermes.lock); ' + RECOVER_FLAG + ' confirma a recuperação de trava obsoleta.'
+const REVERSAL = 'Atenção: restaurar uma cópia anterior pode reverter revogações de credenciais de agente e desativações de contas feitas depois da cópia. Revise as contas e credenciais (npm run hermes -- agent credential list <usuário>) e revogue o que for devido.'
 const ENCRYPTED = ['backup-cifrado', 'restore-cifrado', 'verify-cifrado']
 
 // Exclusão com o servidor: a CLI segura a trava durante a operação (kind 'cli'); servidor ativo ou outra operação a recusam.
@@ -81,6 +86,7 @@ try {
       }
       if (!result.report.ok) console.log('Atenção: a cópia tem achados de verificação (nada foi corrigido):\n' + formatReport(result.report))
       console.log('Banco restaurado.' + (result.previous ? ' O anterior foi guardado em ' + result.previous : ''))
+      console.log(REVERSAL)
     })
   } else if (command === 'restore' && argument) {
     // A cópia inspecionada é a instalada (ver restoreDatabase). Falha de estrutura, versão, integridade, isolamento ou
@@ -95,6 +101,7 @@ try {
       }
       if (!result.report.ok) console.log('Atenção: a cópia tem achados de verificação (nada foi corrigido):\n' + formatReport(result.report))
       console.log('Banco restaurado.' + (result.previous ? ' O anterior foi guardado em ' + result.previous : ''))
+      console.log(REVERSAL)
     })
   } else if (command === 'reset-password' && argument) {
     // A senha vem do ambiente ou da entrada padrão, nunca de um argumento que fique no histórico.

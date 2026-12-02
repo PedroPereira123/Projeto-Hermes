@@ -169,6 +169,11 @@ for (const signal of ['SIGTERM', 'SIGINT']) test('AC-24: ' + signal + ' desliga 
   const dir = await temp(t), data = path.join(dir, 'dados')
   const server = await startServer({ATLAS_DATA_DIR: data})
   assert.ok(existsSync(lockFile(data)))
+  // Grava algo antes do sinal: o proprietário é criado pela rota de configuração (A-09).
+  const setupCode = /Código de configuração desta execução: (\S+)/.exec(server.output())?.[1]
+  assert.ok(setupCode, server.output())
+  const setup = await fetch('http://127.0.0.1:' + server.port + '/api/hermes/setup', {method: 'POST', headers: {'content-type': 'application/json', 'x-atlas-request': '1'}, body: JSON.stringify({code: setupCode, username: 'dono-teste', password: 'senha-do-dono-12345'})})
+  assert.equal(setup.status, 200)
   server.child.kill(signal)
   const {code} = await server.exit
   assert.equal(code, 0, server.output())
@@ -177,6 +182,7 @@ for (const signal of ['SIGTERM', 'SIGINT']) test('AC-24: ' + signal + ' desliga 
   assert.ok(!existsSync(wal) || statSync(wal).size === 0, 'sem -wal com conteúdo')
   const db = new DatabaseSync(path.join(data, 'hermes.db'), {readOnly: true})
   assert.equal(db.prepare('SELECT count(*) AS n FROM workspace').get().n, 1)
+  assert.equal(db.prepare("SELECT count(*) AS n FROM users WHERE username = 'dono-teste'").get().n, 1, 'o dado gravado antes do sinal está no banco principal')
   assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok')
   db.close()
   assert.match(server.output(), /encerrad/i)
