@@ -47,7 +47,9 @@ test('INF-06: busy que se resolve numa nova tentativa não gera aviso', t => {
   const reader = holdReader(file)
   db.exec('INSERT INTO t VALUES (2)')
   const warnings = []
-  const result = checkpointOnShutdown(db, {...fast, sleep: () => { if (reader.isOpen) { reader.exec('ROLLBACK'); reader.close() } }, warn: m => warnings.push(m)})
+  // `DatabaseSync#isOpen` só existe a partir do Node 22.15 (o CI cobre 22.13): o estado do leitor é controlado aqui.
+  let readerOpen = true
+  const result = checkpointOnShutdown(db, {...fast, sleep: () => { if (readerOpen) { readerOpen = false; reader.exec('ROLLBACK'); reader.close() } }, warn: m => warnings.push(m)})
   assert.equal(result.ok, true)
   assert.equal(result.attempts, 2)
   assert.deepEqual(warnings, [])
