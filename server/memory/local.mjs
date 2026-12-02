@@ -8,7 +8,7 @@ const sort = (a, b) => a < b ? -1 : a > b ? 1 : 0
 const cancelled = () => failure('Indexação cancelada.', 499)
 
 // "strict" (repositório não confiável): só objetos Git; nenhum arquivo do worktree é aberto.
-export async function createLocalVault(directory, roots, {exclude = [], git, includeUncommitted = false, strict = false, maximum = 1000, budget = 10 * 1024 * 1024, timeBudgetMs = 20000} = {}) {
+export async function createLocalVault(directory, roots, {exclude = [], git, includeUncommitted = false, strict = false, maximum = 1000, budget = 10 * 1024 * 1024, timeBudgetMs = 20000, hooks = {}} = {}) {
   const root = await realpath(directory)
   if (!Array.isArray(roots) || !roots.length || roots.some(item => !safePath(item)) || !Array.isArray(exclude) || exclude.some(item => !safePath(item))) throw failure('Raiz documental ou exclusão inválida.')
   if (strict && (!git || includeUncommitted)) throw failure('O modo estrito lê somente objetos Git commitados.')
@@ -110,9 +110,13 @@ export async function createLocalVault(directory, roots, {exclude = [], git, inc
           const fingerprint = [info.dev, info.ino, info.size, info.mtimeMs, info.ctimeMs, head, state].join(':')
           const cached = cache.get(file)
           if (!force && cached?.fingerprint === fingerprint) { replacement.set(file, cached); continue }
+          await hooks.beforeOpen?.(file)
           handle = await open(filename, constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0))
+          // R-02: a decisão vem do descritor aberto (fstat), não do caminho, para não haver janela entre verificar e ler.
           const opened = await handle.stat()
-          if (!opened.isFile() || !sameFile(info, opened) || await verified(file) !== filename) throw failure('Documento alterado durante leitura.')
+          if (!opened.isFile()) throw failure('Documento indisponível.')
+          if (opened.nlink > 1) throw Object.assign(failure('Arquivo com mais de um link físico recusado: o conteúdo pode estar fora da raiz autorizada.'), {reason: 'Arquivo com mais de um link físico (nlink > 1) recusado: o conteúdo pode estar fora da raiz autorizada.'})
+          if (!sameFile(info, opened) || await verified(file) !== filename) throw failure('Documento alterado durante leitura.')
           const buffer = Buffer.alloc(info.size + 1)
           const {bytesRead} = await handle.read(buffer, 0, buffer.length, 0)
           if (bytesRead !== info.size || buffer.subarray(0, bytesRead).includes(0)) throw failure('Documento indisponível.')
@@ -120,7 +124,7 @@ export async function createLocalVault(directory, roots, {exclude = [], git, inc
           const note = parseNote(file, content, {state, worktreeState: state, modified: info.mtime.toISOString(), source: 'worktree', commit: null})
           replacement.set(file, {fingerprint, note})
           parsed++
-        } catch { unavailable.push({path: file, state: 'unavailable'}) }
+        } catch (error) { unavailable.push({path: file, state: 'unavailable', ...(error.reason && {reason: error.reason})}) }
         finally { await handle?.close() }
       }
     }
