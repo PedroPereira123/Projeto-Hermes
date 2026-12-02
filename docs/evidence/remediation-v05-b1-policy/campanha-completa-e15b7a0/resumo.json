@@ -1,0 +1,17 @@
+{
+ "total": 2788,
+ "byStatus": {
+  "MORTA": 2619,
+  "EQUIVALENTE": 169
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "novosOuDiferentesDaCampanhaAnterior": [
+  [
+   "min:evidence.verification:imported>declared",
+   null,
+   "MORTA"
+  ]
+ ]
+}

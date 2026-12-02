@@ -101,3 +101,13 @@ Run 46764052441 (sobre `a10ff31`): Linux verde; Windows falhou em 3 testes **meu
 - **`imported → declared` só para quem aprova:** impacto avaliado (1 decisão em 6.680; sem efeito na interface; proveniência preservada), **não implementado**: quebraria o teste do Codex `Risco 4`, que deve ser preservado. Decisão pendente (A/B/C em `IMPACTO_imported-declared.md`; patch pronto).
 - **Política de arquivo inválido:** confirmada — recusa integral, sem quarentena parcial.
 - **Versão final candidata do código:** `9d92271` (depois dele só documentação). `npm test` 523/523; navegador 37/37; smoke; testes do Codex 12/12; campanha 2.787 mutações sem sobreviventes (cópias isoladas).
+
+
+## Terceira rodada (2026-12-02): política `imported → declared`, golden estruturalmente válida
+Relatório: `docs/evidence/remediation-v05-b1-policy/RELATORIO.md`. Handoff: `vault/09 - Handoffs/HANDOFF_REAUDIT_V05_B1.md`. Decisão: `vault/03 - Decisions/DA-V05-B1-01-IMPORTED-DECLARED.md`.
+
+- **Código final candidato: `9e8bc18`** (`server/` e `dist/` iguais a `e15b7a0`). `npm test` 531/531; navegador 37/37; smoke; 0 arquivos abertos; testes do Codex idênticos (blobs conferidos).
+- **DA-V05-B1-01 (opção A, condicionada à revisão do Codex):** `imported → declared` só para proprietário e administração; teste original do Codex ("Risco 4") preservado, rodado sob a política anterior e excluído da execução normal só pelo nome; proibição ao colaborador e permissão a quem aprova cobertas em testes separados.
+- **Seis estados sintéticos da reauditoria (`golden-estrutura.json`, `e85573d`):** eram registros gerados com estrutura aninhada inválida (`nodes.external`, `snapshots.nodes`); `fill` agora respeita o tipo declarado; teste de validade estrutural de toda a golden; 0 expectativas de autorização mudaram. A investigação das transições do agente a partir de estado ausente foi mantida **à parte** (não resolve a ressalva).
+- **Mutações:** completa em `e15b7a0` (2.788: 2.619 mortas, 169 equivalentes, 0 sobreviventes) e 605 afetadas revalidadas em `9e8bc18` (idênticas). Sempre em cópias isoladas.
+- **Pendências:** revisão do Codex (política, inspeção de bancos, golden estrutural); `verify` não repara nada; REM-004 aberto. Sem merge, sem B2, sem credenciais reais.

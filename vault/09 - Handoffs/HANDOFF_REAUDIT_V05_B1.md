@@ -15,12 +15,12 @@ related_documents: [CP-V05-B1, ADR-V05-001, G1-REVIEW-V05]
 ## Objetivo
 Confirmar ou refutar **somente** o que foi alterado na remediação dos achados A-01 a A-04 da sua auditoria (`audit/v0.5-g1-core`, `78c3238`) e decidir se o parecer "NÃO APTO" para o **G1 parcial: núcleo** pode mudar. Sem merge, sem B2, sem credenciais reais, sem G1 integral.
 
-## Onde olhar (código final candidato: `e15b7a0`; depois dele só documentação)
+## Onde olhar (código final candidato: `9e8bc18`; depois dele só documentação)
 ```
 git fetch origin
 git diff 727e36f e15b7a0 -- server dist tests scripts
 ```
-Atualização: código final candidato agora é `e15b7a0` (ver as seções "Segunda remediação" e "Terceira rodada" abaixo). Leia primeiro `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md` (rastreabilidade A-01 a A-04, defeitos, lacunas, riscos).
+Atualização: código final candidato agora é `9e8bc18` (ver as seções "Segunda remediação" e "Terceira rodada" abaixo). Leia primeiro `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md` (rastreabilidade A-01 a A-04, defeitos, lacunas, riscos).
 
 ## O que verificar, por achado
 
@@ -57,7 +57,7 @@ Leia `docs/evidence/remediation-v05-b1-ci/`.
 
 
 ## Terceira rodada: política `imported → declared`, inspeção de bancos e seis estados sintéticos
-Código final candidato: **`e15b7a0`**. Evidência: `docs/evidence/remediation-v05-b1-policy/` (relatório, execuções e campanha). Decisão: `vault/03 - Decisions/DA-V05-B1-01-IMPORTED-DECLARED.md`.
+Código final candidato: **`9e8bc18`** (`server/` e `dist/` idênticos aos de `e15b7a0`, onde rodou a campanha completa; a correção da golden foi revalidada em `9e8bc18` nas 605 mutações afetadas). Evidência: `docs/evidence/remediation-v05-b1-policy/` (relatório, execuções e campanha). Decisão: `vault/03 - Decisions/DA-V05-B1-01-IMPORTED-DECLARED.md`.
 
 ### 1. Nova política (`DA-V05-B1-01`) — peça a sua revisão
 - **O que mudou:** uma linha em `server/auth/permission-table.mjs`; `imported → declared` é de proprietário e administração. Matriz golden: 1 de 6.680 decisões muda (colaborador `A → N`).
@@ -68,16 +68,16 @@ Código final candidato: **`e15b7a0`**. Evidência: `docs/evidence/remediation-v
 ### 2. Mecanismo de inspeção de bancos
 `server/persistence/inspect.mjs` + `npm run hermes -- verify [arquivo.db]` (`restore` mostra o relatório da cópia como aviso, sem bloquear). Confirme: somente leitura (`readOnly`, sem migrar nem criar arquivos auxiliares; testes comparam SHA-256 e listagem da pasta), cobertura dos achados (esquema/enum/tipo, identidade, projeto, integridade e chaves estrangeiras do SQLite, domínio fatal) e se aceita o aviso não bloqueante no `restore`. Testes: `tests/v05-database-inspection.test.mjs` (5) e a demonstração com banco criado pelo código antigo (`remediation-v05-b1-ci/verify-banco-criado-pelo-codigo-antigo.txt`). **Não** há reparo, quarentena de dados já gravados nem varredura na abertura do servidor — decisão a tomar, se desejar.
 
-### 3. Os seis estados sintéticos da matriz golden
-Interpretei "seis estados sintéticos inválidos" como as **seis decisões `A` do agente em contextos `sem-<campo>`** (registro sem o campo de estado; transição "ausente → valor" na alteração). Se você se referia a outros, avise. Lista e alcançabilidade (reproduzidas em `tests/v05-golden-synthetic-states.test.mjs`):
+### 3. Os seis estados sintéticos da golden (ressalva da reauditoria) — corrigidos
+**Correção de interpretação:** numa versão anterior deste handoff eu li "seis estados sintéticos" como transições do agente. Estava errado. Conforme `golden-estrutura.json` (reauditoria, `e85573d`), são **seis registros sintéticos gerados pela minha `fill()` com estrutura aninhada inválida**: `nodes.external` (`campo`/`limpar` × `base`/`github`: `ownedFields` e `previousIdentities` com texto no lugar de lista) e `snapshots.nodes` (`campo`/`limpar`: `blocked` com texto no lugar de objeto, `criteria` com texto no lugar de lista).
+- **Causa:** `fill` preenchia toda chave de um objeto com `'x'`, sem olhar o tipo declarado de cada chave.
+- **Correção:** `fill` (agora exportada) é recursiva por tipo: objeto → cada chave pelo seu tipo; lista → um item do tipo declarado; mapa → uma chave (ou lista de mapas, onde o esquema admite); enum → primeiro valor; valor → texto. A golden foi regenerada.
+- **Efeito sobre autorização e mutações:** **0 das 6.680 expectativas mudou** (só os registros; 50 registros mudaram de valor, 6 deles eram inválidos). Classificações de mutação remedidas (1.932; mesmas 164 com diff zero, nenhuma contagem mudou) e 605 mutações afetadas reexecutadas em `9e8bc18`: 579 mortas, 26 equivalentes, 0 sobreviventes. Ver `remediation-v05-b1-policy/RELATORIO.md`, seção 3.
+- **Teste novo** (`tests/v05-authorization-golden.test.mjs`): "validade estrutural: todo registro sintético da golden (atual e resultante) obedece ao esquema declarado" (gerado **e** arquivo versionado) e "o gerador de valores respeita cada tipo declarado" (para todos os campos do esquema).
+- O arquivo do Codex está preservado em `docs/evidence/independent-reaudit-v05-b1/golden-estrutura.json` (não importei o restante da reauditoria).
 
-| Estado | Alcançável? | Efeito |
-|---|---|---|
-| `events.nature: null>agent_claim` e `null>operation` | **Não.** O repositório recusa qualquer alteração de evento ("só acréscimos") antes do verificador. | nenhum |
-| `evidence.verification: null>declared` | Sim: o agente cria evidência sem `verification` e a declara depois. `→ verified` continua 403. | sem escalada |
-| `agentRuns.state: null>started`, `null>interrupted`, `null>finished` | Sim, na **própria** sessão sem `state`. | sem escalada; a sessão alheia/encerrada continua fora do alcance |
-
-O `validate` de domínio não acusa inconsistência nesses registros. **Comportamento não foi alterado** (não houve pedido de política). Pergunta ao Codex: aceitar como está, ou exigir o campo de estado na criação (isso fecharia os quatro, mas é mudança de política e de compatibilidade com registros antigos).
+### 3-B. Investigação adicional, SEPARADA: transições do agente a partir de estado ausente
+**Não resolve a ressalva acima.** Na golden há seis decisões `A` do agente em registros sem campo de estado (`sem-<campo>`). Caracterização em `tests/v05-agent-absent-state-transitions.test.mjs` (sem mudança de comportamento, sem decisão de política): `events.nature: null>agent_claim|operation` **não são alcançáveis** (eventos só recebem acréscimos); `evidence.verification: null>declared` e `agentRuns.state: null>started|interrupted|finished` **são alcançáveis**, sem elevar privilégio (`→ verified` continua 403; só a própria sessão). Pergunta opcional ao Codex: aceitar, ou exigir o campo de estado na criação (mudança de política e de compatibilidade).
 
 ### 4. Evidência desta rodada
 `npm test`, navegador, smoke e campanha: ver `remediation-v05-b1-policy/RELATORIO.md`. CI Windows: causas e correções em `remediation-v05-b1-ci/`.
