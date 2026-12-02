@@ -177,9 +177,11 @@ test('AC-22: trava obsoleta de servidor: CLI e servidor pedem --recuperar-trava;
 const signalOk = process.platform !== 'win32'
 const skipWin = signalOk ? false : 'no Windows, SIGTERM/SIGINT enviados a um subprocesso o encerram à força (sem manipulador); o encerramento é testado pela função de desligamento'
 
+const SETUP_READY = /^Primeiro acesso\. Código de configuração desta execução: \S+$/m
 for (const signal of ['SIGTERM', 'SIGINT']) test('AC-24: ' + signal + ' desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0', {skip: skipWin}, async t => {
   const dir = await temp(t), data = path.join(dir, 'dados')
-  const server = await startServer({ATLAS_DATA_DIR: data})
+  // B2R-02: espera a linha específica que o teste usa (o código de configuração) e registra a limpeza antes das asserções.
+  const server = await startServer({ATLAS_DATA_DIR: data}, {ready: SETUP_READY, track: proc => own(t, proc)})
   assert.ok(existsSync(lockFile(data)))
   // Grava algo antes do sinal: o proprietário é criado pela rota de configuração (A-09).
   const setupCode = /Código de configuração desta execução: (\S+)/.exec(server.output())?.[1]

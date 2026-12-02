@@ -10,7 +10,7 @@ import {RealGitHubProvider, MockGitHubProvider, restrictRepositories} from './gi
 import {createHermes} from './hermes/api.mjs'
 import {readFileSync} from 'node:fs'
 import {instanceRoot, resolveFromRoot} from './data-dir.mjs'
-import {checkpointOnShutdown} from './lifecycle.mjs'
+import {checkpointOnShutdown, confirmClosed} from './lifecycle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(ROOT, 'dist')
 const LOOPBACK = ['127.0.0.1', '::1', 'localhost']
@@ -291,11 +291,19 @@ export function createApp(config, {fetch, now = Date.now, shutdown = {}} = {}) {
   server.hermes = hermes
   // Desligamento seguro: checkpoint TRUNCATE do WAL antes de fechar o banco (idempotente).
   let stored = false
+  // B2R-01: fecha a persistência e CONFIRMA o fechamento; uma falha é relatada (lançada) a cada chamada, para quem libera a
+  // trava saber que não pode liberá-la. Idempotente quando deu certo.
+  let storageFailure = null
   server.shutdownStorage = () => {
-    if (!hermes || stored) return
+    if (!hermes) return
+    if (stored) { if (storageFailure) throw storageFailure; return }
     stored = true
-    try { checkpointOnShutdown(hermes.repo.db, shutdown) } finally { hermes.close() }
+    try {
+      try { checkpointOnShutdown(hermes.repo.db, shutdown) } finally { hermes.close() }
+      confirmClosed(hermes.repo.db)
+    } catch (error) { storageFailure = error; throw error }
   }
-  server.on('close', () => server.shutdownStorage())
+  // No evento, a falha fica registrada (storageFailure) e reaparece na chamada explícita de quem decide liberar a trava.
+  server.on('close', () => { try { server.shutdownStorage() } catch {} })
   return server
 }

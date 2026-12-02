@@ -1,0 +1,2 @@
+helper de 6de39ed + janela forçada: código de configuração no momento da prontidão = undefined
+FALHA reproduzida: o teste AC-24 faria assert.ok(setupCode) falhar e deixaria o filho vivo

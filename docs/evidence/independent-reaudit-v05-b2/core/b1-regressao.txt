@@ -1,0 +1,2 @@
+pr-a: 1336 casos B1 preservados, 6680 decisões; migrações 1–4 idênticas à base.
+combined: 1336 casos B1 preservados, 6680 decisões; migrações 1–4 idênticas à base.

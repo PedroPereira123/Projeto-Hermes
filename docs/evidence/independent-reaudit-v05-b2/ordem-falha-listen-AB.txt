@@ -1,0 +1,26 @@
+✖ R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava (1067.082091ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1651.106507
+
+✖ failing tests:
+
+test at docs/evidence/independent-reaudit-v05-b2/ordem-falha-listen.test.mjs:11:1
+✖ R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava (1067.082091ms)
+  AssertionError [ERR_ASSERTION]: ["trava-liberada"]
+      at TestContext.<anonymous> (file:///tmp/hermes-b2-reaudit.d3aHQN/AB/docs/evidence/independent-reaudit-v05-b2/ordem-falha-listen.test.mjs:33:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

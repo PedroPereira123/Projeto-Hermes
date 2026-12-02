@@ -27,11 +27,25 @@ export function checkpointOnShutdown(db, {attempts = 4, delayMs = 250, busyTimeo
   return {ok: false, busy: true, attempts, ...row}
 }
 
+// B2R-01: o fechamento do SQLite é CONFIRMADO, não presumido: num banco fechado, preparar uma consulta falha.
+export function confirmClosed(db) {
+  if (!db) return
+  try { db.prepare('SELECT 1') } catch { return }
+  throw Error('o banco SQLite continua aberto')
+}
+
+// B2R-01 (R1): só libera a trava depois de fechar e confirmar o fechamento da persistência. Se o fechamento falhar, a trava
+// é MANTIDA (a exclusão operacional continua; a recuperação exige --recuperar-trava) e o erro sobe a quem chamou.
+export function closeStorageThenRelease(server, lock) {
+  server?.shutdownStorage?.()
+  lock?.release()
+}
+
 export function gracefulStop(server, lock) {
   if (!pending.has(server)) pending.set(server, (async () => {
     // O 'close' do servidor faz o checkpoint e fecha o banco (createApp); aqui garantimos a ordem mesmo se ele não estava ouvindo.
     await new Promise(resolve => { try { server.close(() => resolve()) } catch { resolve() } server.closeAllConnections?.() })
-    try { server.shutdownStorage?.() } finally { lock?.release() }
+    closeStorageThenRelease(server, lock)
   })())
   return pending.get(server)
 }

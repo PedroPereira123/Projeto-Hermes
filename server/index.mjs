@@ -6,7 +6,7 @@ const environment = requireEnvironment()
 const {createApp, readConfig} = await import('./app.mjs')
 const {dataDirectory} = await import('./data-dir.mjs')
 const {acquireInstanceLock, RECOVER_FLAG} = await import('./instance-lock.mjs')
-const {installShutdown} = await import('./lifecycle.mjs')
+const {installShutdown, closeStorageThenRelease} = await import('./lifecycle.mjs')
 
 let config
 try {
@@ -23,11 +23,23 @@ if (config.dataDir) {
   try { lock = acquireInstanceLock(config.dataDir, {kind: 'server', recover: process.argv.includes(RECOVER_FLAG) || process.env.ATLAS_RECUPERAR_TRAVA === '1'}) } catch (error) { console.error(error.message); process.exit(1) }
 }
 
-// Falha antes de servir: libera a trava; falha da liberação é relatada, não engolida (R1).
-const releaseLock = () => { try { lock?.release() } catch (error) { console.error('Falha ao liberar a trava: ' + error.message) } }
+// Falha antes de servir (B2R-01, R1): o diagnóstico original sai primeiro; depois a persistência é fechada e o fechamento
+// confirmado, e SÓ ENTÃO a trava é liberada. Se a limpeza falhar, a trava é mantida (a exclusão operacional continua) e o
+// processo sai com 1; a recuperação, com o processo encerrado, exige --recuperar-trava. Falha da liberação é relatada.
+const abort = (message, error, server) => {
+  console.error(message + error.message)
+  if (error.storageStillOpen) {
+    console.error('A persistência não pôde ser fechada; a trava da instância foi mantida. Depois de encerrado este processo, use --recuperar-trava.')
+    process.exit(1)
+  }
+  try { closeStorageThenRelease(server, lock) } catch (cleanup) {
+    console.error('Falha ao fechar a persistência (' + cleanup.message + '); a trava da instância foi mantida. Depois de encerrado este processo, use --recuperar-trava.')
+  }
+  process.exit(1)
+}
 let server
-try { server = createApp(config) } catch (error) { releaseLock(); console.error('Não foi possível abrir o Hermes: ' + error.message); process.exit(1) }
-server.once('error', error => { releaseLock(); console.error('Não foi possível escutar: ' + error.message); process.exit(1) })
+try { server = createApp(config) } catch (error) { abort('Não foi possível abrir o Hermes: ', error) }
+server.once('error', error => abort('Não foi possível escutar: ', error, server))
 
 server.listen(config.port, config.host, () => {
   console.log('Project Atlas em http://127.0.0.1:' + config.port + ' · modo GitHub: ' + config.mode)

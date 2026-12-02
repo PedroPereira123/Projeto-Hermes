@@ -1,0 +1,10 @@
+✔ R1: serviço mantém a mesma trava ao esperar a conclusão do trabalho (15.025175ms)
+✔ R4: backup normal preserva todos os bytes quando a escrita aceita apenas partes (4409.4746ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5137.402411
