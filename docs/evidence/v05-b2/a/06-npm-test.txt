@@ -1,0 +1,8 @@
+npm test (branch b2/a-identidade, 2026-12-02T11:04:37Z)
+# tests 593
+# suites 1
+# pass 593
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

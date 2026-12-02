@@ -1,6 +1,8 @@
 // Rotas /api/hermes/*: identidade, estado central, conflitos, migração e exportação.
 import {createAuth, SESSION_ABSOLUTE_MS} from '../auth/auth.mjs'
 import {authorizeChange, canExport, canManage, canWrite} from '../auth/permissions.mjs'
+import {createAgentCredentials} from '../auth/agent-credentials.mjs'
+import {createAgents} from '../auth/agents.mjs'
 import {openRepository} from '../persistence/repository.mjs'
 import {previewMigration, applyMigration, readImport} from '../persistence/migration.mjs'
 import {createSyncService} from './sync.mjs'
@@ -22,11 +24,14 @@ export function createHermes(config, {provider, now = Date.now}) {
   const auth = createAuth(repo, {now, setupCode: config.setupCode, scryptCost: config.scryptCost})
   const sync = createSyncService({repo, provider, config, now})
   const bridge = createHub(repo, {now})
+  const credentials = createAgentCredentials(repo, {now})
+  const agents = createAgents(repo, {now})
 
   const identify = req => auth.authenticate(sessionToken(req))
   // A identidade e o nome vêm da conta autenticada; o servidor os usa como autoria dos atos (R-03).
   const principal = user => ({userId: user.id, kind: user.kind, isOwner: user.isOwner, name: user.displayName || user.username})
-  const authorizer = user => authorizeChange(principal(user), project => auth.roleOf(user, project), {now})
+  // B2 (C6): o contexto lê registros na mesma conexão (dentro da transação de applyChanges) e a relação de supervisão.
+  const authorizer = user => authorizeChange(principal(user), project => auth.roleOf(user, project), {now, lookup: agents.context.lookup, supervises: agents.context.supervises})
   const role = (user, project) => {
     const found = auth.roleOf(user, project)
     if (!found) throw fail(404, 'not_found', 'Projeto inexistente.')
@@ -82,11 +87,36 @@ export function createHermes(config, {provider, now = Date.now}) {
     if (route === 'users' && method === 'GET') { ownerOnly(user); return [200, {users: auth.users()}] }
     if (route === 'users' && method === 'POST') { ownerOnly(user); return [200, {user: await auth.createUser(await body(SMALL))}] }
     if (head === 'users' && action === 'disable' && method === 'POST') { ownerOnly(user); auth.disable(id); return [200, {ok: true}] }
-    if (route === 'members' && method === 'GET') { requireManage(user, project); return [200, {members: auth.members(project)}] }
+    // B2 (C3): credenciais de agente, só do proprietário por cookie. O segredo só sai na resposta da emissão.
+    if (head === 'users' && id && action === 'credentials' && method === 'GET') { ownerOnly(user); return [200, {credentials: credentials.list({ownerId: user.id, agentId: id})}] }
+    if (head === 'users' && id && action === 'credentials' && method === 'POST') {
+      ownerOnly(user)
+      const input = await body(SMALL)
+      return [200, credentials.issue({ownerId: user.id, agentId: id, label: input.label, days: input.days})]
+    }
+    if (head === 'credentials' && id && action === 'renew' && method === 'POST') {
+      ownerOnly(user)
+      const input = await body(SMALL)
+      return [200, {credential: credentials.renew({ownerId: user.id, id, days: input.days})}]
+    }
+    if (head === 'credentials' && id && action === 'revoke' && method === 'POST') { ownerOnly(user); return [200, {credential: credentials.revoke({ownerId: user.id, id})}] }
+    if (route === 'members' && method === 'GET') {
+      requireManage(user, project)
+      const associated = new Map(agents.associations(project).map(item => [item.agentId, item]))
+      return [200, {members: auth.members(project).map(m => associated.has(m.id) ? {...m, profile: associated.get(m.id).profile, supervisorId: associated.get(m.id).supervisorId} : m)}]
+    }
     if (route === 'members' && method === 'POST') {
       const input = await body(SMALL)
       requireManage(user, String(input.project || ''))
-      auth.setRole(input.project, input.userId, input.role ?? null)
+      // B2 (C4): perfil e supervisor só para associação de agente, na mesma transação do papel.
+      repo.transaction(() => {
+        auth.setRole(input.project, input.userId, input.role ?? null)
+        if ((input.role ?? null) === null) agents.detach(input.project, input.userId)
+        else if ('profile' in input || 'supervisorId' in input) {
+          if (input.role !== 'agent') throw fail(400, 'invalid_role', 'Perfil e supervisor valem só para a associação de agente.')
+          agents.setAgentAssociation({project: input.project, agentId: input.userId, profile: input.profile, supervisorId: input.supervisorId})
+        }
+      })
       return [200, {ok: true}]
     }
 
@@ -169,5 +199,5 @@ export function createHermes(config, {provider, now = Date.now}) {
     throw fail(404, 'not_found', 'Rota inexistente.')
   }
 
-  return {repo, auth, sync, bridge, handle, identify, role, close() { bridge.close(); repo.close() }}
+  return {repo, auth, credentials, agents, sync, bridge, handle, identify, role, close() { bridge.close(); repo.close() }}
 }

@@ -1,0 +1,36 @@
+TAP version 13
+# (node:7798) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-01: rotas de credencial só para o proprietário; o segredo só aparece na emissão
+ok 1 - AC-01: rotas de credencial só para o proprietário; o segredo só aparece na emissão
+  ---
+  duration_ms: 167.212094
+  type: 'test'
+  ...
+# Subtest: AC-02: emissão pela rota não grava o segredo em nenhum arquivo da pasta de dados
+ok 2 - AC-02: emissão pela rota não grava o segredo em nenhum arquivo da pasta de dados
+  ---
+  duration_ms: 99.808647
+  type: 'test'
+  ...
+# Subtest: AC-06: conta de agente criada pela rota não tem senha nem entra por cookie
+ok 3 - AC-06: conta de agente criada pela rota não tem senha nem entra por cookie
+  ---
+  duration_ms: 109.939289
+  type: 'test'
+  ...
+# Subtest: AC-08: /members aceita perfil e supervisor de agente, com as mesmas recusas do serviço, e limpa o supervisor removido
+ok 4 - AC-08: /members aceita perfil e supervisor de agente, com as mesmas recusas do serviço, e limpa o supervisor removido
+  ---
+  duration_ms: 119.273034
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 609.527886

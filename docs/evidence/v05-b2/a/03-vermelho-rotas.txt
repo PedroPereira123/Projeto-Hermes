@@ -1,0 +1,88 @@
+TAP version 13
+# (node:785) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-01: rotas de credencial só para o proprietário; o segredo só aparece na emissão
+not ok 1 - AC-01: rotas de credencial só para o proprietário; o segredo só aparece na emissão
+  ---
+  duration_ms: 190.816875
+  type: 'test'
+  location: '/home/user/wt/a-identidade/tests/v05-b2-a-rotas.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"Rota inexistente."}}
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/a-identidade/tests/v05-b2-a-rotas.test.mjs:28:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: AC-02: emissão pela rota não grava o segredo em nenhum arquivo da pasta de dados
+not ok 2 - AC-02: emissão pela rota não grava o segredo em nenhum arquivo da pasta de dados
+  ---
+  duration_ms: 139.085767
+  type: 'test'
+  location: '/home/user/wt/a-identidade/tests/v05-b2-a-rotas.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'slice')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/a-identidade/tests/v05-b2-a-rotas.test.mjs:66:36)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-06: conta de agente criada pela rota não tem senha nem entra por cookie
+ok 3 - AC-06: conta de agente criada pela rota não tem senha nem entra por cookie
+  ---
+  duration_ms: 129.635533
+  type: 'test'
+  ...
+# Subtest: AC-08: /members aceita perfil e supervisor de agente, com as mesmas recusas do serviço, e limpa o supervisor removido
+not ok 4 - AC-08: /members aceita perfil e supervisor de agente, com as mesmas recusas do serviço, e limpa o supervisor removido
+  ---
+  duration_ms: 112.495221
+  type: 'test'
+  location: '/home/user/wt/a-identidade/tests/v05-b2-a-rotas.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   profile: undefined,
+    +   supervisorId: undefined
+    -   profile: 'Revisor',
+    -   supervisorId: 'usr-29f65676-a336-43db-9d3d-db688507264f'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    profile: 'Revisor'
+    supervisorId: 'usr-29f65676-a336-43db-9d3d-db688507264f'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/a-identidade/tests/v05-b2-a-rotas.test.mjs:101:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 751.475563

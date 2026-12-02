@@ -1,0 +1,60 @@
+TAP version 13
+# (node:7675) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-01: só o proprietário emite, renova e revoga; administrador, colaborador, observador e agente são negados
+ok 1 - AC-01: só o proprietário emite, renova e revoga; administrador, colaborador, observador e agente são negados
+  ---
+  duration_ms: 76.188908
+  type: 'test'
+  ...
+# Subtest: AC-01: só conta de agente ativa recebe credencial; rótulo obrigatório
+ok 2 - AC-01: só conta de agente ativa recebe credencial; rótulo obrigatório
+  ---
+  duration_ms: 64.673114
+  type: 'test'
+  ...
+# Subtest: AC-02: o segredo aparece uma única vez e nunca é gravado (banco, WAL, security_log, changes, backup, exportação)
+ok 3 - AC-02: o segredo aparece uma única vez e nunca é gravado (banco, WAL, security_log, changes, backup, exportação)
+  ---
+  duration_ms: 84.239797
+  type: 'test'
+  ...
+# Subtest: AC-03: expiração padrão de 30 dias, limites de 1 a 90 dias; expirada, revogada e desconhecida têm erros tipados
+ok 4 - AC-03: expiração padrão de 30 dias, limites de 1 a 90 dias; expirada, revogada e desconhecida têm erros tipados
+  ---
+  duration_ms: 83.795653
+  type: 'test'
+  ...
+# Subtest: AC-04: revogar uma credencial não afeta outra do mesmo agente
+ok 5 - AC-04: revogar uma credencial não afeta outra do mesmo agente
+  ---
+  duration_ms: 67.776402
+  type: 'test'
+  ...
+# Subtest: AC-05: várias credenciais por agente com rótulo; último uso registrado no máximo uma vez por minuto
+ok 6 - AC-05: várias credenciais por agente com rótulo; último uso registrado no máximo uma vez por minuto
+  ---
+  duration_ms: 70.190933
+  type: 'test'
+  ...
+# Subtest: AC-06: a conta de agente continua sem senha e sem sessão por cookie
+ok 7 - AC-06: a conta de agente continua sem senha e sem sessão por cookie
+  ---
+  duration_ms: 72.859182
+  type: 'test'
+  ...
+# Subtest: AC-01/AC-02: comando "agent" do CLI age como proprietário local e mostra o segredo só na emissão
+ok 8 - AC-01/AC-02: comando "agent" do CLI age como proprietário local e mostra o segredo só na emissão
+  ---
+  duration_ms: 495.85421
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1085.304506

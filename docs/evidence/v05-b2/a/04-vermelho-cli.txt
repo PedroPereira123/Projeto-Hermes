@@ -1,0 +1,39 @@
+TAP version 13
+# (node:944) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-01/AC-02: comando "agent" do CLI age como proprietário local e mostra o segredo só na emissão
+not ok 1 - AC-01/AC-02: comando "agent" do CLI age como proprietário local e mostra o segredo só na emissão
+  ---
+  duration_ms: 53.963961
+  type: 'test'
+  location: '/home/user/wt/a-identidade/tests/v05-b2-a-credenciais.test.mjs:216:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /proprietário/i. Input:
+    
+    '(node:967) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n' +
+      '(Use `node --trace-warnings ...` to show where the warning was created)\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    (node:967) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+    (Use `node --trace-warnings ...` to show where the warning was created)
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/a-identidade/tests/v05-b2-a-credenciais.test.mjs:226:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 122.64853
