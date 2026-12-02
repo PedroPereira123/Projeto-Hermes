@@ -1,9 +1,7 @@
-import {checkEnvironment} from './environment.mjs'
+import {requireEnvironment} from './environment.mjs'
 
 // Antes de carregar o restante: Node antigo falha com mensagem clara, não com um erro de módulo.
-const environment = checkEnvironment()
-for (const warning of environment.warnings) console.warn('Aviso: ' + warning)
-if (!environment.ok) { for (const error of environment.errors) console.error(error); process.exit(1) }
+const environment = requireEnvironment()
 
 const {createApp, readConfig} = await import('./app.mjs')
 const {dataDirectory} = await import('./data-dir.mjs')

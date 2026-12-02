@@ -293,7 +293,7 @@ export function createApp(config, {fetch, now = Date.now} = {}) {
   server.shutdownStorage = () => {
     if (!hermes || stored) return
     stored = true
-    try { hermes.repo.db.exec('PRAGMA wal_checkpoint(TRUNCATE)') } catch {}
+    try { hermes.repo.db.exec('PRAGMA wal_checkpoint(TRUNCATE)') } catch (error) { console.error('Aviso: o checkpoint do WAL falhou no desligamento (' + error.message + '); o -wal pode permanecer com conteúdo.') }
     hermes.close()
   }
   server.on('close', () => server.shutdownStorage())
