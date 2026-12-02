@@ -1,0 +1,13 @@
+Wed Dec  2 20:26:44 UTC 2026
+Linux x86_64
+v24.22.3
+11.19.1
+630aa95b4ebc92d26910a6df5e37de0c7fd7b873	refs/heads/b2/integracao-ab
+813dac71a261dad7ae844f8d8974c0e6b6d17925	refs/heads/feature/v0.5-b2-agent-core
+b0907c5a78191188b7359af1a0a99052b802bafc	refs/heads/feature/v0.5-b2-portability
+Combinado 630aa95b4ebc92d26910a6df5e37de0c7fd7b873
+Pais 80bedb56ef7562dffec18de4096e10b9d0cc0cc4
+PR-B exato é ancestral do combinado
+PR-A exato é ancestral do combinado
+Contratos e observadores do auditor idênticos em b0907c5
+Contratos e observadores do auditor idênticos em 630aa95

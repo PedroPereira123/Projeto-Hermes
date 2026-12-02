@@ -1,5 +1,6 @@
 // Contrato único de encerramento da persistência (B2R-01, R1). Estados:
-//   not-opened   nenhuma conexão SQLite foi aberta (falha antes ou durante o construtor);
+//   not-opened   nenhuma tentativa nativa de abertura (falha antes de DatabaseSync#open; o construtor usa {open: false}).
+//                Uma abertura que FALHA não é not-opened: o handle pode ter sido alocado (Node 22.13.0); vale o fechamento;
 //   open         conexão aberta;
 //   closed       fechamento CONFIRMADO;
 //   close-failed fechamento falhou ou não pôde ser confirmado.

@@ -1,0 +1,28 @@
+✔ matriz · abertura que falha: fechamento confirmado antes de liberar a trava; diagnóstico preservado (132.801688ms)
+✔ matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava (138.974798ms)
+✔ matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1 (131.316087ms)
+✔ matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava (269.011579ms)
+✔ matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém (503.443185ms)
+✔ matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1 (332.107682ms)
+✔ matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera (1.203755ms)
+✔ matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova (0.815086ms)
+✔ B2R-01a · runtime: caracterização nativa do handle após abertura que falha (3.078124ms)
+ℹ {"node":"v24.23.0","handleRetidoAposFalha":false}
+✔ B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado (13.601146ms)
+✔ B2R-01a · falha sem alocação: nenhuma tentativa nativa de abertura → not-opened (0.952819ms)
+✔ B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle) (1.823862ms)
+✔ B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos (1.714797ms)
+✔ B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo (3.480481ms)
+✔ B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula (14.795298ms)
+✔ B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação) (125.719821ms)
+ℹ {"node":"v24.23.0","confirmacao":"sqlite-ja-fechado"}
+✔ B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois (436.988994ms)
+✔ B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle (358.76922ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1577.48793

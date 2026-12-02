@@ -1,0 +1,17 @@
+(node:24130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ somente dois estados explícitos autorizam liberar a trava (1.134189ms)
+✔ conexão real comprova fechamento e condição de já fechado (2.333635ms)
+ℹ {"node":"v22.13.0","reportsIsOpen":false}
+✔ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (2.584403ms)
+ℹ {"node":"v22.13.0","repositoryState":"not-opened","connectionRemained":true}
+✔ caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite (20.592094ms)
+ℹ gracefulStop resolveu sem propagar a falha sintética da ponte
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.84908

@@ -1,0 +1,50 @@
+[WebServer] (node:24663) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:24676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:24688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 37 tests using 1 worker
+
+[1/37] e2e/atlas.spec.mjs:34:1 › inicialização, troca de projeto e navegação profunda com minimapa e breadcrumbs
+[2/37] e2e/atlas.spec.mjs:54:1 › modo Focus, mapa geral e dependências
+[3/37] e2e/atlas.spec.mjs:68:1 › documentação com sumário e modo de leitura
+[4/37] e2e/atlas.spec.mjs:78:1 › Context Builder e conteúdo dos quatro arquivos exportados
+[5/37] e2e/atlas.spec.mjs:98:1 › importação demonstrativa: dados da origem, dependências e repetição sem duplicar
+[6/37] e2e/atlas.spec.mjs:115:1 › aprovações, critérios, solicitação, decisão e vínculo criados pela interface
+[7/37] e2e/atlas.spec.mjs:147:1 › minimapa aparece onde há etapa em contexto e não aparece sem ela
+[8/37] e2e/atlas.spec.mjs:159:1 › após recarregar, volta ao último ponto com modo, árvore e histórico
+[9/37] e2e/atlas.spec.mjs:171:1 › migração de um estado da v0.1 e recuperação de estado corrompido
+[10/37] e2e/atlas.spec.mjs:186:1 › backup exportado volta pela importação e a restauração pede confirmação
+[11/37] e2e/atlas.spec.mjs:200:1 › sincronização automática começa desligada e a escolha persiste
+[12/37] e2e/atlas.spec.mjs:212:1 › modo readonly pela interface, com GitHub simulado por fixtures
+[13/37] e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 320 px, nos dois temas
+[14/37] e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 390 px, nos dois temas
+[15/37] e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 768 px, nos dois temas
+[16/37] e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 1366 px, nos dois temas
+[17/37] e2e/atlas.spec.mjs:235:3 › sem rolagem horizontal da página em 1920 px, nos dois temas
+[18/37] e2e/atlas.spec.mjs:261:1 › celular: drawer de contexto abre, fecha com Escape e os alvos têm área de toque
+[19/37] e2e/atlas.spec.mjs:278:1 › desktop: painel contextual recolhe e a escolha persiste
+[20/37] e2e/atlas.spec.mjs:289:1 › teclado: pular para o conteúdo, foco visível, diálogo e mapa
+[21/37] e2e/atlas.spec.mjs:311:1 › contraste do texto nos dois temas
+[22/37] e2e/atlas.spec.mjs:337:1 › duas abas: a segunda não apaga a importação feita na primeira (COD-AUD-004)
+[23/37] e2e/atlas.spec.mjs:379:3 › HOM-031-010: resposta antiga é descartada após restaurar a demonstração
+[24/37] e2e/atlas.spec.mjs:379:3 › HOM-031-010: resposta antiga é descartada após importar um backup sem o projeto
+[25/37] e2e/atlas.spec.mjs:379:3 › HOM-031-010: resposta antiga é descartada após importar um backup anterior do mesmo projeto
+[26/37] e2e/atlas.spec.mjs:392:1 › HOM-031-010: falha antiga não marca o projeto restaurado como desatualizado
+[27/37] e2e/atlas.spec.mjs:405:1 › HOM-031-010: restauração feita em outra aba também descarta a resposta antiga
+[28/37] e2e/atlas.spec.mjs:421:1 › HOM-031-009: sem espaço para o backup, o estado original não é sobrescrito e pode ser baixado
+[29/37] e2e/hermes.spec.mjs:37:1 › primeiro acesso cria a conta, migra os dados do navegador com prévia e preserva a origem
+[30/37] e2e/hermes.spec.mjs:80:1 › uma alteração é gravada no servidor e permanece após recarregar e entrar de novo
+[31/37] e2e/hermes.spec.mjs:97:1 › a importação demonstrativa do GitHub é feita pelo servidor e pode ser sincronizada de novo
+[32/37] e2e/hermes.spec.mjs:113:1 › edições concorrentes do mesmo campo aparecem como conflito e podem ser resolvidas
+[33/37] e2e/hermes.spec.mjs:139:1 › sessões, contas, dispositivos e recuperação pela área Infraestrutura
+[34/37] e2e/hermes.spec.mjs:181:3 › Infraestrutura e entrada sem rolagem horizontal em 320 px
+[35/37] e2e/hermes.spec.mjs:181:3 › Infraestrutura e entrada sem rolagem horizontal em 390 px
+[36/37] e2e/hermes.spec.mjs:181:3 › Infraestrutura e entrada sem rolagem horizontal em 768 px
+[37/37] e2e/hermes.spec.mjs:181:3 › Infraestrutura e entrada sem rolagem horizontal em 1366 px
+  37 passed (40.4s)

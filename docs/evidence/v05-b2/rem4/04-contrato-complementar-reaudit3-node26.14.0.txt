@@ -1,0 +1,53 @@
+✔ somente dois estados explícitos autorizam liberar a trava (1.584815ms)
+✔ conexão real comprova fechamento e condição de já fechado (1.897251ms)
+ℹ {"node":"v26.14.0","reportsIsOpen":true}
+✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (3.368808ms)
+✔ caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite (19.095266ms)
+ℹ gracefulStop resolveu sem propagar a falha sintética da ponte
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.601397
+
+✖ failing tests:
+
+test at docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:36:1
+✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (3.368808ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+      code: 'ERR_SQLITE_ERROR',
+      message: 'unable to open database file',
+  +   storage: 'closed'
+  -   storage: 'not-opened'
+    }
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: unable to open database file
+        at openRepository (file:///home/user/Projeto-Hermes/server/persistence/repository.mjs:113:8)
+        at assert.throws.code (file:///home/user/Projeto-Hermes/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:23)
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:10)
+        at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+        at Test.run (node:internal/test_runner/test:1447:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+        at Test.postRun (node:internal/test_runner/test:1587:19)
+        at Test.run (node:internal/test_runner/test:1512:12),
+    expected: { code: 'ERR_SQLITE_ERROR', message: 'unable to open database file', storage: 'not-opened' },
+    operator: 'throws',
+    diff: 'simple'
+  }

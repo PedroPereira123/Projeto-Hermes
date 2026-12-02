@@ -1,0 +1,327 @@
+✔ B2R-01a · runtime: caracterização nativa do handle após abertura que falha (4.586986ms)
+ℹ {"node":"v22.13.0","handleRetidoAposFalha":true}
+✖ B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado (16.880657ms)
+  AssertionError [ERR_ASSERTION]: a abertura passa por DatabaseSync#open (construtor com {open: false})
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:66:10)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual'
+  }
+
+✔ B2R-01a · falha sem alocação: nenhuma tentativa nativa de abertura → not-opened (1.85498ms)
+✖ B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle) (2.66391ms)
+  AssertionError [ERR_ASSERTION]: falha de abertura não é ausência de recurso: o estado vem do fechamento confirmado
+  + actual - expected
+  
+  + 'not-opened'
+  - 'closed'
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not-opened',
+    expected: 'closed',
+    operator: 'strictEqual'
+  }
+
+✖ B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos (2.519491ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'not-opened'
+  - 'close-failed'
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:99:10)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'not-opened',
+    expected: 'close-failed',
+    operator: 'strictEqual'
+  }
+
+✖ B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo (3.223209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:112:10)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual'
+  }
+
+✖ B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula (1.455115ms)
+  AssertionError [ERR_ASSERTION]: tentativa 0
+  + actual - expected
+  
+  + 'not-opened'
+  - 'closed'
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:123:12)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not-opened',
+    expected: 'closed',
+    operator: 'strictEqual'
+  }
+
+✖ B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação) (111.572729ms)
+  AssertionError [ERR_ASSERTION]: ["handles-abertos-na-liberacao=0","trava-liberada"]
+  
+  2 !== 5
+  
+      at assertOpenFailureReleasedSafely (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:154:10)
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:163:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 5,
+    operator: 'strictEqual'
+  }
+
+✖ B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois (118.5019ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Falha secundária ao fechar o SQLite: falha injetada de fechamento/. Input:
+  
+  '(node:23964) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n' +
+    '(Use `node --trace-warnings ...` to show where the warning was created)\n' +
+    'Não foi possível abrir o Hermes: unable to open database file\n'
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:172:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '(node:23964) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nNão foi possível abrir o Hermes: unable to open database file\n',
+    expected: /Falha secundária ao fechar o SQLite: falha injetada de fechamento/,
+    operator: 'match'
+  }
+
+✖ B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle (147.563552ms)
+  AssertionError [ERR_ASSERTION]: ["handles-abertos-na-liberacao=0","trava-liberada"]
+  
+  2 !== 5
+  
+      at assertOpenFailureReleasedSafely (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:154:10)
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:191:31)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 5,
+    operator: 'strictEqual'
+  }
+
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 543.624712
+
+✖ failing tests:
+
+test at tests/v05-b2-rem4-abertura-sqlite.test.mjs:63:1
+✖ B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado (16.880657ms)
+  AssertionError [ERR_ASSERTION]: a abertura passa por DatabaseSync#open (construtor com {open: false})
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:66:10)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual'
+  }
+
+test at tests/v05-b2-rem4-abertura-sqlite.test.mjs:82:1
+✖ B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle) (2.66391ms)
+  AssertionError [ERR_ASSERTION]: falha de abertura não é ausência de recurso: o estado vem do fechamento confirmado
+  + actual - expected
+  
+  + 'not-opened'
+  - 'closed'
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not-opened',
+    expected: 'closed',
+    operator: 'strictEqual'
+  }
+
+test at tests/v05-b2-rem4-abertura-sqlite.test.mjs:94:1
+✖ B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos (2.519491ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'not-opened'
+  - 'close-failed'
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:99:10)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'not-opened',
+    expected: 'close-failed',
+    operator: 'strictEqual'
+  }
+
+test at tests/v05-b2-rem4-abertura-sqlite.test.mjs:105:1
+✖ B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo (3.223209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:112:10)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual'
+  }
+
+test at tests/v05-b2-rem4-abertura-sqlite.test.mjs:118:1
+✖ B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula (1.455115ms)
+  AssertionError [ERR_ASSERTION]: tentativa 0
+  + actual - expected
+  
+  + 'not-opened'
+  - 'closed'
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:123:12)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:931:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+      at Test.postRun (node:internal/test_runner/test:1042:19)
+      at Test.run (node:internal/test_runner/test:970:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'not-opened',
+    expected: 'closed',
+    operator: 'strictEqual'
+  }
+
+test at tests/v05-b2-rem4-abertura-sqlite.test.mjs:161:1
+✖ B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação) (111.572729ms)
+  AssertionError [ERR_ASSERTION]: ["handles-abertos-na-liberacao=0","trava-liberada"]
+  
+  2 !== 5
+  
+      at assertOpenFailureReleasedSafely (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:154:10)
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:163:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 5,
+    operator: 'strictEqual'
+  }
+
+test at tests/v05-b2-rem4-abertura-sqlite.test.mjs:167:1
+✖ B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois (118.5019ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Falha secundária ao fechar o SQLite: falha injetada de fechamento/. Input:
+  
+  '(node:23964) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n' +
+    '(Use `node --trace-warnings ...` to show where the warning was created)\n' +
+    'Não foi possível abrir o Hermes: unable to open database file\n'
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:172:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '(node:23964) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nNão foi possível abrir o Hermes: unable to open database file\n',
+    expected: /Falha secundária ao fechar o SQLite: falha injetada de fechamento/,
+    operator: 'match'
+  }
+
+test at tests/v05-b2-rem4-abertura-sqlite.test.mjs:189:1
+✖ B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle (147.563552ms)
+  AssertionError [ERR_ASSERTION]: ["handles-abertos-na-liberacao=0","trava-liberada"]
+  
+  2 !== 5
+  
+      at assertOpenFailureReleasedSafely (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:154:10)
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-rem4-abertura-sqlite.test.mjs:191:31)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 5,
+    operator: 'strictEqual'
+  }
