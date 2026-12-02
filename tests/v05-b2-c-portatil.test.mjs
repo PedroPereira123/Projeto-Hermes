@@ -10,7 +10,17 @@ import {parseMemoryBindings} from '../server/memory/api.mjs'
 import {checkEnvironment} from '../server/environment.mjs'
 import {startServer} from './helpers/v05-b2-c.mjs'
 
-const temp = async t => { const dir = await mkdtemp(path.join(os.tmpdir(), 'hermes-c-')); t.after(() => rm(dir, {recursive: true, force: true})); return dir }
+// Mesma correção de v05-b2-c-lock (Windows): a limpeza encerra antes os servidores do teste e aguarda a saída.
+const servers = new WeakMap()
+const own = (t, server) => servers.set(t, [...(servers.get(t) || []), server])
+const temp = async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'hermes-c-'))
+  t.after(async () => {
+    for (const server of servers.get(t) || []) { server.child.kill('SIGKILL'); await server.exit }
+    await rm(dir, {recursive: true, force: true, maxRetries: 10, retryDelay: 200})
+  })
+  return dir
+}
 const binding = directory => ({directory, roots: ['vault'], projects: ['atlas']})
 
 test('AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho', async t => {
@@ -35,7 +45,7 @@ test('AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absoluto
 test('AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância', async t => {
   const root = await temp(t), cwd = await temp(t)
   const server = await startServer({ATLAS_INSTANCE_ROOT: root, ATLAS_DATA_DIR: 'dados'}, {cwd})
-  t.after(() => server.child.kill())
+  own(t, server)
   assert.ok((await stat(path.join(root, 'dados', 'hermes.db'))).isFile())
   await assert.rejects(stat(path.join(cwd, 'dados')))
   server.child.kill('SIGKILL')
