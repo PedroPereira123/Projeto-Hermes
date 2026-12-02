@@ -5,10 +5,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync} from 'node:fs'
+import fs, {copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync} from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {DatabaseSync} from 'node:sqlite'
+import {syncBuiltinESMExports} from 'node:module'
 import {inspectDatabase} from '../server/persistence/inspect.mjs'
 import {openRepository, restoreDatabase, SERVER_AUTHORITY} from '../server/persistence/repository.mjs'
 import {SCHEMA_VERSION} from '../server/persistence/schema.mjs'
@@ -270,18 +271,55 @@ test('F-01b a fonte trocada entre a inspeção e a instalação não é instalad
   // Se a CÓPIA validada fosse alterada antes de instalar, a instalação recusaria; aqui o gancho altera a cópia ANTES do hash.
 })
 
-test('restoreDatabase preserva o banco anterior (principal e WAL) e remove auxiliares obsoletos do destino', async t => {
+test('restoreDatabase recusa destino que depende de WAL: nada é removido nem reescrito (inclusive com o banco aberto)', async t => {
   const source = folder(t), target = folder(t)
   const {repo} = database(source, 'boa.db')
   const backup = repo.backup('anterior')
   repo.close()
   const {repo: current, file} = database(target)
+  current.db.exec('PRAGMA wal_autocheckpoint=0')
   addDoc(current, 'doc-no-wal-do-destino')
-  const result = restoreDatabase(backup, file)   // servidor parado por contrato; aqui o destino ainda está aberto
+  assert.ok(statSync(file + '-wal').size > 0, 'pré-condição: o destino depende do WAL')
+  const before = tree(target)
+  assert.throws(() => restoreDatabase(backup, file), error => error.destinationDependent === true && /hermes\.db-wal/.test(error.message))
+  unchanged(target, before)
+  const cli = spawnSync(process.execPath, ['server/cli.mjs', 'restore', backup], {encoding: 'utf8', env: {...process.env, ATLAS_DATA_DIR: target}})
+  assert.equal(cli.status, 1)
+  assert.match(cli.stderr + cli.stdout, /depende de hermes\.db-wal/)
+  unchanged(target, before)
+  addDoc(current, 'doc-depois')   // o dono do banco segue gravando
   current.close()
-  assert.ok(existsSync(result.previous))
-  assert.ok(existsSync(result.previous + '-wal'), 'o WAL do banco substituído é guardado junto')
+})
+
+test('restoreDatabase em destino autocontido: instala exatamente a cópia validada, guarda o anterior e não cria nem remove auxiliares', async t => {
+  const source = folder(t), target = folder(t)
+  const {repo} = database(source, 'boa.db')
+  const backup = repo.backup('legitima')
+  repo.close()
+  const {repo: current, file} = database(target)
+  current.close()
+  const old = digest(file)
+  assert.deepEqual(readdirSync(target), ['hermes.db'])
+  const result = restoreDatabase(backup, file)
   assert.equal(digest(file), digest(backup))
+  assert.equal(digest(result.previous), old, 'a cópia anterior é o banco substituído, byte a byte')
+  assert.deepEqual(readdirSync(target).sort(), ['hermes.db', path.basename(result.previous)].sort())
+})
+
+test('falha de instalação (renomeação recusada, como EBUSY/EPERM no Windows): o destino fica integralmente como estava e nada é deixado para trás', async t => {
+  const source = folder(t), target = folder(t)
+  const {repo} = database(source, 'boa.db')
+  const backup = repo.backup('falha')
+  repo.close()
+  const {repo: current, file} = database(target)
+  current.close()
+  const before = tree(target)
+  const real = fs.renameSync
+  fs.renameSync = () => { throw Object.assign(new Error('EBUSY: resource busy or locked, rename'), {code: 'EBUSY'}) }
+  syncBuiltinESMExports()
+  try { assert.throws(() => restoreDatabase(backup, file), /EBUSY/) } finally { fs.renameSync = real; syncBuiltinESMExports() }
+  unchanged(target, before)   // sem arquivo preparado e sem cópia anterior órfã
+  assert.ok(existsSync(backup))
 })
 
 // ---------- Variantes sob o escopo do B1 dos contratos do Codex substituídos (DA-V05-B1-02) ----------

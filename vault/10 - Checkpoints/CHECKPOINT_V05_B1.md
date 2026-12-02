@@ -123,3 +123,4 @@ Relatório: `docs/evidence/remediation-v05-b1-f01/RELATORIO_F01_F02.md`. Handoff
 - Nada mais mudou: autorização, golden e repositório idênticos a `aef7ca4`. Sem merge, sem B2, sem credenciais reais.
 
 - **Encerramento SQLite (F-01a/F-01b/F-02a):** política DA-V05-B1-02 (só banco parado/backup autocontido); `verify`/`restore` recusam fonte com WAL/journal; restauração instala a cópia validada (SHA-256); `npm test` 558/558, navegador 37/37, smoke. 3 testes do Codex substituídos por decisão (variantes no teste novo). Handoff: `vault/09 - Handoffs/HANDOFF_FINAL_F01A_F01B_F02A_V05_B1.md`. Relatório: `docs/evidence/remediation-v05-b1-sqlite-escopo/RELATORIO_ESCOPO_SQLITE.md`.
+- **Correção do CI 46796138330 (Windows):** `restoreDatabase` não manipula mais auxiliares do destino; destino dependente de WAL/journal é recusado; falha de instalação preserva o destino. `npm test` 560/560.

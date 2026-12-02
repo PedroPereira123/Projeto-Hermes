@@ -9,7 +9,7 @@ Base: head auditado `8bb1676` (CI desse SHA: 7/7 verdes, inclusive mutações); 
 | Achado | Causa | Correção |
 |---|---|---|
 | **F-01a** cópia de gerações distintas aceita | tamanho/mtime tratados como prova de estabilidade | Removido o detector e as repetições. Fonte com `-wal`/`-journal` com conteúdo é **recusada** (`dependente-de-wal`) antes de qualquer cópia; só o arquivo único é copiado. A precondição "banco parado" é do operador, documentada (README, uso da CLI, decisão) |
-| **F-01b** restore anuncia sucesso descartando WAL | a CLI inspecionava uma cópia com WAL e `restoreDatabase` instalava outra (só o principal) | `restoreDatabase` lê a fonte **uma vez**, inspeciona essa cópia, confere SHA-256 e a instala (arquivo preparado ao lado do destino, hash conferido, renomeação). Fonte com WAL é recusada. Origem e destino preservados; destino inexistente não é criado; o WAL do banco substituído é guardado junto do principal anterior |
+| **F-01b** restore anuncia sucesso descartando WAL | a CLI inspecionava uma cópia com WAL e `restoreDatabase` instalava outra (só o principal) | `restoreDatabase` lê a fonte **uma vez**, inspeciona essa cópia, confere SHA-256 e a instala (arquivo preparado ao lado do destino, hash conferido, renomeação). Fonte com WAL é recusada. Origem e destino preservados; destino inexistente não é criado;  |
 | **F-02a** falha de `mkdtemp` escapa do relatório | exceção não tratada | vira `FALHA [isolamento]` estruturada; nada alterado |
 
 ## Arquivos alterados
@@ -25,5 +25,8 @@ Nenhum arquivo editado (`blobs-independentes.txt`; `verificar-sqlite` 7fa333b9�
 - Precondição "servidor parado" não verificável (sem mecanismo de exclusão operacional); banco ativo com WAL vazio (checkpoint recém-feito) pode passar como "parado".
 - O custo é a cópia do arquivo único (proporcional ao banco).
 - No Windows, arquivo bloqueado → `isolamento` (recusa explícita).
-- O destino anterior que dependa de WAL é preservado como cópia (principal + `-wal`), não é validado.
+- Destino que dependa de WAL/journal com conteúdo: restauração recusada (nada removido).
 - CI do SHA final a confirmar após o push.
+
+## Correção do CI `46796138330` (Windows, head `b42972f`)
+**Causa exata:** o teste "restoreDatabase preserva o banco anterior (principal e WAL)…" mantinha a conexão do destino ABERTA e `restoreDatabase` fazia `rmSync(destino-wal)`; o Windows não apaga arquivo aberto (Node 22.13: `EBUSY`; Node 24: `EPERM`, `repository.mjs:55`). A remoção de auxiliares do destino era uma funcionalidade adicional minha, não exigida por F-01/F-02. **Retirada.** Nova política (conservadora): destino com `-wal`/`-journal` com conteúdo → recusa sem alterar nada; nenhum auxiliar é removido; falha de instalação (incl. renomeação) preserva o destino e limpa o que foi criado; restauração legítima guarda o anterior. Testes novos: destino com WAL (banco aberto) recusado; restauração legítima sem criar/remover auxiliares e com cópia anterior idêntica; renomeação com `EBUSY` simulada. `npm test` 560/560, navegador 37/37, smoke aprovado. F-01a, F-01b, F-02a e os contratos independentes não mudaram.

@@ -9,11 +9,13 @@ Restrito a estes achados. Base auditada: `8bb1676`; reauditoria `26d5d5f`. PR #1
 4. **F-02a:** falha de diretório temporário vira diagnóstico `isolamento`.
 5. **Três testes seus substituídos por consequência da política** (exclusão por nome exato em `scripts/test.mjs`; arquivo intacto; variantes em `tests/v05-database-inspection-isolated.test.mjs`). Confirme se as variantes preservam o que cada contrato protegia.
 
+6. **Destino (correção do CI 46796138330):** `restoreDatabase` recusa destino com `-wal`/`-journal` com conteúdo e não remove auxiliares; falha de instalação preserva o destino.
+
 ## Como reproduzir
 ```
 node --test docs/evidence/independent-f01-f02-v05-b1/contratos-f01-f02.test.mjs   # 2 ok; 3 substituídos (esperado)
 node --test tests/v05-database-inspection-isolated.test.mjs tests/v05-database-inspection.test.mjs
-npm test        # 558/558
+npm test        # 560/560
 ```
 
 ## Fora do escopo / abertos
