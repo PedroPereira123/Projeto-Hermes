@@ -45,7 +45,7 @@ Limitações honestas:
 
 Publicado na branch `audit/v0.5-g1-core-b1-closure` (`9db0d01`): `vault/06 - Audits/INDEPENDENT_B1_CLOSURE_V05.md`, com evidências em `docs/evidence/independent-b1-closure/`. Parecer: **APTO COM RESSALVAS para G1 parcial: núcleo**, com recomendação de integrar o PR #13 no SHA `e8ace83`. F-01a, F-01b e F-02a encerrados no escopo da DA-V05-B1-02.
 
-Observação: o parecer está **publicado na branch de auditoria, não na `main`**. Os pareceres anteriores seguem o mesmo padrão. Incorporá-lo à `main` (como foi feito com `26d5d5f`, "sem edição") fica como decisão do proprietário.
+**Incorporação (D-B2-8, aprovada em 2026-12-02):** o parecer e suas evidências foram copiados para este PR documental **sem edição**, byte a byte a partir de `9db0d01` (`git diff` vazio contra a branch de auditoria): `vault/06 - Audits/INDEPENDENT_B1_CLOSURE_V05.md`, `vault/10 - Checkpoints/INDEPENDENT_B1_CLOSURE_CHECKPOINT_V05.md` e `docs/evidence/independent-b1-closure/`. O `contratos-finais.test.mjs` fica fora do `npm test`: um de seus cinco contratos reproduz de propósito a ressalva aceita (pasta vazia).
 
 ## 4. Ressalvas
 

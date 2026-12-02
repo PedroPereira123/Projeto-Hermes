@@ -2,7 +2,7 @@
 id: PLAN-V05-B2
 title: "Plano executivo do B2 da v0.5: Agent Core e modo portátil"
 type: plan
-status: proposed
+status: active
 related_documents: [PLAN-V05, PRD-V05, ACCEPT-V05, AGENT-INT-ARCH, ADR-V05-003, ADR-V05-005, BACKLOG-V05, CLOSE-V05-B1, HOMOLOG-V05]
 authors: [claude]
 created: 2026-12-02
@@ -10,7 +10,7 @@ created: 2026-12-02
 
 # Plano executivo do B2 · Agent Core e modo portátil
 
-**Estado: proposto. Não autoriza o início.** O B2 só começa com autorização explícita do proprietário e com as decisões da seção 8. Nenhum código do B2 foi escrito.
+**Estado: autorizado em 2026-12-02.** O proprietário autorizou o B2 e aprovou as decisões D-B2-1 a D-B2-8 (seção 8). Contratos da execução: [[CONTRACTS-V05-B2]].
 
 **Base:** `main` = `5bfad90` (árvore idêntica a `e8ace83`), B1 encerrado e G1 parcial: núcleo aprovado em 2026-12-02 ([[CLOSE-V05-B1]]). **G1 integral não aprovado; credenciais reais seguem proibidas.** No B2 só existem identidades e credenciais de **sandbox** (`ATLAS_DATA_DIR` isolado, dados sintéticos, tokens descartáveis).
 
