@@ -23,9 +23,11 @@ try {
     console.log(formatReport(report))
     if (!report.ok) process.exitCode = 1
   } else if (command === 'restore' && argument) {
-    // Aviso prévio e não bloqueante: mostra o que a cópia contém fora do esquema; a restauração segue as regras de sempre.
+    // Inspeção prévia, somente leitura (cópia isolada). Falha de estrutura, versão, integridade ou de isolamento RECUSA a
+    // restauração com o diagnóstico; achados de conteúdo são só um aviso (nada será corrigido).
     const preview = inspectDatabase(path.resolve(argument))
-    if (!preview.ok && !preview.fatal) console.log('Atenção: a cópia tem achados de verificação (nada será corrigido):\n' + formatReport(preview))
+    if (preview.fatal) { console.log('Restauração recusada; o banco atual não foi alterado.\n' + formatReport(preview)); process.exitCode = 1; throw Object.assign(Error('cópia não utilizável (' + preview.kind + ')'), {reported: true}) }
+    if (!preview.ok) console.log('Atenção: a cópia tem achados de verificação (nada será corrigido):\n' + formatReport(preview))
     const {previous} = restoreDatabase(path.resolve(argument), database)
     console.log('Banco restaurado.' + (previous ? ' O anterior foi guardado em ' + previous : ''))
   } else if (command === 'reset-password' && argument) {
@@ -45,6 +47,6 @@ try {
     process.exitCode = 1
   }
 } catch (error) {
-  console.error('Falha: ' + error.message)
+  if (!error.reported) console.error('Falha: ' + error.message)
   process.exitCode = 1
 }
