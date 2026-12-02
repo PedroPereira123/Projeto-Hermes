@@ -1,0 +1,1 @@
+AC-24 SIGTERM+SIGINT x25: ok=25 falha=0

@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: B2R-02: com a linha do código atrasada, a prontidão específica espera por ela
+ok 1 - B2R-02: com a linha do código atrasada, a prontidão específica espera por ela
+  ---
+  duration_ms: 566.617009
+  type: 'test'
+  ...
+# Subtest: B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM
+ok 2 - B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM
+  ---
+  duration_ms: 157.869156
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 787.0551

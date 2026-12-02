@@ -1,0 +1,30 @@
+{
+ "total": 3,
+ "byStatus": {
+  "MORTA": 2,
+  "EQUIVALENTE": 1
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 1
+  },
+  "campo-papel": {
+   "EQUIVALENTE": 1
+  },
+  "autoria": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 1,
+  "E1Matriz": 0,
+  "ambos": 0,
+  "outros": 1
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp-trava:agentRuns:runOfIdentity:update:admin": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão."
+ }
+}

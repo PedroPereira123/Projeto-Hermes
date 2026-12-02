@@ -19,16 +19,20 @@ const cleanEnv = extra => {
   return env
 }
 
-// Sobe o servidor e espera a linha "Dados em"; resolve com {child, output(), exit}.
-export async function startServer(env, {args = [], cwd = ROOT, expectStart = true} = {}) {
+// Sobe o servidor e espera o sinal de prontidão (padrão: a linha "Dados em"); resolve com {child, output(), exit}.
+// B2R-02: `ready` é o sinal específico que o teste exige (conferido em linha completa, terminada por \n); `track` recebe o
+// processo logo depois do spawn, para a limpeza ficar registrada antes de qualquer espera ou asserção; `execArgv` só para testes.
+export async function startServer(env, {args = [], cwd = ROOT, expectStart = true, ready = /^Dados em .*$/m, track, execArgv = []} = {}) {
   const port = await freePort()
-  const child = spawn(process.execPath, [INDEX, ...args], {cwd, env: cleanEnv({ATLAS_PORT: String(port), ...env}), stdio: ['ignore', 'pipe', 'pipe']})
+  const child = spawn(process.execPath, [...execArgv, INDEX, ...args], {cwd, env: cleanEnv({ATLAS_PORT: String(port), ...env}), stdio: ['ignore', 'pipe', 'pipe']})
   let out = ''
   child.stdout.on('data', d => { out += d }); child.stderr.on('data', d => { out += d })
   const exit = new Promise(resolve => child.once('exit', (code, signal) => resolve({code, signal})))
+  track?.({child, exit})
+  const complete = () => { const lines = out.slice(0, out.lastIndexOf('\n') + 1); return ready.test(lines) }
   const started = new Promise(resolve => {
-    const poll = setInterval(() => { if (out.includes('Dados em ')) { clearInterval(poll); resolve(true) } }, 20)
-    exit.then(() => { clearInterval(poll); resolve(false) })
+    const poll = setInterval(() => { if (complete()) { clearInterval(poll); resolve(true) } }, 20)
+    exit.then(() => { clearInterval(poll); resolve(complete()) })
   })
   const up = await started
   if (expectStart && !up) throw Error('servidor não subiu: ' + out)

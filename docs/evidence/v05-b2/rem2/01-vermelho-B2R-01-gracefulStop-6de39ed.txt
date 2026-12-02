@@ -1,0 +1,2 @@
+erro: banco ainda aberto
+6de39ed: trava liberada apesar da falha de fechamento = 1

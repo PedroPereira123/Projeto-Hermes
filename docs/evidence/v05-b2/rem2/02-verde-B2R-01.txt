@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+ok 1 - R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+  ---
+  duration_ms: 143.786696
+  type: 'test'
+  ...
+# (node:30623) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B2R-01: falha de escuta com fechamento que não acontece mantém a trava e preserva o diagnóstico original
+ok 2 - B2R-01: falha de escuta com fechamento que não acontece mantém a trava e preserva o diagnóstico original
+  ---
+  duration_ms: 145.939016
+  type: 'test'
+  ...
+# Subtest: B2R-01: falha na inicialização depois de abrir o banco fecha o SQLite antes de liberar a trava
+ok 3 - B2R-01: falha na inicialização depois de abrir o banco fecha o SQLite antes de liberar a trava
+  ---
+  duration_ms: 122.257172
+  type: 'test'
+  ...
+# Subtest: B2R-01: falha na inicialização com fechamento que não acontece mantém a trava
+ok 4 - B2R-01: falha na inicialização com fechamento que não acontece mantém a trava
+  ---
+  duration_ms: 123.41388
+  type: 'test'
+  ...
+# Subtest: B2R-01: desligamento por sinal não libera a trava se a persistência não fechar
+ok 5 - B2R-01: desligamento por sinal não libera a trava se a persistência não fechar
+  ---
+  duration_ms: 1.773482
+  type: 'test'
+  ...
+# Subtest: B2R-01: confirmClosed distingue banco fechado de banco ainda aberto
+ok 6 - B2R-01: confirmClosed distingue banco fechado de banco ainda aberto
+  ---
+  duration_ms: 0.47824
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 479.329741

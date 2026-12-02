@@ -4,6 +4,7 @@ import {authorizeChange, canExport, canManage, canWrite} from '../auth/permissio
 import {createAgentCredentials} from '../auth/agent-credentials.mjs'
 import {createAgents} from '../auth/agents.mjs'
 import {openRepository} from '../persistence/repository.mjs'
+import {confirmClosed} from '../lifecycle.mjs'
 import {previewMigration, applyMigration, readImport} from '../persistence/migration.mjs'
 import {createSyncService} from './sync.mjs'
 import {createHub} from '../bridge/hub.mjs'
@@ -24,11 +25,20 @@ export function createHermes(config, {provider, now = Date.now}) {
   // AC-13 (B2-S02): limite de presença do operador, validado antes de abrir o banco e entregue à interface pelo status.
   const presenceLimit = presenceLimitMs(config.presenceMinutes ?? process.env.ATLAS_PRESENCE_MINUTES)
   const repo = openRepository(path.join(config.dataDir, 'hermes.db'), {now})
-  const auth = createAuth(repo, {now, setupCode: config.setupCode, scryptCost: config.scryptCost})
-  const sync = createSyncService({repo, provider, config, now})
-  const bridge = createHub(repo, {now})
-  const credentials = createAgentCredentials(repo, {now})
-  const agents = createAgents(repo, {now})
+  // B2R-01: uma falha depois de abrir o banco (por exemplo, a ponte consulta tabelas ao ser criada) fecha o banco antes de
+  // subir o erro, para que quem detém a trava só a libere com o SQLite fechado. Se nem o fechamento puder ser confirmado,
+  // o erro sai marcado com storageStillOpen e a trava deve ser mantida. (Combinado: inclui os serviços de agentes do PR-A.)
+  let auth, sync, bridge, credentials, agents
+  try {
+    auth = createAuth(repo, {now, setupCode: config.setupCode, scryptCost: config.scryptCost})
+    sync = createSyncService({repo, provider, config, now})
+    bridge = createHub(repo, {now})
+    credentials = createAgentCredentials(repo, {now})
+    agents = createAgents(repo, {now})
+  } catch (error) {
+    try { repo.close(); confirmClosed(repo.db) } catch (cleanup) { error.storageStillOpen = true; error.message += ' (e o banco não pôde ser fechado: ' + cleanup.message + ')' }
+    throw error
+  }
 
   const identify = req => auth.authenticate(sessionToken(req))
   // A identidade e o nome vêm da conta autenticada; o servidor os usa como autoria dos atos (R-03).
