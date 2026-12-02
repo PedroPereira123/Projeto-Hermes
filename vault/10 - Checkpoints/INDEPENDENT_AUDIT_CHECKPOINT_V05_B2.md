@@ -5,3 +5,5 @@
 - Parecer **NÃO APTO** para cada PR e para a combinação. Achados e classificação no relatório independente. Testes, logs, inventários e metadados de CI em `docs/evidence/independent-audit-v05-b2/`.
 - Prioridade da retomada: B2-S01, B2-INF-01/02/03, aviso de restauração do PR-A e integridade da publicação do backup. Reexecute os contratos que falham ou cuja premissa mudou. Valide Windows e campanha integral nos SHAs corrigidos e a integração exata desses SHAs.
 - Antes de credenciais reais, exigir tratamento seguro da reversão de revogações em ambos os formatos de restore e as comprovações de transporte do B3. G1 integral não faz parte deste parecer.
+
+CI observado às 12:16 UTC: PR-A com seis jobs aprovados e mutações em andamento. PR-B com duas tentativas canceladas. Na segunda, três jobs Linux passaram, os dois Windows foram cancelados e navegador/smoke e mutações foram pulados. Integração sem run próprio encontrado.
