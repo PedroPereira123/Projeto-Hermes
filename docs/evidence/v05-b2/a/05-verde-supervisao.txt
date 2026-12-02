@@ -1,0 +1,54 @@
+TAP version 13
+# (node:7764) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-07: credencial de agente associado ao projeto A não alcança B; inexistente e não autorizado respondem igual
+ok 1 - AC-07: credencial de agente associado ao projeto A não alcança B; inexistente e não autorizado respondem igual
+  ---
+  duration_ms: 84.683328
+  type: 'test'
+  ...
+# Subtest: AC-08: perfil e supervisor validados; ciclos próprios, diretos e indiretos e supervisor de outro projeto são recusados
+ok 2 - AC-08: perfil e supervisor validados; ciclos próprios, diretos e indiretos e supervisor de outro projeto são recusados
+  ---
+  duration_ms: 70.244549
+  type: 'test'
+  ...
+# Subtest: AC-08: remover a associação de um supervisor limpa quem apontava para ele naquele projeto
+ok 3 - AC-08: remover a associação de um supervisor limpa quem apontava para ele naquele projeto
+  ---
+  duration_ms: 53.861976
+  type: 'test'
+  ...
+# Subtest: AC-09: o supervisor cria registros próprios sobre o supervisionado e nunca altera a sessão ou o registro do alvo
+ok 4 - AC-09: o supervisor cria registros próprios sobre o supervisionado e nunca altera a sessão ou o registro do alvo
+  ---
+  duration_ms: 99.714114
+  type: 'test'
+  ...
+# Subtest: AC-09 (domínio): targetRun é sessão do mesmo projeto cujo dono é o agente-alvo
+ok 5 - AC-09 (domínio): targetRun é sessão do mesmo projeto cujo dono é o agente-alvo
+  ---
+  duration_ms: 92.327825
+  type: 'test'
+  ...
+# Subtest: AC-10: autoria do servidor nos registros de supervisão; valores do cliente ignorados
+ok 6 - AC-10: autoria do servidor nos registros de supervisão; valores do cliente ignorados
+  ---
+  duration_ms: 72.896366
+  type: 'test'
+  ...
+# Subtest: restauração e troca de projeto preservam perfil e supervisor das associações
+ok 7 - restauração e troca de projeto preservam perfil e supervisor das associações
+  ---
+  duration_ms: 111.306997
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 659.497054

@@ -1,0 +1,2 @@
+ATLAS_BROWSER=chrome npx playwright test --trace off
+  37 passed (42.7s)

@@ -1,4 +1,5 @@
 import {EXECUTION, REVIEW, APPROVAL, normalizeNode} from './states.mjs'
+import {supervisionIssues} from './supervision.mjs'
 
 export function cyclic(edges) {
   const next = new Map()
@@ -79,5 +80,6 @@ export function validate(s, projectIds) {
     related(e, [e.node], 'Evidência')
     if (e.doc && !(s.docs || []).some(d => d.id === e.doc && d.p === e.p)) add('missing-ref', e.id, 'Documento de evidência inexistente')
   }
+  issues.push(...supervisionIssues(s))
   return issues
 }

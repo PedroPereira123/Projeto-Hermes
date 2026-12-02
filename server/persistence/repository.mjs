@@ -354,8 +354,9 @@ export function openRepository(file, {now = Date.now} = {}) {
     const items = [...flatten(state).values()]
     return [...items.filter(i => !PREPENDED.includes(i.collection)), ...items.filter(i => PREPENDED.includes(i.collection)).reverse()]
   }
+  // B2 (C4): perfil e supervisor da associação de agente acompanham o papel.
   const restoreMemberships = list => {
-    for (const m of list) if (one('SELECT 1 AS x FROM projects WHERE id = ?', m.project_id)) run('INSERT OR IGNORE INTO memberships (project_id, user_id, role) VALUES (?, ?, ?)', m.project_id, m.user_id, m.role)
+    for (const m of list) if (one('SELECT 1 AS x FROM projects WHERE id = ?', m.project_id)) run('INSERT OR IGNORE INTO memberships (project_id, user_id, role, profile, supervisor_id) VALUES (?, ?, ?, ?, ?)', m.project_id, m.user_id, m.role, m.profile ?? null, m.supervisor_id ?? null)
   }
   // As associações saem junto com o projeto.
   function deleteProject(id) {
@@ -370,7 +371,7 @@ export function openRepository(file, {now = Date.now} = {}) {
     const copy = backupFirst && one('SELECT count(*) AS n FROM projects').n ? backup('antes-de-substituir') : null
     transaction(() => {
       const opId = 'replace-' + randomUUID()
-      const memberships = all('SELECT project_id, user_id, role FROM memberships')
+      const memberships = all('SELECT project_id, user_id, role, profile, supervisor_id FROM memberships')
       for (const {id} of all('SELECT id FROM projects')) deleteProject(id)
       insertRecords(ordered(state), {userId, origin, opId})
       restoreMemberships(memberships)
@@ -386,7 +387,7 @@ export function openRepository(file, {now = Date.now} = {}) {
     const copy = replace.length ? backup('antes-de-importar') : null
     transaction(() => {
       const opId = 'import-' + randomUUID()
-      const memberships = all('SELECT project_id, user_id, role FROM memberships')
+      const memberships = all('SELECT project_id, user_id, role, profile, supervisor_id FROM memberships')
       for (const id of replace) deleteProject(id)
       insertRecords(ordered(state), {userId, origin, opId})
       restoreMemberships(memberships.filter(m => replace.includes(m.project_id)))

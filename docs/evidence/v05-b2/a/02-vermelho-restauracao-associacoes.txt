@@ -1,0 +1,47 @@
+TAP version 13
+# (node:31507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: restauração e troca de projeto preservam perfil e supervisor das associações
+not ok 1 - restauração e troca de projeto preservam perfil e supervisor das associações
+  ---
+  duration_ms: 91.87571
+  type: 'test'
+  location: '/home/user/wt/a-identidade/tests/v05-b2-a-supervisao.test.mjs:215:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   profile: null,
+    -   profile: 'Documentação',
+        role: 'agent',
+    +   supervisor_id: null
+    -   supervisor_id: 'usr-8f7731c9-5fda-4411-9f56-89f36ee23407'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    role: 'agent'
+    profile: 'Documentação'
+    supervisor_id: 'usr-8f7731c9-5fda-4411-9f56-89f36ee23407'
+  actual:
+    role: 'agent'
+    profile: ~
+    supervisor_id: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/a-identidade/tests/v05-b2-a-supervisao.test.mjs:222:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 153.542282
