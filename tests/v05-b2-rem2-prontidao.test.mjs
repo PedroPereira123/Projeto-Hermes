@@ -5,10 +5,10 @@ import assert from 'node:assert/strict'
 import os from 'node:os'
 import path from 'node:path'
 import {mkdtemp, rm} from 'node:fs/promises'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath, pathToFileURL} from 'node:url'
 import {startServer} from './helpers/v05-b2-c.mjs'
 
-const DELAY = ['--import', fileURLToPath(new URL('./helpers/v05-b2-rem2-atrasar-codigo.mjs', import.meta.url))]
+const DELAY = ['--import', pathToFileURL(fileURLToPath(new URL('./helpers/v05-b2-rem2-atrasar-codigo.mjs', import.meta.url))).href]
 const SETUP_READY = /^Primeiro acesso\. Código de configuração desta execução: \S+$/m
 const code = output => /Código de configuração desta execução: (\S+)/.exec(output)?.[1]
 
