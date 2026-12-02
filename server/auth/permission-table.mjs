@@ -211,5 +211,5 @@ export const AUTHORSHIP = {
   // B2: conta de agente que cria a sessão é o próprio agente (C2); o sinal do dono agente é a hora do servidor (C1).
   agentRuns: {create: {ownerAccount: 'id'}, agentCreate: {agent: 'id'}, agentSignal: {lastSignal: 'now'}},
   supervision: {create: {at: 'now', account: 'id'}},
-  learningLog: {create: {at: 'now', account: 'id'}}
+  learningLog: {create: {at: 'now', account: 'id'}, defaults: {curation: 'candidate'}}
 }

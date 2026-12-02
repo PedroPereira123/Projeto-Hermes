@@ -1,0 +1,6 @@
+rm:agentRuns.predecessor
+rm:supervision.account
+rm:learningLog.run
+fp:agentRuns.state:started>awaiting_supervision:collaborator
+fp-trava:agentRuns:runOfIdentity:update:admin
+fp-trava:supervision:notSupervisorOfTarget:create+update:owner

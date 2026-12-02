@@ -1,0 +1,11 @@
+✔ verify padrão respeita a trava escritora e a conserva byte a byte (530.173636ms)
+✔ backup cifrado recusa destino existente e preserva artefato anterior (73.878279ms)
+✔ restauração cifrada válida entrega SQLite íntegro e guarda o original (2500.58445ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3479.287396

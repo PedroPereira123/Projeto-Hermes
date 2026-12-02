@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: S03: criação sem curadoria recebe candidate, para quem pode criar
+ok 1 - S03: criação sem curadoria recebe candidate, para quem pode criar
+  ---
+  duration_ms: 2.055515
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.932719

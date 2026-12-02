@@ -157,6 +157,8 @@ export function authorizeChange(actor, roleOf, options = {}) {
         else delete final[field]
       }
       if (!current && authorship.create) Object.assign(final, stamps(authorship.create))
+      // Remediação B2-S03: valor inicial definido pelo servidor quando o cliente não o envia (só na criação).
+      if (!current) for (const [field, value] of Object.entries(authorship.defaults || {})) if (final[field] === undefined) final[field] = value
       // B2: carimbos que só valem quando o ato é de uma conta de agente (contratos C1 e C2). O sinal só é
       // carimbado quando o ato tem efeito além dos carimbos, para não transformar um envio sem efeito em gravação.
       if (role === 'agent') {
