@@ -1,18 +1,22 @@
-// Verificação NÃO DESTRUTIVA de um arquivo de banco (antigo, restaurado por restoreDatabase ou em uso).
+// Verificação NÃO DESTRUTIVA de um arquivo de banco (antigo, restaurado por restoreDatabase ou cópia de segurança).
 // Não migra, não repara e não corrige nada: relata o que encontra, registro a registro, para que uma pessoa decida.
 //
-// O ORIGINAL NUNCA É ABERTO. Abrir um banco SQLite em modo WAL, mesmo com readOnly, cria `-wal` e `-shm` ao lado dele (ou,
-// se já existem, altera o `-shm`). Por isso a inspeção trabalha numa CÓPIA ISOLADA, num diretório temporário próprio:
-//   - copia o principal, o `-wal` (transações confirmadas que ainda não foram para o principal) e um `-journal` quente,
-//     se existirem; o `-shm` NÃO é copiado (é só um índice, reconstruído na cópia a partir do WAL);
-//   - só aceita a cópia se principal, WAL e journal não mudaram (tamanho e data) entre antes e depois de copiar; se mudarem,
-//     tenta de novo e, esgotadas as tentativas, RECUSA com diagnóstico (banco em uso: leitura consistente não garantida);
-//   - nunca usa `immutable=1` (ignoraria o WAL e perderia transações confirmadas) nem copia só o principal de um banco ativo;
-//   - apaga o diretório temporário ao final. Nada é escrito no diretório original, nem mesmo checkpoint do WAL.
+// ESCOPO DO B1 (decisão de política DA-V05-B1-02): só bancos PARADOS e cópias de segurança autocontidas.
+//   - A fonte tem de ser um arquivo único e autocontido: um `-wal` com conteúdo ou um `-journal` com conteúdo significam que
+//     parte do estado confirmado não está no principal. Essa fonte é RECUSADA (kind 'dependente-de-wal'); não há recuperação
+//     automática nem leitura de banco ativo. Para obter uma cópia autocontida use `backup` (VACUUM INTO) ou pare o servidor.
+//   - Tamanho, data de modificação e ausência de auxiliares NÃO provam que o banco está parado: nenhum deles é usado como prova.
+//     A PRECONDIÇÃO "nenhum processo está gravando neste arquivo" é do operador e não pode ser verificada por este código
+//     (o Hermes não tem mecanismo de exclusão operacional entre o servidor e a CLI): está documentada em README e relatório.
+//   - O ORIGINAL NUNCA É ABERTO pelo SQLite (abrir um banco WAL cria `-wal`/`-shm` ao lado dele). A inspeção copia o arquivo
+//     único para um diretório temporário próprio, abre a cópia e apaga o diretório ao final. Nada é escrito junto ao original.
+//   - Para a restauração, a MESMA cópia que foi inspecionada é a que será instalada (impressão SHA-256 conferida): não há
+//     troca da fonte entre inspeção e instalação.
 // A integridade dos dados novos é garantida na gravação (insertRecords/checkRecord); esta verificação existe para o que foi
 // gravado antes disso ou veio de um arquivo de origem desconhecida.
 import {DatabaseSync} from 'node:sqlite'
-import {closeSync, copyFileSync, existsSync, mkdtempSync, openSync, readSync, rmSync, statSync} from 'node:fs'
+import {closeSync, copyFileSync, existsSync, mkdtempSync, openSync, readFileSync, readSync, rmSync, statSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import os from 'node:os'
 import path from 'node:path'
 import {COLLECTIONS, keyOf} from '../../dist/domain/changes.mjs'
@@ -21,7 +25,6 @@ import {validate} from '../../dist/domain/validate.mjs'
 import {MIGRATIONS, SCHEMA_VERSION, RECORD_COLLECTIONS, table} from './schema.mjs'
 
 const LIMIT = 200
-const ATTEMPTS = 3
 const FATAL_DOMAIN = ['duplicate-id', 'hierarchy-cycle', 'cross-project']
 const MAGIC = 'SQLite format 3\0'
 
@@ -29,15 +32,17 @@ const MAGIC = 'SQLite format 3\0'
 const tablesUpTo = version => MIGRATIONS.slice(0, version).flatMap(sql => [...sql.matchAll(/CREATE TABLE (\w+)/g)].map(m => m[1]))
 const REQUIRED_COLUMNS = {projects: ['id', 'body'], ...Object.fromEntries(RECORD_COLLECTIONS.map(c => [table(c), ['project_id', 'key', 'body']]))}
 
-const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
-const stamp = file => { try { const s = statSync(file, {bigint: true}); return s.size + ':' + s.mtimeNs } catch { return null } }
+const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('hex')
+const sizeOf = file => { try { return statSync(file).size } catch (error) { return error.code === 'ENOENT' ? 0 : -1 } }
 
 function header(file) {
   const fd = openSync(file, 'r')
   try { const buffer = Buffer.alloc(100); const n = readSync(fd, buffer, 0, 100, 0); return n >= 100 ? buffer : null } finally { closeSync(fd) }
 }
 
-export function inspectDatabase(file, options = {}) {
+// Núcleo: devolve {report, snapshot}. Com `keep`, a cópia inspecionada (e o diretório) são mantidos em snapshot, que quem
+// chama deve descartar com snapshot.discard(); sem `keep` tudo é apagado aqui.
+function examine(file, options) {
   const report = {ok: false, file, kind: null, version: null, schemaVersion: SCHEMA_VERSION, counts: {}, issues: [], truncated: 0, notes: [], missing: {tables: [], columns: []}, fatal: null}
   const add = issue => { if (report.issues.length < LIMIT) report.issues.push(issue); else report.truncated++ }
   const fatal = (kind, message) => { report.kind = kind; report.fatal = message; return report }
@@ -50,29 +55,30 @@ export function inspectDatabase(file, options = {}) {
   // A versão do esquema NÃO é lida do cabeçalho do principal: num banco WAL, o user_version confirmado pode estar só no WAL.
   let version = null
 
-  // 2. Cópia isolada e consistente.
-  const parts = [[file, ''], [file + '-wal', '-wal'], [file + '-journal', '-journal']]
-  let directory = null, copy = null
-  const discard = () => { if (directory) { try { rmSync(directory, {recursive: true, force: true, maxRetries: 5, retryDelay: 50}) } catch {} directory = null } }
-  let db = null
-  try {
-    for (let attempt = 1; attempt <= ATTEMPTS && !copy; attempt++) {
-      const before = parts.map(([name]) => stamp(name))
-      directory = mkdtempSync(path.join(options.temporaryDirectory || os.tmpdir(), 'hermes-verify-'))
-      const target = path.join(directory, path.basename(file))
-      try { for (const [name, suffix] of parts) if (existsSync(name)) copyFileSync(name, target + suffix) } catch (error) {
-        discard()
-        return fatal('isolamento', `Não foi possível copiar o banco com segurança (${error.code || error.message}); a leitura consistente não pode ser garantida. Nada foi alterado.`)
-      }
-      options.onCopied?.(attempt)
-      const after = parts.map(([name]) => stamp(name))
-      if (before.every((value, i) => value === after[i])) copy = target
-      else { discard(); if (attempt < ATTEMPTS) sleep(100) }
-    }
-    if (!copy) return fatal('isolamento', `O banco mudou durante a cópia em ${ATTEMPTS} tentativas (provavelmente em uso por uma gravação). Uma leitura consistente não pode ser garantida; nada foi alterado. Pare o servidor ou verifique uma cópia de backup.`)
-    report.notes.push('Inspeção feita numa cópia isolada e temporária do banco (principal' + (existsSync(file + '-wal') ? ' + WAL, com as transações já confirmadas' : '') + '); o original, o WAL e o SHM não foram abertos nem alterados.')
+  // 2. Precondição: fonte autocontida. WAL ou journal com conteúdo = estado confirmado fora do principal: recusa.
+  for (const suffix of ['-wal', '-journal']) {
+    const size = sizeOf(file + suffix)
+    if (size !== 0) return fatal(size < 0 ? 'isolamento' : 'dependente-de-wal', size < 0
+      ? `Não foi possível examinar ${path.basename(file) + suffix}; a fonte não pode ser considerada autocontida. Nada foi alterado.`
+      : `A fonte depende de ${path.basename(file) + suffix} (${size} bytes): há estado confirmado fora do arquivo principal. O B1 só aceita banco parado ou cópia de segurança autocontida; gere uma com "backup" ou pare o servidor. Nada foi alterado.`)
+  }
 
-    // 3. Leitura da cópia.
+  // 3. Cópia isolada (um único arquivo) num diretório temporário próprio.
+  let directory = null, copy = null, db = null, kept = false
+  const discard = () => { if (directory) { try { rmSync(directory, {recursive: true, force: true, maxRetries: 5, retryDelay: 50}) } catch {} directory = null } }
+  try {
+    try { directory = mkdtempSync(path.join(options.temporaryDirectory || os.tmpdir(), 'hermes-verify-')) } catch (error) {
+      return fatal('isolamento', `Não foi possível criar o diretório temporário de isolamento (${error.code || error.message}); a inspeção não pode ser feita com segurança. Nada foi alterado.`)
+    }
+    copy = path.join(directory, path.basename(file))
+    try { copyFileSync(file, copy) } catch (error) {
+      return fatal('isolamento', `Não foi possível copiar o banco com segurança (${error.code || error.message}). Nada foi alterado.`)
+    }
+    options.onCopied?.(copy)
+    const digest = sha256(copy)
+    report.notes.push('Inspeção feita numa cópia isolada e temporária do arquivo único; o original não foi aberto nem alterado. Precondição não verificável: nenhum processo gravava no arquivo durante a cópia.')
+
+    // 4. Leitura da cópia.
     try { db = new DatabaseSync(copy) } catch (error) { return fatal('corrompido', 'Não foi possível abrir o banco: ' + error.message) }
     try { version = db.prepare('PRAGMA user_version').get().user_version } catch (error) { return fatal('corrompido', 'O arquivo não é um banco SQLite íntegro: ' + error.message) }
     report.version = version
@@ -129,9 +135,21 @@ export function inspectDatabase(file, options = {}) {
     }
     report.ok = report.issues.length === 0
     if (!report.ok) report.notes.push('Nada foi corrigido. Corrija na origem (restaure uma cópia anterior ou importe de novo) e verifique outra vez.')
+    if (options.keep) {
+      try { db.close() } catch {}
+      db = null
+      kept = true
+      return {report, snapshot: {copy, sha256: digest, discard}}
+    }
     return report
-  } finally { try { db?.close() } catch {} discard() }
+  } finally { try { db?.close() } catch {} if (!kept) discard() }
 }
+
+export function examineDatabase(file, options = {}) {
+  const out = examine(file, {...options, keep: true})
+  return out.snapshot ? out : {report: out, snapshot: null}
+}
+export const inspectDatabase = (file, options = {}) => examine(file, {...options, keep: false})
 
 export function formatReport(report) {
   const lines = [`Banco: ${report.file}`, `Esquema: ${report.version ?? '?'} (atual ${report.schemaVersion})`]

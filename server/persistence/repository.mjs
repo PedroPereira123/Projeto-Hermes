@@ -1,8 +1,9 @@
 // Repositório do estado operacional. É o único módulo que conhece o SQL das coleções.
 import {DatabaseSync} from 'node:sqlite'
-import {mkdirSync, copyFileSync, existsSync, rmSync} from 'node:fs'
+import {mkdirSync, copyFileSync, existsSync, readFileSync, renameSync, rmSync} from 'node:fs'
 import path from 'node:path'
-import {randomUUID, randomBytes} from 'node:crypto'
+import {randomUUID, randomBytes, createHash} from 'node:crypto'
+import {examineDatabase} from './inspect.mjs'
 import {COLLECTIONS, APPEND_ONLY, PREPENDED, keyOf, recordId, flatten, mergeRecord, same} from '../../dist/domain/changes.mjs'
 import {validate} from '../../dist/domain/validate.mjs'
 import {schemaIssues} from '../../dist/domain/schema.mjs'
@@ -30,17 +31,35 @@ function verifyFile(file) {
   } finally { db.close() }
 }
 
-// Uso com o servidor parado. O banco substituído é guardado antes.
-export function restoreDatabase(backupFile, databaseFile) {
-  verifyFile(backupFile)
-  let previous = null
-  if (existsSync(databaseFile)) {
-    previous = databaseFile + '.antes-da-restauracao-' + stamp()
-    copyFileSync(databaseFile, previous)
+// Uso com o servidor parado (DA-V05-B1-02). Aceita só cópia autocontida (sem WAL/journal com conteúdo). A cópia que foi
+// INSPECIONADA é a que é instalada: o arquivo de origem é lido uma única vez (para um diretório temporário próprio), e a
+// instalação confere a impressão SHA-256 do que foi validado antes de substituir o destino. Em qualquer recusa, origem e
+// destino ficam como estavam (o diretório de destino só é criado depois da validação). O banco substituído é guardado antes.
+export function restoreDatabase(backupFile, databaseFile, options = {}) {
+  const {report, snapshot} = examineDatabase(backupFile, options)
+  if (!snapshot) throw Object.assign(Error('Cópia não utilizável (' + report.kind + '): ' + report.fatal), {report})
+  let staged = null
+  try {
+    const digest = file => createHash('sha256').update(readFileSync(file)).digest('hex')
+    if (digest(snapshot.copy) !== snapshot.sha256) throw Error('A cópia inspecionada mudou antes da instalação; restauração recusada.')
+    mkdirSync(path.dirname(databaseFile), {recursive: true})
+    // Prepara o novo arquivo ao lado do destino e confere que é exatamente o que foi validado.
+    staged = databaseFile + '.restaurando-' + randomBytes(4).toString('hex')
+    copyFileSync(snapshot.copy, staged)
+    if (digest(staged) !== snapshot.sha256) throw Error('O arquivo preparado difere da cópia validada; restauração recusada.')
+    let previous = null
+    if (existsSync(databaseFile)) {
+      previous = databaseFile + '.antes-da-restauracao-' + stamp()
+      for (const suffix of ['', '-wal', '-shm']) if (existsSync(databaseFile + suffix)) copyFileSync(databaseFile + suffix, previous + suffix)
+    }
+    for (const suffix of ['-wal', '-shm']) rmSync(databaseFile + suffix, {force: true})
+    renameSync(staged, databaseFile)
+    staged = null
+    return {previous, report}
+  } finally {
+    if (staged) rmSync(staged, {force: true})
+    snapshot.discard()
   }
-  for (const suffix of ['-wal', '-shm']) rmSync(databaseFile + suffix, {force: true})
-  copyFileSync(backupFile, databaseFile)
-  return {previous}
 }
 
 export function openRepository(file, {now = Date.now} = {}) {

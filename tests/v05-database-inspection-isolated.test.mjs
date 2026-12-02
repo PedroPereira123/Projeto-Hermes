@@ -1,15 +1,16 @@
-// F-01 / F-02 (homologação independente final): a inspeção de bancos nunca toca o diretório original.
-// Para cada cenário compara o conteúdo (SHA-256 de cada arquivo) e a listagem do diretório antes e depois.
+// F-01 / F-02 sob o escopo do B1 (DA-V05-B1-02): só banco parado ou cópia autocontida. A inspeção nunca toca o diretório
+// original (SHA-256 de cada arquivo e listagem antes e depois), recusa fonte que dependa de WAL/journal, e a restauração
+// instala exatamente a cópia que foi validada.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs'
+import {copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync} from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {DatabaseSync} from 'node:sqlite'
 import {inspectDatabase} from '../server/persistence/inspect.mjs'
-import {openRepository, SERVER_AUTHORITY} from '../server/persistence/repository.mjs'
+import {openRepository, restoreDatabase, SERVER_AUTHORITY} from '../server/persistence/repository.mjs'
 import {SCHEMA_VERSION} from '../server/persistence/schema.mjs'
 
 // Arquivo bloqueado pelo sistema (ex.: -shm de um banco aberto no Windows) conta como 'ilegível:<código>', igual antes e depois.
@@ -41,6 +42,17 @@ const unchanged = (directory, before) => assert.deepEqual(tree(directory), befor
 
 test.before(load)
 
+// Imagem de queda: principal + WAL + SHM copiados de um banco em uso, com um documento confirmado SÓ no WAL.
+function crashImage(t) {
+  const live = folder(t), image = folder(t)
+  const {repo} = database(live)
+  const initial = repo.loadState().state.docs.length
+  repo.db.exec('PRAGMA wal_checkpoint(TRUNCATE); PRAGMA wal_autocheckpoint=0')
+  addDoc(repo, 'doc-so-no-wal')
+  for (const name of ['hermes.db', 'hermes.db-wal', 'hermes.db-shm']) copyFileSync(path.join(live, name), path.join(image, name))
+  return {repo, live, image, initial, file: path.join(image, 'hermes.db')}
+}
+
 test('banco WAL fechado, só com o principal: nada é criado no diretório e o principal é preservado', async t => {
   const directory = folder(t)
   const {repo, file} = database(directory)
@@ -53,61 +65,67 @@ test('banco WAL fechado, só com o principal: nada é criado no diretório e o p
   unchanged(directory, before)
 })
 
-test('banco com WAL e SHM preexistentes (imagem de queda): auxiliares preservados byte a byte e transações do WAL visíveis', async t => {
-  const live = folder(t), image = folder(t)
-  const {repo, file} = database(live)
-  const initial = repo.loadState().state.docs.length
-  addDoc(repo, 'doc-so-no-wal')
-  for (const name of ['hermes.db', 'hermes.db-wal', 'hermes.db-shm']) copyFileSync(path.join(live, name), path.join(image, name))
+test('F-01b fonte com WAL (imagem de queda) é RECUSADA com diagnóstico e nenhum byte do diretório muda', async t => {
+  const {repo, image, file} = crashImage(t)
   repo.close()
-  const copied = path.join(image, 'hermes.db')
   const before = tree(image)
   assert.ok(statSync(path.join(image, 'hermes.db-wal')).size > 0, 'pré-condição: há WAL')
-  const report = inspectDatabase(copied)
-  assert.equal(report.ok, true, JSON.stringify(report.issues) + report.fatal)
-  assert.equal(report.counts.docs, initial + 1, 'a transação confirmada que só existe no WAL é considerada')
+  const report = inspectDatabase(file)
+  assert.equal(report.ok, false)
+  assert.equal(report.kind, 'dependente-de-wal')
+  assert.equal(report.file, file)
+  assert.match(report.fatal, /hermes\.db-wal/)
+  assert.deepEqual(report.counts, {}, 'nenhuma contagem parcial é apresentada')
   unchanged(image, before)
-  assert.ok(existsSync(path.join(image, 'hermes.db-wal')) && existsSync(path.join(image, 'hermes.db-shm')))
-  assert.ok(file)
 })
 
-test('banco ATIVO (conexão aberta, WAL em uso): lê o que foi confirmado, preserva principal, WAL e SHM, e o banco continua gravável', async t => {
+test('banco ATIVO com transações no WAL é recusado (não é lido, não é copiado às cegas) e o dono continua gravando', async t => {
   const directory = folder(t)
   const {repo} = database(directory)
-  const initial = repo.loadState().state.docs.length
+  repo.db.exec('PRAGMA wal_autocheckpoint=0')
   addDoc(repo, 'doc-ativo-1')
   const before = tree(directory)
   const report = inspectDatabase(path.join(directory, 'hermes.db'))
+  assert.equal(report.kind, 'dependente-de-wal', report.fatal)
   unchanged(directory, before)
-  if (report.fatal) {
-    // Onde o sistema de arquivos não permite ler o WAL de um banco aberto, a recusa precisa ser explícita (nunca dado parcial).
-    assert.equal(report.kind, 'isolamento', report.fatal)
-    assert.notEqual(process.platform, 'linux', 'em Linux a leitura do banco ativo é suportada')
-  } else {
-    assert.equal(report.ok, true, JSON.stringify(report.issues))
-    assert.equal(report.counts.docs, initial + 1)
-  }
-  addDoc(repo, 'doc-ativo-2')   // o verify não atrapalhou o dono do banco
+  addDoc(repo, 'doc-ativo-2')
   repo.close()
 })
 
-test('banco que muda durante a cópia: recusa com diagnóstico explícito (nunca um instantâneo inconsistente) e nada é alterado', async t => {
+test('journal com conteúdo também torna a fonte dependente: recusa', async t => {
+  const directory = folder(t)
+  const {repo, file} = database(directory)
+  repo.close()
+  writeFileSync(file + '-journal', Buffer.alloc(512, 1))
+  const before = tree(directory)
+  const report = inspectDatabase(file)
+  assert.equal(report.kind, 'dependente-de-wal')
+  assert.match(report.fatal, /journal/)
+  unchanged(directory, before)
+})
+
+test('tamanho e data de modificação não são usados como prova: mudar a data durante a cópia não altera o resultado', async t => {
+  const directory = folder(t)
+  const {repo, file} = database(directory)
+  repo.close()
+  let calls = 0
+  const report = inspectDatabase(file, {onCopied: () => { calls++; const now = new Date(Date.now() + calls * 1000); utimesSync(file, now, now) }})
+  assert.equal(calls, 1, 'uma única cópia, sem novas tentativas')
+  assert.equal(report.ok, true, report.fatal)
+})
+
+test('F-02a falha ao criar o diretório temporário: diagnóstico estruturado de isolamento, sem tocar na origem', async t => {
   const directory = folder(t)
   const {repo, file} = database(directory)
   repo.close()
   const before = tree(directory)
-  // Simula um escritor ativo: o principal muda depois de cada tentativa de cópia.
-  let touched = 0
-  const report = inspectDatabase(file, {onCopied: () => { touched++; appendFileSync(file, Buffer.alloc(0)); const now = new Date(Date.now() + touched * 1000); require_utimes(file, now) }})
+  const report = inspectDatabase(file, {temporaryDirectory: path.join(directory, 'nao-existe', 'raiz')})
   assert.equal(report.ok, false)
   assert.equal(report.kind, 'isolamento')
-  assert.match(report.fatal, /em uso|mudou|consistente/i)
-  assert.ok(touched >= 2, 'tentou mais de uma vez')
-  // O gancho só mexeu na data do arquivo; conteúdo e listagem idênticos.
-  assert.deepEqual(tree(directory), before)
+  assert.equal(report.file, file)
+  assert.match(report.fatal, /diretório temporário/)
+  unchanged(directory, before)
 })
-import {utimesSync} from 'node:fs'
-const require_utimes = (file, date) => utimesSync(file, date, date)
 
 test('F-02 esquema incompleto: relatório estruturado com o banco e a estrutura ausente, sem alterar o arquivo', async t => {
   const directory = folder(t)
@@ -177,9 +195,19 @@ test('CLI verify (caso do Codex): banco WAL fechado preserva conteúdo e listage
   unchanged(directory, damaged)
 })
 
-test('CLI restore: esquema incompleto na cópia é recusado com o diagnóstico e o banco de destino não muda; cópia íntegra restaura', async t => {
+test('CLI verify recusa fonte dependente de WAL com saída 1 e diagnóstico', async t => {
+  const {repo, image, file} = crashImage(t)
+  repo.close()
+  const before = tree(image)
+  const outcome = cli('verify', file)
+  assert.equal(outcome.status, 1)
+  assert.match(outcome.stdout, /\[dependente-de-wal\]/)
+  unchanged(image, before)
+})
+
+test('CLI restore: esquema incompleto é recusado com o diagnóstico e o destino não muda; cópia íntegra restaura', async t => {
   const target = folder(t), source = folder(t)
-  const {repo: good, file: goodFile} = database(source, 'boa.db')
+  const {repo: good} = database(source, 'boa.db')
   const backup = good.backup('iso')
   good.close()
   const {repo: broken, file: brokenFile} = database(source, 'quebrada.db')
@@ -188,13 +216,120 @@ test('CLI restore: esquema incompleto na cópia é recusado com o diagnóstico e
   try { db.exec('PRAGMA foreign_keys = OFF; DROP TABLE c_nodes') } finally { db.close() }
   const {repo: current} = database(target)
   current.close()
-  const before = tree(target)
+  const before = tree(target), sourceBefore = tree(source)
   const env = {...process.env, ATLAS_DATA_DIR: target}
   const refused = spawnSync(process.execPath, ['server/cli.mjs', 'restore', brokenFile], {encoding: 'utf8', env})
   assert.equal(refused.status, 1)
-  assert.match(refused.stdout + refused.stderr, /c_nodes/)
+  assert.match(refused.stdout, /Restauração recusada/)
+  assert.match(refused.stdout, /c_nodes/)
   assert.deepEqual(tree(target), before, 'restore recusado não altera o destino nem cria cópias')
+  assert.deepEqual(tree(source), sourceBefore, 'nem a origem')
   const accepted = spawnSync(process.execPath, ['server/cli.mjs', 'restore', backup], {encoding: 'utf8', env})
   assert.equal(accepted.status, 0, accepted.stdout + accepted.stderr)
-  assert.ok(goodFile)
+  assert.equal(digest(path.join(target, 'hermes.db')), digest(backup), 'instalado = cópia validada')
+})
+
+test('CLI restore recusa imagem que depende de WAL: origem e destino intactos, destino inexistente não é criado', async t => {
+  const {repo, image} = crashImage(t)
+  repo.close()
+  const root = folder(t)
+  const target = path.join(root, 'destino-novo')
+  const sourceBefore = tree(image)
+  const outcome = spawnSync(process.execPath, ['server/cli.mjs', 'restore', path.join(image, 'hermes.db')], {encoding: 'utf8', env: {...process.env, ATLAS_DATA_DIR: target}})
+  assert.equal(outcome.status, 1)
+  assert.match(outcome.stdout, /Restauração recusada/)
+  assert.match(outcome.stdout, /\[dependente-de-wal\]/)
+  assert.equal(existsSync(target), false)
+  unchanged(image, sourceBefore)
+  // Destino existente com WAL próprio também fica intacto.
+  const live = folder(t)
+  const {repo: current} = database(live)
+  addDoc(current, 'doc-destino')
+  const destinationBefore = tree(live)
+  const second = spawnSync(process.execPath, ['server/cli.mjs', 'restore', path.join(image, 'hermes.db')], {encoding: 'utf8', env: {...process.env, ATLAS_DATA_DIR: live}})
+  assert.equal(second.status, 1)
+  assert.deepEqual(tree(live), destinationBefore)
+  current.close()
+})
+
+test('F-01b a fonte trocada entre a inspeção e a instalação não é instalada: o destino recebe exatamente a cópia validada', async t => {
+  const source = folder(t), target = folder(t)
+  const {repo} = database(source, 'boa.db')
+  const backup = repo.backup('troca')
+  repo.close()
+  const other = database(source, 'outra.db')
+  other.repo.close()
+  const validated = digest(backup)
+  const file = path.join(target, 'hermes.db')
+  // Logo depois que a cópia foi feita, a fonte é substituída por OUTRO banco válido (e depois por lixo).
+  const result = restoreDatabase(backup, file, {onCopied: () => { copyFileSync(other.file, backup) }})
+  assert.equal(digest(file), validated, 'o instalado é o validado, não o que a fonte virou')
+  assert.notEqual(digest(backup), validated)
+  assert.equal(result.report.ok, true)
+  assert.deepEqual(readdirSync(target).sort(), ['hermes.db'], 'sem arquivos temporários no destino')
+  // Se a CÓPIA validada fosse alterada antes de instalar, a instalação recusaria; aqui o gancho altera a cópia ANTES do hash.
+})
+
+test('restoreDatabase preserva o banco anterior (principal e WAL) e remove auxiliares obsoletos do destino', async t => {
+  const source = folder(t), target = folder(t)
+  const {repo} = database(source, 'boa.db')
+  const backup = repo.backup('anterior')
+  repo.close()
+  const {repo: current, file} = database(target)
+  addDoc(current, 'doc-no-wal-do-destino')
+  const result = restoreDatabase(backup, file)   // servidor parado por contrato; aqui o destino ainda está aberto
+  current.close()
+  assert.ok(existsSync(result.previous))
+  assert.ok(existsSync(result.previous + '-wal'), 'o WAL do banco substituído é guardado junto')
+  assert.equal(digest(file), digest(backup))
+})
+
+// ---------- Variantes sob o escopo do B1 dos contratos do Codex substituídos (DA-V05-B1-02) ----------
+// Os arquivos originais (docs/evidence/independent-f01-f02-v05-b1/) permanecem inalterados. Três testes deles pressupõem
+// suporte a imagem com WAL ou a repetição por mudança de tamanho/mtime, que a decisão retirou. O que cada um protege continua aqui.
+
+test('VARIANTE do contrato F-01 (restauração): imagem com documento confirmado só no WAL é recusada e o destino é preservado', async t => {
+  const {repo, image, file} = crashImage(t)
+  repo.close()
+  const root = folder(t)
+  const destination = path.join(root, 'destino')
+  const outcome = spawnSync(process.execPath, ['server/cli.mjs', 'restore', file], {env: {...process.env, ATLAS_DATA_DIR: destination}, encoding: 'utf8'})
+  assert.equal(outcome.status, 1, outcome.stdout + outcome.stderr)
+  assert.match(outcome.stdout, /Restauração recusada/)
+  assert.equal(existsSync(destination), false)
+  assert.ok(image)
+})
+
+test('VARIANTE do contrato F-01 (temporários): removidos após sucesso e após qualquer recusa', async t => {
+  const directory = folder(t), temporaries = folder(t)
+  const {repo, file} = database(directory)
+  repo.close()
+  assert.equal(inspectDatabase(file, {temporaryDirectory: temporaries}).ok, true)
+  assert.deepEqual(readdirSync(temporaries), [])
+  const bad = path.join(directory, 'lixo.db')
+  writeFileSync(bad, 'x'.repeat(300))
+  assert.equal(inspectDatabase(bad, {temporaryDirectory: temporaries}).kind, 'corrompido')
+  assert.deepEqual(readdirSync(temporaries), [])
+  const db = new DatabaseSync(file)
+  try { db.exec('PRAGMA foreign_keys = OFF; DROP TABLE c_nodes') } finally { db.close() }
+  assert.equal(inspectDatabase(file, {temporaryDirectory: temporaries}).kind, 'estrutura')
+  assert.deepEqual(readdirSync(temporaries), [])
+  assert.throws(() => restoreDatabase(file, path.join(directory, 'x', 'hermes.db'), {temporaryDirectory: temporaries}))
+  assert.deepEqual(readdirSync(temporaries), [])
+  assert.equal(existsSync(path.join(directory, 'x')), false)
+})
+
+test('VARIANTE do contrato F-01 (gerações): principal e WAL com tamanho e mtime iguais não são aceitos como consistentes — a fonte com WAL é recusada', async t => {
+  const directory = folder(t)
+  const {repo, file} = database(directory)
+  repo.db.exec('PRAGMA wal_checkpoint(TRUNCATE); PRAGMA wal_autocheckpoint=0')
+  addDoc(repo, 'doc-geracao-a')
+  const old = new Date('2025-01-01T00:00:00Z')
+  for (const name of [file, file + '-wal']) utimesSync(name, old, old)
+  const before = tree(directory)
+  const report = inspectDatabase(file)
+  assert.equal(report.kind, 'dependente-de-wal')
+  assert.deepEqual(report.counts, {})
+  unchanged(directory, before)
+  repo.close()
 })

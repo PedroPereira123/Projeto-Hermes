@@ -15,7 +15,7 @@ npm test
 
 No primeiro acesso, informe o **código de configuração** impresso no terminal e crie a conta proprietária. Depois escolha entre migrar os dados deste navegador, importar um backup ou carregar a demonstração. Os dados antigos do navegador não são apagados.
 
-Para o modo anterior, só no navegador, defina `ATLAS_PERSISTENCE=off`. Manutenção, com o servidor parado para restaurar: `npm run hermes -- backup | restore <arquivo> | reset-password <usuário>`. Para ler repositórios pela ponte local: gere um código em Infraestrutura e use `npm run bridge -- pair <url> <código>` e `npm run bridge -- run` (veja a [arquitetura da ponte](vault/02%20-%20Architecture/LOCAL_BRIDGE_ARCHITECTURE.md)).
+Para o modo anterior, só no navegador, defina `ATLAS_PERSISTENCE=off`. Manutenção, com o servidor PARADO: `npm run hermes -- backup | verify [arquivo] | restore <arquivo> | reset-password <usuário>`. `verify` e `restore` só aceitam banco parado ou cópia autocontida (a de `backup`): fonte com `-wal`/`-journal` com conteúdo é recusada, sem alterar nada; o Hermes não consegue verificar que o servidor está parado, e essa precondição é sua (DA-V05-B1-02). Para ler repositórios pela ponte local: gere um código em Infraestrutura e use `npm run bridge -- pair <url> <código>` e `npm run bridge -- run` (veja a [arquitetura da ponte](vault/02%20-%20Architecture/LOCAL_BRIDGE_ARCHITECTURE.md)).
 
 O CI do GitHub Actions roda em Pull Requests e na `main`, sem credenciais. Para os testes de navegador: `npm install` e `npm run test:browser` (usa o Edge instalado; `ATLAS_BROWSER=chrome` troca). `npm run bench` mede com dados sintéticos.
 
