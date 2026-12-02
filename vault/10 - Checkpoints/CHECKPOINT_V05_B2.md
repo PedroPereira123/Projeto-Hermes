@@ -46,8 +46,25 @@ Só o integrador mescla nas branches de PR, em ordem de dependência: PR-A ← D
 | T0 Contratos | `81ec938` | feito |
 | T1 Fundação | `6d8b3a6` | feito: `npm test` 574/574, navegador 37/37; C0 (1.336 casos do B1 idênticos) |
 | T9 preparação: E1-B2 e mutações novas | `3f2b40d` | feito: 10 enunciados à mão; 3.192 mutações listadas (2.788 no B1) |
-| T2–T8 | sub-branches | em andamento (onda 2) |
-| T9 consolidação, T10 homologação | — | pendentes |
+| T2/T3 (Agente A) | `1a35583` | integrado no PR-A |
+| T4 (Agente B) | `3a270ba` | integrado no PR-A |
+| T5 (Agente D) | `153f957` | integrado no PR-A |
+| T6/T8 (Agente C), T7 (Agente D) | `4eb6b85`, `93c8a8d` | integrados no PR-B |
+| Revisão interna (Agente E) | — | 14 achados, 0 bloqueantes; corrigidos ou decididos (C12) |
+| T9 consolidação | `08f579f` | E1-B2, trava `runOfIdentity`, contexto da rota provado, 978 mutações novas sem sobrevivente |
+| T10 homologação | este commit | relatório `docs/evidence/v05-b2/RELATORIO_B2.md`; handoff [[HANDOFF-AUDIT-V05-B2]] |
+
+**Último commit de código válido:** PR-A `08f579f`, PR-B `93c8a8d`. Mescla de verificação: `b2/integracao-ab` (678/678, navegador 37/37).
+
+## Próximas ações
+
+1. CI integral dos PRs (PR-A inclui a campanha completa de mutações).
+2. Auditoria independente do Codex ([[HANDOFF-AUDIT-V05-B2]]).
+3. Merge só por decisão do proprietário: #14, PR-A, PR-B (resolução de `server/cli.mjs` em `b2/integracao-ab`).
+4. B3 para o G1 integral.
+
+## Worktrees locais desta sessão (descartáveis)
+`/home/user/wt/{a-identidade,b-agentrun,c-portatil,c-revisao,d-r02,d-r11-r12,mut,ab,e-a,e-b,e-m}`.
 
 ## Lições operacionais deste bloco
 
