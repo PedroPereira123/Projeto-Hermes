@@ -1,0 +1,61 @@
+# git c405310 (antes da correção) · node v22.23.5
+TAP version 13
+# (node:10288) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S04: o predecessor precisa ter o mesmo ownerAccount, qualquer que seja o campo agent
+not ok 1 - S04: o predecessor precisa ter o mesmo ownerAccount, qualquer que seja o campo agent
+  ---
+  duration_ms: 2.214657
+  type: 'test'
+  location: '/home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:105:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    usr-rem-a-outro: []
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:110:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: S04 (repositório): editar agent (papel humano autorizado) não desliga a verificação
+not ok 2 - S04 (repositório): editar agent (papel humano autorizado) não desliga a verificação
+  ---
+  duration_ms: 77.615253
+  type: 'test'
+  location: '/home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"status":"applied","revision":3,"versions":{"agentRuns\natlas\nh-retoma-b":1},"reload":true}
+    + actual - expected
+    
+    + 'applied'
+    - 'invalid'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'invalid'
+  actual: 'applied'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:130:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.060971
