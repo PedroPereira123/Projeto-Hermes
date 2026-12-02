@@ -1,5 +1,12 @@
-import {createApp, readConfig} from './app.mjs'
-import {dataDirectory} from './data-dir.mjs'
+import {requireEnvironment} from './environment.mjs'
+
+// Antes de carregar o restante: Node antigo falha com mensagem clara, não com um erro de módulo.
+const environment = requireEnvironment()
+
+const {createApp, readConfig} = await import('./app.mjs')
+const {dataDirectory} = await import('./data-dir.mjs')
+const {acquireInstanceLock, RECOVER_FLAG} = await import('./instance-lock.mjs')
+const {installShutdown} = await import('./lifecycle.mjs')
 
 let config
 try {
@@ -7,9 +14,18 @@ try {
   const env = process.env.ATLAS_PERSISTENCE === 'off' ? process.env : {...process.env, ATLAS_DATA_DIR: dataDirectory(process.env)}
   config = readConfig(env)
 } catch (error) { console.error('Configuração inválida: ' + error.message); process.exit(1) }
+// Sem Git, a memória Git fica indisponível (o aviso já foi impresso).
+if (environment.warnings.length && config.memoryBindings) config = {...config, memoryBindings: null}
+
+// Instância escritora única: a trava vale enquanto o servidor vive. --recuperar-trava (ou ATLAS_RECUPERAR_TRAVA=1) confirma a recuperação de trava obsoleta.
+let lock = null
+if (config.dataDir) {
+  try { lock = acquireInstanceLock(config.dataDir, {kind: 'server', recover: process.argv.includes(RECOVER_FLAG) || process.env.ATLAS_RECUPERAR_TRAVA === '1'}) } catch (error) { console.error(error.message); process.exit(1) }
+}
 
 let server
-try { server = createApp(config) } catch (error) { console.error('Não foi possível abrir o Hermes: ' + error.message); process.exit(1) }
+try { server = createApp(config) } catch (error) { lock?.release(); console.error('Não foi possível abrir o Hermes: ' + error.message); process.exit(1) }
+server.once('error', error => { lock?.release(); console.error('Não foi possível escutar: ' + error.message); process.exit(1) })
 
 server.listen(config.port, config.host, () => {
   console.log('Project Atlas em http://127.0.0.1:' + config.port + ' · modo GitHub: ' + config.mode)
@@ -22,4 +38,5 @@ server.listen(config.port, config.host, () => {
   }
 })
 
-for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { server.closeAllConnections(); server.close(() => process.exit(0)) })
+// SIGINT/SIGTERM: parar de aceitar, checkpoint do WAL, fechar o banco e remover a trava.
+installShutdown(server, lock)

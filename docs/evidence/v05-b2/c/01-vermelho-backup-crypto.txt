@@ -1,0 +1,7 @@
+#     throw new ERR_MODULE_NOT_FOUND(
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/wt/c-portatil/server/persistence/backup-crypto.mjs' imported from /home/user/wt/c-portatil/tests/v05-b2-c-backup-crypto.test.mjs
+#   code: 'ERR_MODULE_NOT_FOUND',
+not ok 1 - tests/v05-b2-c-backup-crypto.test.mjs
+# tests 1
+# pass 0
+# fail 1

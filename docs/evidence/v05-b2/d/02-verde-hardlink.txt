@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: AC-25: hardlink para arquivo de fora da raiz é recusado e o conteúdo não aparece
+ok 1 - AC-25: hardlink para arquivo de fora da raiz é recusado e o conteúdo não aparece
+  ---
+  duration_ms: 14.354434
+  type: 'test'
+  ...
+# Subtest: AC-25: arquivo comum com um único nome continua lido
+ok 2 - AC-25: arquivo comum com um único nome continua lido
+  ---
+  duration_ms: 6.520906
+  type: 'test'
+  ...
+# Subtest: AC-25: troca do arquivo por hardlink entre a verificação e a leitura não vaza conteúdo
+ok 3 - AC-25: troca do arquivo por hardlink entre a verificação e a leitura não vaza conteúdo
+  ---
+  duration_ms: 4.199861
+  type: 'test'
+  ...
+# Subtest: AC-25: troca por link simbólico entre a verificação e a leitura não vaza conteúdo
+ok 4 - AC-25: troca por link simbólico entre a verificação e a leitura não vaza conteúdo
+  ---
+  duration_ms: 4.49505
+  type: 'test'
+  ...
+# Subtest: AC-25: o modo estrito (somente objetos Git) não abre arquivos do worktree
+ok 5 - AC-25: o modo estrito (somente objetos Git) não abre arquivos do worktree
+  ---
+  duration_ms: 3.499634
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115.375897
