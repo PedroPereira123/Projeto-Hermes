@@ -62,7 +62,8 @@ export function decryptBuffer(sealed, passphrase, {maxBytes = MAX_BYTES} = {}) {
 // Onde o sistema de arquivos não suporta hard link (EPERM/ENOTSUP/EXDEV/ENOSYS, p.ex. exFAT/FAT), o fallback cria o destino com 'wx'
 // (exclusivo, também sem sobrescrever) e grava nele; essa gravação não é atômica, e uma falha remove só o destino criado por esta operação.
 // `ops` e `hooks` existem para teste determinístico (injeção entre a checagem e a publicação).
-const NO_LINK = new Set(['EPERM', 'ENOTSUP', 'EOPNOTSUPP', 'EXDEV', 'ENOSYS', 'EACCES', 'EMLINK'])
+// EISDIR/EINVAL: ver instance-lock.mjs (revisão interna E2-01, FAT/exFAT no Windows).
+const NO_LINK = new Set(['EPERM', 'ENOTSUP', 'EOPNOTSUPP', 'EXDEV', 'ENOSYS', 'EACCES', 'EMLINK', 'EISDIR', 'EINVAL'])
 const exists = destination => Object.assign(Error('O destino já existe: ' + destination), {code: 'DESTINO_EXISTE'})
 
 const writeAll = (write, fd, buffer) => { let at = 0; while (at < buffer.length) at += write(fd, buffer, at) }

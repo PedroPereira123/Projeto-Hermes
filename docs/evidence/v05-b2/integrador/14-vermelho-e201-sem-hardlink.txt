@@ -1,0 +1,80 @@
+TAP version 13
+# (node:14504) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: E2-01: trava sem hard link (EISDIR) usa "wx" com conteúdo completo e é exclusiva
+not ok 1 - E2-01: trava sem hard link (EISDIR) usa "wx" com conteúdo completo e é exclusiva
+  ---
+  duration_ms: 14.893835
+  type: 'test'
+  location: '/home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:15:3'
+  failureType: 'testCodeFailure'
+  error: 'link indisponível'
+  code: 'EISDIR'
+  stack: |-
+    Object.linkSync (file:///home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:12:53)
+    publish (file:///home/user/wt/prb/server/instance-lock.mjs:78:16)
+    tryPublish (file:///home/user/wt/prb/server/instance-lock.mjs:121:11)
+    acquireInstanceLock (file:///home/user/wt/prb/server/instance-lock.mjs:133:7)
+    TestContext.<anonymous> (file:///home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:17:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: E2-01: backup cifrado sem hard link (EISDIR) publica por criação exclusiva e não sobrescreve
+not ok 2 - E2-01: backup cifrado sem hard link (EISDIR) publica por criação exclusiva e não sobrescreve
+  ---
+  duration_ms: 574.138818
+  type: 'test'
+  location: '/home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:23:3'
+  failureType: 'testCodeFailure'
+  error: 'link indisponível'
+  code: 'EISDIR'
+  stack: |-
+    file:///home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:12:53
+    encryptFile (file:///home/user/wt/prb/server/persistence/backup-crypto.mjs:92:11)
+    TestContext.<anonymous> (file:///home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:26:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E2-01: trava sem hard link (EINVAL) usa "wx" com conteúdo completo e é exclusiva
+not ok 3 - E2-01: trava sem hard link (EINVAL) usa "wx" com conteúdo completo e é exclusiva
+  ---
+  duration_ms: 4.819672
+  type: 'test'
+  location: '/home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:15:3'
+  failureType: 'testCodeFailure'
+  error: 'link indisponível'
+  code: 'EINVAL'
+  stack: |-
+    Object.linkSync (file:///home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:12:53)
+    publish (file:///home/user/wt/prb/server/instance-lock.mjs:78:16)
+    tryPublish (file:///home/user/wt/prb/server/instance-lock.mjs:121:11)
+    acquireInstanceLock (file:///home/user/wt/prb/server/instance-lock.mjs:133:7)
+    TestContext.<anonymous> (file:///home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:17:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: E2-01: backup cifrado sem hard link (EINVAL) publica por criação exclusiva e não sobrescreve
+not ok 4 - E2-01: backup cifrado sem hard link (EINVAL) publica por criação exclusiva e não sobrescreve
+  ---
+  duration_ms: 476.968901
+  type: 'test'
+  location: '/home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:23:3'
+  failureType: 'testCodeFailure'
+  error: 'link indisponível'
+  code: 'EINVAL'
+  stack: |-
+    file:///home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:12:53
+    encryptFile (file:///home/user/wt/prb/server/persistence/backup-crypto.mjs:92:11)
+    TestContext.<anonymous> (file:///home/user/wt/prb/tests/v05-b2-integrador-sem-hardlink.test.mjs:26:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1152.210782

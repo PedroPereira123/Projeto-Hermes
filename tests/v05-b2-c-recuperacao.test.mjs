@@ -9,6 +9,7 @@ import fs from 'node:fs'
 import {syncBuiltinESMExports} from 'node:module'
 import {mkdtemp, writeFile, rm, readdir} from 'node:fs/promises'
 import {existsSync, readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
 import {acquireInstanceLock, readInstanceLock} from '../server/instance-lock.mjs'
 import {spawnNode, until, RECUPERAR} from './helpers/v05-b2-c-rem.mjs'
 
@@ -25,9 +26,12 @@ const temp = async t => {
 const lockFile = dir => path.join(dir, 'hermes.lock')
 const recoveryFile = dir => path.join(dir, 'hermes.lock.recuperacao')
 const HOST = os.hostname()
-// PIDs sintéticos: 4001 e 4002 "vivos", 999 morto. Nenhum processo real é consultado nestes testes de unidade.
+// PIDs: 4001 e 4002 "vivos" nos testes de unidade (isAlive injetado). Os "mortos" são PIDs de processos que acabaram de
+// terminar (revisão interna E2-02): o teste com processos reais usa o pidAlive real, e um PID fixo como 999 pode existir.
+const exitedPid = () => spawnSync(process.execPath, ['-e', '']).pid
+const DEAD = exitedPid(), DEAD2 = exitedPid()
 const isAlive = pid => pid === 4001 || pid === 4002 || pid === 4003
-const STALE = {host: HOST, pid: 999, startedAt: '2026-01-01T00:00:00.000Z', kind: 'server'}
+const STALE = {host: HOST, pid: DEAD, startedAt: '2026-01-01T00:00:00.000Z', kind: 'server'}
 const opts = (pid, extra = {}) => ({kind: 'cli', recover: true, pid, host: HOST, isAlive, ...extra})
 const writeStale = dir => writeFile(lockFile(dir), JSON.stringify(STALE))
 const ioError = (code, what) => () => { throw Object.assign(Error(code + ': falha sintética de ' + what), {code}) }
@@ -107,7 +111,7 @@ test('INF-03: aquisição comum durante a recuperação (depois de remover a obs
 test('INF-03: trava de recuperação obsoleta (processo morto), de outro host ou ilegível: recusa conservadora com procedimento manual; nada é removido', async t => {
   const dir = await temp(t)
   await writeStale(dir)
-  for (const content of [JSON.stringify({...STALE, pid: 998}), JSON.stringify({...STALE, host: 'outra-maquina', pid: 4001}), 'lixo']) {
+  for (const content of [JSON.stringify({...STALE, pid: DEAD2}), JSON.stringify({...STALE, host: 'outra-maquina', pid: 4001}), 'lixo']) {
     await writeFile(recoveryFile(dir), content)
     assert.throws(() => acquireInstanceLock(dir, opts(4001)), error => error.code === 'LOCK_RECOVERY_STALE' && /README/.test(error.message) && /hermes\.lock\.recuperacao/.test(error.message))
     assert.equal(readFileSync(recoveryFile(dir), 'utf8'), content)
