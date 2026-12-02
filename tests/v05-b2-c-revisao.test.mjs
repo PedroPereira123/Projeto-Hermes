@@ -43,14 +43,27 @@ test('A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação
 for (let i = 0; i < 1500; i++) { try { acquireInstanceLock(process.argv[1], {kind: 'cli'}).release() } catch {} }`
   const child = spawn(process.execPath, ['--input-type=module', '-e', code, dir], {stdio: 'inherit'})
   const done = new Promise(resolve => child.once('exit', resolve))
-  let finished = false, reads = 0, empty = 0
+  // CI 46948463758 (Windows): o leitor classifica o que viu, em vez de contar qualquer erro como "vazio". Vazio e parcial
+  // continuam proibidos em qualquer sistema. Erros transitórios de compartilhamento do Windows (arquivo em remoção, aberto
+  // por outro processo: EPERM, EBUSY, EACCES) não são uma trava visível vazia; só são aceitos no Windows e ficam no log.
+  let finished = false, reads = 0, empty = 0, partial = 0
+  const transient = {}, unexpected = {}
   done.then(() => { finished = true })
   while (!finished) {
-    try { const text = readFileSync(file, 'utf8'); reads++; if (text === '') empty++; else JSON.parse(text) } catch (error) { if (error.code !== 'ENOENT') empty++ }
+    let text = null
+    try { text = readFileSync(file, 'utf8'); reads++ } catch (error) {
+      if (error.code === 'ENOENT') { /* sem trava neste instante */ }
+      else if (process.platform === 'win32' && ['EPERM', 'EBUSY', 'EACCES'].includes(error.code)) transient[error.code] = (transient[error.code] || 0) + 1
+      else unexpected[error.code || error.name] = (unexpected[error.code || error.name] || 0) + 1
+    }
+    if (text !== null) { if (text === '') empty++; else try { JSON.parse(text) } catch { partial++ } }
     await new Promise(r => setImmediate(r))
   }
+  t.diagnostic('leituras=' + reads + ' vazias=' + empty + ' parciais=' + partial + ' transitórias=' + JSON.stringify(transient) + ' inesperadas=' + JSON.stringify(unexpected))
   assert.ok(reads > 0, 'a leitura chegou a ver a trava')
-  assert.equal(empty, 0, 'nenhuma leitura viu trava vazia ou parcial')
+  assert.equal(empty, 0, 'nenhuma leitura viu trava vazia')
+  assert.equal(partial, 0, 'nenhuma leitura viu trava parcial')
+  assert.deepEqual(unexpected, {}, 'nenhum erro de leitura inesperado')
   assert.deepEqual((await readdir(dir)).filter(n => n.startsWith('hermes.lock')), [], 'sem temporários')
 })
 

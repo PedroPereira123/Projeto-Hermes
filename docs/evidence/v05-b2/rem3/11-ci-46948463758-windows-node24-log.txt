@@ -1,0 +1,923 @@
+﻿2026-12-02T19:11:12.1896291Z Current runner version: '2.338.2'
+2026-12-02T19:11:12.1923264Z ##[group]Runner Image Provisioner
+2026-12-02T19:11:12.1924090Z Hosted Compute Agent
+2026-12-02T19:11:12.1924633Z Version: 20261111.635
+2026-12-02T19:11:12.1925297Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T19:11:12.1926634Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T19:11:12.1927409Z Worker ID: {081c1642-dab3-4947-b3db-171700363575}
+2026-12-02T19:11:12.1928093Z Region: westus2
+2026-12-02T19:11:12.1928596Z Cloud: Azure
+2026-12-02T19:11:12.1929202Z ##[endgroup]
+2026-12-02T19:11:12.1930646Z ##[group]Operating System
+2026-12-02T19:11:12.1931280Z Microsoft Windows Server 2025
+2026-12-02T19:11:12.1931943Z 10.0.26100
+2026-12-02T19:11:12.1932441Z Datacenter
+2026-12-02T19:11:12.1932969Z ##[endgroup]
+2026-12-02T19:11:12.1933483Z ##[group]Runner Image
+2026-12-02T19:11:12.1934091Z Image: windows-2025-vs2026
+2026-12-02T19:11:12.1934697Z Version: 20261123.321.1
+2026-12-02T19:11:12.1936240Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-02T19:11:12.1937881Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-02T19:11:12.1938867Z ##[endgroup]
+2026-12-02T19:11:12.1939955Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T19:11:12.1941849Z Contents: read
+2026-12-02T19:11:12.1942455Z Metadata: read
+2026-12-02T19:11:12.1942976Z ##[endgroup]
+2026-12-02T19:11:12.1945133Z Secret source: Actions
+2026-12-02T19:11:12.1946651Z Cache mode: write
+2026-12-02T19:11:12.1947569Z Prepare workflow directory
+2026-12-02T19:11:12.2326748Z Prepare all required actions
+2026-12-02T19:11:12.2400430Z Getting action download info
+2026-12-02T19:11:12.6532268Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-02T19:11:12.7904299Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-02T19:11:13.0906771Z Complete job name: Testes · Node 24 · windows-latest
+2026-12-02T19:11:13.2422941Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-02T19:11:13.2424358Z with:
+2026-12-02T19:11:13.2424820Z   persist-credentials: false
+2026-12-02T19:11:13.2425403Z   repository: PedroPereira123/Projeto-Hermes
+2026-12-02T19:11:13.2429583Z   token: ***
+2026-12-02T19:11:13.2430030Z   ssh-strict: true
+2026-12-02T19:11:13.2430478Z   ssh-user: git
+2026-12-02T19:11:13.2430901Z   clean: true
+2026-12-02T19:11:13.2431348Z   sparse-checkout-cone-mode: true
+2026-12-02T19:11:13.2431882Z   fetch-depth: 1
+2026-12-02T19:11:13.2432336Z   fetch-tags: false
+2026-12-02T19:11:13.2432965Z   show-progress: true
+2026-12-02T19:11:13.2433974Z   lfs: false
+2026-12-02T19:11:13.2434406Z   submodules: false
+2026-12-02T19:11:13.2434866Z   set-safe-directory: true
+2026-12-02T19:11:13.2435392Z   allow-unsafe-pr-checkout: false
+2026-12-02T19:11:13.2436332Z ##[endgroup]
+2026-12-02T19:11:13.4110605Z Syncing repository: PedroPereira123/Projeto-Hermes
+2026-12-02T19:11:13.4112670Z ##[group]Getting Git version info
+2026-12-02T19:11:13.4113485Z Working directory is 'D:\a\Projeto-Hermes\Projeto-Hermes'
+2026-12-02T19:11:13.5027751Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-02T19:11:13.8202067Z git version 2.56.1.windows.1
+2026-12-02T19:11:13.8261559Z ##[endgroup]
+2026-12-02T19:11:13.8279294Z Temporarily overriding HOME='D:\a\_temp\66380712-347a-485b-bf45-51051b861e60' before making global git config changes
+2026-12-02T19:11:13.8281621Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T19:11:13.8289548Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Projeto-Hermes\Projeto-Hermes
+2026-12-02T19:11:13.9011840Z Deleting the contents of 'D:\a\Projeto-Hermes\Projeto-Hermes'
+2026-12-02T19:11:13.9017722Z ##[group]Determining repository object format
+2026-12-02T19:11:13.9022835Z ##[endgroup]
+2026-12-02T19:11:13.9024105Z ##[group]Initializing the repository
+2026-12-02T19:11:13.9030572Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Projeto-Hermes\Projeto-Hermes
+2026-12-02T19:11:13.9898539Z Initialized empty Git repository in D:/a/Projeto-Hermes/Projeto-Hermes/.git/
+2026-12-02T19:11:13.9965118Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/PedroPereira123/Projeto-Hermes
+2026-12-02T19:11:14.0723459Z ##[endgroup]
+2026-12-02T19:11:14.0726036Z ##[group]Disabling automatic garbage collection
+2026-12-02T19:11:14.0734016Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-02T19:11:14.1156925Z ##[endgroup]
+2026-12-02T19:11:14.1158727Z ##[group]Setting up auth
+2026-12-02T19:11:14.1160032Z Removing SSH command configuration
+2026-12-02T19:11:14.1167237Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:11:14.1586523Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-02T19:11:15.6733007Z Removing HTTP extra header
+2026-12-02T19:11:15.6743971Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:11:15.7187155Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-02T19:11:16.3548701Z Removing includeIf entries pointing to credentials config files
+2026-12-02T19:11:16.3559660Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:11:16.3990973Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T19:11:17.0201270Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-02T19:11:17.0642098Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git.path D:\a\_temp\git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config
+2026-12-02T19:11:17.1062585Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git/worktrees/*.path D:\a\_temp\git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config
+2026-12-02T19:11:17.1534872Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config
+2026-12-02T19:11:17.1955410Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config
+2026-12-02T19:11:17.2410235Z ##[endgroup]
+2026-12-02T19:11:17.2410969Z ##[group]Fetching the repository
+2026-12-02T19:11:17.2424660Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +94122543bc35c256d45647aac316c6d73cd61a3f:refs/remotes/pull/17/merge
+2026-12-02T19:11:19.4301990Z From https://github.com/PedroPereira123/Projeto-Hermes
+2026-12-02T19:11:19.4303974Z  * [new ref]         94122543bc35c256d45647aac316c6d73cd61a3f -> pull/17/merge
+2026-12-02T19:11:19.4368025Z ##[endgroup]
+2026-12-02T19:11:19.4368769Z ##[group]Determining the checkout info
+2026-12-02T19:11:19.4369730Z ##[endgroup]
+2026-12-02T19:11:19.4380650Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-02T19:11:19.5013204Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-02T19:11:19.5444358Z ##[group]Checking out the ref
+2026-12-02T19:11:19.5453849Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/17/merge
+2026-12-02T19:11:19.8392763Z Note: switching to 'refs/remotes/pull/17/merge'.
+2026-12-02T19:11:19.8393215Z 
+2026-12-02T19:11:19.8393544Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-02T19:11:19.8394392Z changes and commit them, and you can discard any commits you make in this
+2026-12-02T19:11:19.8395225Z state without impacting any branches by switching back to a branch.
+2026-12-02T19:11:19.8395719Z 
+2026-12-02T19:11:19.8396085Z If you want to create a new branch to retain commits you create, you may
+2026-12-02T19:11:19.8396871Z do so (now or later) by using -c with the switch command. Example:
+2026-12-02T19:11:19.8397329Z 
+2026-12-02T19:11:19.8397537Z   git switch -c <new-branch-name>
+2026-12-02T19:11:19.8397899Z 
+2026-12-02T19:11:19.8398139Z Or undo this operation with:
+2026-12-02T19:11:19.8398425Z 
+2026-12-02T19:11:19.8398569Z   git switch -
+2026-12-02T19:11:19.8398771Z 
+2026-12-02T19:11:19.8399150Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-02T19:11:19.8399725Z 
+2026-12-02T19:11:19.8400389Z HEAD is now at 9412254 Merge 7c00a148f5494a707396fffe628b1b40238f3a95 into 5bfad906473f84ca1fe28c73211b64c2706d6c58
+2026-12-02T19:11:19.8525113Z ##[endgroup]
+2026-12-02T19:11:19.9070353Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-02T19:11:19.9457213Z 94122543bc35c256d45647aac316c6d73cd61a3f
+2026-12-02T19:11:19.9509338Z ##[group]Removing auth
+2026-12-02T19:11:19.9509732Z Removing SSH command configuration
+2026-12-02T19:11:19.9517573Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:11:19.9946825Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-02T19:11:20.6242669Z Removing HTTP extra header
+2026-12-02T19:11:20.6250287Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:11:20.6685619Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-02T19:11:21.3143974Z Removing includeIf entries pointing to credentials config files
+2026-12-02T19:11:21.3155738Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:11:21.3536680Z includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git.path
+2026-12-02T19:11:21.3537519Z includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git/worktrees/*.path
+2026-12-02T19:11:21.3539290Z includeif.gitdir:/github/workspace/.git.path
+2026-12-02T19:11:21.3539820Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T19:11:21.3592122Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git.path
+2026-12-02T19:11:21.3968392Z D:\a\_temp\git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config
+2026-12-02T19:11:21.4024116Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git.path D\:\\a\\_temp\\git\-credentials\-7457af71\-72ae\-4a8d\-90fe\-ce9f20daff5e\.config
+2026-12-02T19:11:21.4455343Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git/worktrees/*.path
+2026-12-02T19:11:21.4822826Z D:\a\_temp\git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config
+2026-12-02T19:11:21.4876805Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-7457af71\-72ae\-4a8d\-90fe\-ce9f20daff5e\.config
+2026-12-02T19:11:21.5351587Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-02T19:11:21.5721938Z /github/runner_temp/git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config
+2026-12-02T19:11:21.5779807Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-7457af71\-72ae\-4a8d\-90fe\-ce9f20daff5e\.config
+2026-12-02T19:11:21.6217154Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T19:11:21.6587850Z /github/runner_temp/git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config
+2026-12-02T19:11:21.6640142Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7457af71\-72ae\-4a8d\-90fe\-ce9f20daff5e\.config
+2026-12-02T19:11:21.7076348Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T19:11:22.3123997Z Removing credentials config 'D:\a\_temp\git-credentials-7457af71-72ae-4a8d-90fe-ce9f20daff5e.config'
+2026-12-02T19:11:22.3138344Z ##[endgroup]
+2026-12-02T19:11:22.3743154Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-02T19:11:22.3743635Z with:
+2026-12-02T19:11:22.3743830Z   node-version: 24
+2026-12-02T19:11:22.3744036Z   cache: npm
+2026-12-02T19:11:22.3744238Z   check-latest: false
+2026-12-02T19:11:22.3746703Z   token: ***
+2026-12-02T19:11:22.3746920Z   package-manager-cache: true
+2026-12-02T19:11:22.3747198Z ##[endgroup]
+2026-12-02T19:11:22.5655809Z Found in cache @ C:\hostedtoolcache\windows\node\24.22.3\x64
+2026-12-02T19:11:23.5547368Z ##[group]Environment details
+2026-12-02T19:11:27.5883812Z node: v24.22.3
+2026-12-02T19:11:27.5884209Z npm: 11.19.1
+2026-12-02T19:11:27.5884482Z yarn: 1.22.22
+2026-12-02T19:11:27.5885202Z ##[endgroup]
+2026-12-02T19:11:27.6669344Z [command]C:\Windows\system32\cmd.exe /D /S /C "C:\hostedtoolcache\windows\node\24.22.3\x64\npm.cmd config get cache"
+2026-12-02T19:11:28.1664330Z C:\npm\cache
+2026-12-02T19:11:28.6424078Z Cache hit for: node-cache-Windows-x64-npm-bb63c87509c15eab0aeaab58fffd7bec0c030ddbd32933ddde282d206d1f7dd6
+2026-12-02T19:11:29.7060031Z Received 4340953 of 4340953 (100.0%), 5.3 MBs/sec
+2026-12-02T19:11:29.7062073Z Cache Size: ~4 MB (4340953 B)
+2026-12-02T19:11:29.7132209Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/5f2ece46-3681-4529-98b7-40c9270f9da2/cache.tzst -P -C D:/a/Projeto-Hermes/Projeto-Hermes --force-local --use-compress-program "zstd -d"
+2026-12-02T19:11:29.9229892Z Cache restored successfully
+2026-12-02T19:11:29.9250595Z Cache restored from key: node-cache-Windows-x64-npm-bb63c87509c15eab0aeaab58fffd7bec0c030ddbd32933ddde282d206d1f7dd6
+2026-12-02T19:11:29.9597611Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-02T19:11:29.9598164Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-02T19:11:30.0467940Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-02T19:11:30.0468385Z ##[endgroup]
+2026-12-02T19:11:32.8992860Z 
+2026-12-02T19:11:32.8999437Z added 4 packages in 2s
+2026-12-02T19:11:34.2569703Z ##[group]Run npm test
+2026-12-02T19:11:34.2570019Z [36;1mnpm test[0m
+2026-12-02T19:11:34.2641967Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-02T19:11:34.2642340Z ##[endgroup]
+2026-12-02T19:11:35.0390194Z 
+2026-12-02T19:11:35.0390836Z > project-atlas@0.4.0 test
+2026-12-02T19:11:35.0391541Z > node scripts/test.mjs
+2026-12-02T19:11:35.0391790Z 
+2026-12-02T19:11:36.1026131Z ✔ A-02: a escrita interna rejeita vínculo incoerente e mantém a revisão (691.9909ms)
+2026-12-02T19:11:36.1036033Z ✔ A-03: o papel não se transfere entre projetos (1.4294ms)
+2026-12-02T19:11:36.1041520Z ✔ A-03: propriedade autenticada, sessão interrompida e selo de encerramento (1.2783ms)
+2026-12-02T19:11:36.1043281Z ✔ A-03: observador não altera cada campo de documento testado (0.5542ms)
+2026-12-02T19:11:36.5163966Z ✔ A-03: gravação com autoria e recarga preservam edição independente (411.3394ms)
+2026-12-02T19:11:36.5176675Z ✔ Risco 1: carimbo adiado durante edição pendente permanece local até leitura explícita (1.7064ms)
+2026-12-02T19:11:36.9139216Z ✔ Risco 5: exclusão interna direta de projeto exige o fluxo de substituição (398.6197ms)
+2026-12-02T19:11:36.9335214Z ✔ controle sem alteração da política (3.8808ms)
+2026-12-02T19:11:36.9337013Z ✔ oráculo detecta ampliação individual de docs.title (3.3495ms)
+2026-12-02T19:11:36.9344743Z ✔ oráculo detecta ampliação individual de docs.summary (0.9712ms)
+2026-12-02T19:11:36.9346714Z ✔ oráculo detecta ampliação individual de docs.version (0.6452ms)
+2026-12-02T19:11:36.9348523Z ✔ F-02: raiz temporária indisponível vira diagnóstico de isolamento sem tocar na origem ou no destino (949.4785ms)
+2026-12-02T19:11:36.9350061Z ✔ F-02: fonte inválida não cria diretório de destino inexistente (178.9914ms)
+2026-12-02T19:11:37.0640857Z ✔ DA-V05-B1-01: owner muda somente verification e mantém toda a linha de criação (674.2293ms)
+2026-12-02T19:11:37.0643069Z ✔ DA-V05-B1-01: admin muda somente verification e mantém toda a linha de criação (401.9026ms)
+2026-12-02T19:11:37.0645492Z ✔ caracterização: sessão própria legada sem estado pode receber started (482.0812ms)
+2026-12-02T19:11:37.3580125Z ✔ caracterização: sessão própria legada sem estado pode receber interrupted (294.544ms)
+2026-12-02T19:11:37.6937467Z ✔ caracterização: sessão própria legada sem estado pode receber finished (331.7528ms)
+2026-12-02T19:11:37.7339241Z ✔ verify preserva o banco WAL fechado e a listagem original (552.295ms)
+2026-12-02T19:11:37.7341466Z ✔ verify apresenta diagnóstico legível para um esquema incompleto (520.3995ms)
+2026-12-02T19:11:37.7344084Z ✔ árvores conectadas, cinco níveis e identificadores únicos (23.9831ms)
+2026-12-02T19:11:37.7345775Z ✔ peso, cancelamento, bloqueio e conclusão operacional (1.4575ms)
+2026-12-02T19:11:37.7348158Z ✔ propagação profunda e preservação dos demais projetos (7.8017ms)
+2026-12-02T19:11:37.7349731Z ✔ ciclos detectados (5.3867ms)
+2026-12-02T19:11:37.7381802Z ✔ referências das aprovações, documentos e evidências (5.1871ms)
+2026-12-02T19:11:37.7397490Z ✔ adaptadores isolados e estado serializável (13.4715ms)
+2026-12-02T19:11:37.7402597Z ✔ workflows não usam segredos nem eventos com privilégio (2.4199ms)
+2026-12-02T19:11:37.7413130Z ✔ toda ação externa é fixada por SHA e o checkout não guarda credencial (0.4338ms)
+2026-12-02T19:11:37.7426590Z ✔ a matriz inclui o Node mínimo declarado no Linux e no Windows (0.5787ms)
+2026-12-02T19:11:37.9011698Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:38.3509810Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:38.3511880Z warning: in the working copy of 'deploy/prod.env', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:38.3513392Z warning: in the working copy of 'deploy/server.key', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:38.3518593Z warning: in the working copy of 'src/app.mjs', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:38.6077790Z ﹣ CLA-AUD-001: log.showSignature do repositório não executa o verificador de assinatura (1.2689ms) # SKIP
+2026-12-02T19:11:38.6079668Z ﹣ CLA-AUD-002: filtro declarado depois da criação do provedor não roda no status (0.176ms) # SKIP
+2026-12-02T19:11:41.1122006Z warning: in the working copy of 'vault/Private/p.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:41.1123360Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:41.5358379Z warning: in the working copy of 'vault/Private/p.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:41.5359751Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:41.6016580Z ✔ CLA-AUD-003: diff de chave privada ou arquivo .env fora do vault não é exposto nem exportável (3236.0177ms)
+2026-12-02T19:11:45.3970081Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:45.9437387Z ✔ CLA-AUD-004: exclusões valem sem distinção de caixa em leitura atual, histórica e diffs (4314.2062ms)
+2026-12-02T19:11:46.8163100Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:46.8164700Z warning: in the working copy of 'vault/gone.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:47.1321305Z ✔ CLA-AUD-005: visão Git funciona sem depender de worktree list -z (1315.1822ms)
+2026-12-02T19:11:48.5975751Z ✔ CLA-AUD-006: snapshot commitado inclui nota removida só no worktree e ignora nota local (2221.7533ms)
+2026-12-02T19:11:48.6496009Z ✔ COD-AUD-008: só PR mesclado aparece como o que encerra a Issue (22.036ms)
+2026-12-02T19:11:48.6499594Z ✔ COD-AUD-002: pai oculto pelo escopo aparece como aviso sem dados do pai (0.3541ms)
+2026-12-02T19:11:48.6501850Z ✔ COD-AUD-001: PR fechado sem merge é cancelado, PR mesclado é executado e PR aberto segue o Status (36.1265ms)
+2026-12-02T19:11:48.6503670Z ✔ COD-AUD-002: pai fora dos repositórios autorizados fica sinalizado, sem expor título nem referência (14.3988ms)
+2026-12-02T19:11:48.6505263Z ✔ COD-AUD-003: falha em um Project não interrompe a atualização dos demais (1.2926ms)
+2026-12-02T19:11:48.6506513Z ✔ CLA-AUD-011: sessão pode ser encerrada e o cookie é apagado (223.6372ms)
+2026-12-02T19:11:48.6508103Z warning: in the working copy of 'vault/nota.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:48.6509719Z ✔ CLA-AUD-011: sessões expiradas são descartadas e o total de sessões é limitado (228.6092ms)
+2026-12-02T19:11:48.6511263Z ✔ coexistência: GitHub readonly e Atlas Memory no mesmo servidor e na mesma sessão local (1350.561ms)
+2026-12-02T19:11:48.6512356Z ✔ árvore vazia não é concluída (2.444ms)
+2026-12-02T19:11:48.6513336Z ✔ subárvore toda cancelada não é concluída (0.319ms)
+2026-12-02T19:11:48.6514908Z ✔ execução e conclusão efetiva são separadas (0.3056ms)
+2026-12-02T19:11:48.6525764Z ✔ pesos inválidos valem 1 e são contados (0.2441ms)
+2026-12-02T19:11:48.6543806Z ✔ progresso desconhecido é contado e não inventado (0.268ms)
+2026-12-02T19:11:48.6546461Z ✔ conclusão exige revisão, aprovação, critérios e ausência de bloqueio (0.3099ms)
+2026-12-02T19:11:48.6547908Z ✔ reabertura zera revisão e exige nova aprovação (1.0435ms)
+2026-12-02T19:11:48.6550469Z ✔ motor: bloqueada e dependente não são executáveis; paralelas aparecem com motivo (1.1765ms)
+2026-12-02T19:11:48.6552194Z ✔ motor: dependência de grupo e dependência externa (0.5345ms)
+2026-12-02T19:11:48.6553259Z ✔ validação aponta problemas de integridade (0.8416ms)
+2026-12-02T19:11:48.6554448Z ✔ semente íntegra, com quatro projetos e ao menos 54 nós e 56 documentos (15.2011ms)
+2026-12-02T19:11:48.6556343Z ✔ decisão de supervisão preserva histórico e separa eixos (6.7849ms)
+2026-12-02T19:11:48.6558797Z ✔ evidência declarada não nasce verificada (4.5427ms)
+2026-12-02T19:11:48.6559912Z ✔ checkpoint registra o estado daquele momento (4.8547ms)
+2026-12-02T19:11:48.6560969Z ✔ agente só aparece em execução com AgentRun aberto (0.6647ms)
+2026-12-02T19:11:48.6562689Z ✔ migração v1 preserva edições e separa os estados (0.7195ms)
+2026-12-02T19:11:48.6563846Z ✔ armazenamento migra a chave antiga sem apagá-la (7.3597ms)
+2026-12-02T19:11:48.6565018Z ✔ estado corrompido é guardado e a demonstração é recuperada (5.7819ms)
+2026-12-02T19:11:48.6566679Z ✔ backup exporta, importa e recusa conteúdo inválido (22.8764ms)
+2026-12-02T19:11:48.6567839Z ✔ IDs e títulos da v0.1 permanecem estáveis (9.9656ms)
+2026-12-02T19:11:48.6569419Z ✔ backup com identificador capaz de quebrar o HTML é recusado (28.8799ms)
+2026-12-02T19:11:48.6570964Z ✔ estado com decisão, edição e importação recarrega sem ser tratado como corrompido (25.6486ms)
+2026-12-02T19:11:48.6572393Z ✔ em item do GitHub só os metadados do Atlas são editáveis (0.5885ms)
+2026-12-02T19:11:48.6573673Z ✔ REST pagina pelo cabeçalho Link e envia a versão da API (50.9498ms)
+2026-12-02T19:11:48.6575259Z ✔ paginação não segue outro host (0.6978ms)
+2026-12-02T19:11:48.6576476Z ✔ 401, 403, 404 e limite viram códigos distintos sem vazar o token (2.4453ms)
+2026-12-02T19:11:48.6577633Z ✔ retry com backoff em 502 e desistência controlada (1.8336ms)
+2026-12-02T19:11:48.6578274Z ✔ timeout e cancelamento (10.713ms)
+2026-12-02T19:11:48.6578955Z ✔ GraphQL: limite com status 200 e resposta parcial (2.1502ms)
+2026-12-02T19:11:48.6580526Z ✔ cliente recusa mutações e endereços fora da API (0.4172ms)
+2026-12-02T19:11:48.6581302Z ✔ provedores compartilham o contrato e recusam escrita (1.2774ms)
+2026-12-02T19:11:48.6582297Z ✔ sincronização percorre todas as páginas e normaliza vários repositórios (5.2833ms)
+2026-12-02T19:11:48.6583265Z ✔ falha em uma relação marca a sincronização como parcial (2.186ms)
+2026-12-02T19:11:48.6583988Z ✔ mapeamento: fechada não é aprovada e marco não vira pai (24.0183ms)
+2026-12-02T19:11:48.6584791Z ✔ importação idempotente preserva IDs e metadados do Atlas (17.4922ms)
+2026-12-02T19:11:48.6585391Z ✔ ausência só vira remoção quando a sincronização é completa (22.3636ms)
+2026-12-02T19:11:48.6586259Z ✔ acesso revogado mantém os dados e marca como desatualizados (9.5052ms)
+2026-12-02T19:11:48.6587186Z ✔ item redigido fica fora do escopo e a prévia não altera o estado (11.457ms)
+2026-12-02T19:11:48.6587769Z ✔ dados importados não alteram os demonstrativos (7.8711ms)
+2026-12-02T19:11:48.6588615Z ✔ HOM-031-006: bloqueio manual sobrevive ao ciclo Blocked → Todo no GitHub (58.5274ms)
+2026-12-02T19:11:48.6589298Z ✔ HOM-031-006: bloqueio vindo do GitHub continua seguindo a origem (25.4791ms)
+2026-12-02T19:11:48.6590223Z ✔ HOM-031-010: cada restauração cria um estado com identidade nova, preservada na recarga (22.2201ms)
+2026-12-02T19:11:48.6591190Z ✔ HOM-031-010: importar o mesmo backup nunca repete a identidade de um estado em uso (20.4833ms)
+2026-12-02T19:11:48.6591946Z ✔ HOM-031-003: lista truncada de labels torna a consulta parcial (106.7599ms)
+2026-12-02T19:11:48.6592754Z ✔ HOM-031-003: lista truncada de assignees torna a consulta parcial (16.7895ms)
+2026-12-02T19:11:48.6593679Z ✔ HOM-031-003: lista truncada de closedByPullRequestsReferences torna a consulta parcial (13.9921ms)
+2026-12-02T19:11:48.6594617Z ✔ HOM-031-003: lista truncada de timelineItems torna a consulta parcial (16.0931ms)
+2026-12-02T19:11:48.6595423Z ✔ HOM-031-003: lista truncada de fieldValues torna a consulta parcial (17.3387ms)
+2026-12-02T19:11:48.6596147Z ✔ HOM-031-003: bloqueadores paginados com sucesso continuam completos (3.1408ms)
+2026-12-02T19:11:48.6597023Z ✔ HOM-031-003: Status cortado da resposta não rebaixa o estado conhecido (14.2404ms)
+2026-12-02T19:11:48.6597838Z ✔ HOM-031-003: fechamento da Issue vale mesmo com os campos cortados (10.8208ms)
+2026-12-02T19:11:48.6598514Z ✔ HOM-031-004: marco nulo em resposta parcial preserva membro e identidade (13.0421ms)
+2026-12-02T19:11:48.6599631Z ✔ HOM-031-005: status sem mapeamento é desconhecido, não 0% confirmado (9.3944ms)
+2026-12-02T19:11:48.6600524Z ✔ HOM-031-005: alternar Triagem e Todo atualiza o conhecimento (16.5007ms)
+2026-12-02T19:11:48.6601235Z ✔ HOM-031-005: item sem status ou desatualizado aguarda dados e não é recomendado (10.7577ms)
+2026-12-02T19:11:48.6602201Z ✔ HOM-031-005: bloqueio continua tendo precedência sobre a falta de dados (39.9813ms)
+2026-12-02T19:11:48.6604318Z ✔ HOM-031-005: tarefas locais não iniciadas continuam conhecidas e acionáveis (35.8229ms)
+2026-12-02T19:11:48.6605608Z ✔ HOM-031-005: dependência não atendida continua visível em item sem status (24.4289ms)
+2026-12-02T19:11:48.6606577Z ✔ HOM-031-007: percentual removido ou fora da escala não conserva o valor antigo (31.9037ms)
+2026-12-02T19:11:48.6607456Z ✔ HOM-031-007: desfazer o mapeamento do percentual também limpa o valor (11.8477ms)
+2026-12-02T19:11:48.6608344Z ✔ HOM-031-007: resposta parcial ou com campos cortados preserva o percentual (14.5997ms)
+2026-12-02T19:11:48.6609238Z ✔ HOM-031-008: dependência local sobrevive à inclusão e remoção da mesma dependência do GitHub (18.2165ms)
+2026-12-02T19:11:48.6610098Z ✔ HOM-031-009: sem espaço para o backup, a recuperação abre e o original não é sobrescrito (6.8504ms)
+2026-12-02T19:11:48.6611098Z ✔ HOM-031-009: uma substituição explícita libera a gravação (25.6905ms)
+2026-12-02T19:11:48.6611930Z ✔ HOM-031-009: com o backup gravado, nada é suspenso (16.1646ms)
+2026-12-02T19:11:48.6612544Z ✔ HOM-031-009: carregar um estado válido depois encerra a suspensão (34.8754ms)
+2026-12-02T19:11:48.6613236Z ✔ HOM-031-004/008: o estado reconciliado recarrega sem perder vínculos (25.564ms)
+2026-12-02T19:11:48.6613998Z ✔ HOM-031-001: manifesto e avisos exportados não levam segredo do título de documento (61.9703ms)
+2026-12-02T19:11:48.6614718Z ✔ HOM-031-001: título de Issue omitida por limite também é sanitizado (32.0523ms)
+2026-12-02T19:11:48.6615391Z ✔ HOM-031-002: diagnósticos não citam repositório excluído pelo filtro (53.5731ms)
+2026-12-02T19:11:48.6616028Z ✔ HOM-031-002: sem falha na consulta, o filtro não inventa aviso (8.184ms)
+2026-12-02T19:11:48.6616705Z ✔ documentos contextuais são separados por relação e não repetem (33.6449ms)
+2026-12-02T19:11:48.6617447Z ✔ busca documental filtra por texto, categoria e fonte (33.2617ms)
+2026-12-02T19:11:48.6618278Z ✔ linhagem e impacto preservam a decisão antiga sem alterar atividades (9.3165ms)
+2026-12-02T19:11:48.6619011Z ✔ contexto leva conteúdo efetivo, origem e revisão (14.2618ms)
+2026-12-02T19:11:48.6620618Z ✔ limite de tamanho é respeitado e omissões são declaradas (10.856ms)
+2026-12-02T19:11:48.6621365Z ✔ escopo de autorização, indisponibilidade e exclusão manual (23.3258ms)
+2026-12-02T19:11:48.6622373Z ✔ perfis diferem e documento externo é marcado como dado (16.6995ms)
+2026-12-02T19:11:48.6623231Z ✔ markdown escapa HTML e recusa links perigosos (1.8396ms)
+2026-12-02T19:11:48.6623987Z ✔ zip gerado tem assinaturas e nomes dos arquivos (1.9948ms)
+2026-12-02T19:11:48.6624535Z ✔ provedores do Notion compartilham o contrato (38.0815ms)
+2026-12-02T19:11:48.6625223Z ✔ o provedor real declara que não está implementado (2.0536ms)
+2026-12-02T19:11:48.6625882Z ✔ simulação pagina blocos, normaliza documentos e respeita o acesso (9.7611ms)
+2026-12-02T19:11:48.6626693Z ✔ D03: progresso sem nenhuma informação não é exibido como 0% (2.4263ms)
+2026-12-02T19:11:48.6627545Z ✔ solicitação de aprovação passa a exigir aprovação sem tocar na execução (25.7466ms)
+2026-12-02T19:11:48.6628358Z ✔ aprovar uma entrega não executada não a conclui (8.8434ms)
+2026-12-02T19:11:48.6628969Z ✔ decisão nova relaciona a anterior e só a substitui quando aprovada (8.3034ms)
+2026-12-02T19:11:48.6629895Z ✔ vínculos explícitos: validação, persistência e remoção com histórico (14.7948ms)
+2026-12-02T19:11:48.6631685Z ✔ revisar de novo limpa o aviso de aceite desatualizado e registra o evento (16.8191ms)
+2026-12-02T19:11:48.6633537Z ✔ atividade de projeto encerrado ou dependente de item inativo não é recomendada por engano (20.2849ms)
+2026-12-02T19:11:48.6634687Z ✔ contexto inclui a descrição real, estados externos, dependências e vínculos (55.7056ms)
+2026-12-02T19:11:48.6635561Z ✔ contexto marca conteúdo desatualizado, sem descrição e omitido (29.163ms)
+2026-12-02T19:11:48.6636359Z ✔ conteúdo externo não altera a estrutura do pacote e segredos são removidos (15.7735ms)
+2026-12-02T19:11:48.6637153Z ✔ trechos repetidos com diferenças de caixa e espaço entram uma vez (18.8675ms)
+2026-12-02T19:11:48.6638162Z ✔ evidência declarada continua declarada no contexto (13.0134ms)
+2026-12-02T19:11:48.6638732Z ▶ servidor local
+2026-12-02T19:11:48.6639233Z   ✔ modo real recusa host fora do loopback e falta de token (1.8471ms)
+2026-12-02T19:11:48.6639955Z   ✔ status é público e não contém segredos (34.7444ms)
+2026-12-02T19:11:48.6640933Z   ✔ rotas privadas exigem sessão, cabeçalho, origem e host locais (17.828ms)
+2026-12-02T19:11:48.6641694Z   ✔ sessão válida usa cookie HttpOnly e permite leitura (29.004ms)
+2026-12-02T19:11:48.6642320Z   ✔ lista, consulta e sincroniza; proprietário fora da lista é negado (15.4201ms)
+2026-12-02T19:11:48.6643129Z   ✔ não há rota de escrita e entradas inválidas são recusadas (5.1472ms)
+2026-12-02T19:11:48.6643660Z   ✔ arquivos estáticos sem escapar da pasta pública (12.2177ms)
+2026-12-02T19:11:48.6645212Z   ✔ tentativas repetidas de sessão são limitadas (22.4531ms)
+2026-12-02T19:11:48.6645813Z ✔ servidor local (169.3593ms)
+2026-12-02T19:11:48.6646287Z ✔ uma consulta consolidada dispensa chamadas REST por Issue (54.8351ms)
+2026-12-02T19:11:48.6647111Z ✔ G01: corpo, datas, labels, responsáveis e rascunho com conteúdo (26.7238ms)
+2026-12-02T19:11:48.6647654Z ✔ corpo gigante é limitado e sinalizado (21.9389ms)
+2026-12-02T19:11:48.6649396Z ✔ G02: todos os tipos de campo são preservados e número não vira percentual (10.0992ms)
+2026-12-02T19:11:48.6651010Z ✔ G02: mapeamento configurável de progresso, prioridade, prazo e estimativa (10.6936ms)
+2026-12-02T19:11:48.6652996Z ✔ sugestão de mapeamento respeita o tipo e não escolhe progresso sozinha (1.2001ms)
+2026-12-02T19:11:48.6654350Z ✔ S01: nomes de campos externos não corrompem o estado salvo (15.3753ms)
+2026-12-02T19:11:48.6655596Z ✔ G03: troca, remoção, atualização e encerramento de marcos (21.0919ms)
+2026-12-02T19:11:48.6657256Z ✔ consulta parcial não remove associações de itens não consultados (13.5612ms)
+2026-12-02T19:11:48.6658127Z ✔ G04: dependência externa resolvida, pendente e desconhecida (22.4255ms)
+2026-12-02T19:11:48.6659021Z ✔ bloqueadores ocultos viram dependência desconhecida (7.3486ms)
+2026-12-02T19:11:48.6659918Z ✔ mais bloqueadores que uma página usam REST e falha marca parcial sem apagar relações (16.006ms)
+2026-12-02T19:11:48.6661214Z ✔ consulta completa por item remove vínculo antigo mesmo quando outro item é parcial (10.1679ms)
+2026-12-02T19:11:48.6662181Z ✔ G05: pai e sub-issues fora do Project ficam como referência, sem criar tarefas (15.7519ms)
+2026-12-02T19:11:48.6662959Z ✔ hierarquia em vários níveis, mudança de pai e consulta parcial (19.748ms)
+2026-12-02T19:11:48.6663723Z ✔ G06: PRs em três estados, commits com vínculo e nada vira verificado (15.5378ms)
+2026-12-02T19:11:48.6664503Z ✔ PR colocado no Project é referência e não conta como tarefa (6.894ms)
+2026-12-02T19:11:48.6665582Z ✔ C03 e D01: removidos e arquivados saem do progresso ativo e das ações (18.7084ms)
+2026-12-02T19:11:48.6666875Z ✔ C05: falhas viram estados distintos sem excluir nada (12.3387ms)
+2026-12-02T19:11:48.6668355Z ✔ em consulta parcial, o que não veio fica desatualizado (12.8236ms)
+2026-12-02T19:11:48.6670775Z ✔ C01: mudança relevante invalida o aceite e preserva o histórico (33.8235ms)
+2026-12-02T19:11:48.6672608Z ✔ mudança irrelevante não invalida; evidência nova apenas sinaliza (11.0293ms)
+2026-12-02T19:11:48.6673975Z ✔ repetição idêntica não gera mudanças nem duplicidades e preserva metadados do Atlas (8.7485ms)
+2026-12-02T19:11:48.6676464Z ✔ SEC01: lista de repositórios oculta itens e referências fora do escopo (1.6301ms)
+2026-12-02T19:11:48.6677896Z ✔ sincronização automática: desligada por padrão, sem sobreposição, offline e recuo (0.7998ms)
+2026-12-02T19:11:48.6682140Z ✔ SEC01: PRs e commits de repositório não autorizado não saem do servidor (1.0278ms)
+2026-12-02T19:11:48.6683332Z ✔ todas as telas de todos os projetos renderizam sem lacunas (1214.1642ms)
+2026-12-02T19:11:48.6684187Z ✔ roadmap: cada nó, modo e aba (206.2544ms)
+2026-12-02T19:11:48.6685156Z ✔ minimapa mostra cinco níveis e diferencia posição de execução de agente (1.6218ms)
+2026-12-02T19:11:48.6687380Z ✔ texto editável é escapado nas telas (9.8293ms)
+2026-12-02T19:11:48.6688309Z ✔ integração simulada não recebe indicador verde (0.3408ms)
+2026-12-02T19:11:48.6689150Z ✔ rótulo de grupo é derivado dos filhos (1.3706ms)
+2026-12-02T19:11:48.6689954Z ✔ valores vindos de backup são escapados (1.0877ms)
+2026-12-02T19:11:48.6690981Z ✔ vínculos entre fontes aparecem na etapa, marcados como fictícios (1.6615ms)
+2026-12-02T19:11:48.6692352Z ✔ item importado mostra espera por dependência, rascunho e status do GitHub (19.9646ms)
+2026-12-02T19:11:48.6693587Z ✔ descrição importada aparece uma vez, renderizada (2.1005ms)
+2026-12-02T19:11:48.6694667Z ✔ cópias em dist/manual acompanham a documentação da raiz (36.1251ms)
+2026-12-02T19:11:48.6696033Z ✔ Atlas Memory recusa host externo e exige a sessão local mesmo no modo GitHub demo (68.9531ms)
+2026-12-02T19:11:48.6697443Z ✔ mudanças documentais expõem metadados e seções com dados das versões (3.3278ms)
+2026-12-02T19:11:48.6698777Z ✔ handoff exporta somente documentos selecionados da revisão confirmada (1.6124ms)
+2026-12-02T19:11:48.6700550Z ✔ relatório inclui somente o diff da comparação selecionada e declara a proveniência (0.8863ms)
+2026-12-02T19:11:48.6701915Z ✔ vault incremental, metadados, pesquisa, backlinks e exclusões (52.3003ms)
+2026-12-02T19:11:48.6702663Z Switched to branch 'feature'
+2026-12-02T19:11:48.6703099Z Switched to branch 'main'
+2026-12-02T19:11:48.6704001Z ✔ Git resolve referências e compara contribuições sem checkout (2796.1346ms)
+2026-12-02T19:11:48.8998224Z ✔ persistência exige endereço local (2.6661ms)
+2026-12-02T19:11:48.8999999Z ✔ primeiro acesso exige o código, uma única vez, com senha longa (412.9983ms)
+2026-12-02T19:11:48.9002137Z ✔ sem o código correto ou com senha curta o proprietário não é criado (207.8628ms)
+2026-12-02T19:11:48.9004463Z ✔ login usa cookie HttpOnly e nada expõe senha, hash ou token (656.2341ms)
+2026-12-02T19:11:48.9006008Z ✔ sem sessão, as rotas privadas respondem 401 e a chave local antiga não vale (538.2563ms)
+2026-12-02T19:11:48.9007602Z ✔ sessões expiram por inatividade e por prazo absoluto (548.6548ms)
+2026-12-02T19:11:48.9014004Z ✔ logout, revogação individual e troca de senha encerram sessões (888.6645ms)
+2026-12-02T19:11:48.9015329Z ✔ tentativas repetidas são limitadas, mesmo com a senha certa (966.3069ms)
+2026-12-02T19:11:48.9016435Z ✔ CSRF: cabeçalho, origem e site são exigidos (528.1789ms)
+2026-12-02T19:11:48.9017487Z ✔ um usuário não enxerga nem altera projetos sem associação (627.0639ms)
+2026-12-02T19:11:48.9018785Z ✔ papéis: observador lê, colaborador opera, só administrador aprova e verifica (1038.2155ms)
+2026-12-02T19:11:49.5834818Z ✔ identidade de agente só declara e não exporta (683.7092ms)
+2026-12-02T19:11:50.3581247Z ✔ desativar um usuário encerra o acesso na hora (774.1337ms)
+2026-12-02T19:11:51.4762363Z ✔ a autoridade do GitHub é preservada mesmo para o proprietário (1118.0214ms)
+2026-12-02T19:11:51.8848475Z ✔ identificadores inseguros são recusados e o corpo tem limite (409.0815ms)
+2026-12-02T19:11:51.9115402Z ✔ com a contribuição indisponível, toda aba temática avisa em vez de dizer que não há alterações (3.1763ms)
+2026-12-02T19:11:51.9117240Z ✔ a aba de commits mostra os exclusivos por ancestralidade e declara o que falta (0.4005ms)
+2026-12-02T19:11:51.9155534Z ✔ o grafo é paginado e a proveniência das referências aparece (0.4169ms)
+2026-12-02T19:11:51.9175762Z ✔ a fonte informa por onde é lida, a confiança e a conexão (0.3928ms)
+2026-12-02T19:11:51.9178219Z ✔ a ponte só aceita endereço local ou HTTPS (1.8625ms)
+2026-12-02T19:11:51.9179811Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:51.9181432Z ✔ pareia, consulta o repositório pelo núcleo e não revela caminhos da máquina (3147.5417ms)
+2026-12-02T19:11:51.9182906Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:51.9185026Z ✔ a ponte não amplia o acesso: raízes, projetos, escrita e identidade (2051.943ms)
+2026-12-02T19:11:51.9186671Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:51.9188229Z ✔ o executor recusa pedidos fora do protocolo, mesmo assinados (1335.932ms)
+2026-12-02T19:11:51.9189580Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:52.6150430Z ✔ respostas acima do limite são recusadas pela ponte (1000.5856ms)
+2026-12-02T19:11:53.3296852Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:53.6578679Z ✔ o núcleo recusa requisições sem assinatura válida, antigas ou repetidas (1050.8757ms)
+2026-12-02T19:11:54.0665276Z ✔ código de pareamento expira (408.4829ms)
+2026-12-02T19:11:54.6625326Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:55.5619255Z ✔ revogar o dispositivo encerra a ponte e retira as fontes; a atividade fica registrada (1495.6998ms)
+2026-12-02T19:11:56.3508515Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:56.7783899Z ✔ ponte desconectada responde com indisponibilidade, sem travar (1216.1759ms)
+2026-12-02T19:11:57.5783382Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:58.0479930Z ✔ REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação (1269.561ms)
+2026-12-02T19:11:58.0727828Z ✔ a diferença leva só os campos alterados e a versão lida (31.8386ms)
+2026-12-02T19:11:58.0729714Z ✔ mesclagem: campos independentes convivem e o mesmo campo conflita (0.6059ms)
+2026-12-02T19:11:58.0730954Z ✔ alterações independentes de duas sessões são preservadas (591.4045ms)
+2026-12-02T19:11:58.0732159Z ✔ o mesmo campo gera conflito explícito e nada do envio é aplicado (527.6761ms)
+2026-12-02T19:11:58.0733608Z ✔ um conflito pode ser descartado ou reaplicado sobre a versão atual (563.5059ms)
+2026-12-02T19:11:58.0735013Z ✔ aceite não se aplica a um trabalho que mudou em paralelo (campos acoplados) (532.7092ms)
+2026-12-02T19:11:58.0736506Z ✔ duas decisões simultâneas sobre a mesma solicitação: só a primeira vale (308.5012ms)
+2026-12-02T19:11:58.0737941Z ✔ alterar um registro excluído é conflito, sem recriá-lo (426.839ms)
+2026-12-02T19:11:58.0739439Z ✔ excluir um registro alterado em paralelo é conflito (377.6536ms)
+2026-12-02T19:11:58.0740961Z ✔ resposta pedida a um estado substituído é recusada e não recria nada (403.7773ms)
+2026-12-02T19:11:58.0742494Z ✔ muitas sessões simultâneas não perdem alterações independentes (650.3319ms)
+2026-12-02T19:11:58.0744026Z ✔ toda consulta enviada ao GitHub é equilibrada e declara as variáveis que usa (67.1873ms)
+2026-12-02T19:11:58.0746227Z ✔ REM-012: resposta com a forma real do GitHub é normalizada sem continuações nem truncamento falso (12.7891ms)
+2026-12-02T19:11:58.0751040Z ✔ as listas truncadas são paginadas até o fim e a consulta fica completa (19.3825ms)
+2026-12-02T19:11:58.0753768Z ✔ falha ao paginar uma lista fica isolada nela (8.9878ms)
+2026-12-02T19:11:58.0756221Z ✔ a paginação tem teto: uma lista sem fim continua marcada como truncada (9.4144ms)
+2026-12-02T19:11:58.0759364Z ✔ Issue transferida entre repositórios mantém o nó e os registros locais (46.3551ms)
+2026-12-02T19:11:58.0761553Z ✔ o bloqueio sem origem no GitHub pode ser removido, com justificativa e histórico (13.529ms)
+2026-12-02T19:11:58.0763066Z ✔ resultado de CI entra como evidência importada, sem verificar nem aprovar (15.6861ms)
+2026-12-02T19:11:58.0765501Z ✔ a sincronização do servidor persiste o resultado, registra sucesso e falha e não se sobrepõe (3079.3535ms)
+2026-12-02T19:11:58.0773160Z ✔ resposta de sincronização pedida antes de uma restauração é descartada (829.8668ms)
+2026-12-02T19:11:58.0783742Z ✔ o CI só é consultado para commits e PRs já vinculados ao item (899.9653ms)
+2026-12-02T19:12:00.9816687Z ✔ IND-V04-001: colaborador não apaga uma rejeição tornando a aprovação dispensada (824.8751ms)
+2026-12-02T19:12:00.9821067Z ✔ IND-V04-002: colaborador não acrescenta nem cria entradas de histórico de decisão ou de aceite (565.7455ms)
+2026-12-02T19:12:00.9844365Z ✔ IND-V04-003: registro de execuções de sincronização só recebe acréscimos de quem não aprova (506.9709ms)
+2026-12-02T19:12:00.9847042Z ✔ IND-V04-004: banco do esquema 3 com dados migra para o 4 com cópia prévia e sem perda (5684.5611ms)
+2026-12-02T19:12:02.1630311Z ✔ IND-V04-012: a leitura em lote só termina depois que o processo Git saiu (1183.069ms)
+2026-12-02T19:12:02.5126690Z ✔ I14/I15: só o proprietário cria usuários e gera código de pareamento (699.1125ms)
+2026-12-02T19:12:02.5129247Z ✔ I11: observador não dispara a sincronização de um projeto conectado (996.8166ms)
+2026-12-02T19:12:02.5131061Z ✔ I01/I02: o registro do projeto muda só com administração, e o importado só pela sincronização (1114.5339ms)
+2026-12-02T19:12:02.5133203Z ✔ I06/I07: colaborador não define aprovador nem retira a exigência de revisão (604.1135ms)
+2026-12-02T19:12:02.5134354Z ✔ I17: a edição não troca o identificador do registro (354.2755ms)
+2026-12-02T19:12:02.5135405Z ✔ I03: sessão de agente encerrada é selada mesmo sem horário de fim (1.5296ms)
+2026-12-02T19:12:02.5136467Z ✔ I25: a memória não serve fonte vinculada a outro projeto (1.4866ms)
+2026-12-02T19:12:02.5137596Z ✔ I26: fonte anunciada pela ponte só aparece no projeto declarado (236.9837ms)
+2026-12-02T19:12:02.5138764Z ✔ I21: a fila da ponte recusa pedidos acima do limite por dispositivo (404.9471ms)
+2026-12-02T19:12:02.5139819Z ✔ I30: rotas da ponte recusam Origin e Host forjados (445.8281ms)
+2026-12-02T19:12:03.5455030Z ✔ I31: inicializar o vault exige administração do projeto (1032.6361ms)
+2026-12-02T19:12:04.1119281Z ✔ a leitura em lote devolve o mesmo conteúdo, isola falhas e usa um só processo (2816.6688ms)
+2026-12-02T19:12:04.1121117Z ✔ o índice não cria um processo por documento (3095.8418ms)
+2026-12-02T19:12:05.3532626Z ✔ há orçamento total de tempo e cancelamento (1241.1685ms)
+2026-12-02T19:12:07.0145225Z ✔ CLA-AUD-012: reindexação forçada não reaproveita a varredura comum em andamento (1661.3754ms)
+2026-12-02T19:12:08.2523110Z ✔ CLA-AUD-013: origem do documento e estado do worktree são separados, com datas da revisão (1237.2763ms)
+2026-12-02T19:12:09.4015716Z ✔ modo estrito: só objetos Git; nada do worktree é lido e nenhum filtro roda (1149.2811ms)
+2026-12-02T19:12:24.6902273Z ✔ CLA-AUD-009: commits exclusivos saem da ancestralidade, mesmo além de 50 commits (15288.5539ms)
+2026-12-02T19:12:26.1368253Z ✔ a proveniência distingue referências locais, remotas conhecidas e a última busca (1446.1281ms)
+2026-12-02T19:12:26.7682610Z ✔ CLA-AUD-010: pasta-pai inexistente na inicialização é 409 com explicação (631.0058ms)
+2026-12-02T19:12:34.0697078Z ✔ a comparação pela API traz até 200 commits exclusivos de uma vez (7301.891ms)
+2026-12-02T19:12:35.4007539Z ✔ o catálogo é paginado e informa o total (1329.406ms)
+2026-12-02T19:12:35.4010453Z ✔ CLA-AUD-003: padrões conhecidos de segredo são ocultados e o texto comum é preservado (0.7506ms)
+2026-12-02T19:12:35.4013050Z ✔ a exportação da revisão oculta segredos em todos os formatos e informa a contagem (1.1716ms)
+2026-12-02T19:12:35.4205917Z ✔ a prévia não grava nada e descreve o que entraria (351.2236ms)
+2026-12-02T19:12:35.4207908Z ✔ migra preservando IDs, relações, histórico e referências externas (447.6062ms)
+2026-12-02T19:12:35.4212355Z ✔ é idempotente: repetir o mesmo conteúdo não duplica (465.0048ms)
+2026-12-02T19:12:35.4216793Z ✔ exige o hash da prévia (150.1842ms)
+2026-12-02T19:12:35.4241844Z ✔ projeto existente é mantido por padrão; substituir é explícito e gera backup (488.3918ms)
+2026-12-02T19:12:35.4245818Z ✔ registros incompatíveis vão para a quarentena, com o conteúdo original (315.3874ms)
+2026-12-02T19:12:35.4286244Z ✔ estado corrompido ou desconhecido é recusado sem alterar o banco (368.2099ms)
+2026-12-02T19:12:35.4288987Z ✔ migra um estado da v0.1 lido direto do navegador (263.3258ms)
+2026-12-02T19:12:35.4290473Z ✔ o estado volta do banco com os mesmos registros, IDs e ordem (345.089ms)
+2026-12-02T19:12:35.4292539Z ✔ o banco recusa relações quebradas e entre projetos (307.9588ms)
+2026-12-02T19:12:35.4295017Z ✔ um conjunto de alterações é atômico: uma falha desfaz tudo (393.5849ms)
+2026-12-02T19:12:35.4296046Z ✔ repetir o mesmo envio não duplica (opId) (308.7777ms)
+2026-12-02T19:12:35.4297028Z ✔ cada alteração registra autor, origem, versões e campos (370.2759ms)
+2026-12-02T19:12:35.4297944Z ✔ o histórico de eventos é só de acréscimo (381.9344ms)
+2026-12-02T19:12:35.4298803Z ✔ esquema é versionado e um banco mais novo é recusado (425.8143ms)
+2026-12-02T19:12:35.4299816Z ✔ backup é íntegro e a restauração preserva o banco substituído (511.6439ms)
+2026-12-02T19:12:35.4300858Z ✔ substituir o estado muda a identidade e gera backup antes (564.4642ms)
+2026-12-02T19:12:35.4302277Z ✔ REM-014: sincronização idêntica não altera nós, não cria eventos e só avança as horas da conexão (54.8642ms)
+2026-12-02T19:12:35.4303684Z ✔ REM-014: alteração efetiva muda só o item alterado e registra o evento (27.8374ms)
+2026-12-02T19:12:35.4307122Z ✔ REM-014: aprovação não é invalidada por consulta sem mudança (23.6699ms)
+2026-12-02T19:12:35.4308523Z ✔ REM-014: resposta parcial não atribui observação recente ao item que não veio (31.2965ms)
+2026-12-02T19:12:35.4310522Z ✔ REM-014: item ausente de consulta completa vira removido com a última observação real (23.6675ms)
+2026-12-02T19:12:35.4311693Z ✔ REM-014: falha repetida não regrava os itens (22.4945ms)
+2026-12-02T19:12:35.4312733Z ✔ REM-014: dados antigos com lastSeen em item atualizado não são regravados (22.393ms)
+2026-12-02T19:12:35.4314408Z ✔ REM-014 (servidor): sincronização idêntica não grava versão, histórico nem revisão (438.3006ms)
+2026-12-02T19:12:35.4316292Z ✔ REM-014 (servidor): a observação congelada de um item usa a última leitura real, mesmo sem gravação (463.4413ms)
+2026-12-02T19:12:35.4317706Z ✔ REM-014 (servidor): alteração efetiva grava só o item alterado (342.7071ms)
+2026-12-02T19:12:35.4318764Z ✔ REM-014 (servidor): falha repetida não grava de novo (460.9177ms)
+2026-12-02T19:12:35.4320189Z ✔ REM-014 (servidor): sessões concorrentes não recarregam nem conflitam por causa de consulta sem mudança (375.6818ms)
+2026-12-02T19:12:35.4323129Z ✔ REM-014 (HTTP): a sessão vê as horas da conexão sem que a consulta sem mudança grave nada (539.2595ms)
+2026-12-02T19:12:35.4324670Z ✔ REM-002: identidade do arquivo aberto aceita dev 0 do stat por caminho só no Windows (1.5532ms)
+2026-12-02T19:12:35.4326065Z ✔ REM-002: a troca do arquivo entre a verificação e a abertura continua rejeitada (0.2084ms)
+2026-12-02T19:12:35.4327555Z ✔ REM-009: administrador não reaplica com a própria autoridade o conflito enviado por um colaborador (756.838ms)
+2026-12-02T19:12:35.4331717Z ✔ REM-009: a interface só oferece reaplicar ao autor do conflito (32.9725ms)
+2026-12-02T19:12:35.4333419Z ✔ REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova (560.5941ms)
+2026-12-02T19:12:35.4334835Z ✔ REM-010: sessão de agente em andamento continua editável até ser encerrada (525.5703ms)
+2026-12-02T19:12:35.4336623Z ✔ REM-011/M22: conflito com envio em vários projetos não aparece a quem escreve em só um deles (512.0202ms)
+2026-12-02T19:12:35.4337852Z ✔ REM-011/M23: cada padrão conhecido de segredo é ocultado (1.9025ms)
+2026-12-02T19:12:35.4339124Z ✔ REM-011/M26: documento do worktree que não pode ser lido aparece como indisponível, não some (16.4462ms)
+2026-12-02T19:12:35.4340653Z ✔ REM-011/M29: o identificador de envio de outra conta não faz a alteração sumir como duplicada (411.3521ms)
+2026-12-02T19:12:35.4341881Z ✔ REM-014: ressincronização sem mudanças na origem não altera nenhum nó (29.5333ms)
+2026-12-02T19:12:35.4343096Z ✔ grava só a diferença e acumula o que muda durante um envio (542.3593ms)
+2026-12-02T19:12:35.4344465Z ✔ duas sessões não se sobrescrevem; o mesmo campo vira conflito e a tela volta ao servidor (568.4791ms)
+2026-12-02T19:12:35.4345814Z ✔ sem conexão, a alteração fica pendente e é enviada quando a rede volta (475.3861ms)
+2026-12-02T19:12:35.4346972Z ✔ resposta perdida: o reenvio usa o mesmo identificador e não duplica (449.1619ms)
+2026-12-02T19:12:35.4348166Z ✔ alteração negada ou inválida volta ao estado do servidor com explicação (497.3738ms)
+2026-12-02T19:12:35.4349511Z ✔ a atualização traz mudanças alheias; um estado substituído não é recriado (848.5456ms)
+2026-12-02T19:12:35.4350758Z ✔ sessão encerrada interrompe os envios e pede nova entrada (544.0934ms)
+2026-12-02T19:12:35.4351930Z ✔ nenhum registro fica sem projeto ou com o projeto retirado (840.0053ms)
+2026-12-02T19:12:35.4353097Z ✔ colaborador não exclui o que registra decisão, aceite ou verificação (836.8031ms)
+2026-12-02T19:12:35.4354354Z ✔ o conteúdo aceito, decidido ou verificado não é trocado por quem não aprova (701.0909ms)
+2026-12-02T19:12:35.4355979Z ✔ o histórico de uma solicitação só cresce, para qualquer papel (497.0098ms)
+2026-12-02T19:12:35.4356974Z ✔ nomes de campo especiais são recusados (465.195ms)
+2026-12-02T19:12:35.4358146Z ✔ o fluxo normal do colaborador continua funcionando (575.565ms)
+2026-12-02T19:12:35.4359307Z ✔ a matriz tem exatamente seis decisões `A` do agente a partir de estado ausente (3.0388ms)
+2026-12-02T19:12:35.4361042Z ✔ alcançabilidade: eventos não (só acréscimos); evidência e sessão sem estado, sim — sem escalada nem inconsistência de domínio (479.8319ms)
+2026-12-02T19:12:35.4362279Z ✔ E1 · observador nunca escreve (552.5943ms)
+2026-12-02T19:12:35.4363382Z ✔ E1 · colaborador opera, mas não aprova, não decide, não verifica e não dispensa aceite (1063.8358ms)
+2026-12-02T19:12:35.4365336Z ✔ E1 · ninguém reescreve históricos; só quem aprova acrescenta; nada nasce com histórico pronto (544.1078ms)
+2026-12-02T19:12:35.4366850Z ✔ E1 · autoria e hora dos atos são do servidor (R-03), e o cliente é avisado para recarregar (483.8411ms)
+2026-12-02T19:12:35.4368325Z ✔ E1 · natureza de evento do servidor não é criada por cliente algum (R-03) (1.9619ms)
+2026-12-02T19:12:35.4369558Z ✔ E1 · agente só declara e só altera as próprias sessões (R-13) (3.4086ms)
+2026-12-02T19:12:35.4370820Z ✔ E1 · sessão encerrada é selada (I03); interrompida segue editável por quem escreve (0.5096ms)
+2026-12-02T19:12:35.4372013Z ✔ E1 · registro aprovado, decidido ou verificado só muda por quem aprova (0.6793ms)
+2026-12-02T19:12:35.4372714Z ✔ E1 · dado do GitHub não muda pela interface, nem para o proprietário (0.8285ms)
+2026-12-02T19:12:35.4373324Z ✔ E1 · projeto não autorizado responde como inexistente (0.6834ms)
+2026-12-02T19:12:35.4373882Z ✔ regra · observador não cria, não altera e não exclui nada (3.6537ms)
+2026-12-02T19:12:35.4374623Z ✔ regra · aceite de item: aprovar ou rejeitar só por quem aprova; pedir aceite por quem escreve (9.5139ms)
+2026-12-02T19:12:35.4375416Z ✔ regra · revisão: só quem aprova marca como aprovada; o resto é de quem escreve (9.1724ms)
+2026-12-02T19:12:35.4376758Z ✔ regra · execução é de quem escreve, em qualquer direção (5.6528ms)
+2026-12-02T19:12:35.4377463Z ✔ regra · exigência de revisão: colocar é de quem escreve; retirar é de quem aprova (I07) (1.8157ms)
+2026-12-02T19:12:35.4378282Z ✔ regra · solicitação: nasce aguardando por quem escreve; qualquer decisão é de quem aprova (2.5892ms)
+2026-12-02T19:12:35.4379160Z ✔ regra · decisão: decidir (aprovar, rejeitar, substituir) e definir aprovador são de quem aprova (6.0609ms)
+2026-12-02T19:12:35.4380115Z ✔ regra · evidência: declarar é de quem escreve e do agente; verificar é de quem aprova; importar é do servidor (2.4167ms)
+2026-12-02T19:12:35.4381115Z ✔ regra · eventos só recebem acréscimos; natureza do servidor nunca vem de cliente; decisão humana é de quem aprova (9.1394ms)
+2026-12-02T19:12:35.4381992Z ✔ regra · marco: aprovar ou rejeitar é de quem aprova; marco do GitHub só muda o aceite (4.8991ms)
+2026-12-02T19:12:35.4382889Z ✔ regra · históricos: só acréscimo coerente por quem aprova; ninguém cria com histórico; aceite é do servidor (3.5108ms)
+2026-12-02T19:12:35.4383836Z ✔ regra · selos: aprovado, decidido, verificado, encerrado e históricos só mudam por quem aprova (16.2461ms)
+2026-12-02T19:12:35.4384703Z ✔ regra · sessão de agente: encerrada é selada; só o dono agente altera; exclusão é de quem aprova (2.4765ms)
+2026-12-02T19:12:35.4385999Z ✔ regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário (10.9891ms)
+2026-12-02T19:12:35.4386912Z ✔ regra · projeto: só o proprietário cria; alterar é da administração; projeto do GitHub só pela sincronização (2.07ms)
+2026-12-02T19:12:35.4388572Z ✔ regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado (2.3823ms)
+2026-12-02T19:12:35.4390035Z ✔ regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados (5.6034ms)
+2026-12-02T19:12:35.4391508Z ✔ regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada (2.5067ms)
+2026-12-02T19:12:35.4392967Z ✔ regra · observador e agente não criam registros comuns, mesmo sem campo de estado (0.8223ms)
+2026-12-02T19:12:35.4394631Z ✔ regra · agente não altera marco, checkpoint, registro de sincronização nem marca sessão como demonstração (0.7091ms)
+2026-12-02T19:12:35.4396581Z ✔ regra · eventos não mudam: nenhum campo de um evento é alterável por cliente algum (1.7897ms)
+2026-12-02T19:12:35.4398257Z ✔ regra · campos de autoria alterados isoladamente não são gravados (o valor anterior fica) (0.7281ms)
+2026-12-02T19:12:35.4399863Z ✔ regra · campo aninhado desconhecido e valor de estado desconhecido são negados também na criação (2.9566ms)
+2026-12-02T19:12:35.4401490Z ✔ regra · entrada de histórico sem mudança de situação é negada, mesmo a quem aprova (0.4317ms)
+2026-12-02T19:12:35.4403002Z ✔ golden: o conjunto de casos acompanha o esquema declarado (campo novo exige nova linha revisada) (308.018ms)
+2026-12-02T19:12:35.4404442Z ✔ golden: cada decisão, por papel, é a fotografia revisada (255.0473ms)
+2026-12-02T19:12:35.4405831Z ✔ invariante ADR: observador nunca escreve, em nenhum campo, transição ou contexto (0.4519ms)
+2026-12-02T19:12:35.4407445Z ✔ invariante ADR: agente só declara eventos e evidências, e só age nas próprias sessões ativas (2.3663ms)
+2026-12-02T19:12:35.4409203Z ✔ invariante ADR: o que já foi aceito (aprovado, decidido, verificado, encerrado) só muda por quem aprova (1.5526ms)
+2026-12-02T19:12:35.4411518Z ✔ invariante ADR: identificador, projeto e campos do servidor não mudam pelo cliente, nem para o proprietário (1.3167ms)
+2026-12-02T19:12:35.4413443Z ✔ invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo cliente nunca tem efeito (1.6891ms)
+2026-12-02T19:12:35.4415119Z ✔ invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz (1.2865ms)
+2026-12-02T19:12:35.4417341Z ✔ isolamento: sem papel no projeto, todo caso da matriz é 404 (nada vaza) (papéis sem vínculo ao projeto) (76.5476ms)
+2026-12-02T19:12:35.4419487Z ✔ validade estrutural: todo registro sintético da golden (atual e resultante) obedece ao esquema declarado (211.0121ms)
+2026-12-02T19:12:35.4421086Z ✔ validade estrutural: o gerador de valores respeita cada tipo declarado (lista, objeto, mapa, valor, enum) (2.099ms)
+2026-12-02T19:12:35.4422947Z ✔ AC-26: ida e volta preserva o conteúdo; cabeçalho declara versão, scrypt N=2^17 r=8 p=1, salt 16 B e nonce 12 B (1256.587ms)
+2026-12-02T19:12:35.4424440Z ✔ AC-27: adulteração de cabeçalho, corpo, tag e truncamento são detectados (2851.7582ms)
+2026-12-02T19:12:35.4425792Z ✔ AC-26: parâmetros do cabeçalho fora do padrão são recusados antes de gastar memória (413.4317ms)
+2026-12-02T19:12:35.4427377Z ✔ AC-27: frase errada é recusada sem revelar a frase; frase curta é recusada ao cifrar e ao decifrar (1237.17ms)
+2026-12-02T19:12:35.4428404Z ✔ AC-26: o limite de tamanho é documentado (constante) e imposto ao cifrar e ao decifrar (882.543ms)
+2026-12-02T19:12:35.4429330Z ✔ AC-28: backup cifrado de repo.backup() restaura em outro banco com integrity_check ok e conteúdo igual (1565.711ms)
+2026-12-02T19:12:35.4430289Z ✔ AC-28: restauração com frase errada ou arquivo adulterado não altera o destino nem deixa temporários (1376.1205ms)
+2026-12-02T19:12:35.4431301Z ✔ AC-29: CLI ponta a ponta com a frase por variável de ambiente; nada da frase em argv, saída, nome ou conteúdo do arquivo (2873.089ms)
+2026-12-02T19:12:35.4432340Z ✔ AC-29: a frase pode vir da entrada padrão; frase curta no ambiente é recusada; a frase não é aceita como argumento (1832.0868ms)
+2026-12-02T19:12:35.4433125Z ✔ INF-01: withInstanceLock existe e é exportada (interface R1) (1.6914ms)
+2026-12-02T19:12:35.4435439Z ✔ INF-01: restore para pasta inexistente cria a pasta e segura a trava até instalar; servidor e outro restore são recusados nesse intervalo (980.464ms)
+2026-12-02T19:12:35.4437604Z ✔ INF-01: restore recusado para pasta inexistente não deixa pasta, nem pasta vazia, nem ancestrais criados (523.4209ms)
+2026-12-02T19:12:35.4440102Z ✔ INF-01: withInstanceLock({createIfMissing}) remove só pastas criadas por ela e só se vazias; preserva conteúdo; sem createIfMissing recusa sem criar (21.6775ms)
+2026-12-02T19:12:35.4442395Z ✔ INF-01: falha ao adquirir a trava numa pasta criada pela operação remove a pasta e relata o erro (5.8281ms)
+2026-12-02T19:12:35.4443696Z ✔ INF-02: reset-password com servidor ativo é recusado e não altera o banco (807.2853ms)
+2026-12-02T19:12:35.4445624Z ✔ INF-02: reset-password durante uma restauração em andamento é recusado (nenhuma escrita no banco que será substituído) (669.2138ms)
+2026-12-02T19:12:35.4447601Z ✔ INF-02: sem servidor, reset-password funciona, segura a trava só durante a operação e a libera (803.6016ms)
+2026-12-02T19:12:35.4449305Z ✔ INF-02: reset-password em pasta de dados inexistente recusa sem criar pasta nem banco (153.4159ms)
+2026-12-02T19:12:35.4451162Z ✔ INF-02: verify <arquivo> apontando para o banco ativo da instância usa a trava (recusa com servidor ativo) (792.1093ms)
+2026-12-02T19:12:35.4453893Z ✔ INF-01: restore-cifrado para pasta inexistente adquire a trava antes de decifrar e instalar; recusa (frase errada) não deixa a pasta (2236.0178ms)
+2026-12-02T19:12:35.4456375Z ✔ AC-21: a trava é criada com host, PID, início e tipo, e removida ao liberar (21.3388ms)
+2026-12-02T19:12:35.4457800Z ✔ AC-21: segunda instância escritora é recusada com host, PID e início (8.4058ms)
+2026-12-02T19:12:35.4459477Z ✔ AC-21: dois processos reais disputando a trava: exatamente um vence (1766.7615ms)
+2026-12-02T19:12:35.4461120Z ✔ AC-21: trava obsoleta (mesmo host, PID inexistente) exige confirmação explícita para ser recuperada (79.645ms)
+2026-12-02T19:12:35.4462648Z ✔ AC-21: PID vivo no mesmo host nunca é recuperado, mesmo com confirmação (5.8683ms)
+2026-12-02T19:12:35.4464202Z ✔ AC-21: trava de outro host é recusada, inclusive com confirmação; conteúdo inválido também (71.1219ms)
+2026-12-02T19:12:35.4465448Z ✔ AC-21: liberar não apaga a trava de outro dono (5.2987ms)
+2026-12-02T19:12:35.4467377Z ✔ AC-22: com servidor real ativo, backup, verify, restore e backup cifrado do CLI recusam; verify de outra cópia segue livre (2231.7271ms)
+2026-12-02T19:12:35.4469267Z ✔ AC-22: sem servidor, o CLI funciona e libera a trava; trava de CLI ativa impede o servidor de subir (1048.3658ms)
+2026-12-02T19:12:35.4470966Z ✔ AC-22: trava obsoleta de servidor: CLI e servidor pedem --recuperar-trava; com ele, seguem (1089.6886ms)
+2026-12-02T19:12:35.4473818Z ﹣ AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (0.2405ms) # no Windows, SIGTERM/SIGINT enviados a um subprocesso o encerram à força (sem manipulador); o encerramento é testado pela função de desligamento
+2026-12-02T19:12:35.4477913Z ﹣ AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (0.1041ms) # no Windows, SIGTERM/SIGINT enviados a um subprocesso o encerram à força (sem manipulador); o encerramento é testado pela função de desligamento
+2026-12-02T19:12:35.4480606Z ✔ AC-24: gracefulStop (multiplataforma) para de aceitar, faz checkpoint TRUNCATE, fecha o banco e remove a trava (248.1906ms)
+2026-12-02T19:12:40.8490766Z ✖ AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho (11065.3597ms)
+2026-12-02T19:12:40.8519355Z ✔ AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo (4.7849ms)
+2026-12-02T19:12:41.3621312Z ✔ AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância (509.6331ms)
+2026-12-02T19:12:41.3652967Z ✔ AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo (3.6901ms)
+2026-12-02T19:12:41.3730623Z ✔ AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado (7.5996ms)
+2026-12-02T19:12:41.3775579Z ✔ AC-20: machines.json malformado dá diagnóstico claro (4.6326ms)
+2026-12-02T19:12:41.3980054Z ✔ AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova (16.6736ms)
+2026-12-02T19:12:41.4008073Z ✔ AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa (0.9266ms)
+2026-12-02T19:12:41.4213571Z ✔ INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho (6.8474ms)
+2026-12-02T19:12:41.4218332Z ✖ INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho (15.9717ms)
+2026-12-02T19:12:41.4221177Z ✔ INF-03: uma segunda recuperação completa no instante em que a primeira vai remover a trava obsoleta não produz dois donos (29.1164ms)
+2026-12-02T19:12:41.4226068Z ✔ INF-03: recuperação que termina entre a leitura da trava obsoleta e a trava de recuperação da outra faz a outra recusar sem tocar a trava nova (13.0428ms)
+2026-12-02T19:12:41.4230788Z ✔ INF-03: com a trava de recuperação detida, outra recuperação é recusada ("em andamento") e a trava principal não é tocada (11.4625ms)
+2026-12-02T19:12:41.4246569Z ✔ INF-03: aquisição comum durante a recuperação (depois de remover a obsoleta) vence; a recuperação recusa sem remover a trava nova (13.3538ms)
+2026-12-02T19:12:41.4273891Z ✔ INF-03: trava de recuperação obsoleta (processo morto), de outro host ou ilegível: recusa conservadora com procedimento manual; nada é removido (22.2196ms)
+2026-12-02T19:12:41.4276864Z ✔ INF-03: trava principal vazia é tratada como OCUPADA (nunca "remova manualmente"), com ou sem recuperação (5.6275ms)
+2026-12-02T19:12:41.4279332Z ✔ INF-03: falhas injetadas de link, write e unlink: erro relatado, trava obsoleta preservada, sem trava de recuperação nem temporários (30.119ms)
+2026-12-02T19:12:41.4281642Z ✔ INF-03: sem hard link (EPERM no link) a trava é criada por "wx" com conteúdo completo; falha de write no fallback não deixa trava vazia (5.9514ms)
+2026-12-02T19:12:41.4283436Z ✔ INF-03: liberação não engole falha de remoção e nunca remove trava alheia (6.591ms)
+2026-12-02T19:12:41.4286124Z ✔ INF-03: falha ao liberar a trava de recuperação desfaz a aquisição (libera a principal) e relata (10.1087ms)
+2026-12-02T19:12:41.4287964Z ✔ INF-03: a pasta removida entre a criação e a publicação (limpeza de outra operação) é recriada e a aquisição segue (5.0273ms)
+2026-12-02T19:12:41.4290741Z ✔ INF-03 (processos reais): recuperação pausada antes de remover a trava obsoleta; a outra recuperação é recusada; exatamente um dono (281.1966ms)
+2026-12-02T19:12:41.4292812Z ✔ A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas (1396.2083ms)
+2026-12-02T19:12:41.4294704Z ✖ A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço (8715.4438ms)
+2026-12-02T19:12:41.4296212Z ✔ A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado (299.382ms)
+2026-12-02T19:12:41.4297846Z ✔ A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada (0.6957ms)
+2026-12-02T19:12:41.4299732Z ✔ A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite (1.1315ms)
+2026-12-02T19:12:41.4301677Z ✔ INF-04: duas operações para o mesmo destino; a que chega depois da checagem NÃO substitui o resultado da primeira (1142.4086ms)
+2026-12-02T19:12:41.4303444Z ✔ INF-04: arquivo com o nome antigo ".parcial" de outra operação não é usado nem apagado (785.8064ms)
+2026-12-02T19:12:41.4304945Z ✔ INF-04: falha na criação do temporário (nome não é nosso) não remove nada (386.2419ms)
+2026-12-02T19:12:41.4306467Z ✔ INF-04: falha na escrita remove só o temporário da própria operação e não cria destino (386.9686ms)
+2026-12-02T19:12:41.4308033Z ✔ INF-04: falha na publicação (link) remove o temporário próprio e não cria destino (381.4996ms)
+2026-12-02T19:12:41.4309469Z ✔ INF-04: sem hard link (EPERM) usa criação exclusiva do destino e funciona (780.8924ms)
+2026-12-02T19:12:41.4311046Z ✔ INF-04: fallback sem hard link também não sobrescreve destino que apareceu depois, nem o apaga (397.7617ms)
+2026-12-02T19:12:41.4312544Z ✔ INF-04: falha de escrita no fallback remove só o destino criado por esta operação (399.4834ms)
+2026-12-02T19:12:41.4314502Z ✔ INF-06: leitor concorrente real gera busy; há novas tentativas limitadas, aviso explícito, banco fechado e nada apagado/perdido (230.7033ms)
+2026-12-02T19:12:41.4316023Z ✔ INF-06: busy que se resolve numa nova tentativa não gera aviso (72.9239ms)
+2026-12-02T19:12:41.4317353Z ✔ INF-06: sem conflito, uma tentativa e WAL truncado (62.1106ms)
+2026-12-02T19:12:41.4318571Z ✔ AC-25: hardlink para arquivo de fora da raiz é recusado e o conteúdo não aparece (30.5437ms)
+2026-12-02T19:12:41.4319767Z ✔ AC-25: arquivo comum com um único nome continua lido (22.6173ms)
+2026-12-02T19:12:41.4321135Z ✔ AC-25: troca do arquivo por hardlink entre a verificação e a leitura não vaza conteúdo (12.8088ms)
+2026-12-02T19:12:41.4323034Z ﹣ AC-25: troca por link simbólico entre a verificação e a leitura não vaza conteúdo (0.469ms) # link simbólico exige privilégio no Windows
+2026-12-02T19:12:41.4325082Z ✔ AC-25: o modo estrito (somente objetos Git) não abre arquivos do worktree (9.6292ms)
+2026-12-02T19:12:41.5709094Z ✔ E2-01: trava sem hard link (EISDIR) usa "wx" com conteúdo completo e é exclusiva (18.0457ms)
+2026-12-02T19:12:41.5711213Z ✔ E2-01: backup cifrado sem hard link (EISDIR) publica por criação exclusiva e não sobrescreve (422.1918ms)
+2026-12-02T19:12:41.5781758Z ✔ E2-01: trava sem hard link (EINVAL) usa "wx" com conteúdo completo e é exclusiva (6.4451ms)
+2026-12-02T19:12:41.9811814Z ✔ E2-01: backup cifrado sem hard link (EINVAL) publica por criação exclusiva e não sobrescreve (403.8397ms)
+2026-12-02T19:12:42.1641548Z ✔ matriz · antes da abertura: sem conexão SQLite, libera a trava e preserva o diagnóstico (278.9592ms)
+2026-12-02T19:12:42.1643340Z ✔ matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava (255.5983ms)
+2026-12-02T19:12:42.1644914Z ✔ matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1 (238.3582ms)
+2026-12-02T19:12:43.0627658Z ✔ matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava (887.4137ms)
+2026-12-02T19:12:44.8485579Z ✔ matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém (1800.0606ms)
+2026-12-02T19:12:44.8489545Z ﹣ matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1 (0.2627ms) # sinais externos encerram à força no Windows
+2026-12-02T19:12:44.8491731Z ✔ matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera (0.83ms)
+2026-12-02T19:12:44.8494324Z ✔ matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova (0.564ms)
+2026-12-02T19:12:44.8660641Z ✔ B2R-02: com a linha do código atrasada, a prontidão específica espera por ela (809.1055ms)
+2026-12-02T19:12:44.8663553Z ✔ B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM (520.7636ms)
+2026-12-02T19:12:44.8666040Z ✔ detector: caminho absoluto via fileURLToPath é reprovado; URL file: e relativo são aceitos (2.5775ms)
+2026-12-02T19:12:44.8667858Z ✔ nenhum teste passa caminho de arquivo absoluto a --import (Windows: ERR_UNSUPPORTED_ESM_URL_SCHEME) (12.0726ms)
+2026-12-02T19:12:56.7773255Z ✔ banco WAL fechado, só com o principal: nada é criado no diretório e o principal é preservado (275.8563ms)
+2026-12-02T19:12:56.7775089Z ✔ F-01b fonte com WAL (imagem de queda) é RECUSADA com diagnóstico e nenhum byte do diretório muda (583.8021ms)
+2026-12-02T19:12:56.7776935Z ✔ banco ATIVO com transações no WAL é recusado (não é lido, não é copiado às cegas) e o dono continua gravando (346.6923ms)
+2026-12-02T19:12:56.7778476Z ✔ journal com conteúdo também torna a fonte dependente: recusa (416.2739ms)
+2026-12-02T19:12:56.7781472Z ✔ tamanho e data de modificação não são usados como prova: mudar a data durante a cópia não altera o resultado (440.4181ms)
+2026-12-02T19:12:56.7783937Z ✔ F-02a falha ao criar o diretório temporário: diagnóstico estruturado de isolamento, sem tocar na origem (357.0807ms)
+2026-12-02T19:12:56.7786476Z ✔ F-02 esquema incompleto: relatório estruturado com o banco e a estrutura ausente, sem alterar o arquivo (556.0649ms)
+2026-12-02T19:12:56.7790105Z ✔ F-02 coluna obrigatória ausente e qualquer outra falha de leitura do SQLite viram diagnóstico, não exceção (696.4439ms)
+2026-12-02T19:12:56.7792171Z ✔ arquivo inválido, vazio, inexistente e de versão futura: diagnóstico com a identificação do banco, arquivos intactos (122.1801ms)
+2026-12-02T19:12:56.7794263Z ✔ CLI verify (caso do Codex): banco WAL fechado preserva conteúdo e listagem; esquema incompleto sai 1 com relatório legível (784.3919ms)
+2026-12-02T19:12:56.7796176Z ✔ CLI verify recusa fonte dependente de WAL com saída 1 e diagnóstico (748.3893ms)
+2026-12-02T19:12:56.7806221Z ✔ CLI restore: esquema incompleto é recusado com o diagnóstico e o destino não muda; cópia íntegra restaura (1799.7646ms)
+2026-12-02T19:12:56.7808528Z ✔ CLI restore recusa imagem que depende de WAL: origem e destino intactos, destino inexistente não é criado (1514.5744ms)
+2026-12-02T19:12:56.7810488Z ✔ F-01b a fonte trocada entre a inspeção e a instalação não é instalada: o destino recebe exatamente a cópia validada (1023.076ms)
+2026-12-02T19:12:56.7813958Z ✔ restoreDatabase recusa destino que depende de WAL: nada é removido nem reescrito (inclusive com o banco aberto) (1253.74ms)
+2026-12-02T19:12:56.7815987Z ✔ restoreDatabase em destino autocontido: instala exatamente a cópia validada, guarda o anterior e não cria nem remove auxiliares (1200.7641ms)
+2026-12-02T19:12:56.7833193Z ✔ falha de instalação (renomeação recusada, como EBUSY/EPERM no Windows): o destino fica integralmente como estava e nada é deixado para trás (1037.6901ms)
+2026-12-02T19:12:56.7837888Z ✔ VARIANTE do contrato F-01 (restauração): imagem com documento confirmado só no WAL é recusada e o destino é preservado (676.7739ms)
+2026-12-02T19:12:56.7849463Z ✔ VARIANTE do contrato F-01 (temporários): removidos após sucesso e após qualquer recusa (455.7248ms)
+2026-12-02T19:12:56.7853652Z ✔ VARIANTE do contrato F-01 (gerações): principal e WAL com tamanho e mtime iguais não são aceitos como consistentes — a fonte com WAL é recusada (294.8628ms)
+2026-12-02T19:12:56.8011372Z ✔ banco íntegro: sem achados, e nada é escrito (464.2479ms)
+2026-12-02T19:12:56.8012374Z ✔ registro fora do esquema, identidade e projeto incoerentes são relatados sem correção (705.2136ms)
+2026-12-02T19:12:56.8014346Z ✔ banco de versão futura, vazio de esquema ou corrompido: relatório fatal, sem exceção e sem escrita (523.8757ms)
+2026-12-02T19:12:56.8015988Z ✔ banco de versão anterior do esquema (migrações pendentes) é lido sem migrar (5893.5145ms)
+2026-12-02T19:12:56.8018409Z ✔ CLI: verify relata e sai com 1 se houver achados, 0 se íntegro, e não altera o arquivo (1529.8637ms)
+2026-12-02T19:12:56.8020205Z ✔ completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois (2.1085ms)
+2026-12-02T19:12:56.8022161Z ✔ completude: cada campo de estado lista todas as transições possíveis, uma única vez, inclusive a partir de ausente (1.2281ms)
+2026-12-02T19:12:56.8023850Z ✔ completude: a semente e uma importação do GitHub só usam campos e campos aninhados declarados (729.3834ms)
+2026-12-02T19:12:56.8025399Z ✔ Default Deny: coleção, campo e campo aninhado desconhecidos são negados a todos, inclusive ao proprietário (2.9884ms)
+2026-12-02T19:12:56.8026740Z ✔ Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração (39.2366ms)
+2026-12-02T19:12:56.8027946Z ✔ pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista (18.9949ms)
+2026-12-02T19:12:56.8029093Z ✔ pares gerados: identificador, campo fixo e campo do servidor nunca mudam pelo cliente (9.3143ms)
+2026-12-02T19:12:56.8029895Z ✔ pares gerados: autoria do servidor descarta o valor enviado pelo cliente (1.3424ms)
+2026-12-02T19:12:56.8030637Z ✔ pares gerados: cada transição de estado, por papel, inclusive na criação (29.8332ms)
+2026-12-02T19:12:56.8031214Z ✔ pares gerados: criação e exclusão por papel (2.147ms)
+2026-12-02T19:12:56.8031963Z ✔ equivalências: cada mutação aceita como equivalente cumpre a precondição estrutural na tabela vigente (4.8204ms)
+2026-12-02T19:12:56.8033240Z ✔ equivalências: mutações com efeito real nunca recebem justificativa (controles negativos) (0.241ms)
+2026-12-02T19:12:56.9936749Z ✔ controle: a semente íntegra continua aceita em todas as entradas (475.1765ms)
+2026-12-02T19:12:56.9939610Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: enum execution (19.4119ms)
+2026-12-02T19:12:56.9944756Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: enum execution (359.5388ms)
+2026-12-02T19:12:56.9948359Z ✔ I3 gravação interna direta é atômica — nodes: enum execution (850.8582ms)
+2026-12-02T19:12:56.9950032Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum execution (442.2939ms)
+2026-12-02T19:12:56.9951916Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: enum review (14.469ms)
+2026-12-02T19:12:56.9952792Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: enum review (323.2525ms)
+2026-12-02T19:12:56.9953877Z ✔ I3 gravação interna direta é atômica — nodes: enum review (845.0462ms)
+2026-12-02T19:12:56.9955046Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum review (476.9089ms)
+2026-12-02T19:12:56.9956258Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: enum approval (13.7972ms)
+2026-12-02T19:12:56.9957231Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: enum approval (312.8344ms)
+2026-12-02T19:12:56.9959130Z ✔ I3 gravação interna direta é atômica — nodes: enum approval (955.1793ms)
+2026-12-02T19:12:56.9960138Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum approval (428.9073ms)
+2026-12-02T19:12:56.9960993Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: enum requiresReview (13.1312ms)
+2026-12-02T19:12:56.9961769Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: enum requiresReview (355.7753ms)
+2026-12-02T19:12:56.9962465Z ✔ I3 gravação interna direta é atômica — nodes: enum requiresReview (740.0455ms)
+2026-12-02T19:12:56.9963285Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum requiresReview (228.5058ms)
+2026-12-02T19:12:56.9964084Z ✔ I1 restauração por arquivo recusa por inteiro — decisions: enum status (23.8918ms)
+2026-12-02T19:12:56.9964786Z ✔ I2 migração (prévia e aplicação) recusa e não grava — decisions: enum status (329.929ms)
+2026-12-02T19:12:56.9965436Z ✔ I3 gravação interna direta é atômica — decisions: enum status (910.9689ms)
+2026-12-02T19:12:56.9966204Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: enum status (386.7756ms)
+2026-12-02T19:12:56.9967001Z ✔ I1 restauração por arquivo recusa por inteiro — approvals: enum status (18.4044ms)
+2026-12-02T19:12:56.9967706Z ✔ I2 migração (prévia e aplicação) recusa e não grava — approvals: enum status (379.209ms)
+2026-12-02T19:12:56.9968360Z ✔ I3 gravação interna direta é atômica — approvals: enum status (885.9825ms)
+2026-12-02T19:12:56.9969116Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: enum status (374.5182ms)
+2026-12-02T19:12:56.9969907Z ✔ I1 restauração por arquivo recusa por inteiro — evidence: enum verification (14.271ms)
+2026-12-02T19:12:56.9970699Z ✔ I2 migração (prévia e aplicação) recusa e não grava — evidence: enum verification (193.0287ms)
+2026-12-02T19:12:56.9971396Z ✔ I3 gravação interna direta é atômica — evidence: enum verification (453.6069ms)
+2026-12-02T19:12:57.1753610Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: enum verification (168.8442ms)
+2026-12-02T19:12:57.1754838Z ✔ I1 restauração por arquivo recusa por inteiro — events: enum nature (12.4945ms)
+2026-12-02T19:12:57.3391400Z ✔ I2 migração (prévia e aplicação) recusa e não grava — events: enum nature (164.123ms)
+2026-12-02T19:12:57.6713539Z ✔ I3 gravação interna direta é atômica — events: enum nature (331.1254ms)
+2026-12-02T19:12:57.8569383Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: enum nature (172.4087ms)
+2026-12-02T19:12:57.8573650Z ✔ I1 restauração por arquivo recusa por inteiro — milestones: enum approval (13.7291ms)
+2026-12-02T19:12:57.9713502Z ✔ I2 migração (prévia e aplicação) recusa e não grava — milestones: enum approval (114.6461ms)
+2026-12-02T19:12:58.3283737Z ✔ I3 gravação interna direta é atômica — milestones: enum approval (356.8639ms)
+2026-12-02T19:12:58.5127345Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: enum approval (166.8135ms)
+2026-12-02T19:12:58.5130684Z ✔ I1 restauração por arquivo recusa por inteiro — agentRuns: enum state (16.3569ms)
+2026-12-02T19:12:58.6208308Z ✔ I2 migração (prévia e aplicação) recusa e não grava — agentRuns: enum state (108.9107ms)
+2026-12-02T19:12:58.9429940Z ✔ I3 gravação interna direta é atômica — agentRuns: enum state (322.0611ms)
+2026-12-02T19:12:59.1186617Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: enum state (162.6212ms)
+2026-12-02T19:12:59.1188899Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: campo desconhecido (12.7989ms)
+2026-12-02T19:12:59.2308745Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: campo desconhecido (112.4265ms)
+2026-12-02T19:12:59.5799257Z ✔ I3 gravação interna direta é atômica — nodes: campo desconhecido (348.9755ms)
+2026-12-02T19:12:59.8003269Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: campo desconhecido (207.9482ms)
+2026-12-02T19:12:59.8005371Z ✔ I1 restauração por arquivo recusa por inteiro — docs: campo desconhecido (12.193ms)
+2026-12-02T19:12:59.9166798Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: campo desconhecido (116.3843ms)
+2026-12-02T19:13:00.2546687Z ✔ I3 gravação interna direta é atômica — docs: campo desconhecido (337.7925ms)
+2026-12-02T19:13:00.4338273Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: campo desconhecido (165.4352ms)
+2026-12-02T19:13:00.4340853Z ✔ I1 restauração por arquivo recusa por inteiro — decisions: campo desconhecido (13.7039ms)
+2026-12-02T19:13:00.5483576Z ✔ I2 migração (prévia e aplicação) recusa e não grava — decisions: campo desconhecido (114.3823ms)
+2026-12-02T19:13:00.8613328Z ✔ I3 gravação interna direta é atômica — decisions: campo desconhecido (312.8464ms)
+2026-12-02T19:13:01.0392288Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: campo desconhecido (165.5311ms)
+2026-12-02T19:13:01.0395556Z ✔ I1 restauração por arquivo recusa por inteiro — events: campo desconhecido (12.4299ms)
+2026-12-02T19:13:01.1950048Z ✔ I2 migração (prévia e aplicação) recusa e não grava — events: campo desconhecido (155.522ms)
+2026-12-02T19:13:01.5327649Z ✔ I3 gravação interna direta é atômica — events: campo desconhecido (337.6164ms)
+2026-12-02T19:13:01.7222692Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: campo desconhecido (176.4765ms)
+2026-12-02T19:13:01.7224199Z ✔ I1 restauração por arquivo recusa por inteiro — approvals: campo desconhecido (12.684ms)
+2026-12-02T19:13:01.8314209Z ✔ I2 migração (prévia e aplicação) recusa e não grava — approvals: campo desconhecido (109.3045ms)
+2026-12-02T19:13:02.1533030Z ✔ I3 gravação interna direta é atômica — approvals: campo desconhecido (321.8449ms)
+2026-12-02T19:13:02.3326538Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: campo desconhecido (165.8543ms)
+2026-12-02T19:13:02.3328196Z ✔ I1 restauração por arquivo recusa por inteiro — evidence: campo desconhecido (12.6835ms)
+2026-12-02T19:13:02.4372275Z ✔ I2 migração (prévia e aplicação) recusa e não grava — evidence: campo desconhecido (105.2121ms)
+2026-12-02T19:13:02.7408146Z ✔ I3 gravação interna direta é atômica — evidence: campo desconhecido (303.202ms)
+2026-12-02T19:13:02.9278164Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: campo desconhecido (174.4174ms)
+2026-12-02T19:13:02.9279914Z ✔ I1 restauração por arquivo recusa por inteiro — milestones: campo desconhecido (12.8513ms)
+2026-12-02T19:13:03.0388414Z ✔ I2 migração (prévia e aplicação) recusa e não grava — milestones: campo desconhecido (110.8026ms)
+2026-12-02T19:13:03.3538290Z ✔ I3 gravação interna direta é atômica — milestones: campo desconhecido (314.9232ms)
+2026-12-02T19:13:03.5302039Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: campo desconhecido (163.4809ms)
+2026-12-02T19:13:03.5303828Z ✔ I1 restauração por arquivo recusa por inteiro — agentRuns: campo desconhecido (12.9171ms)
+2026-12-02T19:13:03.6383929Z ✔ I2 migração (prévia e aplicação) recusa e não grava — agentRuns: campo desconhecido (107.9894ms)
+2026-12-02T19:13:03.9513437Z ✔ I3 gravação interna direta é atômica — agentRuns: campo desconhecido (312.8412ms)
+2026-12-02T19:13:04.1306823Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: campo desconhecido (164.9637ms)
+2026-12-02T19:13:04.1307895Z ✔ I1 restauração por arquivo recusa por inteiro — snapshots: campo desconhecido (14.1553ms)
+2026-12-02T19:13:04.2436164Z ✔ I2 migração (prévia e aplicação) recusa e não grava — snapshots: campo desconhecido (112.9609ms)
+2026-12-02T19:13:04.5777954Z ✔ I3 gravação interna direta é atômica — snapshots: campo desconhecido (320.7356ms)
+2026-12-02T19:13:04.5779690Z ✔ I1 restauração por arquivo recusa por inteiro — links: campo desconhecido (13.4894ms)
+2026-12-02T19:13:04.6907457Z ✔ I2 migração (prévia e aplicação) recusa e não grava — links: campo desconhecido (112.6303ms)
+2026-12-02T19:13:05.0231567Z ✔ I3 gravação interna direta é atômica — links: campo desconhecido (320.1702ms)
+2026-12-02T19:13:05.0234183Z ✔ I1 restauração por arquivo recusa por inteiro — syncRuns: campo desconhecido (12.2524ms)
+2026-12-02T19:13:05.1387595Z ✔ I2 migração (prévia e aplicação) recusa e não grava — syncRuns: campo desconhecido (115.444ms)
+2026-12-02T19:13:05.5298780Z ✔ I3 gravação interna direta é atômica — syncRuns: campo desconhecido (378.4753ms)
+2026-12-02T19:13:05.5301044Z ✔ I1 restauração por arquivo recusa por inteiro — connections: campo desconhecido (12.6051ms)
+2026-12-02T19:13:05.6455020Z ✔ I2 migração (prévia e aplicação) recusa e não grava — connections: campo desconhecido (115.4657ms)
+2026-12-02T19:13:05.9964117Z ✔ I3 gravação interna direta é atômica — connections: campo desconhecido (338.6942ms)
+2026-12-02T19:13:05.9966327Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: chave __proto__ própria (11.996ms)
+2026-12-02T19:13:06.1069258Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: chave __proto__ própria (110.3179ms)
+2026-12-02T19:13:06.4284382Z ✔ I3 gravação interna direta é atômica — nodes: chave __proto__ própria (321.5679ms)
+2026-12-02T19:13:06.6048630Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: chave __proto__ própria (163.9758ms)
+2026-12-02T19:13:06.6050191Z ✔ I1 restauração por arquivo recusa por inteiro — docs: chave __proto__ própria (12.3162ms)
+2026-12-02T19:13:06.7290031Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: chave __proto__ própria (123.8959ms)
+2026-12-02T19:13:07.0442069Z ✔ I3 gravação interna direta é atômica — docs: chave __proto__ própria (314.6966ms)
+2026-12-02T19:13:07.2163066Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: chave __proto__ própria (161.244ms)
+2026-12-02T19:13:07.2166676Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: aninhado criteria[].oculto (11.3884ms)
+2026-12-02T19:13:07.3301448Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado criteria[].oculto (113.5837ms)
+2026-12-02T19:13:07.6354501Z ✔ I3 gravação interna direta é atômica — nodes: aninhado criteria[].oculto (304.9957ms)
+2026-12-02T19:13:07.8173617Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado criteria[].oculto (169.9258ms)
+2026-12-02T19:13:07.8175995Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: aninhado blocked.zzz (11.9624ms)
+2026-12-02T19:13:07.9261825Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado blocked.zzz (108.8857ms)
+2026-12-02T19:13:08.2614663Z ✔ I3 gravação interna direta é atômica — nodes: aninhado blocked.zzz (335.0385ms)
+2026-12-02T19:13:08.4523159Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado blocked.zzz (179.5739ms)
+2026-12-02T19:13:08.4524838Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: aninhado external.zzz (11.4368ms)
+2026-12-02T19:13:08.5629807Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado external.zzz (110.2141ms)
+2026-12-02T19:13:08.8687345Z ✔ I3 gravação interna direta é atômica — nodes: aninhado external.zzz (305.9348ms)
+2026-12-02T19:13:09.0513709Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado external.zzz (170.0101ms)
+2026-12-02T19:13:09.0515510Z ✔ I1 restauração por arquivo recusa por inteiro — approvals: aninhado history[].x (12.5961ms)
+2026-12-02T19:13:09.1579190Z ✔ I2 migração (prévia e aplicação) recusa e não grava — approvals: aninhado history[].x (106.2533ms)
+2026-12-02T19:13:09.4830846Z ✔ I3 gravação interna direta é atômica — approvals: aninhado history[].x (325.0876ms)
+2026-12-02T19:13:09.6659563Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: aninhado history[].x (170.2986ms)
+2026-12-02T19:13:09.6663373Z ✔ I1 restauração por arquivo recusa por inteiro — docs: aninhado revisions[].x (12.6287ms)
+2026-12-02T19:13:09.7754686Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: aninhado revisions[].x (109.3316ms)
+2026-12-02T19:13:10.1250938Z ✔ I3 gravação interna direta é atômica — docs: aninhado revisions[].x (349.5492ms)
+2026-12-02T19:13:10.3416273Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: aninhado revisions[].x (203.4659ms)
+2026-12-02T19:13:10.3417823Z ✔ I1 restauração por arquivo recusa por inteiro — docs: tipo título lista (12.5552ms)
+2026-12-02T19:13:10.4564852Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: tipo título lista (115.2009ms)
+2026-12-02T19:13:10.8243292Z ✔ I3 gravação interna direta é atômica — docs: tipo título lista (367.71ms)
+2026-12-02T19:13:11.0271436Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo título lista (191.5543ms)
+2026-12-02T19:13:11.0273864Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: tipo criteria texto (11.299ms)
+2026-12-02T19:13:11.1348850Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo criteria texto (107.4301ms)
+2026-12-02T19:13:11.4492548Z ✔ I3 gravação interna direta é atômica — nodes: tipo criteria texto (314.3815ms)
+2026-12-02T19:13:11.6320746Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo criteria texto (171.8428ms)
+2026-12-02T19:13:11.6322650Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: tipo blocked escalar (10.9993ms)
+2026-12-02T19:13:11.7380938Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo blocked escalar (105.8216ms)
+2026-12-02T19:13:12.0739650Z ✔ I3 gravação interna direta é atômica — nodes: tipo blocked escalar (335.6635ms)
+2026-12-02T19:13:12.2540904Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo blocked escalar (164.2614ms)
+2026-12-02T19:13:12.2543051Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: tipo labels mapa (15.1043ms)
+2026-12-02T19:13:12.3867204Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo labels mapa (133.2768ms)
+2026-12-02T19:13:12.7007187Z ✔ I3 gravação interna direta é atômica — nodes: tipo labels mapa (313.6752ms)
+2026-12-02T19:13:12.8883996Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo labels mapa (176.5669ms)
+2026-12-02T19:13:12.8885436Z ✔ I1 restauração por arquivo recusa por inteiro — docs: tipo nodes escalar (11.162ms)
+2026-12-02T19:13:13.0056414Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: tipo nodes escalar (117.1135ms)
+2026-12-02T19:13:13.3236285Z ✔ I3 gravação interna direta é atômica — docs: tipo nodes escalar (317.8647ms)
+2026-12-02T19:13:13.5070590Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo nodes escalar (170.7673ms)
+2026-12-02T19:13:13.5072069Z ✔ I1 restauração por arquivo recusa por inteiro — events: tipo escalar com objeto (12.6318ms)
+2026-12-02T19:13:13.6485040Z ✔ I2 migração (prévia e aplicação) recusa e não grava — events: tipo escalar com objeto (141.2599ms)
+2026-12-02T19:13:13.9576844Z ✔ I3 gravação interna direta é atômica — events: tipo escalar com objeto (309.1556ms)
+2026-12-02T19:13:14.1180598Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: tipo escalar com objeto (160.1094ms)
+2026-12-02T19:13:14.2880538Z ✔ I4 atualização com autoridade do servidor também respeita enum e campos declarados (169.9056ms)
+2026-12-02T19:13:14.4680804Z ✔ isolamento: registro de outro projeto, referência pendente e projeto ausente do arquivo (179.8638ms)
+2026-12-02T19:13:14.7213567Z ✔ HTTP: POST /replace e /migration/apply com arquivo malformado recusam com 4xx e preservam o estado (253.3313ms)
+2026-12-02T19:13:14.9296445Z ✔ I5 arquivo de banco corrompido ou de esquema mais novo é recusado e o banco atual fica intacto (207.838ms)
+2026-12-02T19:13:16.6874545Z ✔ I6 migrações de esquema do banco não reescrevem registros (1758.4072ms)
+2026-12-02T19:13:16.7146645Z ✔ política nova: o COLABORADOR é proibido de rebaixar importada → declarada (e observador e agente também) (3.378ms)
+2026-12-02T19:13:16.7151697Z ✔ política nova: proprietário e administração (papéis com autoridade de aprovação) PODEM rebaixar importada → declarada, preservando a proveniência (1.1816ms)
+2026-12-02T19:13:16.7153824Z ✔ política nova: declarada → importada continua sendo só do servidor, e o restante da regra não muda (0.7933ms)
+2026-12-02T19:13:16.7155550Z ✔ proveniência e histórico preservados: origem fixa, selo de origem mantido e mudança registrada com a conta (561.7269ms)
+2026-12-02T19:13:16.7157547Z ✔ evidência da política anterior: o teste original do Codex continua verdadeiro sob a política v0.4 e o arquivo está inalterado (458.9039ms)
+2026-12-02T19:13:16.7159970Z ✔ E3 · o repositório recusa escrita sem verificador e sem autoridade do servidor (500.2097ms)
+2026-12-02T19:13:16.7161316Z ✔ E3 · o verificador ignora a origem informada: nenhuma origem dispensa a tabela (3.0657ms)
+2026-12-02T19:13:16.7162605Z ✔ E3 · origem e autoridade enviadas no corpo da requisição são ignoradas (734.8481ms)
+2026-12-02T19:13:16.7163706Z ✔ E3 · a reaplicação de um conflito usa a autorização atual de quem pediu (863.1723ms)
+2026-12-02T19:13:16.7164606Z ✔ E3 · operações internas do servidor seguem funcionando e ficam registradas com a origem interna (626.6382ms)
+2026-12-02T19:13:16.7165364Z ✔ E3 · inventário: só código interno usa a autoridade do servidor (14.5429ms)
+2026-12-02T19:13:16.7165789Z ℹ tests 652
+2026-12-02T19:13:16.7165997Z ℹ suites 1
+2026-12-02T19:13:16.7166202Z ℹ pass 643
+2026-12-02T19:13:16.7166403Z ℹ fail 3
+2026-12-02T19:13:16.7166612Z ℹ cancelled 0
+2026-12-02T19:13:16.7167208Z ℹ skipped 6
+2026-12-02T19:13:16.7167432Z ℹ todo 0
+2026-12-02T19:13:16.7167673Z ℹ duration_ms 101483.9408
+2026-12-02T19:13:16.7186739Z 
+2026-12-02T19:13:16.7187197Z ✖ failing tests:
+2026-12-02T19:13:16.7187593Z 
+2026-12-02T19:13:16.7188045Z test at tests\v05-b2-c-portatil.test.mjs:26:1
+2026-12-02T19:13:16.7189500Z ✖ AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho (11065.3597ms)
+2026-12-02T19:13:16.7191702Z   [Error: EBUSY: resource busy or locked, rmdir 'C:\Users\RUNNER~1\AppData\Local\Temp\hermes-c-F0y7r3'] { errno: -4082, code: 'EBUSY', syscall: 'rmdir', path: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-F0y7r3' }
+2026-12-02T19:13:16.7193334Z 
+2026-12-02T19:13:16.7193615Z test at tests\v05-b2-c-raiz.test.mjs:23:1
+2026-12-02T19:13:16.7195471Z ✖ INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho (15.9717ms)
+2026-12-02T19:13:16.7197270Z   AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+2026-12-02T19:13:16.7197983Z   
+2026-12-02T19:13:16.7198533Z   'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-yVr72z'
+2026-12-02T19:13:16.7199707Z       at TestContext.<anonymous> (file:///D:/a/Projeto-Hermes/Projeto-Hermes/tests/v05-b2-c-raiz.test.mjs:38:10)
+2026-12-02T19:13:16.7200773Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-12-02T19:13:16.7201681Z       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+2026-12-02T19:13:16.7202448Z     generatedMessage: true,
+2026-12-02T19:13:16.7202873Z     code: 'ERR_ASSERTION',
+2026-12-02T19:13:16.7203562Z     actual: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-yVr72z',
+2026-12-02T19:13:16.7204562Z     expected: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-yVr72z',
+2026-12-02T19:13:16.7205341Z     operator: 'notStrictEqual',
+2026-12-02T19:13:16.7205752Z     diff: 'simple'
+2026-12-02T19:13:16.7206082Z   }
+2026-12-02T19:13:16.7206250Z 
+2026-12-02T19:13:16.7206531Z test at tests\v05-b2-c-revisao.test.mjs:40:1
+2026-12-02T19:13:16.7207660Z ✖ A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço (8715.4438ms)
+2026-12-02T19:13:16.7208652Z   AssertionError [ERR_ASSERTION]: nenhuma leitura viu trava vazia ou parcial
+2026-12-02T19:13:16.7209330Z   
+2026-12-02T19:13:16.7209606Z   128 !== 0
+2026-12-02T19:13:16.7209893Z   
+2026-12-02T19:13:16.7210697Z       at TestContext.<anonymous> (file:///D:/a/Projeto-Hermes/Projeto-Hermes/tests/v05-b2-c-revisao.test.mjs:53:10)
+2026-12-02T19:13:16.7211834Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-12-02T19:13:16.7212555Z       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+2026-12-02T19:13:16.7213014Z     generatedMessage: false,
+2026-12-02T19:13:16.7213293Z     code: 'ERR_ASSERTION',
+2026-12-02T19:13:16.7213532Z     actual: 128,
+2026-12-02T19:13:16.7213739Z     expected: 0,
+2026-12-02T19:13:16.7213983Z     operator: 'strictEqual',
+2026-12-02T19:13:16.7214224Z     diff: 'simple'
+2026-12-02T19:13:16.7214417Z   }
+2026-12-02T19:13:16.7933238Z ##[error]Process completed with exit code 1.
+2026-12-02T19:13:16.8304921Z Post job cleanup.
+2026-12-02T19:13:17.0531437Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-02T19:13:17.0921043Z git version 2.56.1.windows.1
+2026-12-02T19:13:17.0996413Z Temporarily overriding HOME='D:\a\_temp\21ab3214-3a74-4af3-a017-de8ab8917f4c' before making global git config changes
+2026-12-02T19:13:17.0997516Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T19:13:17.1009475Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Projeto-Hermes\Projeto-Hermes
+2026-12-02T19:13:17.1439180Z Removing SSH command configuration
+2026-12-02T19:13:17.1452867Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:13:17.1900681Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-02T19:13:17.8524195Z Removing HTTP extra header
+2026-12-02T19:13:17.8536216Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:13:17.8972107Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-02T19:13:18.5282024Z Removing includeIf entries pointing to credentials config files
+2026-12-02T19:13:18.5294606Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:13:18.5712998Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T19:13:19.2403563Z Cleaning up orphan processes

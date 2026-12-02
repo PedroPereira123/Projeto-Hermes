@@ -23,8 +23,11 @@ test('INF-07: raiz relativa ancora na pasta do repositório, com qualquer diret�
 test('INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho', async t => {
   const cwd = await mkdtemp(path.join(os.tmpdir(), 'hermes-c-raiz-cwd-'))
   // Raiz relativa que aponta para uma pasta temporária fora do repositório (relativa à raiz do repositório).
-  const target = await mkdtemp(path.join(os.tmpdir(), 'hermes-c-raiz-alvo-'))
+  // CI 46948463758 (Windows): a pasta-alvo fica na MESMA unidade do repositório. Entre unidades (C: e D:), path.relative
+  // devolve um caminho absoluto e a raiz "relativa" do teste deixaria de ser relativa.
+  const target = await mkdtemp(path.join(path.dirname(REPO), 'hermes-c-raiz-alvo-'))
   const relative = path.relative(REPO, target)
+  assert.ok(!path.isAbsolute(relative), 'a raiz do teste precisa ser relativa: ' + relative)
   let server
   t.after(async () => {
     if (server) { server.child.kill('SIGKILL'); await server.exit }

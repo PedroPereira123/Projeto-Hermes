@@ -1,0 +1,101 @@
+TAP version 13
+# Subtest: AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho
+ok 1 - AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho
+  ---
+  duration_ms: 8.905653
+  type: 'test'
+  ...
+# Subtest: AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo
+ok 2 - AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo
+  ---
+  duration_ms: 2.751984
+  type: 'test'
+  ...
+# Subtest: AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância
+ok 3 - AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância
+  ---
+  duration_ms: 158.247532
+  type: 'test'
+  ...
+# Subtest: AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo
+ok 4 - AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo
+  ---
+  duration_ms: 3.265416
+  type: 'test'
+  ...
+# Subtest: AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado
+ok 5 - AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado
+  ---
+  duration_ms: 4.488659
+  type: 'test'
+  ...
+# Subtest: AC-20: machines.json malformado dá diagnóstico claro
+ok 6 - AC-20: machines.json malformado dá diagnóstico claro
+  ---
+  duration_ms: 2.599417
+  type: 'test'
+  ...
+# Subtest: AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova
+ok 7 - AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova
+  ---
+  duration_ms: 7.57925
+  type: 'test'
+  ...
+# Subtest: AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa
+ok 8 - AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa
+  ---
+  duration_ms: 1.069904
+  type: 'test'
+  ...
+# Subtest: INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho
+ok 9 - INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho
+  ---
+  duration_ms: 10.414366
+  type: 'test'
+  ...
+# Subtest: INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho
+ok 10 - INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho
+  ---
+  duration_ms: 206.788189
+  type: 'test'
+  ...
+# Subtest: A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas
+ok 11 - A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas
+  ---
+  duration_ms: 1034.350068
+  type: 'test'
+  ...
+# Subtest: A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço
+ok 12 - A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço
+  ---
+  duration_ms: 114.537918
+  type: 'test'
+  ...
+# leituras=2215 vazias=0 parciais=0 transitórias={} inesperadas={}
+# Subtest: A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado
+ok 13 - A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado
+  ---
+  duration_ms: 75.728402
+  type: 'test'
+  ...
+# Subtest: A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada
+ok 14 - A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada
+  ---
+  duration_ms: 0.482188
+  type: 'test'
+  ...
+# Subtest: A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite
+ok 15 - A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite
+  ---
+  duration_ms: 0.311125
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1314.290345

@@ -1,0 +1,1024 @@
+﻿2026-12-02T19:11:13.0721136Z Current runner version: '2.338.2'
+2026-12-02T19:11:13.0926404Z ##[group]Runner Image Provisioner
+2026-12-02T19:11:13.0927344Z Hosted Compute Agent
+2026-12-02T19:11:13.0927933Z Version: 20261111.635
+2026-12-02T19:11:13.0928661Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T19:11:13.0929451Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T19:11:13.0930206Z Worker ID: {46651e3b-693f-43f5-b7a6-1ca4a3c3f796}
+2026-12-02T19:11:13.0931053Z Region: northcentralus
+2026-12-02T19:11:13.0931640Z Cloud: Azure
+2026-12-02T19:11:13.0932193Z ##[endgroup]
+2026-12-02T19:11:13.0933561Z ##[group]Operating System
+2026-12-02T19:11:13.0934190Z Microsoft Windows Server 2025
+2026-12-02T19:11:13.0934880Z 10.0.26100
+2026-12-02T19:11:13.0935396Z Datacenter
+2026-12-02T19:11:13.0935906Z ##[endgroup]
+2026-12-02T19:11:13.0936475Z ##[group]Runner Image
+2026-12-02T19:11:13.0937108Z Image: windows-2025-vs2026
+2026-12-02T19:11:13.0937717Z Version: 20261123.321.1
+2026-12-02T19:11:13.0939773Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-02T19:11:13.0941574Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-02T19:11:13.0942637Z ##[endgroup]
+2026-12-02T19:11:13.0943754Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T19:11:13.0945865Z Contents: read
+2026-12-02T19:11:13.0946467Z Metadata: read
+2026-12-02T19:11:13.0947002Z ##[endgroup]
+2026-12-02T19:11:13.0949247Z Secret source: Actions
+2026-12-02T19:11:13.0950198Z Cache mode: write
+2026-12-02T19:11:13.0950921Z Prepare workflow directory
+2026-12-02T19:11:13.2046850Z Prepare all required actions
+2026-12-02T19:11:13.2101952Z Getting action download info
+2026-12-02T19:11:13.5045897Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-02T19:11:13.6351180Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-02T19:11:13.9391299Z Complete job name: Testes · Node 22.13.0 · windows-latest
+2026-12-02T19:11:14.3807710Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-02T19:11:14.3809681Z with:
+2026-12-02T19:11:14.3810992Z   persist-credentials: false
+2026-12-02T19:11:14.3812068Z   repository: PedroPereira123/Projeto-Hermes
+2026-12-02T19:11:14.3820214Z   token: ***
+2026-12-02T19:11:14.3821033Z   ssh-strict: true
+2026-12-02T19:11:14.3821881Z   ssh-user: git
+2026-12-02T19:11:14.3822692Z   clean: true
+2026-12-02T19:11:14.3823561Z   sparse-checkout-cone-mode: true
+2026-12-02T19:11:14.3824573Z   fetch-depth: 1
+2026-12-02T19:11:14.3825402Z   fetch-tags: false
+2026-12-02T19:11:14.3826345Z   show-progress: true
+2026-12-02T19:11:14.3827879Z   lfs: false
+2026-12-02T19:11:14.3828984Z   submodules: false
+2026-12-02T19:11:14.3830193Z   set-safe-directory: true
+2026-12-02T19:11:14.3831174Z   allow-unsafe-pr-checkout: false
+2026-12-02T19:11:14.3832536Z ##[endgroup]
+2026-12-02T19:11:14.5584674Z Syncing repository: PedroPereira123/Projeto-Hermes
+2026-12-02T19:11:14.5588159Z ##[group]Getting Git version info
+2026-12-02T19:11:14.5589491Z Working directory is 'D:\a\Projeto-Hermes\Projeto-Hermes'
+2026-12-02T19:11:14.6899468Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-02T19:11:15.1032088Z git version 2.56.1.windows.1
+2026-12-02T19:11:15.1089453Z ##[endgroup]
+2026-12-02T19:11:15.1107867Z Temporarily overriding HOME='D:\a\_temp\80e68b08-f55b-42a5-8d82-dc34b146c524' before making global git config changes
+2026-12-02T19:11:15.1111911Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T19:11:15.1122304Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Projeto-Hermes\Projeto-Hermes
+2026-12-02T19:11:15.1949691Z Deleting the contents of 'D:\a\Projeto-Hermes\Projeto-Hermes'
+2026-12-02T19:11:15.1954909Z ##[group]Determining repository object format
+2026-12-02T19:11:15.1959316Z ##[endgroup]
+2026-12-02T19:11:15.1960678Z ##[group]Initializing the repository
+2026-12-02T19:11:15.1966984Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Projeto-Hermes\Projeto-Hermes
+2026-12-02T19:11:15.3089108Z Initialized empty Git repository in D:/a/Projeto-Hermes/Projeto-Hermes/.git/
+2026-12-02T19:11:15.3150478Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/PedroPereira123/Projeto-Hermes
+2026-12-02T19:11:15.4116200Z ##[endgroup]
+2026-12-02T19:11:15.4117746Z ##[group]Disabling automatic garbage collection
+2026-12-02T19:11:15.4125686Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-02T19:11:15.4543452Z ##[endgroup]
+2026-12-02T19:11:15.4545642Z ##[group]Setting up auth
+2026-12-02T19:11:15.4547182Z Removing SSH command configuration
+2026-12-02T19:11:15.4556509Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:11:15.4975997Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-02T19:11:17.3852501Z Removing HTTP extra header
+2026-12-02T19:11:17.3863408Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:11:17.4304688Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-02T19:11:18.0358445Z Removing includeIf entries pointing to credentials config files
+2026-12-02T19:11:18.0374957Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:11:18.0805062Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T19:11:18.6793878Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-02T19:11:18.7215066Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git.path D:\a\_temp\git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config
+2026-12-02T19:11:18.7643322Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git/worktrees/*.path D:\a\_temp\git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config
+2026-12-02T19:11:18.8098116Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config
+2026-12-02T19:11:18.8511473Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config
+2026-12-02T19:11:18.8943929Z ##[endgroup]
+2026-12-02T19:11:18.8944593Z ##[group]Fetching the repository
+2026-12-02T19:11:18.8957045Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +94122543bc35c256d45647aac316c6d73cd61a3f:refs/remotes/pull/17/merge
+2026-12-02T19:11:20.0063262Z From https://github.com/PedroPereira123/Projeto-Hermes
+2026-12-02T19:11:20.0064871Z  * [new ref]         94122543bc35c256d45647aac316c6d73cd61a3f -> pull/17/merge
+2026-12-02T19:11:20.0113856Z ##[endgroup]
+2026-12-02T19:11:20.0115140Z ##[group]Determining the checkout info
+2026-12-02T19:11:20.0115856Z ##[endgroup]
+2026-12-02T19:11:20.0125827Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-02T19:11:20.0713455Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-02T19:11:20.1131980Z ##[group]Checking out the ref
+2026-12-02T19:11:20.1145328Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/17/merge
+2026-12-02T19:11:20.3868766Z Note: switching to 'refs/remotes/pull/17/merge'.
+2026-12-02T19:11:20.3869325Z 
+2026-12-02T19:11:20.3869562Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-02T19:11:20.3870059Z changes and commit them, and you can discard any commits you make in this
+2026-12-02T19:11:20.3870540Z state without impacting any branches by switching back to a branch.
+2026-12-02T19:11:20.3870824Z 
+2026-12-02T19:11:20.3871048Z If you want to create a new branch to retain commits you create, you may
+2026-12-02T19:11:20.3871519Z do so (now or later) by using -c with the switch command. Example:
+2026-12-02T19:11:20.3871776Z 
+2026-12-02T19:11:20.3871928Z   git switch -c <new-branch-name>
+2026-12-02T19:11:20.3872243Z 
+2026-12-02T19:11:20.3872343Z Or undo this operation with:
+2026-12-02T19:11:20.3872515Z 
+2026-12-02T19:11:20.3872622Z   git switch -
+2026-12-02T19:11:20.3872753Z 
+2026-12-02T19:11:20.3872983Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-02T19:11:20.3873301Z 
+2026-12-02T19:11:20.3873654Z HEAD is now at 9412254 Merge 7c00a148f5494a707396fffe628b1b40238f3a95 into 5bfad906473f84ca1fe28c73211b64c2706d6c58
+2026-12-02T19:11:20.3985068Z ##[endgroup]
+2026-12-02T19:11:20.4523073Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-02T19:11:20.4900275Z 94122543bc35c256d45647aac316c6d73cd61a3f
+2026-12-02T19:11:20.4950995Z ##[group]Removing auth
+2026-12-02T19:11:20.4951345Z Removing SSH command configuration
+2026-12-02T19:11:20.4959971Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:11:20.5371606Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-02T19:11:21.1352851Z Removing HTTP extra header
+2026-12-02T19:11:21.1362967Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:11:21.1812049Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-02T19:11:21.7653502Z Removing includeIf entries pointing to credentials config files
+2026-12-02T19:11:21.7664730Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:11:21.8038129Z includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git.path
+2026-12-02T19:11:21.8040280Z includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git/worktrees/*.path
+2026-12-02T19:11:21.8042007Z includeif.gitdir:/github/workspace/.git.path
+2026-12-02T19:11:21.8042617Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T19:11:21.8092477Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git.path
+2026-12-02T19:11:21.8468894Z D:\a\_temp\git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config
+2026-12-02T19:11:21.8524488Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git.path D\:\\a\\_temp\\git\-credentials\-dff39c36\-99ab\-4ed6\-ba80\-439a005fa48e\.config
+2026-12-02T19:11:21.8932549Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git/worktrees/*.path
+2026-12-02T19:11:21.9289565Z D:\a\_temp\git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config
+2026-12-02T19:11:21.9339390Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Projeto-Hermes/Projeto-Hermes/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-dff39c36\-99ab\-4ed6\-ba80\-439a005fa48e\.config
+2026-12-02T19:11:21.9747462Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-02T19:11:22.0090085Z /github/runner_temp/git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config
+2026-12-02T19:11:22.0140578Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-dff39c36\-99ab\-4ed6\-ba80\-439a005fa48e\.config
+2026-12-02T19:11:22.0563780Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T19:11:22.0926749Z /github/runner_temp/git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config
+2026-12-02T19:11:22.0977232Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-dff39c36\-99ab\-4ed6\-ba80\-439a005fa48e\.config
+2026-12-02T19:11:22.1396343Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T19:11:22.7285461Z Removing credentials config 'D:\a\_temp\git-credentials-dff39c36-99ab-4ed6-ba80-439a005fa48e.config'
+2026-12-02T19:11:22.7298388Z ##[endgroup]
+2026-12-02T19:11:22.7842789Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-02T19:11:22.7843280Z with:
+2026-12-02T19:11:22.7843499Z   node-version: 22.13.0
+2026-12-02T19:11:22.7843730Z   cache: npm
+2026-12-02T19:11:22.7843967Z   check-latest: false
+2026-12-02T19:11:22.7846775Z   token: ***
+2026-12-02T19:11:22.7846998Z   package-manager-cache: true
+2026-12-02T19:11:22.7847266Z ##[endgroup]
+2026-12-02T19:11:22.9688338Z Attempting to download 22.13.0...
+2026-12-02T19:11:23.7429459Z Acquiring 22.13.0 - x64 from https://github.com/actions/node-versions/releases/download/22.13.0-12683784390/node-22.13.0-win32-x64.7z
+2026-12-02T19:11:24.1800100Z Extracting ...
+2026-12-02T19:11:26.7288577Z Adding to the cache ...
+2026-12-02T19:11:32.7028857Z ##[group]Environment details
+2026-12-02T19:11:35.8877002Z node: v22.13.0
+2026-12-02T19:11:35.8877598Z npm: 10.9.2
+2026-12-02T19:11:35.8877787Z yarn: 1.22.22
+2026-12-02T19:11:35.8878428Z ##[endgroup]
+2026-12-02T19:11:35.9392628Z [command]C:\Windows\system32\cmd.exe /D /S /C "C:\hostedtoolcache\windows\node\22.13.0\x64\npm.cmd config get cache"
+2026-12-02T19:11:36.2454106Z C:\npm\cache
+2026-12-02T19:11:36.5200364Z Cache hit for: node-cache-Windows-x64-npm-bb63c87509c15eab0aeaab58fffd7bec0c030ddbd32933ddde282d206d1f7dd6
+2026-12-02T19:11:36.8765297Z Received 4340953 of 4340953 (100.0%), 16.2 MBs/sec
+2026-12-02T19:11:36.8767160Z Cache Size: ~4 MB (4340953 B)
+2026-12-02T19:11:36.8833794Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/1e23026b-f5f6-4940-9b0a-7efeaf5e217c/cache.tzst -P -C D:/a/Projeto-Hermes/Projeto-Hermes --force-local --use-compress-program "zstd -d"
+2026-12-02T19:11:37.0524087Z Cache restored successfully
+2026-12-02T19:11:37.0542342Z Cache restored from key: node-cache-Windows-x64-npm-bb63c87509c15eab0aeaab58fffd7bec0c030ddbd32933ddde282d206d1f7dd6
+2026-12-02T19:11:37.0915553Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-02T19:11:37.0916147Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-02T19:11:37.1802817Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-02T19:11:37.1803201Z ##[endgroup]
+2026-12-02T19:11:38.7508653Z 
+2026-12-02T19:11:38.7514975Z added 4 packages in 870ms
+2026-12-02T19:11:41.1103780Z ##[group]Run npm test
+2026-12-02T19:11:41.1104124Z [36;1mnpm test[0m
+2026-12-02T19:11:41.1175174Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-02T19:11:41.1175536Z ##[endgroup]
+2026-12-02T19:11:41.8219084Z 
+2026-12-02T19:11:41.8219998Z > project-atlas@0.4.0 test
+2026-12-02T19:11:41.8220464Z > node scripts/test.mjs
+2026-12-02T19:11:41.8220685Z 
+2026-12-02T19:11:42.0714235Z (node:3280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:42.0717600Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:42.4616464Z ✔ A-02: a escrita interna rejeita vínculo incoerente e mantém a revisão (352.7329ms)
+2026-12-02T19:11:42.4622998Z ✔ A-03: o papel não se transfere entre projetos (2.1194ms)
+2026-12-02T19:11:42.4627015Z ✔ A-03: propriedade autenticada, sessão interrompida e selo de encerramento (1.358ms)
+2026-12-02T19:11:42.4632817Z ✔ A-03: observador não altera cada campo de documento testado (0.7406ms)
+2026-12-02T19:11:42.8202407Z ✔ A-03: gravação com autoria e recarga preservam edição independente (355.7601ms)
+2026-12-02T19:11:42.8204639Z ✔ Risco 1: carimbo adiado durante edição pendente permanece local até leitura explícita (2.0424ms)
+2026-12-02T19:11:43.2202073Z ✔ Risco 5: exclusão interna direta de projeto exige o fluxo de substituição (400.9417ms)
+2026-12-02T19:11:43.2387602Z ✔ controle sem alteração da política (5.634ms)
+2026-12-02T19:11:43.2390128Z ✔ oráculo detecta ampliação individual de docs.title (1.8321ms)
+2026-12-02T19:11:43.2392964Z ✔ oráculo detecta ampliação individual de docs.summary (0.8314ms)
+2026-12-02T19:11:43.2396491Z ✔ oráculo detecta ampliação individual de docs.version (0.8616ms)
+2026-12-02T19:11:43.2397972Z (node:5200) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:43.2399068Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:43.2402713Z ✔ F-02: raiz temporária indisponível vira diagnóstico de isolamento sem tocar na origem ou no destino (569.565ms)
+2026-12-02T19:11:43.2405814Z ✔ F-02: fonte inválida não cria diretório de destino inexistente (198.4493ms)
+2026-12-02T19:11:43.3144859Z (node:9024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:43.3146403Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:43.3173986Z ✔ DA-V05-B1-01: owner muda somente verification e mantém toda a linha de criação (399.4755ms)
+2026-12-02T19:11:43.3175562Z ✔ DA-V05-B1-01: admin muda somente verification e mantém toda a linha de criação (278.9933ms)
+2026-12-02T19:11:43.3177001Z ✔ caracterização: sessão própria legada sem estado pode receber started (410.3928ms)
+2026-12-02T19:11:43.5551980Z ✔ caracterização: sessão própria legada sem estado pode receber interrupted (242.2358ms)
+2026-12-02T19:11:43.8907182Z ✔ caracterização: sessão própria legada sem estado pode receber finished (335.3488ms)
+2026-12-02T19:11:43.9480300Z (node:1752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:43.9481997Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:43.9500648Z ✔ verify preserva o banco WAL fechado e a listagem original (474.7229ms)
+2026-12-02T19:11:43.9502279Z ✔ verify apresenta diagnóstico legível para um esquema incompleto (493.0857ms)
+2026-12-02T19:11:43.9728001Z ✔ árvores conectadas, cinco níveis e identificadores únicos (19.004ms)
+2026-12-02T19:11:43.9731989Z ✔ peso, cancelamento, bloqueio e conclusão operacional (1.4352ms)
+2026-12-02T19:11:43.9747467Z ✔ propagação profunda e preservação dos demais projetos (8.1382ms)
+2026-12-02T19:11:43.9748256Z ✔ ciclos detectados (8.042ms)
+2026-12-02T19:11:43.9753895Z ✔ referências das aprovações, documentos e evidências (6.487ms)
+2026-12-02T19:11:43.9766633Z ✔ adaptadores isolados e estado serializável (15.1624ms)
+2026-12-02T19:11:43.9776269Z ✔ workflows não usam segredos nem eventos com privilégio (1.1986ms)
+2026-12-02T19:11:43.9778312Z ✔ toda ação externa é fixada por SHA e o checkout não guarda credencial (1.2851ms)
+2026-12-02T19:11:43.9779381Z ✔ a matriz inclui o Node mínimo declarado no Linux e no Windows (0.5149ms)
+2026-12-02T19:11:44.0299944Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:44.3459954Z warning: in the working copy of 'deploy/prod.env', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:44.3508827Z warning: in the working copy of 'deploy/server.key', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:44.3526154Z warning: in the working copy of 'src/app.mjs', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:44.5491986Z ﹣ CLA-AUD-001: log.showSignature do repositório não executa o verificador de assinatura (0.815ms) # SKIP
+2026-12-02T19:11:44.5493903Z ﹣ CLA-AUD-002: filtro declarado depois da criação do provedor não roda no status (0.1312ms) # SKIP
+2026-12-02T19:11:47.1454876Z warning: in the working copy of 'vault/Private/p.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:47.1486647Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:47.5249970Z warning: in the working copy of 'vault/Private/p.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:47.5251520Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:47.6187717Z ✔ CLA-AUD-003: diff de chave privada ou arquivo .env fora do vault não é exposto nem exportável (3149.9376ms)
+2026-12-02T19:11:51.1282722Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:51.4526833Z ✔ CLA-AUD-004: exclusões valem sem distinção de caixa em leitura atual, histórica e diffs (3962.6918ms)
+2026-12-02T19:11:52.1751472Z warning: in the working copy of 'vault/a.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:52.1752738Z warning: in the working copy of 'vault/gone.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:52.4483754Z ✔ CLA-AUD-005: visão Git funciona sem depender de worktree list -z (1137.4839ms)
+2026-12-02T19:11:53.9133707Z ✔ CLA-AUD-006: snapshot commitado inclui nota removida só no worktree e ignora nota local (2044.6124ms)
+2026-12-02T19:11:53.9519605Z ✔ COD-AUD-008: só PR mesclado aparece como o que encerra a Issue (44.2751ms)
+2026-12-02T19:11:53.9566582Z ✔ COD-AUD-002: pai oculto pelo escopo aparece como aviso sem dados do pai (0.6561ms)
+2026-12-02T19:11:53.9631753Z (node:9708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:53.9682208Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:53.9759645Z ✔ COD-AUD-001: PR fechado sem merge é cancelado, PR mesclado é executado e PR aberto segue o Status (30.6503ms)
+2026-12-02T19:11:53.9763600Z ✔ COD-AUD-002: pai fora dos repositórios autorizados fica sinalizado, sem expor título nem referência (11.2411ms)
+2026-12-02T19:11:53.9765930Z ✔ COD-AUD-003: falha em um Project não interrompe a atualização dos demais (0.9141ms)
+2026-12-02T19:11:53.9767287Z ✔ CLA-AUD-011: sessão pode ser encerrada e o cookie é apagado (85.9048ms)
+2026-12-02T19:11:53.9768593Z ✔ CLA-AUD-011: sessões expiradas são descartadas e o total de sessões é limitado (121.089ms)
+2026-12-02T19:11:53.9769925Z warning: in the working copy of 'vault/nota.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:53.9771386Z ✔ coexistência: GitHub readonly e Atlas Memory no mesmo servidor e na mesma sessão local (1353.1715ms)
+2026-12-02T19:11:53.9772589Z ✔ árvore vazia não é concluída (1.4335ms)
+2026-12-02T19:11:53.9773729Z ✔ subárvore toda cancelada não é concluída (0.2734ms)
+2026-12-02T19:11:53.9775817Z ✔ execução e conclusão efetiva são separadas (0.3219ms)
+2026-12-02T19:11:53.9776963Z ✔ pesos inválidos valem 1 e são contados (0.3203ms)
+2026-12-02T19:11:53.9779733Z ✔ progresso desconhecido é contado e não inventado (0.221ms)
+2026-12-02T19:11:53.9786341Z ✔ conclusão exige revisão, aprovação, critérios e ausência de bloqueio (0.2595ms)
+2026-12-02T19:11:53.9787428Z ✔ reabertura zera revisão e exige nova aprovação (0.9035ms)
+2026-12-02T19:11:53.9788452Z ✔ motor: bloqueada e dependente não são executáveis; paralelas aparecem com motivo (1.207ms)
+2026-12-02T19:11:53.9789461Z ✔ motor: dependência de grupo e dependência externa (0.8509ms)
+2026-12-02T19:11:53.9790274Z ✔ validação aponta problemas de integridade (0.9905ms)
+2026-12-02T19:11:53.9791272Z ✔ semente íntegra, com quatro projetos e ao menos 54 nós e 56 documentos (14.1428ms)
+2026-12-02T19:11:53.9792602Z ✔ decisão de supervisão preserva histórico e separa eixos (8.2057ms)
+2026-12-02T19:11:53.9793469Z ✔ evidência declarada não nasce verificada (7.8253ms)
+2026-12-02T19:11:53.9794224Z ✔ checkpoint registra o estado daquele momento (7.9389ms)
+2026-12-02T19:11:53.9795030Z ✔ agente só aparece em execução com AgentRun aberto (0.3952ms)
+2026-12-02T19:11:53.9834995Z ✔ migração v1 preserva edições e separa os estados (0.663ms)
+2026-12-02T19:11:53.9836015Z ✔ armazenamento migra a chave antiga sem apagá-la (8.834ms)
+2026-12-02T19:11:53.9843642Z ✔ estado corrompido é guardado e a demonstração é recuperada (5.5995ms)
+2026-12-02T19:11:53.9845260Z ✔ backup exporta, importa e recusa conteúdo inválido (23.5715ms)
+2026-12-02T19:11:53.9846126Z ✔ IDs e títulos da v0.1 permanecem estáveis (30.8152ms)
+2026-12-02T19:11:53.9846993Z ✔ backup com identificador capaz de quebrar o HTML é recusado (41.7048ms)
+2026-12-02T19:11:53.9848491Z ✔ estado com decisão, edição e importação recarrega sem ser tratado como corrompido (33.4561ms)
+2026-12-02T19:11:53.9849603Z ✔ em item do GitHub só os metadados do Atlas são editáveis (0.5334ms)
+2026-12-02T19:11:53.9850615Z ✔ REST pagina pelo cabeçalho Link e envia a versão da API (25.9493ms)
+2026-12-02T19:11:53.9851342Z ✔ paginação não segue outro host (0.635ms)
+2026-12-02T19:11:53.9852068Z ✔ 401, 403, 404 e limite viram códigos distintos sem vazar o token (2.4038ms)
+2026-12-02T19:11:53.9854315Z ✔ retry com backoff em 502 e desistência controlada (2.1379ms)
+2026-12-02T19:11:53.9855108Z ✔ timeout e cancelamento (8.106ms)
+2026-12-02T19:11:53.9855779Z ✔ GraphQL: limite com status 200 e resposta parcial (1.5545ms)
+2026-12-02T19:11:53.9857284Z ✔ cliente recusa mutações e endereços fora da API (0.5179ms)
+2026-12-02T19:11:53.9858968Z ✔ provedores compartilham o contrato e recusam escrita (1.5944ms)
+2026-12-02T19:11:53.9860630Z ✔ sincronização percorre todas as páginas e normaliza vários repositórios (4.5496ms)
+2026-12-02T19:11:53.9861666Z ✔ falha em uma relação marca a sincronização como parcial (3.6118ms)
+2026-12-02T19:11:53.9862554Z ✔ mapeamento: fechada não é aprovada e marco não vira pai (26.2238ms)
+2026-12-02T19:11:53.9863536Z ✔ importação idempotente preserva IDs e metadados do Atlas (17.8848ms)
+2026-12-02T19:11:53.9917378Z ✔ ausência só vira remoção quando a sincronização é completa (23.7941ms)
+2026-12-02T19:11:53.9918874Z ✔ acesso revogado mantém os dados e marca como desatualizados (13.6074ms)
+2026-12-02T19:11:53.9920258Z ✔ item redigido fica fora do escopo e a prévia não altera o estado (20.5549ms)
+2026-12-02T19:11:53.9921138Z ✔ dados importados não alteram os demonstrativos (13.5424ms)
+2026-12-02T19:11:53.9922161Z ✔ HOM-031-006: bloqueio manual sobrevive ao ciclo Blocked → Todo no GitHub (51.4843ms)
+2026-12-02T19:11:53.9923259Z ✔ HOM-031-006: bloqueio vindo do GitHub continua seguindo a origem (30.0031ms)
+2026-12-02T19:11:53.9924745Z ✔ HOM-031-010: cada restauração cria um estado com identidade nova, preservada na recarga (26.1593ms)
+2026-12-02T19:11:53.9926106Z ✔ HOM-031-010: importar o mesmo backup nunca repete a identidade de um estado em uso (37.5804ms)
+2026-12-02T19:11:53.9927497Z ✔ HOM-031-003: lista truncada de labels torna a consulta parcial (69.9713ms)
+2026-12-02T19:11:53.9928559Z ✔ HOM-031-003: lista truncada de assignees torna a consulta parcial (20.0126ms)
+2026-12-02T19:11:53.9929844Z ✔ HOM-031-003: lista truncada de closedByPullRequestsReferences torna a consulta parcial (25.6231ms)
+2026-12-02T19:11:53.9931309Z ✔ HOM-031-003: lista truncada de timelineItems torna a consulta parcial (14.672ms)
+2026-12-02T19:11:53.9932438Z ✔ HOM-031-003: lista truncada de fieldValues torna a consulta parcial (19.1477ms)
+2026-12-02T19:11:53.9933464Z ✔ HOM-031-003: bloqueadores paginados com sucesso continuam completos (4.5758ms)
+2026-12-02T19:11:53.9934519Z ✔ HOM-031-003: Status cortado da resposta não rebaixa o estado conhecido (17.1371ms)
+2026-12-02T19:11:53.9935618Z ✔ HOM-031-003: fechamento da Issue vale mesmo com os campos cortados (15.2316ms)
+2026-12-02T19:11:53.9936754Z ✔ HOM-031-004: marco nulo em resposta parcial preserva membro e identidade (21.3764ms)
+2026-12-02T19:11:53.9937933Z ✔ HOM-031-005: status sem mapeamento é desconhecido, não 0% confirmado (12.6405ms)
+2026-12-02T19:11:53.9938958Z ✔ HOM-031-005: alternar Triagem e Todo atualiza o conhecimento (21.2475ms)
+2026-12-02T19:11:53.9941005Z ✔ HOM-031-005: item sem status ou desatualizado aguarda dados e não é recomendado (33.152ms)
+2026-12-02T19:11:53.9942205Z ✔ HOM-031-005: bloqueio continua tendo precedência sobre a falta de dados (16.1007ms)
+2026-12-02T19:11:53.9943581Z ✔ HOM-031-005: tarefas locais não iniciadas continuam conhecidas e acionáveis (8.6692ms)
+2026-12-02T19:11:53.9944678Z ✔ HOM-031-005: dependência não atendida continua visível em item sem status (21.3961ms)
+2026-12-02T19:11:53.9945783Z ✔ HOM-031-007: percentual removido ou fora da escala não conserva o valor antigo (52.3452ms)
+2026-12-02T19:11:53.9946841Z ✔ HOM-031-007: desfazer o mapeamento do percentual também limpa o valor (27.4704ms)
+2026-12-02T19:11:53.9948227Z ✔ HOM-031-007: resposta parcial ou com campos cortados preserva o percentual (56.2942ms)
+2026-12-02T19:11:53.9949865Z ✔ HOM-031-008: dependência local sobrevive à inclusão e remoção da mesma dependência do GitHub (39.6713ms)
+2026-12-02T19:11:53.9951350Z ✔ HOM-031-009: sem espaço para o backup, a recuperação abre e o original não é sobrescrito (23.0416ms)
+2026-12-02T19:11:53.9952436Z ✔ HOM-031-009: uma substituição explícita libera a gravação (34.2284ms)
+2026-12-02T19:11:53.9953908Z ✔ HOM-031-009: com o backup gravado, nada é suspenso (8.363ms)
+2026-12-02T19:11:53.9955311Z ✔ HOM-031-009: carregar um estado válido depois encerra a suspensão (18.108ms)
+2026-12-02T19:11:53.9956574Z ✔ HOM-031-004/008: o estado reconciliado recarrega sem perder vínculos (27.6283ms)
+2026-12-02T19:11:53.9958457Z ✔ HOM-031-001: manifesto e avisos exportados não levam segredo do título de documento (80.8596ms)
+2026-12-02T19:11:53.9960864Z ✔ HOM-031-001: título de Issue omitida por limite também é sanitizado (63.3998ms)
+2026-12-02T19:11:53.9961985Z ✔ HOM-031-002: diagnósticos não citam repositório excluído pelo filtro (46.7272ms)
+2026-12-02T19:11:53.9963025Z ✔ HOM-031-002: sem falha na consulta, o filtro não inventa aviso (3.2973ms)
+2026-12-02T19:11:53.9964068Z ✔ documentos contextuais são separados por relação e não repetem (20.8398ms)
+2026-12-02T19:11:53.9965032Z ✔ busca documental filtra por texto, categoria e fonte (51.204ms)
+2026-12-02T19:11:53.9965958Z ✔ linhagem e impacto preservam a decisão antiga sem alterar atividades (11.8697ms)
+2026-12-02T19:11:53.9966854Z ✔ contexto leva conteúdo efetivo, origem e revisão (16.4558ms)
+2026-12-02T19:11:53.9967684Z ✔ limite de tamanho é respeitado e omissões são declaradas (12.3334ms)
+2026-12-02T19:11:53.9968659Z ✔ escopo de autorização, indisponibilidade e exclusão manual (10.583ms)
+2026-12-02T19:11:53.9969573Z ✔ perfis diferem e documento externo é marcado como dado (14.8726ms)
+2026-12-02T19:11:53.9970415Z ✔ markdown escapa HTML e recusa links perigosos (1.9561ms)
+2026-12-02T19:11:53.9971196Z ✔ zip gerado tem assinaturas e nomes dos arquivos (2.1853ms)
+2026-12-02T19:11:53.9972258Z ✔ provedores do Notion compartilham o contrato (17.611ms)
+2026-12-02T19:11:53.9973037Z ✔ o provedor real declara que não está implementado (1.7679ms)
+2026-12-02T19:11:53.9973927Z ✔ simulação pagina blocos, normaliza documentos e respeita o acesso (8.3348ms)
+2026-12-02T19:11:53.9975256Z ✔ D03: progresso sem nenhuma informação não é exibido como 0% (2.2371ms)
+2026-12-02T19:11:53.9976298Z ✔ solicitação de aprovação passa a exigir aprovação sem tocar na execução (21.9316ms)
+2026-12-02T19:11:53.9977260Z ✔ aprovar uma entrega não executada não a conclui (10.003ms)
+2026-12-02T19:11:53.9978140Z ✔ decisão nova relaciona a anterior e só a substitui quando aprovada (9.277ms)
+2026-12-02T19:11:53.9979192Z ✔ vínculos explícitos: validação, persistência e remoção com histórico (16.0057ms)
+2026-12-02T19:11:53.9980655Z ✔ revisar de novo limpa o aviso de aceite desatualizado e registra o evento (22.276ms)
+2026-12-02T19:11:53.9981919Z ✔ atividade de projeto encerrado ou dependente de item inativo não é recomendada por engano (30.795ms)
+2026-12-02T19:11:53.9983846Z ✔ contexto inclui a descrição real, estados externos, dependências e vínculos (81.7831ms)
+2026-12-02T19:11:53.9985021Z ✔ contexto marca conteúdo desatualizado, sem descrição e omitido (41.9928ms)
+2026-12-02T19:11:53.9986172Z ✔ conteúdo externo não altera a estrutura do pacote e segredos são removidos (26.8835ms)
+2026-12-02T19:11:53.9987244Z ✔ trechos repetidos com diferenças de caixa e espaço entram uma vez (27.1249ms)
+2026-12-02T19:11:53.9988137Z ✔ evidência declarada continua declarada no contexto (53.4918ms)
+2026-12-02T19:11:53.9989079Z (node:5472) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:53.9990064Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:53.9990695Z ▶ servidor local
+2026-12-02T19:11:53.9991306Z   ✔ modo real recusa host fora do loopback e falta de token (2.2744ms)
+2026-12-02T19:11:53.9992047Z   ✔ status é público e não contém segredos (31.8804ms)
+2026-12-02T19:11:53.9993286Z   ✔ rotas privadas exigem sessão, cabeçalho, origem e host locais (15.0185ms)
+2026-12-02T19:11:53.9994097Z   ✔ sessão válida usa cookie HttpOnly e permite leitura (30.3756ms)
+2026-12-02T19:11:53.9995234Z   ✔ lista, consulta e sincroniza; proprietário fora da lista é negado (20.2381ms)
+2026-12-02T19:11:53.9996204Z   ✔ não há rota de escrita e entradas inválidas são recusadas (7.2239ms)
+2026-12-02T19:11:53.9997013Z   ✔ arquivos estáticos sem escapar da pasta pública (11.8067ms)
+2026-12-02T19:11:53.9997744Z   ✔ tentativas repetidas de sessão são limitadas (21.6117ms)
+2026-12-02T19:11:53.9998379Z ✔ servidor local (169.2534ms)
+2026-12-02T19:11:53.9999095Z ✔ uma consulta consolidada dispensa chamadas REST por Issue (43.1337ms)
+2026-12-02T19:11:54.0000449Z ✔ G01: corpo, datas, labels, responsáveis e rascunho com conteúdo (35.3372ms)
+2026-12-02T19:11:54.0001322Z ✔ corpo gigante é limitado e sinalizado (35.532ms)
+2026-12-02T19:11:54.0002264Z ✔ G02: todos os tipos de campo são preservados e número não vira percentual (17.9808ms)
+2026-12-02T19:11:54.0003331Z ✔ G02: mapeamento configurável de progresso, prioridade, prazo e estimativa (17.4547ms)
+2026-12-02T19:11:54.0004457Z ✔ sugestão de mapeamento respeita o tipo e não escolhe progresso sozinha (2.0861ms)
+2026-12-02T19:11:54.0005538Z ✔ S01: nomes de campos externos não corrompem o estado salvo (41.1062ms)
+2026-12-02T19:11:54.0053235Z ✔ G03: troca, remoção, atualização e encerramento de marcos (37.0446ms)
+2026-12-02T19:11:54.0054343Z ✔ consulta parcial não remove associações de itens não consultados (23.1931ms)
+2026-12-02T19:11:54.0055914Z ✔ G04: dependência externa resolvida, pendente e desconhecida (38.0283ms)
+2026-12-02T19:11:54.0056921Z ✔ bloqueadores ocultos viram dependência desconhecida (17.423ms)
+2026-12-02T19:11:54.0058097Z ✔ mais bloqueadores que uma página usam REST e falha marca parcial sem apagar relações (29.4795ms)
+2026-12-02T19:11:54.0060425Z ✔ consulta completa por item remove vínculo antigo mesmo quando outro item é parcial (27.1542ms)
+2026-12-02T19:11:54.0063217Z ✔ G05: pai e sub-issues fora do Project ficam como referência, sem criar tarefas (19.5318ms)
+2026-12-02T19:11:54.0064400Z ✔ hierarquia em vários níveis, mudança de pai e consulta parcial (33.0882ms)
+2026-12-02T19:11:54.0066340Z ✔ G06: PRs em três estados, commits com vínculo e nada vira verificado (30.1005ms)
+2026-12-02T19:11:54.0067313Z ✔ PR colocado no Project é referência e não conta como tarefa (8.3466ms)
+2026-12-02T19:11:54.0068282Z ✔ C03 e D01: removidos e arquivados saem do progresso ativo e das ações (21.2599ms)
+2026-12-02T19:11:54.0070955Z ✔ C05: falhas viram estados distintos sem excluir nada (11.7931ms)
+2026-12-02T19:11:54.0071863Z ✔ em consulta parcial, o que não veio fica desatualizado (17.5926ms)
+2026-12-02T19:11:54.0072845Z ✔ C01: mudança relevante invalida o aceite e preserva o histórico (57.1641ms)
+2026-12-02T19:11:54.0073878Z ✔ mudança irrelevante não invalida; evidência nova apenas sinaliza (20.6433ms)
+2026-12-02T19:11:54.0075143Z ✔ repetição idêntica não gera mudanças nem duplicidades e preserva metadados do Atlas (14.2295ms)
+2026-12-02T19:11:54.0076319Z ✔ SEC01: lista de repositórios oculta itens e referências fora do escopo (3.2945ms)
+2026-12-02T19:11:54.0077488Z ✔ sincronização automática: desligada por padrão, sem sobreposição, offline e recuo (0.857ms)
+2026-12-02T19:11:54.0078756Z ✔ SEC01: PRs e commits de repositório não autorizado não saem do servidor (1.0124ms)
+2026-12-02T19:11:54.0079792Z ✔ todas as telas de todos os projetos renderizam sem lacunas (353.0418ms)
+2026-12-02T19:11:54.0080546Z ✔ roadmap: cada nó, modo e aba (172.7327ms)
+2026-12-02T19:11:54.0081850Z ✔ minimapa mostra cinco níveis e diferencia posição de execução de agente (1.5673ms)
+2026-12-02T19:11:54.0082766Z ✔ texto editável é escapado nas telas (9.9523ms)
+2026-12-02T19:11:54.0083534Z ✔ integração simulada não recebe indicador verde (0.5716ms)
+2026-12-02T19:11:54.0085128Z ✔ rótulo de grupo é derivado dos filhos (1.4408ms)
+2026-12-02T19:11:54.0086643Z ✔ valores vindos de backup são escapados (1.6641ms)
+2026-12-02T19:11:54.0087550Z ✔ vínculos entre fontes aparecem na etapa, marcados como fictícios (1.5188ms)
+2026-12-02T19:11:54.0088615Z ✔ item importado mostra espera por dependência, rascunho e status do GitHub (27.0937ms)
+2026-12-02T19:11:54.0089611Z ✔ descrição importada aparece uma vez, renderizada (1.8327ms)
+2026-12-02T19:11:54.0090527Z ✔ cópias em dist/manual acompanham a documentação da raiz (20.7569ms)
+2026-12-02T19:11:54.0091592Z (node:8980) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:54.0092609Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:54.0093763Z ✔ Atlas Memory recusa host externo e exige a sessão local mesmo no modo GitHub demo (94.1617ms)
+2026-12-02T19:11:54.0094937Z ✔ mudanças documentais expõem metadados e seções com dados das versões (2.5928ms)
+2026-12-02T19:11:54.0096095Z ✔ handoff exporta somente documentos selecionados da revisão confirmada (1.757ms)
+2026-12-02T19:11:54.0097319Z ✔ relatório inclui somente o diff da comparação selecionada e declara a proveniência (0.9978ms)
+2026-12-02T19:11:54.0098456Z ✔ vault incremental, metadados, pesquisa, backlinks e exclusões (55.7371ms)
+2026-12-02T19:11:54.0099189Z Switched to branch 'feature'
+2026-12-02T19:11:54.0099623Z Switched to branch 'main'
+2026-12-02T19:11:54.0100406Z ✔ Git resolve referências e compara contribuições sem checkout (3064.4489ms)
+2026-12-02T19:11:54.3142402Z (node:5356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:54.3143450Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:54.3149352Z ✔ persistência exige endereço local (3.5875ms)
+2026-12-02T19:11:54.3151069Z ✔ primeiro acesso exige o código, uma única vez, com senha longa (379.5826ms)
+2026-12-02T19:11:54.3152919Z ✔ sem o código correto ou com senha curta o proprietário não é criado (251.29ms)
+2026-12-02T19:11:54.3154479Z ✔ login usa cookie HttpOnly e nada expõe senha, hash ou token (829.4788ms)
+2026-12-02T19:11:54.3155627Z ✔ sem sessão, as rotas privadas respondem 401 e a chave local antiga não vale (237.235ms)
+2026-12-02T19:11:54.3156622Z ✔ sessões expiram por inatividade e por prazo absoluto (482.1982ms)
+2026-12-02T19:11:54.3158893Z ✔ logout, revogação individual e troca de senha encerram sessões (570.4417ms)
+2026-12-02T19:11:54.3159746Z ✔ tentativas repetidas são limitadas, mesmo com a senha certa (702.383ms)
+2026-12-02T19:11:54.3161038Z ✔ CSRF: cabeçalho, origem e site são exigidos (308.2266ms)
+2026-12-02T19:11:54.3162316Z ✔ um usuário não enxerga nem altera projetos sem associação (441.4325ms)
+2026-12-02T19:11:54.3163826Z ✔ papéis: observador lê, colaborador opera, só administrador aprova e verifica (722.7979ms)
+2026-12-02T19:11:54.3164706Z ✔ identidade de agente só declara e não exporta (328.4107ms)
+2026-12-02T19:11:54.3166026Z ✔ desativar um usuário encerra o acesso na hora (300.8974ms)
+2026-12-02T19:11:54.3175264Z ✔ a autoridade do GitHub é preservada mesmo para o proprietário (572.5889ms)
+2026-12-02T19:11:54.6836991Z ✔ identificadores inseguros são recusados e o corpo tem limite (369.2754ms)
+2026-12-02T19:11:54.7014777Z ✔ com a contribuição indisponível, toda aba temática avisa em vez de dizer que não há alterações (2.7591ms)
+2026-12-02T19:11:54.7016297Z ✔ a aba de commits mostra os exclusivos por ancestralidade e declara o que falta (0.2953ms)
+2026-12-02T19:11:54.7017391Z ✔ o grafo é paginado e a proveniência das referências aparece (0.8615ms)
+2026-12-02T19:11:54.7018341Z ✔ a fonte informa por onde é lida, a confiança e a conexão (0.6361ms)
+2026-12-02T19:11:54.7302551Z (node:6160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:11:54.7326484Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:11:54.7332487Z ✔ a ponte só aceita endereço local ou HTTPS (1.9017ms)
+2026-12-02T19:11:54.7333818Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:54.7335334Z ✔ pareia, consulta o repositório pelo núcleo e não revela caminhos da máquina (2719.3939ms)
+2026-12-02T19:11:54.7370846Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:55.5719947Z ✔ a ponte não amplia o acesso: raízes, projetos, escrita e identidade (1473.744ms)
+2026-12-02T19:11:55.8202860Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:56.5577584Z ✔ o executor recusa pedidos fora do protocolo, mesmo assinados (986.1032ms)
+2026-12-02T19:11:56.8401321Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:57.3171043Z ✔ respostas acima do limite são recusadas pela ponte (759.1318ms)
+2026-12-02T19:11:57.7128060Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:57.9739881Z ✔ o núcleo recusa requisições sem assinatura válida, antigas ou repetidas (656.4667ms)
+2026-12-02T19:11:58.4249386Z ✔ código de pareamento expira (451.2269ms)
+2026-12-02T19:11:59.1270108Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:11:59.8854359Z ✔ revogar o dispositivo encerra a ponte e retira as fontes; a atividade fica registrada (1460.431ms)
+2026-12-02T19:12:00.5628838Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:12:00.9055183Z ✔ ponte desconectada responde com indisponibilidade, sem travar (1019.5966ms)
+2026-12-02T19:12:01.5288135Z warning: in the working copy of 'vault/index.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-02T19:12:01.9114088Z ✔ REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação (1006.3001ms)
+2026-12-02T19:12:01.9306494Z (node:7460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:01.9307504Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:01.9309377Z ✔ a diferença leva só os campos alterados e a versão lida (41.0587ms)
+2026-12-02T19:12:01.9310431Z ✔ mesclagem: campos independentes convivem e o mesmo campo conflita (0.4047ms)
+2026-12-02T19:12:01.9311491Z ✔ alterações independentes de duas sessões são preservadas (445.9095ms)
+2026-12-02T19:12:01.9313677Z ✔ o mesmo campo gera conflito explícito e nada do envio é aplicado (344.2562ms)
+2026-12-02T19:12:01.9315831Z ✔ um conflito pode ser descartado ou reaplicado sobre a versão atual (309.8432ms)
+2026-12-02T19:12:01.9316977Z ✔ aceite não se aplica a um trabalho que mudou em paralelo (campos acoplados) (369.3316ms)
+2026-12-02T19:12:01.9318057Z ✔ duas decisões simultâneas sobre a mesma solicitação: só a primeira vale (198.1709ms)
+2026-12-02T19:12:01.9319532Z ✔ alterar um registro excluído é conflito, sem recriá-lo (243.6665ms)
+2026-12-02T19:12:01.9320406Z ✔ excluir um registro alterado em paralelo é conflito (356.8561ms)
+2026-12-02T19:12:01.9321400Z ✔ resposta pedida a um estado substituído é recusada e não recria nada (417.2158ms)
+2026-12-02T19:12:01.9323129Z ✔ muitas sessões simultâneas não perdem alterações independentes (465.7353ms)
+2026-12-02T19:12:01.9324935Z ✔ toda consulta enviada ao GitHub é equilibrada e declara as variáveis que usa (36.7366ms)
+2026-12-02T19:12:01.9326672Z ✔ REM-012: resposta com a forma real do GitHub é normalizada sem continuações nem truncamento falso (1.583ms)
+2026-12-02T19:12:01.9327864Z (node:1732) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:01.9328555Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:01.9397643Z ✔ as listas truncadas são paginadas até o fim e a consulta fica completa (10.4487ms)
+2026-12-02T19:12:01.9398896Z ✔ falha ao paginar uma lista fica isolada nela (3.7132ms)
+2026-12-02T19:12:01.9402802Z ✔ a paginação tem teto: uma lista sem fim continua marcada como truncada (4.4589ms)
+2026-12-02T19:12:01.9405084Z ✔ Issue transferida entre repositórios mantém o nó e os registros locais (25.2839ms)
+2026-12-02T19:12:01.9406348Z ✔ o bloqueio sem origem no GitHub pode ser removido, com justificativa e histórico (9.4482ms)
+2026-12-02T19:12:01.9407520Z ✔ resultado de CI entra como evidência importada, sem verificar nem aprovar (11.672ms)
+2026-12-02T19:12:01.9408589Z ✔ a sincronização do servidor persiste o resultado, registra sucesso e falha e não se sobrepõe (2920.6443ms)
+2026-12-02T19:12:01.9409386Z ✔ resposta de sincronização pedida antes de uma restauração é descartada (727.1798ms)
+2026-12-02T19:12:01.9410037Z ✔ o CI só é consultado para commits e PRs já vinculados ao item (683.4267ms)
+2026-12-02T19:12:04.4651178Z (node:3140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:04.4667227Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:04.4669752Z ✔ IND-V04-001: colaborador não apaga uma rejeição tornando a aprovação dispensada (607.8458ms)
+2026-12-02T19:12:04.4697680Z ✔ IND-V04-002: colaborador não acrescenta nem cria entradas de histórico de decisão ou de aceite (818.6721ms)
+2026-12-02T19:12:04.4706210Z ✔ IND-V04-003: registro de execuções de sincronização só recebe acréscimos de quem não aprova (716.4663ms)
+2026-12-02T19:12:04.4708200Z ✔ IND-V04-004: banco do esquema 3 com dados migra para o 4 com cópia prévia e sem perda (4840.8966ms)
+2026-12-02T19:12:05.5487477Z ✔ IND-V04-012: a leitura em lote só termina depois que o processo Git saiu (1086.3607ms)
+2026-12-02T19:12:05.5647428Z (node:6900) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:05.5648840Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:05.5652175Z ✔ I14/I15: só o proprietário cria usuários e gera código de pareamento (656.8679ms)
+2026-12-02T19:12:05.5653541Z ✔ I11: observador não dispara a sincronização de um projeto conectado (784.7131ms)
+2026-12-02T19:12:05.5655174Z ✔ I01/I02: o registro do projeto muda só com administração, e o importado só pela sincronização (859.7609ms)
+2026-12-02T19:12:05.5656821Z ✔ I06/I07: colaborador não define aprovador nem retira a exigência de revisão (604.7668ms)
+2026-12-02T19:12:05.5658216Z ✔ I17: a edição não troca o identificador do registro (568.1235ms)
+2026-12-02T19:12:05.5659338Z ✔ I03: sessão de agente encerrada é selada mesmo sem horário de fim (1.3035ms)
+2026-12-02T19:12:05.5660721Z ✔ I25: a memória não serve fonte vinculada a outro projeto (1.3ms)
+2026-12-02T19:12:05.5661935Z ✔ I26: fonte anunciada pela ponte só aparece no projeto declarado (394.5961ms)
+2026-12-02T19:12:05.5662947Z ✔ I21: a fila da ponte recusa pedidos acima do limite por dispositivo (475.2445ms)
+2026-12-02T19:12:05.5664186Z ✔ I30: rotas da ponte recusam Origin e Host forjados (453.5775ms)
+2026-12-02T19:12:05.5665045Z ✔ I31: inicializar o vault exige administração do projeto (707.5583ms)
+2026-12-02T19:12:06.8526181Z ✔ a leitura em lote devolve o mesmo conteúdo, isola falhas e usa um só processo (2521.9132ms)
+2026-12-02T19:12:06.8527784Z ✔ o índice não cria um processo por documento (2249.7892ms)
+2026-12-02T19:12:07.9403261Z ✔ há orçamento total de tempo e cancelamento (1088.0445ms)
+2026-12-02T19:12:09.3967385Z ✔ CLA-AUD-012: reindexação forçada não reaproveita a varredura comum em andamento (1456.0768ms)
+2026-12-02T19:12:10.5397711Z ✔ CLA-AUD-013: origem do documento e estado do worktree são separados, com datas da revisão (1137.6838ms)
+2026-12-02T19:12:11.6352624Z ✔ modo estrito: só objetos Git; nada do worktree é lido e nenhum filtro roda (1100.8534ms)
+2026-12-02T19:12:25.8139722Z ✔ CLA-AUD-009: commits exclusivos saem da ancestralidade, mesmo além de 50 commits (14178.8836ms)
+2026-12-02T19:12:26.9622332Z ✔ a proveniência distingue referências locais, remotas conhecidas e a última busca (1148.0455ms)
+2026-12-02T19:12:27.4785439Z ✔ CLA-AUD-010: pasta-pai inexistente na inicialização é 409 com explicação (516.0356ms)
+2026-12-02T19:12:33.7257478Z ✔ a comparação pela API traz até 200 commits exclusivos de uma vez (6243.9119ms)
+2026-12-02T19:12:34.7604912Z ✔ o catálogo é paginado e informa o total (1036.5626ms)
+2026-12-02T19:12:34.7607354Z ✔ CLA-AUD-003: padrões conhecidos de segredo são ocultados e o texto comum é preservado (0.6031ms)
+2026-12-02T19:12:34.7608861Z ✔ a exportação da revisão oculta segredos em todos os formatos e informa a contagem (1.1647ms)
+2026-12-02T19:12:34.7783473Z (node:2512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:34.7784731Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:34.7785981Z ✔ a prévia não grava nada e descreve o que entraria (247.5149ms)
+2026-12-02T19:12:34.7789156Z ✔ migra preservando IDs, relações, histórico e referências externas (385.0137ms)
+2026-12-02T19:12:34.7790310Z ✔ é idempotente: repetir o mesmo conteúdo não duplica (342.9296ms)
+2026-12-02T19:12:34.7791318Z ✔ exige o hash da prévia (144.6588ms)
+2026-12-02T19:12:34.7801202Z ✔ projeto existente é mantido por padrão; substituir é explícito e gera backup (569.6498ms)
+2026-12-02T19:12:34.7848744Z ✔ registros incompatíveis vão para a quarentena, com o conteúdo original (373.3161ms)
+2026-12-02T19:12:34.7850723Z ✔ estado corrompido ou desconhecido é recusado sem alterar o banco (275.3981ms)
+2026-12-02T19:12:34.7889648Z ✔ migra um estado da v0.1 lido direto do navegador (317.7515ms)
+2026-12-02T19:12:34.7890856Z (node:6640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:34.7891975Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:34.7893051Z ✔ o estado volta do banco com os mesmos registros, IDs e ordem (351.5446ms)
+2026-12-02T19:12:34.7894122Z ✔ o banco recusa relações quebradas e entre projetos (374.9437ms)
+2026-12-02T19:12:34.7895167Z ✔ um conjunto de alterações é atômico: uma falha desfaz tudo (513.2107ms)
+2026-12-02T19:12:34.7896101Z ✔ repetir o mesmo envio não duplica (opId) (251.1958ms)
+2026-12-02T19:12:34.7897080Z ✔ cada alteração registra autor, origem, versões e campos (416.0387ms)
+2026-12-02T19:12:34.7897974Z ✔ o histórico de eventos é só de acréscimo (292.8347ms)
+2026-12-02T19:12:34.7898893Z ✔ esquema é versionado e um banco mais novo é recusado (340.6827ms)
+2026-12-02T19:12:34.7899945Z ✔ backup é íntegro e a restauração preserva o banco substituído (364.9005ms)
+2026-12-02T19:12:34.7901002Z ✔ substituir o estado muda a identidade e gera backup antes (310.8972ms)
+2026-12-02T19:12:34.7902150Z (node:9016) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:34.7903238Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:34.7904599Z ✔ REM-014: sincronização idêntica não altera nós, não cria eventos e só avança as horas da conexão (37.6639ms)
+2026-12-02T19:12:34.7905931Z ✔ REM-014: alteração efetiva muda só o item alterado e registra o evento (35.5534ms)
+2026-12-02T19:12:34.7907375Z ✔ REM-014: aprovação não é invalidada por consulta sem mudança (21.8191ms)
+2026-12-02T19:12:34.7908622Z ✔ REM-014: resposta parcial não atribui observação recente ao item que não veio (36.6775ms)
+2026-12-02T19:12:34.7909996Z ✔ REM-014: item ausente de consulta completa vira removido com a última observação real (22.2598ms)
+2026-12-02T19:12:34.7911093Z ✔ REM-014: falha repetida não regrava os itens (28.4962ms)
+2026-12-02T19:12:34.7912290Z ✔ REM-014: dados antigos com lastSeen em item atualizado não são regravados (27.1875ms)
+2026-12-02T19:12:34.7913608Z ✔ REM-014 (servidor): sincronização idêntica não grava versão, histórico nem revisão (265.374ms)
+2026-12-02T19:12:34.7915117Z ✔ REM-014 (servidor): a observação congelada de um item usa a última leitura real, mesmo sem gravação (252.1429ms)
+2026-12-02T19:12:34.7916422Z ✔ REM-014 (servidor): alteração efetiva grava só o item alterado (303.5958ms)
+2026-12-02T19:12:34.7917447Z ✔ REM-014 (servidor): falha repetida não grava de novo (463.9331ms)
+2026-12-02T19:12:34.7919348Z ✔ REM-014 (servidor): sessões concorrentes não recarregam nem conflitam por causa de consulta sem mudança (468.2461ms)
+2026-12-02T19:12:34.7921033Z ✔ REM-014 (HTTP): a sessão vê as horas da conexão sem que a consulta sem mudança grave nada (608.4528ms)
+2026-12-02T19:12:34.7922412Z ✔ REM-002: identidade do arquivo aberto aceita dev 0 do stat por caminho só no Windows (1.5868ms)
+2026-12-02T19:12:34.7923747Z ✔ REM-002: a troca do arquivo entre a verificação e a abertura continua rejeitada (0.285ms)
+2026-12-02T19:12:34.7924977Z (node:2260) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:34.7926089Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:34.7928037Z ✔ REM-009: administrador não reaplica com a própria autoridade o conflito enviado por um colaborador (1000.2725ms)
+2026-12-02T19:12:34.7929377Z ✔ REM-009: a interface só oferece reaplicar ao autor do conflito (30.7356ms)
+2026-12-02T19:12:34.7930685Z ✔ REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova (638.4515ms)
+2026-12-02T19:12:34.7932215Z ✔ REM-010: sessão de agente em andamento continua editável até ser encerrada (522.3316ms)
+2026-12-02T19:12:34.7933621Z ✔ REM-011/M22: conflito com envio em vários projetos não aparece a quem escreve em só um deles (377.5519ms)
+2026-12-02T19:12:34.7934827Z ✔ REM-011/M23: cada padrão conhecido de segredo é ocultado (3.1542ms)
+2026-12-02T19:12:34.7936091Z ✔ REM-011/M26: documento do worktree que não pode ser lido aparece como indisponível, não some (15.0666ms)
+2026-12-02T19:12:34.7937658Z ✔ REM-011/M29: o identificador de envio de outra conta não faz a alteração sumir como duplicada (336.5794ms)
+2026-12-02T19:12:34.7939003Z ✔ REM-014: ressincronização sem mudanças na origem não altera nenhum nó (29.8658ms)
+2026-12-02T19:12:34.7940189Z (node:2224) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:34.7941278Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:34.7942651Z ✔ grava só a diferença e acumula o que muda durante um envio (562.3477ms)
+2026-12-02T19:12:34.7944074Z ✔ duas sessões não se sobrescrevem; o mesmo campo vira conflito e a tela volta ao servidor (525.4906ms)
+2026-12-02T19:12:34.7945336Z ✔ sem conexão, a alteração fica pendente e é enviada quando a rede volta (470.9505ms)
+2026-12-02T19:12:34.7986258Z ✔ resposta perdida: o reenvio usa o mesmo identificador e não duplica (493.6492ms)
+2026-12-02T19:12:34.7987893Z ✔ alteração negada ou inválida volta ao estado do servidor com explicação (790.4828ms)
+2026-12-02T19:12:34.7990042Z ✔ a atualização traz mudanças alheias; um estado substituído não é recriado (739.538ms)
+2026-12-02T19:12:34.7991873Z ✔ sessão encerrada interrompe os envios e pede nova entrada (441.7682ms)
+2026-12-02T19:12:34.7993573Z (node:9848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:34.7995778Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:34.7997471Z ✔ nenhum registro fica sem projeto ou com o projeto retirado (713.4459ms)
+2026-12-02T19:12:34.7999227Z ✔ colaborador não exclui o que registra decisão, aceite ou verificação (774.8068ms)
+2026-12-02T19:12:34.8000664Z ✔ o conteúdo aceito, decidido ou verificado não é trocado por quem não aprova (746.6253ms)
+2026-12-02T19:12:34.8001879Z ✔ o histórico de uma solicitação só cresce, para qualquer papel (546.0442ms)
+2026-12-02T19:12:34.8002851Z ✔ nomes de campo especiais são recusados (557.4699ms)
+2026-12-02T19:12:34.8003768Z ✔ o fluxo normal do colaborador continua funcionando (649.6696ms)
+2026-12-02T19:12:34.8004920Z (node:6992) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:34.8007098Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:34.8010136Z ✔ a matriz tem exatamente seis decisões `A` do agente a partir de estado ausente (1.8607ms)
+2026-12-02T19:12:34.8011606Z ✔ alcançabilidade: eventos não (só acréscimos); evidência e sessão sem estado, sim — sem escalada nem inconsistência de domínio (451.5192ms)
+2026-12-02T19:12:34.8012836Z (node:1276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:34.8013783Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:34.8014554Z ✔ E1 · observador nunca escreve (544.9317ms)
+2026-12-02T19:12:34.8015614Z ✔ E1 · colaborador opera, mas não aprova, não decide, não verifica e não dispensa aceite (793.5731ms)
+2026-12-02T19:12:34.8017047Z ✔ E1 · ninguém reescreve históricos; só quem aprova acrescenta; nada nasce com histórico pronto (476.2518ms)
+2026-12-02T19:12:34.8018632Z ✔ E1 · autoria e hora dos atos são do servidor (R-03), e o cliente é avisado para recarregar (429.2938ms)
+2026-12-02T19:12:34.8019910Z ✔ E1 · natureza de evento do servidor não é criada por cliente algum (R-03) (2.0663ms)
+2026-12-02T19:12:34.8021228Z ✔ E1 · agente só declara e só altera as próprias sessões (R-13) (1.9032ms)
+2026-12-02T19:12:34.8022407Z ✔ E1 · sessão encerrada é selada (I03); interrompida segue editável por quem escreve (0.7348ms)
+2026-12-02T19:12:34.8023605Z ✔ E1 · registro aprovado, decidido ou verificado só muda por quem aprova (0.7662ms)
+2026-12-02T19:12:34.8025239Z ✔ E1 · dado do GitHub não muda pela interface, nem para o proprietário (1.0381ms)
+2026-12-02T19:12:34.8026291Z ✔ E1 · projeto não autorizado responde como inexistente (1.1365ms)
+2026-12-02T19:12:34.8027231Z ✔ regra · observador não cria, não altera e não exclui nada (5.2018ms)
+2026-12-02T19:12:34.8028486Z ✔ regra · aceite de item: aprovar ou rejeitar só por quem aprova; pedir aceite por quem escreve (8.3426ms)
+2026-12-02T19:12:34.8029845Z ✔ regra · revisão: só quem aprova marca como aprovada; o resto é de quem escreve (10.689ms)
+2026-12-02T19:12:34.8030868Z ✔ regra · execução é de quem escreve, em qualquer direção (5.8602ms)
+2026-12-02T19:12:34.8032029Z ✔ regra · exigência de revisão: colocar é de quem escreve; retirar é de quem aprova (I07) (1.739ms)
+2026-12-02T19:12:34.8033480Z ✔ regra · solicitação: nasce aguardando por quem escreve; qualquer decisão é de quem aprova (4.3093ms)
+2026-12-02T19:12:34.8034952Z ✔ regra · decisão: decidir (aprovar, rejeitar, substituir) e definir aprovador são de quem aprova (6.6627ms)
+2026-12-02T19:12:34.8036546Z ✔ regra · evidência: declarar é de quem escreve e do agente; verificar é de quem aprova; importar é do servidor (3.3861ms)
+2026-12-02T19:12:34.8038372Z ✔ regra · eventos só recebem acréscimos; natureza do servidor nunca vem de cliente; decisão humana é de quem aprova (13.7085ms)
+2026-12-02T19:12:34.8039902Z ✔ regra · marco: aprovar ou rejeitar é de quem aprova; marco do GitHub só muda o aceite (6.5357ms)
+2026-12-02T19:12:34.8041392Z ✔ regra · históricos: só acréscimo coerente por quem aprova; ninguém cria com histórico; aceite é do servidor (3.3209ms)
+2026-12-02T19:12:34.8042889Z ✔ regra · selos: aprovado, decidido, verificado, encerrado e históricos só mudam por quem aprova (13.8283ms)
+2026-12-02T19:12:34.8044391Z ✔ regra · sessão de agente: encerrada é selada; só o dono agente altera; exclusão é de quem aprova (2.5579ms)
+2026-12-02T19:12:34.8046067Z ✔ regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário (29.2344ms)
+2026-12-02T19:12:34.8047562Z ✔ regra · projeto: só o proprietário cria; alterar é da administração; projeto do GitHub só pela sincronização (3.1275ms)
+2026-12-02T19:12:34.8049243Z ✔ regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado (2.3803ms)
+2026-12-02T19:12:34.8050603Z ✔ regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados (6.0133ms)
+2026-12-02T19:12:34.8052007Z ✔ regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada (2.4231ms)
+2026-12-02T19:12:34.8053339Z ✔ regra · observador e agente não criam registros comuns, mesmo sem campo de estado (1.1185ms)
+2026-12-02T19:12:34.8054859Z ✔ regra · agente não altera marco, checkpoint, registro de sincronização nem marca sessão como demonstração (0.8968ms)
+2026-12-02T19:12:34.8056299Z ✔ regra · eventos não mudam: nenhum campo de um evento é alterável por cliente algum (1.7315ms)
+2026-12-02T19:12:34.8057646Z ✔ regra · campos de autoria alterados isoladamente não são gravados (o valor anterior fica) (0.7635ms)
+2026-12-02T19:12:34.8059107Z ✔ regra · campo aninhado desconhecido e valor de estado desconhecido são negados também na criação (2.1891ms)
+2026-12-02T19:12:34.8060504Z ✔ regra · entrada de histórico sem mudança de situação é negada, mesmo a quem aprova (0.6698ms)
+2026-12-02T19:12:34.8062204Z ✔ golden: o conjunto de casos acompanha o esquema declarado (campo novo exige nova linha revisada) (444.5403ms)
+2026-12-02T19:12:34.8063444Z ✔ golden: cada decisão, por papel, é a fotografia revisada (342.8589ms)
+2026-12-02T19:12:34.8064621Z ✔ invariante ADR: observador nunca escreve, em nenhum campo, transição ou contexto (0.3621ms)
+2026-12-02T19:12:34.8066535Z ✔ invariante ADR: agente só declara eventos e evidências, e só age nas próprias sessões ativas (2.3473ms)
+2026-12-02T19:12:34.8068055Z ✔ invariante ADR: o que já foi aceito (aprovado, decidido, verificado, encerrado) só muda por quem aprova (1.3627ms)
+2026-12-02T19:12:34.8069650Z ✔ invariante ADR: identificador, projeto e campos do servidor não mudam pelo cliente, nem para o proprietário (0.9666ms)
+2026-12-02T19:12:34.8071219Z ✔ invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo cliente nunca tem efeito (1.6594ms)
+2026-12-02T19:12:34.8072582Z ✔ invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz (1.2255ms)
+2026-12-02T19:12:34.8074041Z ✔ isolamento: sem papel no projeto, todo caso da matriz é 404 (nada vaza) (papéis sem vínculo ao projeto) (102.6753ms)
+2026-12-02T19:12:34.8075634Z ✔ validade estrutural: todo registro sintético da golden (atual e resultante) obedece ao esquema declarado (298.5516ms)
+2026-12-02T19:12:34.8077244Z ✔ validade estrutural: o gerador de valores respeita cada tipo declarado (lista, objeto, mapa, valor, enum) (2.0365ms)
+2026-12-02T19:12:36.3497622Z (node:856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:36.3499590Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:36.3502400Z ✔ AC-26: ida e volta preserva o conteúdo; cabeçalho declara versão, scrypt N=2^17 r=8 p=1, salt 16 B e nonce 12 B (2107.3915ms)
+2026-12-02T19:12:36.3504204Z ✔ AC-27: adulteração de cabeçalho, corpo, tag e truncamento são detectados (4228.7485ms)
+2026-12-02T19:12:36.3505591Z ✔ AC-26: parâmetros do cabeçalho fora do padrão são recusados antes de gastar memória (750.8233ms)
+2026-12-02T19:12:36.3507828Z ✔ AC-27: frase errada é recusada sem revelar a frase; frase curta é recusada ao cifrar e ao decifrar (2358.9518ms)
+2026-12-02T19:12:36.3509515Z ✔ AC-26: o limite de tamanho é documentado (constante) e imposto ao cifrar e ao decifrar (1256.0136ms)
+2026-12-02T19:12:36.3513089Z ✔ AC-28: backup cifrado de repo.backup() restaura em outro banco com integrity_check ok e conteúdo igual (2342.2684ms)
+2026-12-02T19:12:36.3515211Z ✔ AC-28: restauração com frase errada ou arquivo adulterado não altera o destino nem deixa temporários (2179.8703ms)
+2026-12-02T19:12:36.3520630Z ✔ AC-29: CLI ponta a ponta com a frase por variável de ambiente; nada da frase em argv, saída, nome ou conteúdo do arquivo (3276.047ms)
+2026-12-02T19:12:38.3225859Z ✔ AC-29: a frase pode vir da entrada padrão; frase curta no ambiente é recusada; a frase não é aceita como argumento (1972.4784ms)
+2026-12-02T19:12:38.3389341Z (node:2292) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:38.3394529Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:38.3395949Z ✔ INF-01: withInstanceLock existe e é exportada (interface R1) (1.0658ms)
+2026-12-02T19:12:38.3403786Z ✔ INF-01: restore para pasta inexistente cria a pasta e segura a trava até instalar; servidor e outro restore são recusados nesse intervalo (972.8463ms)
+2026-12-02T19:12:38.3409114Z ✔ INF-01: restore recusado para pasta inexistente não deixa pasta, nem pasta vazia, nem ancestrais criados (495.4063ms)
+2026-12-02T19:12:38.3411391Z ✔ INF-01: withInstanceLock({createIfMissing}) remove só pastas criadas por ela e só se vazias; preserva conteúdo; sem createIfMissing recusa sem criar (19.7344ms)
+2026-12-02T19:12:38.3424540Z ✔ INF-01: falha ao adquirir a trava numa pasta criada pela operação remove a pasta e relata o erro (3.497ms)
+2026-12-02T19:12:38.3436311Z ✔ INF-02: reset-password com servidor ativo é recusado e não altera o banco (808.4882ms)
+2026-12-02T19:12:38.3468523Z ✔ INF-02: reset-password durante uma restauração em andamento é recusado (nenhuma escrita no banco que será substituído) (660.4838ms)
+2026-12-02T19:12:38.3470229Z ✔ INF-02: sem servidor, reset-password funciona, segura a trava só durante a operação e a libera (843.7769ms)
+2026-12-02T19:12:38.3473297Z ✔ INF-02: reset-password em pasta de dados inexistente recusa sem criar pasta nem banco (157.1182ms)
+2026-12-02T19:12:38.3475073Z ✔ INF-02: verify <arquivo> apontando para o banco ativo da instância usa a trava (recusa com servidor ativo) (862.6349ms)
+2026-12-02T19:12:38.3477699Z ✔ INF-01: restore-cifrado para pasta inexistente adquire a trava antes de decifrar e instalar; recusa (frase errada) não deixa a pasta (3338.1128ms)
+2026-12-02T19:12:38.3479427Z (node:6984) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:38.3480980Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:38.3482427Z ✔ AC-21: a trava é criada com host, PID, início e tipo, e removida ao liberar (19.5143ms)
+2026-12-02T19:12:38.3483462Z ✔ AC-21: segunda instância escritora é recusada com host, PID e início (7.4778ms)
+2026-12-02T19:12:38.3484480Z ✔ AC-21: dois processos reais disputando a trava: exatamente um vence (1873.0621ms)
+2026-12-02T19:12:38.3486378Z ✔ AC-21: trava obsoleta (mesmo host, PID inexistente) exige confirmação explícita para ser recuperada (85.7513ms)
+2026-12-02T19:12:38.3488284Z ✔ AC-21: PID vivo no mesmo host nunca é recuperado, mesmo com confirmação (5.8077ms)
+2026-12-02T19:12:38.3489482Z ✔ AC-21: trava de outro host é recusada, inclusive com confirmação; conteúdo inválido também (79.7912ms)
+2026-12-02T19:12:38.3490516Z ✔ AC-21: liberar não apaga a trava de outro dono (6.5031ms)
+2026-12-02T19:12:38.3491835Z ✔ AC-22: com servidor real ativo, backup, verify, restore e backup cifrado do CLI recusam; verify de outra cópia segue livre (1476.8804ms)
+2026-12-02T19:12:38.3493974Z ✔ AC-22: sem servidor, o CLI funciona e libera a trava; trava de CLI ativa impede o servidor de subir (898.483ms)
+2026-12-02T19:12:38.3495432Z ✔ AC-22: trava obsoleta de servidor: CLI e servidor pedem --recuperar-trava; com ele, seguem (929.0517ms)
+2026-12-02T19:12:38.3499232Z ﹣ AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (0.2445ms) # no Windows, SIGTERM/SIGINT enviados a um subprocesso o encerram à força (sem manipulador); o encerramento é testado pela função de desligamento
+2026-12-02T19:12:38.3502550Z ﹣ AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (0.1244ms) # no Windows, SIGTERM/SIGINT enviados a um subprocesso o encerram à força (sem manipulador); o encerramento é testado pela função de desligamento
+2026-12-02T19:12:38.3504916Z ✔ AC-24: gracefulStop (multiplataforma) para de aceitar, faz checkpoint TRUNCATE, fecha o banco e remove a trava (252.8953ms)
+2026-12-02T19:12:43.5339436Z (node:5432) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:43.5342164Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:43.5347122Z ✖ AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho (11055.5013ms)
+2026-12-02T19:12:43.5349393Z   [Error: EBUSY: resource busy or locked, rmdir 'C:\Users\RUNNER~1\AppData\Local\Temp\hermes-c-zw6nwt'] { errno: -4082, code: 'EBUSY', syscall: 'rmdir', path: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-zw6nwt' }
+2026-12-02T19:12:43.5352001Z 
+2026-12-02T19:12:43.5362801Z ✔ AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo (3.6705ms)
+2026-12-02T19:12:43.9612168Z ✔ AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância (424.7332ms)
+2026-12-02T19:12:43.9663417Z ✔ AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo (5.3121ms)
+2026-12-02T19:12:43.9730965Z ✔ AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado (6.9844ms)
+2026-12-02T19:12:43.9778630Z ✔ AC-20: machines.json malformado dá diagnóstico claro (4.4734ms)
+2026-12-02T19:12:43.9950614Z ✔ AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova (16.1053ms)
+2026-12-02T19:12:43.9953304Z ✔ AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa (0.9043ms)
+2026-12-02T19:12:44.0169653Z ✔ INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho (6.1989ms)
+2026-12-02T19:12:44.0187305Z ✖ INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho (15.1493ms)
+2026-12-02T19:12:44.0221738Z   AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+2026-12-02T19:12:44.0224198Z   
+2026-12-02T19:12:44.0225214Z   'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-AhE5B8'
+2026-12-02T19:12:44.0227213Z       at TestContext.<anonymous> (file:///D:/a/Projeto-Hermes/Projeto-Hermes/tests/v05-b2-c-raiz.test.mjs:38:10)
+2026-12-02T19:12:44.0228633Z       at async Test.run (node:internal/test_runner/test:932:9)
+2026-12-02T19:12:44.0229653Z       at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+2026-12-02T19:12:44.0230537Z     generatedMessage: true,
+2026-12-02T19:12:44.0231682Z     code: 'ERR_ASSERTION',
+2026-12-02T19:12:44.0235240Z     actual: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-AhE5B8',
+2026-12-02T19:12:44.0238224Z     expected: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-AhE5B8',
+2026-12-02T19:12:44.0239665Z     operator: 'notStrictEqual'
+2026-12-02T19:12:44.0246040Z   }
+2026-12-02T19:12:44.0247175Z 
+2026-12-02T19:12:44.0248987Z ✔ INF-03: uma segunda recuperação completa no instante em que a primeira vai remover a trava obsoleta não produz dois donos (19.9742ms)
+2026-12-02T19:12:44.0256927Z ✔ INF-03: recuperação que termina entre a leitura da trava obsoleta e a trava de recuperação da outra faz a outra recusar sem tocar a trava nova (11.5509ms)
+2026-12-02T19:12:44.0265481Z ✔ INF-03: com a trava de recuperação detida, outra recuperação é recusada ("em andamento") e a trava principal não é tocada (9.5833ms)
+2026-12-02T19:12:44.0270494Z ✔ INF-03: aquisição comum durante a recuperação (depois de remover a obsoleta) vence; a recuperação recusa sem remover a trava nova (8.5999ms)
+2026-12-02T19:12:44.0272848Z ✔ INF-03: trava de recuperação obsoleta (processo morto), de outro host ou ilegível: recusa conservadora com procedimento manual; nada é removido (19.5572ms)
+2026-12-02T19:12:44.0274763Z ✔ INF-03: trava principal vazia é tratada como OCUPADA (nunca "remova manualmente"), com ou sem recuperação (5.3931ms)
+2026-12-02T19:12:44.0276560Z ✔ INF-03: falhas injetadas de link, write e unlink: erro relatado, trava obsoleta preservada, sem trava de recuperação nem temporários (11.6529ms)
+2026-12-02T19:12:44.0278472Z ✔ INF-03: sem hard link (EPERM no link) a trava é criada por "wx" com conteúdo completo; falha de write no fallback não deixa trava vazia (4.971ms)
+2026-12-02T19:12:44.0279910Z ✔ INF-03: liberação não engole falha de remoção e nunca remove trava alheia (5.975ms)
+2026-12-02T19:12:44.0281253Z ✔ INF-03: falha ao liberar a trava de recuperação desfaz a aquisição (libera a principal) e relata (7.8659ms)
+2026-12-02T19:12:44.0282808Z ✔ INF-03: a pasta removida entre a criação e a publicação (limpeza de outra operação) é recriada e a aquisição segue (5.8869ms)
+2026-12-02T19:12:44.0284607Z ✔ INF-03 (processos reais): recuperação pausada antes de remover a trava obsoleta; a outra recuperação é recusada; exatamente um dono (206.4542ms)
+2026-12-02T19:12:45.7443517Z (node:4848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:45.7444968Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:45.7448522Z ✔ A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas (1761.2642ms)
+2026-12-02T19:12:45.7453155Z ✖ A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço (8510.9614ms)
+2026-12-02T19:12:45.7454331Z   AssertionError [ERR_ASSERTION]: nenhuma leitura viu trava vazia ou parcial
+2026-12-02T19:12:45.7455434Z   
+2026-12-02T19:12:45.7455867Z   62 !== 0
+2026-12-02T19:12:45.7456299Z   
+2026-12-02T19:12:45.7457234Z       at TestContext.<anonymous> (file:///D:/a/Projeto-Hermes/Projeto-Hermes/tests/v05-b2-c-revisao.test.mjs:53:10)
+2026-12-02T19:12:45.7458649Z       at async Test.run (node:internal/test_runner/test:932:9)
+2026-12-02T19:12:45.7459508Z       at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+2026-12-02T19:12:45.7460306Z     generatedMessage: false,
+2026-12-02T19:12:45.7460839Z     code: 'ERR_ASSERTION',
+2026-12-02T19:12:45.7461359Z     actual: 62,
+2026-12-02T19:12:45.7461791Z     expected: 0,
+2026-12-02T19:12:45.7462273Z     operator: 'strictEqual'
+2026-12-02T19:12:45.7462758Z   }
+2026-12-02T19:12:45.7463064Z 
+2026-12-02T19:12:45.9479577Z ✔ A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado (201.0926ms)
+2026-12-02T19:12:45.9481407Z ✔ A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada (0.7008ms)
+2026-12-02T19:12:45.9483117Z ✔ A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite (1.222ms)
+2026-12-02T19:12:46.5973676Z (node:6604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:46.5975569Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:46.6002988Z ✔ INF-04: duas operações para o mesmo destino; a que chega depois da checagem NÃO substitui o resultado da primeira (2035.8773ms)
+2026-12-02T19:12:46.6018332Z ✔ INF-04: arquivo com o nome antigo ".parcial" de outra operação não é usado nem apagado (1271.149ms)
+2026-12-02T19:12:46.6032415Z ✔ INF-04: falha na criação do temporário (nome não é nosso) não remove nada (610.0404ms)
+2026-12-02T19:12:46.6035465Z ✔ INF-04: falha na escrita remove só o temporário da própria operação e não cria destino (630.0106ms)
+2026-12-02T19:12:46.6070271Z ✔ INF-04: falha na publicação (link) remove o temporário próprio e não cria destino (641.4484ms)
+2026-12-02T19:12:46.6071820Z ✔ INF-04: sem hard link (EPERM) usa criação exclusiva do destino e funciona (1478.8197ms)
+2026-12-02T19:12:46.6075145Z ✔ INF-04: fallback sem hard link também não sobrescreve destino que apareceu depois, nem o apaga (762.0852ms)
+2026-12-02T19:12:46.6078271Z ✔ INF-04: falha de escrita no fallback remove só o destino criado por esta operação (733.3531ms)
+2026-12-02T19:12:46.6304863Z (node:4892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:46.6335265Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:46.6358668Z ✔ INF-06: leitor concorrente real gera busy; há novas tentativas limitadas, aviso explícito, banco fechado e nada apagado/perdido (187.6879ms)
+2026-12-02T19:12:46.6361485Z ✔ INF-06: busy que se resolve numa nova tentativa não gera aviso (56.072ms)
+2026-12-02T19:12:46.6363558Z ✔ INF-06: sem conflito, uma tentativa e WAL truncado (47.2642ms)
+2026-12-02T19:12:46.6365168Z ✔ AC-25: hardlink para arquivo de fora da raiz é recusado e o conteúdo não aparece (36.2445ms)
+2026-12-02T19:12:46.6366378Z ✔ AC-25: arquivo comum com um único nome continua lido (11.3075ms)
+2026-12-02T19:12:46.6368866Z ✔ AC-25: troca do arquivo por hardlink entre a verificação e a leitura não vaza conteúdo (11.7865ms)
+2026-12-02T19:12:46.6370656Z ﹣ AC-25: troca por link simbólico entre a verificação e a leitura não vaza conteúdo (0.2613ms) # link simbólico exige privilégio no Windows
+2026-12-02T19:12:46.6372249Z ✔ AC-25: o modo estrito (somente objetos Git) não abre arquivos do worktree (8.5913ms)
+2026-12-02T19:12:46.6373800Z (node:8860) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:46.6374969Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:46.6376304Z ✔ E2-01: trava sem hard link (EISDIR) usa "wx" com conteúdo completo e é exclusiva (17.9466ms)
+2026-12-02T19:12:46.6378382Z ✔ E2-01: backup cifrado sem hard link (EISDIR) publica por criação exclusiva e não sobrescreve (790.3383ms)
+2026-12-02T19:12:46.6379668Z ✔ E2-01: trava sem hard link (EINVAL) usa "wx" com conteúdo completo e é exclusiva (8.9549ms)
+2026-12-02T19:12:46.6381340Z ✔ E2-01: backup cifrado sem hard link (EINVAL) publica por criação exclusiva e não sobrescreve (714.9172ms)
+2026-12-02T19:12:46.9005914Z (node:5456) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:46.9007256Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:46.9009358Z ✔ matriz · antes da abertura: sem conexão SQLite, libera a trava e preserva o diagnóstico (267.659ms)
+2026-12-02T19:12:46.9011057Z ✔ matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava (267.5548ms)
+2026-12-02T19:12:46.9012718Z ✔ matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1 (319.4929ms)
+2026-12-02T19:12:47.7253199Z ✔ matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava (812.8084ms)
+2026-12-02T19:12:49.2925226Z ✔ matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém (1581.8482ms)
+2026-12-02T19:12:49.2927518Z ﹣ matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1 (0.1704ms) # sinais externos encerram à força no Windows
+2026-12-02T19:12:49.2930256Z ✔ matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera (0.9073ms)
+2026-12-02T19:12:49.2932059Z ✔ matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova (0.5219ms)
+2026-12-02T19:12:49.3099400Z ✔ B2R-02: com a linha do código atrasada, a prontidão específica espera por ela (880.5226ms)
+2026-12-02T19:12:49.3108556Z ✔ B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM (505.337ms)
+2026-12-02T19:12:49.3110194Z ✔ detector: caminho absoluto via fileURLToPath é reprovado; URL file: e relativo são aceitos (1.3768ms)
+2026-12-02T19:12:49.3111832Z ✔ nenhum teste passa caminho de arquivo absoluto a --import (Windows: ERR_UNSUPPORTED_ESM_URL_SCHEME) (13.4515ms)
+2026-12-02T19:12:58.5674812Z (node:2324) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:58.5676374Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:58.5687040Z ✔ banco WAL fechado, só com o principal: nada é criado no diretório e o principal é preservado (281.8208ms)
+2026-12-02T19:12:58.5700518Z ✔ F-01b fonte com WAL (imagem de queda) é RECUSADA com diagnóstico e nenhum byte do diretório muda (336.5427ms)
+2026-12-02T19:12:58.5713314Z ✔ banco ATIVO com transações no WAL é recusado (não é lido, não é copiado às cegas) e o dono continua gravando (237.348ms)
+2026-12-02T19:12:58.5725516Z ✔ journal com conteúdo também torna a fonte dependente: recusa (332.6813ms)
+2026-12-02T19:12:58.5726992Z ✔ tamanho e data de modificação não são usados como prova: mudar a data durante a cópia não altera o resultado (423.7824ms)
+2026-12-02T19:12:58.5729002Z ✔ F-02a falha ao criar o diretório temporário: diagnóstico estruturado de isolamento, sem tocar na origem (348.3832ms)
+2026-12-02T19:12:58.5730927Z ✔ F-02 esquema incompleto: relatório estruturado com o banco e a estrutura ausente, sem alterar o arquivo (308.4772ms)
+2026-12-02T19:12:58.5771093Z ✔ F-02 coluna obrigatória ausente e qualquer outra falha de leitura do SQLite viram diagnóstico, não exceção (402.9601ms)
+2026-12-02T19:12:58.5772952Z ✔ arquivo inválido, vazio, inexistente e de versão futura: diagnóstico com a identificação do banco, arquivos intactos (163.3458ms)
+2026-12-02T19:12:58.5775978Z ✔ CLI verify (caso do Codex): banco WAL fechado preserva conteúdo e listagem; esquema incompleto sai 1 com relatório legível (775.283ms)
+2026-12-02T19:12:58.5777516Z ✔ CLI verify recusa fonte dependente de WAL com saída 1 e diagnóstico (580.6183ms)
+2026-12-02T19:12:58.5781102Z ✔ CLI restore: esquema incompleto é recusado com o diagnóstico e o destino não muda; cópia íntegra restaura (1811.4671ms)
+2026-12-02T19:12:58.5783296Z ✔ CLI restore recusa imagem que depende de WAL: origem e destino intactos, destino inexistente não é criado (1182.8963ms)
+2026-12-02T19:12:58.5784911Z ✔ F-01b a fonte trocada entre a inspeção e a instalação não é instalada: o destino recebe exatamente a cópia validada (779.2564ms)
+2026-12-02T19:12:58.5786648Z ✔ restoreDatabase recusa destino que depende de WAL: nada é removido nem reescrito (inclusive com o banco aberto) (850.7706ms)
+2026-12-02T19:12:58.5788809Z ✔ restoreDatabase em destino autocontido: instala exatamente a cópia validada, guarda o anterior e não cria nem remove auxiliares (894.8822ms)
+2026-12-02T19:12:58.5795047Z ✔ falha de instalação (renomeação recusada, como EBUSY/EPERM no Windows): o destino fica integralmente como estava e nada é deixado para trás (735.3784ms)
+2026-12-02T19:12:58.5797166Z ✔ VARIANTE do contrato F-01 (restauração): imagem com documento confirmado só no WAL é recusada e o destino é preservado (525.5351ms)
+2026-12-02T19:12:58.5798835Z ✔ VARIANTE do contrato F-01 (temporários): removidos após sucesso e após qualquer recusa (438.2641ms)
+2026-12-02T19:12:58.5800725Z ✔ VARIANTE do contrato F-01 (gerações): principal e WAL com tamanho e mtime iguais não são aceitos como consistentes — a fonte com WAL é recusada (316.9465ms)
+2026-12-02T19:12:58.5952714Z (node:8408) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:58.5953775Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:58.5954729Z ✔ banco íntegro: sem achados, e nada é escrito (525.4151ms)
+2026-12-02T19:12:58.5956411Z ✔ registro fora do esquema, identidade e projeto incoerentes são relatados sem correção (599.136ms)
+2026-12-02T19:12:58.5958340Z ✔ banco de versão futura, vazio de esquema ou corrompido: relatório fatal, sem exceção e sem escrita (418.5038ms)
+2026-12-02T19:12:58.5959842Z ✔ banco de versão anterior do esquema (migrações pendentes) é lido sem migrar (3164.6529ms)
+2026-12-02T19:12:58.5961220Z ✔ CLI: verify relata e sai com 1 se houver achados, 0 se íntegro, e não altera o arquivo (1195.3013ms)
+2026-12-02T19:12:58.5962470Z (node:9616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:58.5963864Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:58.5965833Z ✔ completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois (2.6751ms)
+2026-12-02T19:12:58.5967052Z ✔ completude: cada campo de estado lista todas as transições possíveis, uma única vez, inclusive a partir de ausente (1.2549ms)
+2026-12-02T19:12:58.5968847Z ✔ completude: a semente e uma importação do GitHub só usam campos e campos aninhados declarados (642.1023ms)
+2026-12-02T19:12:58.5970916Z ✔ Default Deny: coleção, campo e campo aninhado desconhecidos são negados a todos, inclusive ao proprietário (2.4821ms)
+2026-12-02T19:12:58.5972570Z ✔ Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração (84.4549ms)
+2026-12-02T19:12:58.5974044Z ✔ pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista (21.7103ms)
+2026-12-02T19:12:58.5975357Z ✔ pares gerados: identificador, campo fixo e campo do servidor nunca mudam pelo cliente (23.1503ms)
+2026-12-02T19:12:58.5976652Z ✔ pares gerados: autoria do servidor descarta o valor enviado pelo cliente (0.9382ms)
+2026-12-02T19:12:58.5978011Z ✔ pares gerados: cada transição de estado, por papel, inclusive na criação (51.8654ms)
+2026-12-02T19:12:58.5979034Z ✔ pares gerados: criação e exclusão por papel (2.7419ms)
+2026-12-02T19:12:58.5982251Z ✔ equivalências: cada mutação aceita como equivalente cumpre a precondição estrutural na tabela vigente (4.6817ms)
+2026-12-02T19:12:58.5984182Z ✔ equivalências: mutações com efeito real nunca recebem justificativa (controles negativos) (0.2537ms)
+2026-12-02T19:12:58.7716358Z (node:2944) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:12:58.7717534Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:12:58.7743159Z ✔ controle: a semente íntegra continua aceita em todas as entradas (398.9888ms)
+2026-12-02T19:12:58.7744712Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: enum execution (19.1966ms)
+2026-12-02T19:12:58.7746281Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: enum execution (308.2022ms)
+2026-12-02T19:12:58.7748095Z ✔ I3 gravação interna direta é atômica — nodes: enum execution (855.6816ms)
+2026-12-02T19:12:58.7799184Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum execution (421.8607ms)
+2026-12-02T19:12:58.7800729Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: enum review (27.2331ms)
+2026-12-02T19:12:58.7802424Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: enum review (215.2714ms)
+2026-12-02T19:12:58.7815094Z ✔ I3 gravação interna direta é atômica — nodes: enum review (606.5592ms)
+2026-12-02T19:12:58.7817207Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum review (383.8988ms)
+2026-12-02T19:12:58.7819008Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: enum approval (23.7921ms)
+2026-12-02T19:12:58.7820271Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: enum approval (101.7902ms)
+2026-12-02T19:12:58.7821428Z ✔ I3 gravação interna direta é atômica — nodes: enum approval (670.6783ms)
+2026-12-02T19:12:58.7822641Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum approval (260.4961ms)
+2026-12-02T19:12:58.7823737Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: enum requiresReview (20.6709ms)
+2026-12-02T19:12:58.7824582Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: enum requiresReview (175.2332ms)
+2026-12-02T19:12:58.7825346Z ✔ I3 gravação interna direta é atômica — nodes: enum requiresReview (591.0825ms)
+2026-12-02T19:12:58.7826595Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum requiresReview (383.6829ms)
+2026-12-02T19:12:58.7827407Z ✔ I1 restauração por arquivo recusa por inteiro — decisions: enum status (14.8595ms)
+2026-12-02T19:12:58.7828164Z ✔ I2 migração (prévia e aplicação) recusa e não grava — decisions: enum status (286.8384ms)
+2026-12-02T19:12:58.7828841Z ✔ I3 gravação interna direta é atômica — decisions: enum status (659.0278ms)
+2026-12-02T19:12:58.7829954Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: enum status (353.2901ms)
+2026-12-02T19:12:58.7830814Z ✔ I1 restauração por arquivo recusa por inteiro — approvals: enum status (22.4063ms)
+2026-12-02T19:12:58.7831791Z ✔ I2 migração (prévia e aplicação) recusa e não grava — approvals: enum status (135.406ms)
+2026-12-02T19:12:58.7832897Z ✔ I3 gravação interna direta é atômica — approvals: enum status (439.7012ms)
+2026-12-02T19:12:58.7834135Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: enum status (203.321ms)
+2026-12-02T19:12:58.7835460Z ✔ I1 restauração por arquivo recusa por inteiro — evidence: enum verification (15.7577ms)
+2026-12-02T19:12:58.7836650Z ✔ I2 migração (prévia e aplicação) recusa e não grava — evidence: enum verification (206.8944ms)
+2026-12-02T19:12:58.7837810Z ✔ I3 gravação interna direta é atômica — evidence: enum verification (335.9343ms)
+2026-12-02T19:12:58.9456811Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: enum verification (158.4788ms)
+2026-12-02T19:12:58.9459492Z ✔ I1 restauração por arquivo recusa por inteiro — events: enum nature (17.5683ms)
+2026-12-02T19:12:59.0382525Z ✔ I2 migração (prévia e aplicação) recusa e não grava — events: enum nature (93.0942ms)
+2026-12-02T19:12:59.3016137Z ✔ I3 gravação interna direta é atômica — events: enum nature (263.2402ms)
+2026-12-02T19:12:59.4701388Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: enum nature (151.6371ms)
+2026-12-02T19:12:59.4703591Z ✔ I1 restauração por arquivo recusa por inteiro — milestones: enum approval (16.8059ms)
+2026-12-02T19:12:59.5596631Z ✔ I2 migração (prévia e aplicação) recusa e não grava — milestones: enum approval (89.2818ms)
+2026-12-02T19:12:59.8537980Z ✔ I3 gravação interna direta é atômica — milestones: enum approval (294.0523ms)
+2026-12-02T19:13:00.0203972Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: enum approval (145.2247ms)
+2026-12-02T19:13:00.0206156Z ✔ I1 restauração por arquivo recusa por inteiro — agentRuns: enum state (21.2673ms)
+2026-12-02T19:13:00.1253728Z ✔ I2 migração (prévia e aplicação) recusa e não grava — agentRuns: enum state (105.0032ms)
+2026-12-02T19:13:00.4023363Z ✔ I3 gravação interna direta é atômica — agentRuns: enum state (276.8719ms)
+2026-12-02T19:13:00.5634849Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: enum state (146.325ms)
+2026-12-02T19:13:00.5637057Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: campo desconhecido (14.706ms)
+2026-12-02T19:13:00.6467802Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: campo desconhecido (83.1704ms)
+2026-12-02T19:13:00.9067841Z ✔ I3 gravação interna direta é atômica — nodes: campo desconhecido (259.6535ms)
+2026-12-02T19:13:01.0813214Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: campo desconhecido (160.0084ms)
+2026-12-02T19:13:01.0815293Z ✔ I1 restauração por arquivo recusa por inteiro — docs: campo desconhecido (14.6886ms)
+2026-12-02T19:13:01.1680968Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: campo desconhecido (86.5208ms)
+2026-12-02T19:13:01.4622724Z ✔ I3 gravação interna direta é atômica — docs: campo desconhecido (294.2505ms)
+2026-12-02T19:13:01.6247844Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: campo desconhecido (145.7164ms)
+2026-12-02T19:13:01.6250037Z ✔ I1 restauração por arquivo recusa por inteiro — decisions: campo desconhecido (16.7216ms)
+2026-12-02T19:13:01.7223783Z ✔ I2 migração (prévia e aplicação) recusa e não grava — decisions: campo desconhecido (97.4873ms)
+2026-12-02T19:13:01.9809378Z ✔ I3 gravação interna direta é atômica — decisions: campo desconhecido (258.3582ms)
+2026-12-02T19:13:02.1397823Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: campo desconhecido (144.1948ms)
+2026-12-02T19:13:02.1400007Z ✔ I1 restauração por arquivo recusa por inteiro — events: campo desconhecido (14.7087ms)
+2026-12-02T19:13:02.2332620Z ✔ I2 migração (prévia e aplicação) recusa e não grava — events: campo desconhecido (93.185ms)
+2026-12-02T19:13:02.4867276Z ✔ I3 gravação interna direta é atômica — events: campo desconhecido (253.468ms)
+2026-12-02T19:13:02.6535355Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: campo desconhecido (149.9183ms)
+2026-12-02T19:13:02.6537002Z ✔ I1 restauração por arquivo recusa por inteiro — approvals: campo desconhecido (16.7872ms)
+2026-12-02T19:13:02.7318859Z ✔ I2 migração (prévia e aplicação) recusa e não grava — approvals: campo desconhecido (78.2752ms)
+2026-12-02T19:13:03.0402120Z ✔ I3 gravação interna direta é atômica — approvals: campo desconhecido (308.1737ms)
+2026-12-02T19:13:03.2033465Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: campo desconhecido (144.0208ms)
+2026-12-02T19:13:03.2036454Z ✔ I1 restauração por arquivo recusa por inteiro — evidence: campo desconhecido (18.9763ms)
+2026-12-02T19:13:03.2902275Z ✔ I2 migração (prévia e aplicação) recusa e não grava — evidence: campo desconhecido (86.7277ms)
+2026-12-02T19:13:03.5390124Z ✔ I3 gravação interna direta é atômica — evidence: campo desconhecido (248.8419ms)
+2026-12-02T19:13:03.7060485Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: campo desconhecido (150.4551ms)
+2026-12-02T19:13:03.7062433Z ✔ I1 restauração por arquivo recusa por inteiro — milestones: campo desconhecido (16.3919ms)
+2026-12-02T19:13:03.8006775Z ✔ I2 migração (prévia e aplicação) recusa e não grava — milestones: campo desconhecido (94.7021ms)
+2026-12-02T19:13:04.0529582Z ✔ I3 gravação interna direta é atômica — milestones: campo desconhecido (252.1556ms)
+2026-12-02T19:13:04.2422182Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: campo desconhecido (174.4757ms)
+2026-12-02T19:13:04.2426212Z ✔ I1 restauração por arquivo recusa por inteiro — agentRuns: campo desconhecido (14.6547ms)
+2026-12-02T19:13:04.3412552Z ✔ I2 migração (prévia e aplicação) recusa e não grava — agentRuns: campo desconhecido (98.9344ms)
+2026-12-02T19:13:04.6316800Z ✔ I3 gravação interna direta é atômica — agentRuns: campo desconhecido (290.3712ms)
+2026-12-02T19:13:04.8292458Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: campo desconhecido (180.7947ms)
+2026-12-02T19:13:04.8294215Z ✔ I1 restauração por arquivo recusa por inteiro — snapshots: campo desconhecido (16.5312ms)
+2026-12-02T19:13:04.9352012Z ✔ I2 migração (prévia e aplicação) recusa e não grava — snapshots: campo desconhecido (105.9576ms)
+2026-12-02T19:13:05.2674620Z ✔ I3 gravação interna direta é atômica — snapshots: campo desconhecido (316.778ms)
+2026-12-02T19:13:05.2676325Z ✔ I1 restauração por arquivo recusa por inteiro — links: campo desconhecido (15.3999ms)
+2026-12-02T19:13:05.3731242Z ✔ I2 migração (prévia e aplicação) recusa e não grava — links: campo desconhecido (105.5565ms)
+2026-12-02T19:13:05.6730741Z ✔ I3 gravação interna direta é atômica — links: campo desconhecido (282.0072ms)
+2026-12-02T19:13:05.6733033Z ✔ I1 restauração por arquivo recusa por inteiro — syncRuns: campo desconhecido (17.8875ms)
+2026-12-02T19:13:05.7643738Z ✔ I2 migração (prévia e aplicação) recusa e não grava — syncRuns: campo desconhecido (91.2549ms)
+2026-12-02T19:13:06.0556837Z ✔ I3 gravação interna direta é atômica — syncRuns: campo desconhecido (275.2981ms)
+2026-12-02T19:13:06.0558712Z ✔ I1 restauração por arquivo recusa por inteiro — connections: campo desconhecido (15.783ms)
+2026-12-02T19:13:06.1753801Z ✔ I2 migração (prévia e aplicação) recusa e não grava — connections: campo desconhecido (119.4173ms)
+2026-12-02T19:13:06.4403862Z ✔ I3 gravação interna direta é atômica — connections: campo desconhecido (250.4239ms)
+2026-12-02T19:13:06.4409141Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: chave __proto__ própria (14.5779ms)
+2026-12-02T19:13:06.5263912Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: chave __proto__ própria (85.9558ms)
+2026-12-02T19:13:06.7798369Z ✔ I3 gravação interna direta é atômica — nodes: chave __proto__ própria (253.3736ms)
+2026-12-02T19:13:06.9415491Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: chave __proto__ própria (147.581ms)
+2026-12-02T19:13:06.9418202Z ✔ I1 restauração por arquivo recusa por inteiro — docs: chave __proto__ própria (14.1047ms)
+2026-12-02T19:13:07.0293655Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: chave __proto__ própria (87.7328ms)
+2026-12-02T19:13:07.2888444Z ✔ I3 gravação interna direta é atômica — docs: chave __proto__ própria (259.3733ms)
+2026-12-02T19:13:07.4504450Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: chave __proto__ própria (146.8699ms)
+2026-12-02T19:13:07.4506525Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: aninhado criteria[].oculto (14.6768ms)
+2026-12-02T19:13:07.5653441Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado criteria[].oculto (114.8196ms)
+2026-12-02T19:13:07.8177794Z ✔ I3 gravação interna direta é atômica — nodes: aninhado criteria[].oculto (252.1657ms)
+2026-12-02T19:13:08.0266767Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado criteria[].oculto (194.5257ms)
+2026-12-02T19:13:08.0268973Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: aninhado blocked.zzz (13.9648ms)
+2026-12-02T19:13:08.1258191Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado blocked.zzz (99.3367ms)
+2026-12-02T19:13:08.3953724Z ✔ I3 gravação interna direta é atômica — nodes: aninhado blocked.zzz (269.6563ms)
+2026-12-02T19:13:08.5522412Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado blocked.zzz (142.1125ms)
+2026-12-02T19:13:08.5523718Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: aninhado external.zzz (14.5375ms)
+2026-12-02T19:13:08.6391753Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado external.zzz (86.9799ms)
+2026-12-02T19:13:08.9035481Z ✔ I3 gravação interna direta é atômica — nodes: aninhado external.zzz (264.0727ms)
+2026-12-02T19:13:09.0488218Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado external.zzz (130.3175ms)
+2026-12-02T19:13:09.0490190Z ✔ I1 restauração por arquivo recusa por inteiro — approvals: aninhado history[].x (15.0085ms)
+2026-12-02T19:13:09.1512179Z ✔ I2 migração (prévia e aplicação) recusa e não grava — approvals: aninhado history[].x (101.4164ms)
+2026-12-02T19:13:09.4284159Z ✔ I3 gravação interna direta é atômica — approvals: aninhado history[].x (278.0885ms)
+2026-12-02T19:13:09.6034978Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: aninhado history[].x (160.4834ms)
+2026-12-02T19:13:09.6037169Z ✔ I1 restauração por arquivo recusa por inteiro — docs: aninhado revisions[].x (14.5061ms)
+2026-12-02T19:13:09.6961557Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: aninhado revisions[].x (92.6096ms)
+2026-12-02T19:13:09.9898666Z ✔ I3 gravação interna direta é atômica — docs: aninhado revisions[].x (293.6372ms)
+2026-12-02T19:13:10.1582260Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: aninhado revisions[].x (153.2758ms)
+2026-12-02T19:13:10.1584649Z ✔ I1 restauração por arquivo recusa por inteiro — docs: tipo título lista (15.0265ms)
+2026-12-02T19:13:10.2854208Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: tipo título lista (127.0625ms)
+2026-12-02T19:13:10.5622397Z ✔ I3 gravação interna direta é atômica — docs: tipo título lista (276.7829ms)
+2026-12-02T19:13:10.7168166Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo título lista (141.4ms)
+2026-12-02T19:13:10.7170246Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: tipo criteria texto (13.1458ms)
+2026-12-02T19:13:10.8013330Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo criteria texto (84.4809ms)
+2026-12-02T19:13:11.0637894Z ✔ I3 gravação interna direta é atômica — nodes: tipo criteria texto (262.2391ms)
+2026-12-02T19:13:11.2400921Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo criteria texto (162.9772ms)
+2026-12-02T19:13:11.2410004Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: tipo blocked escalar (13.2192ms)
+2026-12-02T19:13:11.3452903Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo blocked escalar (105.2212ms)
+2026-12-02T19:13:11.5870945Z ✔ I3 gravação interna direta é atômica — nodes: tipo blocked escalar (241.6101ms)
+2026-12-02T19:13:11.7584124Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo blocked escalar (158.0836ms)
+2026-12-02T19:13:11.7586137Z ✔ I1 restauração por arquivo recusa por inteiro — nodes: tipo labels mapa (13.2726ms)
+2026-12-02T19:13:11.8405948Z ✔ I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo labels mapa (82.1262ms)
+2026-12-02T19:13:12.1247196Z ✔ I3 gravação interna direta é atômica — nodes: tipo labels mapa (283.9547ms)
+2026-12-02T19:13:12.2708999Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo labels mapa (132.9458ms)
+2026-12-02T19:13:12.2710929Z ✔ I1 restauração por arquivo recusa por inteiro — docs: tipo nodes escalar (13.2264ms)
+2026-12-02T19:13:12.3623954Z ✔ I2 migração (prévia e aplicação) recusa e não grava — docs: tipo nodes escalar (91.2837ms)
+2026-12-02T19:13:12.6295423Z ✔ I3 gravação interna direta é atômica — docs: tipo nodes escalar (267.1991ms)
+2026-12-02T19:13:12.7918806Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo nodes escalar (147.4593ms)
+2026-12-02T19:13:12.7921446Z ✔ I1 restauração por arquivo recusa por inteiro — events: tipo escalar com objeto (14.6814ms)
+2026-12-02T19:13:12.9021212Z ✔ I2 migração (prévia e aplicação) recusa e não grava — events: tipo escalar com objeto (110.1931ms)
+2026-12-02T19:13:13.1535964Z ✔ I3 gravação interna direta é atômica — events: tipo escalar com objeto (251.4115ms)
+2026-12-02T19:13:13.2978913Z ✔ I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: tipo escalar com objeto (144.0005ms)
+2026-12-02T19:13:13.4435169Z ✔ I4 atualização com autoridade do servidor também respeita enum e campos declarados (145.5507ms)
+2026-12-02T19:13:13.6024449Z ✔ isolamento: registro de outro projeto, referência pendente e projeto ausente do arquivo (158.7357ms)
+2026-12-02T19:13:13.8441214Z ✔ HTTP: POST /replace e /migration/apply com arquivo malformado recusam com 4xx e preservam o estado (241.8408ms)
+2026-12-02T19:13:14.0128412Z ✔ I5 arquivo de banco corrompido ou de esquema mais novo é recusado e o banco atual fica intacto (168.5948ms)
+2026-12-02T19:13:15.1878783Z ✔ I6 migrações de esquema do banco não reescrevem registros (1175.0845ms)
+2026-12-02T19:13:15.2080843Z (node:2356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:13:15.2081754Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:13:15.2083599Z ✔ política nova: o COLABORADOR é proibido de rebaixar importada → declarada (e observador e agente também) (3.76ms)
+2026-12-02T19:13:15.2086207Z ✔ política nova: proprietário e administração (papéis com autoridade de aprovação) PODEM rebaixar importada → declarada, preservando a proveniência (0.9754ms)
+2026-12-02T19:13:15.2088187Z ✔ política nova: declarada → importada continua sendo só do servidor, e o restante da regra não muda (0.764ms)
+2026-12-02T19:13:15.2089867Z ✔ proveniência e histórico preservados: origem fixa, selo de origem mantido e mudança registrada com a conta (525.4404ms)
+2026-12-02T19:13:15.2091766Z ✔ evidência da política anterior: o teste original do Codex continua verdadeiro sob a política v0.4 e o arquivo está inalterado (375.8425ms)
+2026-12-02T19:13:15.2093311Z (node:5880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-02T19:13:15.2094385Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-02T19:13:15.2095573Z ✔ E3 · o repositório recusa escrita sem verificador e sem autoridade do servidor (386.2628ms)
+2026-12-02T19:13:15.2097337Z ✔ E3 · o verificador ignora a origem informada: nenhuma origem dispensa a tabela (3.1878ms)
+2026-12-02T19:13:15.2098655Z ✔ E3 · origem e autoridade enviadas no corpo da requisição são ignoradas (613.0228ms)
+2026-12-02T19:13:15.2099794Z ✔ E3 · a reaplicação de um conflito usa a autorização atual de quem pediu (697.873ms)
+2026-12-02T19:13:15.2101131Z ✔ E3 · operações internas do servidor seguem funcionando e ficam registradas com a origem interna (586.794ms)
+2026-12-02T19:13:15.2102376Z ✔ E3 · inventário: só código interno usa a autoridade do servidor (17.7739ms)
+2026-12-02T19:13:15.2103039Z ℹ tests 652
+2026-12-02T19:13:15.2103378Z ℹ suites 1
+2026-12-02T19:13:15.2103715Z ℹ pass 643
+2026-12-02T19:13:15.2104032Z ℹ fail 3
+2026-12-02T19:13:15.2104409Z ℹ cancelled 0
+2026-12-02T19:13:15.2104757Z ℹ skipped 6
+2026-12-02T19:13:15.2105059Z ℹ todo 0
+2026-12-02T19:13:15.2105410Z ℹ duration_ms 93265.1328
+2026-12-02T19:13:15.2124919Z 
+2026-12-02T19:13:15.2125246Z ✖ failing tests:
+2026-12-02T19:13:15.2125510Z 
+2026-12-02T19:13:15.2125785Z test at tests\v05-b2-c-portatil.test.mjs:26:1
+2026-12-02T19:13:15.2126650Z ✖ AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho (11055.5013ms)
+2026-12-02T19:13:15.2127920Z   [Error: EBUSY: resource busy or locked, rmdir 'C:\Users\RUNNER~1\AppData\Local\Temp\hermes-c-zw6nwt'] { errno: -4082, code: 'EBUSY', syscall: 'rmdir', path: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-zw6nwt' }
+2026-12-02T19:13:15.2128692Z 
+2026-12-02T19:13:15.2128872Z test at tests\v05-b2-c-raiz.test.mjs:23:1
+2026-12-02T19:13:15.2129711Z ✖ INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho (15.1493ms)
+2026-12-02T19:13:15.2130501Z   AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+2026-12-02T19:13:15.2130932Z   
+2026-12-02T19:13:15.2131394Z   'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-AhE5B8'
+2026-12-02T19:13:15.2132157Z       at TestContext.<anonymous> (file:///D:/a/Projeto-Hermes/Projeto-Hermes/tests/v05-b2-c-raiz.test.mjs:38:10)
+2026-12-02T19:13:15.2133008Z       at async Test.run (node:internal/test_runner/test:932:9)
+2026-12-02T19:13:15.2133544Z       at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+2026-12-02T19:13:15.2133991Z     generatedMessage: true,
+2026-12-02T19:13:15.2134273Z     code: 'ERR_ASSERTION',
+2026-12-02T19:13:15.2134714Z     actual: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-AhE5B8',
+2026-12-02T19:13:15.2135304Z     expected: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\hermes-c-raiz-alvo-AhE5B8',
+2026-12-02T19:13:15.2135762Z     operator: 'notStrictEqual'
+2026-12-02T19:13:15.2136231Z   }
+2026-12-02T19:13:15.2136343Z 
+2026-12-02T19:13:15.2136525Z test at tests\v05-b2-c-revisao.test.mjs:40:1
+2026-12-02T19:13:15.2137214Z ✖ A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço (8510.9614ms)
+2026-12-02T19:13:15.2137969Z   AssertionError [ERR_ASSERTION]: nenhuma leitura viu trava vazia ou parcial
+2026-12-02T19:13:15.2138382Z   
+2026-12-02T19:13:15.2138568Z   62 !== 0
+2026-12-02T19:13:15.2138756Z   
+2026-12-02T19:13:15.2139259Z       at TestContext.<anonymous> (file:///D:/a/Projeto-Hermes/Projeto-Hermes/tests/v05-b2-c-revisao.test.mjs:53:10)
+2026-12-02T19:13:15.2139901Z       at async Test.run (node:internal/test_runner/test:932:9)
+2026-12-02T19:13:15.2140428Z       at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+2026-12-02T19:13:15.2140870Z     generatedMessage: false,
+2026-12-02T19:13:15.2141143Z     code: 'ERR_ASSERTION',
+2026-12-02T19:13:15.2141388Z     actual: 62,
+2026-12-02T19:13:15.2141596Z     expected: 0,
+2026-12-02T19:13:15.2141847Z     operator: 'strictEqual'
+2026-12-02T19:13:15.2142095Z   }
+2026-12-02T19:13:15.2721849Z ##[error]Process completed with exit code 1.
+2026-12-02T19:13:15.2970567Z Post job cleanup.
+2026-12-02T19:13:15.4908362Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-02T19:13:15.5346506Z git version 2.56.1.windows.1
+2026-12-02T19:13:15.5424100Z Temporarily overriding HOME='D:\a\_temp\3e9d17c1-cf36-4301-8cee-170aeedb96c1' before making global git config changes
+2026-12-02T19:13:15.5425523Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T19:13:15.5440002Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Projeto-Hermes\Projeto-Hermes
+2026-12-02T19:13:15.5835201Z Removing SSH command configuration
+2026-12-02T19:13:15.5846664Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:13:15.6239867Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-02T19:13:16.1948223Z Removing HTTP extra header
+2026-12-02T19:13:16.1959669Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:13:16.2375693Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-02T19:13:16.8288840Z Removing includeIf entries pointing to credentials config files
+2026-12-02T19:13:16.8300309Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:13:16.8692033Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T19:13:17.4474921Z Cleaning up orphan processes
