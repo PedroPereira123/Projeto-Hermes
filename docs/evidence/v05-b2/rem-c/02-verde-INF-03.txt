@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: INF-03: uma segunda recuperação completa no instante em que a primeira vai remover a trava obsoleta não produz dois donos
+ok 1 - INF-03: uma segunda recuperação completa no instante em que a primeira vai remover a trava obsoleta não produz dois donos
+  ---
+  duration_ms: 10.888137
+  type: 'test'
+  ...
+# Subtest: INF-03: recuperação que termina entre a leitura da trava obsoleta e a trava de recuperação da outra faz a outra recusar sem tocar a trava nova
+ok 2 - INF-03: recuperação que termina entre a leitura da trava obsoleta e a trava de recuperação da outra faz a outra recusar sem tocar a trava nova
+  ---
+  duration_ms: 3.298491
+  type: 'test'
+  ...
+# Subtest: INF-03: com a trava de recuperação detida, outra recuperação é recusada ("em andamento") e a trava principal não é tocada
+ok 3 - INF-03: com a trava de recuperação detida, outra recuperação é recusada ("em andamento") e a trava principal não é tocada
+  ---
+  duration_ms: 2.362269
+  type: 'test'
+  ...
+# Subtest: INF-03: aquisição comum durante a recuperação (depois de remover a obsoleta) vence; a recuperação recusa sem remover a trava nova
+ok 4 - INF-03: aquisição comum durante a recuperação (depois de remover a obsoleta) vence; a recuperação recusa sem remover a trava nova
+  ---
+  duration_ms: 3.209791
+  type: 'test'
+  ...
+# Subtest: INF-03: trava de recuperação obsoleta (processo morto), de outro host ou ilegível: recusa conservadora com procedimento manual; nada é removido
+ok 5 - INF-03: trava de recuperação obsoleta (processo morto), de outro host ou ilegível: recusa conservadora com procedimento manual; nada é removido
+  ---
+  duration_ms: 8.807777
+  type: 'test'
+  ...
+# Subtest: INF-03: trava principal vazia é tratada como OCUPADA (nunca "remova manualmente"), com ou sem recuperação
+ok 6 - INF-03: trava principal vazia é tratada como OCUPADA (nunca "remova manualmente"), com ou sem recuperação
+  ---
+  duration_ms: 2.798254
+  type: 'test'
+  ...
+# Subtest: INF-03: falhas injetadas de link, write e unlink: erro relatado, trava obsoleta preservada, sem trava de recuperação nem temporários
+ok 7 - INF-03: falhas injetadas de link, write e unlink: erro relatado, trava obsoleta preservada, sem trava de recuperação nem temporários
+  ---
+  duration_ms: 3.409442
+  type: 'test'
+  ...
+# Subtest: INF-03: sem hard link (EPERM no link) a trava é criada por "wx" com conteúdo completo; falha de write no fallback não deixa trava vazia
+ok 8 - INF-03: sem hard link (EPERM no link) a trava é criada por "wx" com conteúdo completo; falha de write no fallback não deixa trava vazia
+  ---
+  duration_ms: 1.975674
+  type: 'test'
+  ...
+# Subtest: INF-03: liberação não engole falha de remoção e nunca remove trava alheia
+ok 9 - INF-03: liberação não engole falha de remoção e nunca remove trava alheia
+  ---
+  duration_ms: 3.025681
+  type: 'test'
+  ...
+# Subtest: INF-03: falha ao liberar a trava de recuperação desfaz a aquisição (libera a principal) e relata
+ok 10 - INF-03: falha ao liberar a trava de recuperação desfaz a aquisição (libera a principal) e relata
+  ---
+  duration_ms: 2.653339
+  type: 'test'
+  ...
+# Subtest: INF-03: a pasta removida entre a criação e a publicação (limpeza de outra operação) é recriada e a aquisição segue
+ok 11 - INF-03: a pasta removida entre a criação e a publicação (limpeza de outra operação) é recriada e a aquisição segue
+  ---
+  duration_ms: 2.895461
+  type: 'test'
+  ...
+# Subtest: INF-03 (processos reais): recuperação pausada antes de remover a trava obsoleta; a outra recuperação é recusada; exatamente um dono
+ok 12 - INF-03 (processos reais): recuperação pausada antes de remover a trava obsoleta; a outra recuperação é recusada; exatamente um dono
+  ---
+  duration_ms: 122.946361
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 228.397834

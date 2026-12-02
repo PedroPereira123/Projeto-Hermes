@@ -1,0 +1,78 @@
+TAP version 13
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INF-01: withInstanceLock existe e é exportada (interface R1)
+ok 1 - INF-01: withInstanceLock existe e é exportada (interface R1)
+  ---
+  duration_ms: 0.742717
+  type: 'test'
+  ...
+# Subtest: INF-01: restore para pasta inexistente cria a pasta e segura a trava até instalar; servidor e outro restore são recusados nesse intervalo
+ok 2 - INF-01: restore para pasta inexistente cria a pasta e segura a trava até instalar; servidor e outro restore são recusados nesse intervalo
+  ---
+  duration_ms: 415.662423
+  type: 'test'
+  ...
+# Subtest: INF-01: restore recusado para pasta inexistente não deixa pasta, nem pasta vazia, nem ancestrais criados
+ok 3 - INF-01: restore recusado para pasta inexistente não deixa pasta, nem pasta vazia, nem ancestrais criados
+  ---
+  duration_ms: 187.089498
+  type: 'test'
+  ...
+# Subtest: INF-01: withInstanceLock({createIfMissing}) remove só pastas criadas por ela e só se vazias; preserva conteúdo; sem createIfMissing recusa sem criar
+ok 4 - INF-01: withInstanceLock({createIfMissing}) remove só pastas criadas por ela e só se vazias; preserva conteúdo; sem createIfMissing recusa sem criar
+  ---
+  duration_ms: 6.670603
+  type: 'test'
+  ...
+# Subtest: INF-01: falha ao adquirir a trava numa pasta criada pela operação remove a pasta e relata o erro
+ok 5 - INF-01: falha ao adquirir a trava numa pasta criada pela operação remove a pasta e relata o erro
+  ---
+  duration_ms: 2.228231
+  type: 'test'
+  ...
+# Subtest: INF-02: reset-password com servidor ativo é recusado e não altera o banco
+ok 6 - INF-02: reset-password com servidor ativo é recusado e não altera o banco
+  ---
+  duration_ms: 346.883214
+  type: 'test'
+  ...
+# Subtest: INF-02: reset-password durante uma restauração em andamento é recusado (nenhuma escrita no banco que será substituído)
+ok 7 - INF-02: reset-password durante uma restauração em andamento é recusado (nenhuma escrita no banco que será substituído)
+  ---
+  duration_ms: 288.692184
+  type: 'test'
+  ...
+# Subtest: INF-02: sem servidor, reset-password funciona, segura a trava só durante a operação e a libera
+ok 8 - INF-02: sem servidor, reset-password funciona, segura a trava só durante a operação e a libera
+  ---
+  duration_ms: 330.025317
+  type: 'test'
+  ...
+# Subtest: INF-02: reset-password em pasta de dados inexistente recusa sem criar pasta nem banco
+ok 9 - INF-02: reset-password em pasta de dados inexistente recusa sem criar pasta nem banco
+  ---
+  duration_ms: 66.347447
+  type: 'test'
+  ...
+# Subtest: INF-02: verify <arquivo> apontando para o banco ativo da instância usa a trava (recusa com servidor ativo)
+ok 10 - INF-02: verify <arquivo> apontando para o banco ativo da instância usa a trava (recusa com servidor ativo)
+  ---
+  duration_ms: 360.610896
+  type: 'test'
+  ...
+# Subtest: INF-01: restore-cifrado para pasta inexistente adquire a trava antes de decifrar e instalar; recusa (frase errada) não deixa a pasta
+ok 11 - INF-01: restore-cifrado para pasta inexistente adquire a trava antes de decifrar e instalar; recusa (frase errada) não deixa a pasta
+  ---
+  duration_ms: 1557.982452
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3631.707191
