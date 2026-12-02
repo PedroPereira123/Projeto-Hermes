@@ -1,0 +1,52 @@
+TAP version 13
+# (node:25910) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R-12: papel que pode escrever na coleção recebe conflito "excluído" (não 403), em toda coleção com escritores
+ok 1 - R-12: papel que pode escrever na coleção recebe conflito "excluído" (não 403), em toda coleção com escritores
+  ---
+  duration_ms: 114.561329
+  type: 'test'
+  ...
+# Subtest: R-12: sem papel no projeto, registro excluído e projeto inexistente respondem 404 idêntico (nada vaza)
+ok 2 - R-12: sem papel no projeto, registro excluído e projeto inexistente respondem 404 idêntico (nada vaza)
+  ---
+  duration_ms: 58.489936
+  type: 'test'
+  ...
+# Subtest: R-12: o conflito não grava nada que o papel não poderia escrever (observador, agente, campo proibido ou desconhecido)
+not ok 3 - R-12: o conflito não grava nada que o papel não poderia escrever (observador, agente, campo proibido ou desconhecido)
+  ---
+  duration_ms: 53.562689
+  type: 'test'
+  location: '/home/user/wt/d-r11-r12/tests/v05-b2-d-deleted-record.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    collaborator approvals status => {"status":"conflict","conflicts":[{"id":"conf-131e9cda-44df-4874-bc97-5e3f1625dc7f","collection":"approvals","project":"atlas","key":"excluido-xyz","reason":"excluído","fields":["status"]}],"revision":1}
+    
+    'conflict' !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 'conflict'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/d-r11-r12/tests/v05-b2-d-deleted-record.test.mjs:72:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R-12: a reaplicação do conflito de um registro excluído não recria nem grava além do papel
+ok 4 - R-12: a reaplicação do conflito de um registro excluído não recria nem grava além do papel
+  ---
+  duration_ms: 39.279673
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 329.519983

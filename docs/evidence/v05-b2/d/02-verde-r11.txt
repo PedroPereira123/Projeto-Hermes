@@ -1,0 +1,36 @@
+TAP version 13
+# (node:25261) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-18: conta desativada sem confirmação é recusada, continua desativada e a senha não muda
+ok 1 - AC-18: conta desativada sem confirmação é recusada, continua desativada e a senha não muda
+  ---
+  duration_ms: 32.718122
+  type: 'test'
+  ...
+# Subtest: AC-18: com {reativar: true} a senha muda, a conta é reativada e a auditoria registra a reativação
+ok 2 - AC-18: com {reativar: true} a senha muda, a conta é reativada e a auditoria registra a reativação
+  ---
+  duration_ms: 35.828546
+  type: 'test'
+  ...
+# Subtest: AC-18: conta ativa mantém o comportamento atual, com ou sem a opção
+ok 3 - AC-18: conta ativa mantém o comportamento atual, com ou sem a opção
+  ---
+  duration_ms: 35.265387
+  type: 'test'
+  ...
+# Subtest: AC-18: no CLI, a conta desativada só é reativada com --reativar documentado no uso
+ok 4 - AC-18: no CLI, a conta desativada só é reativada com --reativar documentado no uso
+  ---
+  duration_ms: 227.732003
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 392.874382

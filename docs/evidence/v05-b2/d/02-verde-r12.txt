@@ -1,0 +1,36 @@
+TAP version 13
+# (node:26021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R-12: papel que pode escrever na coleção recebe conflito "excluído" (não 403), em toda coleção com escritores
+ok 1 - R-12: papel que pode escrever na coleção recebe conflito "excluído" (não 403), em toda coleção com escritores
+  ---
+  duration_ms: 110.062854
+  type: 'test'
+  ...
+# Subtest: R-12: sem papel no projeto, registro excluído e projeto inexistente respondem 404 idêntico (nada vaza)
+ok 2 - R-12: sem papel no projeto, registro excluído e projeto inexistente respondem 404 idêntico (nada vaza)
+  ---
+  duration_ms: 48.866919
+  type: 'test'
+  ...
+# Subtest: R-12: o conflito não grava nada que o papel não poderia escrever (observador, agente, campo proibido ou desconhecido)
+ok 3 - R-12: o conflito não grava nada que o papel não poderia escrever (observador, agente, campo proibido ou desconhecido)
+  ---
+  duration_ms: 63.978113
+  type: 'test'
+  ...
+# Subtest: R-12: a reaplicação do conflito de um registro excluído não recria nem grava além do papel
+ok 4 - R-12: a reaplicação do conflito de um registro excluído não recria nem grava além do papel
+  ---
+  duration_ms: 48.219658
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 327.848066

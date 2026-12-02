@@ -238,7 +238,17 @@ export function openRepository(file, {now = Date.now} = {}) {
             versions[id] = version
           } else if (op.type === 'update') {
             if (!current) {
-              decide(op, null, null)
+              // R-12: o registro foi excluído em paralelo. Quem tem papel no projeto recebe conflito, mas só se a edição
+              // enviada seria permitida a esse papel sobre o registro como ele o viu (antes -> depois): o conflito não
+              // grava nem guarda o que o papel não poderia escrever. Sem papel, o verificador responde 404 como se o
+              // projeto não existisse. Só a autorização é consultada; nada daqui é gravado como alteração.
+              const seen = {}, wanted = {}
+              for (const [name, change] of Object.entries(op.fields)) {
+                if (!change || typeof change !== 'object') continue
+                if ('before' in change) seen[name] = change.before
+                if ('after' in change) wanted[name] = change.after
+              }
+              authorize?.(op, seen, wanted)
               conflicts.push({op, reason: 'excluído', fields: Object.keys(op.fields), details: name => ({base: op.fields[name].before, theirs: undefined, mine: op.fields[name].after})})
               continue
             }

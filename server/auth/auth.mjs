@@ -128,13 +128,17 @@ export function createAuth(repo, {now = Date.now, setupCode, scryptCost = 32768}
     revokeAll(userId, keepSession)
     audit(userId, 'password_changed')
   }
-  async function resetPassword(username, password) {
-    const row = repo.one('SELECT id, kind FROM users WHERE username = ?', username)
+  // Conta desativada só é redefinida (e reativada) com confirmação explícita: {reativar: true} (R-11).
+  async function resetPassword(username, password, {reativar = false} = {}) {
+    const row = repo.one('SELECT id, kind, disabled_at FROM users WHERE username = ?', username)
     if (!row || row.kind !== 'human') throw fail(404, 'not_found', 'Usuário inexistente.')
+    const reactivate = !!row.disabled_at
+    if (reactivate && reativar !== true) throw fail(409, 'account_disabled', 'A conta está desativada. Redefinir a senha também a reativaria: confirme com a opção explícita de reativação (--reativar). Nada foi alterado.')
     checkPassword(password)
     repo.run('UPDATE users SET password_hash = ?, disabled_at = NULL WHERE id = ?', await hash(password), row.id)
     revokeAll(row.id)
     audit(row.id, 'password_reset', 'comando local')
+    if (reactivate) audit(row.id, 'user_reactivated', 'comando local: reset-password --reativar')
   }
 
   function disable(userId) {
