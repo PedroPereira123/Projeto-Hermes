@@ -24,9 +24,12 @@ const temp = async t => {
 const binding = directory => ({directory, roots: ['vault'], projects: ['atlas']})
 
 test('AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho', async t => {
-  const root = await temp(t), cwd = await temp(t), before = process.cwd()
-  process.chdir(cwd)
+  // CI 46948463758 (Windows): os hooks t.after rodam na ordem de registro; a restauração do diretório de trabalho precisa
+  // vir ANTES da remoção das pastas, senão o Windows recusa apagar a pasta que ainda é o cwd do processo (EBUSY).
+  const before = process.cwd()
   t.after(() => process.chdir(before))
+  const root = await temp(t), cwd = await temp(t)
+  process.chdir(cwd)
   const env = {ATLAS_INSTANCE_ROOT: root, ATLAS_DATA_DIR: path.join('ssd', 'dados')}
   assert.equal(dataDirectory(env), path.join(root, 'ssd', 'dados'))
   assert.equal(readConfig(env).dataDir, path.join(root, 'ssd', 'dados'))

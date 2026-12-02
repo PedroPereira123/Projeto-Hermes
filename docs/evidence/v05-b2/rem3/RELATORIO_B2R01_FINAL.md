@@ -39,3 +39,15 @@ Os contratos independentes do Codex também passam a `--import` caminhos absolut
 ## CI do PR-A (`813dac7`, congelado)
 
 Para `813dac7` não existe check suite do GitHub Actions (só Vercel, Sentry e Claude, em fila). O push de 17:36 UTC ocorreu durante o incidente do GitHub "Incident with Webhooks and Actions" (aberto 16:26 UTC, ainda "investigating" às 18:53 UTC; "some Actions workflow runs may be delayed or fail to start"). O push posterior do PR-B (`e61f5d4`) gerou run normalmente (46939324436, 18:22 UTC). Sem alterar o candidato, o run do PR-A depende de o GitHub processar o trabalho pausado ou de uma ação do proprietário no PR (reabrir); o implementador não fecha/reabre PR para disparar CI. A branch `b2/integracao-ab` não tem PR e o workflow só roda em PR para a `main` ou push na `main`: o CI do combinado só existirá quando o PR-B for atualizado sobre a `main` com o PR-A (estratégia já registrada).
+
+## Falhas do CI no Windows reveladas pelo run 46948463758 (PR-B `7c00a14`)
+
+Com o `--import` corrigido, os jobs Windows passaram a executar testes que antes nunca chegavam a rodar (tempo esgotado e erro de módulo nas rodadas anteriores). O Linux passou nas três versões. No Windows (Node 22.13 e 24), três testes do PR-B falharam; as causas são **de teste**, comprovadas pelo log (`11-ci-46948463758-windows-*.txt`):
+
+| Teste | Causa | Correção |
+|---|---|---|
+| AC-20 "ATLAS_DATA_DIR relativo resolve contra a raiz…" (`EBUSY rmdir`) | `t.after` roda na ordem de registro: a pasta usada como `cwd` era removida antes de restaurar o `cwd`; o Windows não remove o diretório atual do processo | restauração do `cwd` registrada antes da criação das pastas |
+| INF-07 "servidor real com raiz relativa…" (`notStrictEqual`) | temporário em `C:` e repositório em `D:`: `path.relative` entre unidades devolve caminho absoluto, e a premissa "raiz relativa" se desfaz | pasta-alvo na mesma unidade do repositório (irmã dele), com asserção explícita de que a raiz é relativa |
+| A-08 "a trava nunca é visível vazia…" (`62 !== 0`) | o leitor contava como "vazia" qualquer erro diferente de `ENOENT`, inclusive erros transitórios de compartilhamento do Windows ao ler um arquivo em remoção | classificação: vazio e parcial continuam proibidos em qualquer sistema; erro inesperado reprova; `EPERM`/`EBUSY`/`EACCES` só aceitos no Windows e contados no log (`t.diagnostic`), para o CI comprovar a natureza dos 62 eventos |
+
+Nenhuma expectativa de conteúdo foi relaxada nem houve aumento de tempo. Verde no Node 22.13.0, 24.23.0 e 26.14.0 (`12-verde-testes-windows-node*.txt`); a prova no Windows é o CI do novo head. **Risco residual registrado:** se um leitor da trava no produto receber `EPERM` transitório no Windows durante uma aquisição concorrente, a operação é recusada com esse erro (lado seguro, diagnóstico menos claro); não altera a exclusão.
