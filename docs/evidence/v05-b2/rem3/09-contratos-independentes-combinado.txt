@@ -1,0 +1,172 @@
+TAP version 13
+# (node:18037) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: combinação: backup cifrado e restauração preservam metadados de agente no caminho sob trava
+ok 1 - combinação: backup cifrado e restauração preservam metadados de agente no caminho sob trava
+  ---
+  duration_ms: 1963.262921
+  type: 'test'
+  ...
+# (node:18038) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: C4/C6: remover associação de supervisão retira a autoridade de registro próprio
+ok 2 - C4/C6: remover associação de supervisão retira a autoridade de registro próprio
+  ---
+  duration_ms: 192.635245
+  type: 'test'
+  ...
+# Subtest: C3/DA-04: autenticação do núcleo identifica a mesma conta com credenciais distintas, sem conceder papel no outro projeto
+ok 3 - C3/DA-04: autenticação do núcleo identifica a mesma conta com credenciais distintas, sem conceder papel no outro projeto
+  ---
+  duration_ms: 234.665635
+  type: 'test'
+  ...
+# (node:18040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verify padrão respeita a trava escritora e a conserva byte a byte
+ok 4 - verify padrão respeita a trava escritora e a conserva byte a byte
+  ---
+  duration_ms: 112.782692
+  type: 'test'
+  ...
+# Subtest: backup cifrado recusa destino existente e preserva artefato anterior
+ok 5 - backup cifrado recusa destino existente e preserva artefato anterior
+  ---
+  duration_ms: 38.183135
+  type: 'test'
+  ...
+# Subtest: restauração cifrada válida entrega SQLite íntegro e guarda o original
+ok 6 - restauração cifrada válida entrega SQLite íntegro e guarda o original
+  ---
+  duration_ms: 845.858961
+  type: 'test'
+  ...
+# (node:18089) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: migração e reabertura preservam todas as linhas e colunas publicadas: db-v0.4.0.db
+ok 7 - migração e reabertura preservam todas as linhas e colunas publicadas: db-v0.4.0.db
+  ---
+  duration_ms: 40.728747
+  type: 'test'
+  ...
+# Subtest: migração e reabertura preservam todas as linhas e colunas publicadas: db-b1-5bfad90.db
+ok 8 - migração e reabertura preservam todas as linhas e colunas publicadas: db-b1-5bfad90.db
+  ---
+  duration_ms: 34.615693
+  type: 'test'
+  ...
+# Subtest: cadeia acíclica de retomada preserva a sessão mais recente em aberto
+ok 9 - cadeia acíclica de retomada preserva a sessão mais recente em aberto
+  ---
+  duration_ms: 1.477999
+  type: 'test'
+  ...
+# Subtest: validação de integridade rejeita ciclos indiretos na cadeia de retomada
+ok 10 - validação de integridade rejeita ciclos indiretos na cadeia de retomada
+  ---
+  duration_ms: 0.245436
+  type: 'test'
+  ...
+# Subtest: Learning Log nasce candidato ou é recusado antes de persistir (C5)
+ok 11 - Learning Log nasce candidato ou é recusado antes de persistir (C5)
+  ---
+  duration_ms: 80.111943
+  type: 'test'
+  ...
+# Subtest: R2: uma cadeia longa com o mesmo proprietário admite rótulos distintos e mantém a projeção por projeto
+ok 12 - R2: uma cadeia longa com o mesmo proprietário admite rótulos distintos e mantém a projeção por projeto
+  ---
+  duration_ms: 38.962539
+  type: 'test'
+  ...
+# Subtest: R7: sessão legada sem dono permanece válida; retomada por dono não adota o legado
+ok 13 - R7: sessão legada sem dono permanece válida; retomada por dono não adota o legado
+  ---
+  duration_ms: 0.377769
+  type: 'test'
+  ...
+# Subtest: R7: a configuração altera a projeção de presença e preserva estado e proprietário
+ok 14 - R7: a configuração altera a projeção de presença e preserva estado e proprietário
+  ---
+  duration_ms: 0.394195
+  type: 'test'
+  ...
+# (node:18111) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R1 no combinado: emissão e redefinição recusadas sob a mesma trava, sem tocar no SQLite
+ok 15 - R1 no combinado: emissão e redefinição recusadas sob a mesma trava, sem tocar no SQLite
+  ---
+  duration_ms: 472.022666
+  type: 'test'
+  ...
+# Subtest: E2-05 e E2-06: prioridade do diagnóstico e alias de banco fechado
+ok 16 - E2-05 e E2-06: prioridade do diagnóstico e alias de banco fechado
+  ---
+  duration_ms: 222.635904
+  type: 'test'
+  ...
+# (node:18139) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R1: serviço mantém a mesma trava ao esperar a conclusão do trabalho
+ok 17 - R1: serviço mantém a mesma trava ao esperar a conclusão do trabalho
+  ---
+  duration_ms: 9.01266
+  type: 'test'
+  ...
+# Subtest: R4: backup normal preserva todos os bytes quando a escrita aceita apenas partes
+ok 18 - R4: backup normal preserva todos os bytes quando a escrita aceita apenas partes
+  ---
+  duration_ms: 932.939871
+  type: 'test'
+  ...
+# Subtest: R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+ok 19 - R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+  ---
+  duration_ms: 161.049398
+  type: 'test'
+  ...
+# Subtest: falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+ok 20 - falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+  ---
+  duration_ms: 165.672181
+  type: 'test'
+  ...
+# Subtest: falha síncrona de escuta encerra SQLite antes de liberar a trava
+ok 21 - falha síncrona de escuta encerra SQLite antes de liberar a trava
+  ---
+  duration_ms: 200.839478
+  type: 'test'
+  ...
+# Subtest: falha na inicialização preserva erro original se o fechamento tem sucesso
+ok 22 - falha na inicialização preserva erro original se o fechamento tem sucesso
+  ---
+  duration_ms: 141.742877
+  type: 'test'
+  ...
+# Subtest: falha na inicialização preserva erro original e retém trava se fechar também falhar
+ok 23 - falha na inicialização preserva erro original e retém trava se fechar também falhar
+  ---
+  duration_ms: 115.139455
+  type: 'test'
+  ...
+# Subtest: SIGTERM normal fecha SQLite antes de soltar a trava
+ok 24 - SIGTERM normal fecha SQLite antes de soltar a trava
+  ---
+  duration_ms: 140.634657
+  type: 'test'
+  ...
+# Subtest: SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+ok 25 - SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+  ---
+  duration_ms: 149.140222
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2782.229509

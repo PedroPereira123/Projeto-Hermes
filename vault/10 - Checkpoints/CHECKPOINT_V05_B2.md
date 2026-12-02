@@ -81,3 +81,13 @@ Só o integrador mescla nas branches de PR, em ordem de dependência: PR-A ← D
 - Condições: G1 integral (credenciais restauradas) e G3 (resíduos e volume cifrado).
 - Interrupção operacional: as quatro frentes pararam uma vez por limite de uso da API e foram retomadas sem perda.
 - **Próximo:** CI integral nos SHAs finais; reauditoria dirigida; merge só por decisão do proprietário (#14, #16, #17 com a resolução do combinado).
+
+## Reauditorias do Codex e encerramento de B2R-01 (2026-12-02)
+
+- Reauditoria `11bb7ac`: PR-A **APTO COM RESSALVAS** (sujeito a CI); PR-B e combinado NÃO APTOS (B2R-01; B2R-02 baixa).
+- Segunda reauditoria `fa68c01`: B2R-02 resolvido; B2R-01 restante em 01a, 01b, 01c.
+- Encerramento: contrato único de encerramento da persistência (`server/persistence/closing.mjs`); trava liberada só em `not-opened` ou `closed`. Correções de CI (Windows `--import`; teste do checkpoint no Node 22.13.0). Relatório: `docs/evidence/v05-b2/rem3/RELATORIO_B2R01_FINAL.md`; reauditoria: `vault/09 - Handoffs/HANDOFF_REAUDIT3_V05_B2.md`.
+- SHAs: **PR-A `813dac7` (congelado)** · **PR-B `7c00a14`** · **combinado: head de `b2/integracao-ab`**.
+- Homologação local: PR-B 652/652 e combinado 752/752 no Node 22.13.0, 24.23.0, 26.14.0 e no sistema (`CI=1`, concorrência 2); contratos independentes 12/12 (PR-B) e 25/25 (combinado); navegador 37/37 e smoke nos dois.
+- CI do PR-A: sem run do Actions para `813dac7` (incidente do GitHub de 2026-12-02); depende do processamento pendente do GitHub ou de ação do proprietário no PR.
+- **Próximo:** CI do PR-B no SHA `7c00a14`; reauditoria dirigida; merge só por decisão do proprietário (#14, #16, #17 com a resolução do combinado).

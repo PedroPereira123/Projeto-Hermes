@@ -1,0 +1,2 @@
+saída=1 trava=ausente banco=ausente
+Não foi possível abrir o Hermes: ATLAS_PRESENCE_MINUTES aceita minutos inteiros de 1 a 1440.
