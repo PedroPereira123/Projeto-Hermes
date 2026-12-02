@@ -1,7 +1,7 @@
 // Portfólio, visão geral, agentes, aprovações e central de integrações.
-import {store, app, esc, url, link, button, data, tag, panel, head, empty, row, fields, bullets, options, date, dateTime, modal, team, nodeOf, nodeTitle, nodeLink, own, kids, metric, pct, label, agentName, agents, segments, docRows, decisionRows, projectOf, I, connectionTimes} from './core.mjs'
+import {store, app, esc, url, link, button, data, tag, panel, head, empty, row, fields, bullets, options, date, dateTime, modal, team, nodeOf, nodeTitle, nodeLink, own, kids, metric, pct, label, agentName, agents, isShownAgent, segments, docRows, decisionRows, projectOf, I, connectionTimes} from './core.mjs'
 import {art, terrain} from '../art.mjs'
-import {OPEN_APPROVAL, agentState} from '../domain/ops.mjs'
+import {OPEN_APPROVAL, agentState, agentRef, runLabel, runPresence, PRESENCE} from '../domain/ops.mjs'
 import {nextActions} from '../domain/actions.mjs'
 import {descendants} from '../domain/progress.mjs'
 import {TARGETS, DEFAULT_MAPPING} from '../domain/sync.mjs'
@@ -63,12 +63,25 @@ export function quickSummary(pid) {
 }
 
 export function agentsPage() {
-  const ids = [...new Set([...(app.project.team || []), ...own('agentRuns').map(r => r.agent)])]
-  const runView = r => '<details class="run"><summary>' + esc(r.objective) + ' · ' + ({started: 'Iniciada', interrupted: 'Interrompida', finished: 'Concluída'}[r.state] || esc(r.state)) + (r.demo ? ' <small>(demonstrativo)</small>' : '') + '</summary>' + fields([['ID', esc(r.id)], ['Atividade', nodeLink(r.node)], ['Início', dateTime(r.start)], ['Fim', dateTime(r.end)], ['Contexto utilizado', r.context.map(id => link('docs', esc(id), id, 'textlink')).join(', ') || '—'], ['Ações', bullets(r.actions)], ['Artefatos', bullets(r.artifacts)], ['Erros', bullets(r.errors)], ['Evidências', bullets(r.evidence)], ['Handoff', r.handoff ? link('docs', 'Abrir', r.handoff, 'textlink') : '—']]) + '</details>'
-  return head(app.project.name, 'Agentes de IA', 'Estados derivados de registros. Nenhum agente real está conectado nem em execução.') +
-    '<div class="columns">' + ids.filter(i => agents[i]).map(i => {
-      const a = agents[i], state = agentState(app.s, i, app.p), tasks = own('nodes').filter(n => n.agent === i && !kids(n.id).length), runs = own('agentRuns').filter(r => r.agent === i)
-      return panel(team([i]) + ' ' + a[0], tag(state.label) + (state.demo ? ' <small>com base em registro demonstrativo</small>' : '') + '<p>' + a[1] + ' · ' + a[2] + '</p><details><summary>Atividades atribuídas (' + tasks.length + ')</summary>' + tasks.map(n => row('road', n.title, label(n), n.id)).join('') + '</details><h3>Sessões (AgentRun)</h3>' + (runs.map(runView).join('') || empty('Nenhuma sessão registrada.')) + (tasks.length ? button('handoff', 'Preparar handoff →', 'btn', data('val', tasks.find(n => n.id === state.run?.node)?.id || tasks[0].id) + ' ' + data('agent', a[1])) : ''))
+  const ids = [...new Set([...(app.project.team || []), ...own('agentRuns').map(r => r.agent)])].filter(isShownAgent)
+  const now = Date.now()
+  // Presença derivada do último sinal recebido pelo servidor; sem sinal, desconhecida, e a sessão continua no estado registrado.
+  const presence = r => {
+    const value = runPresence(r, now)
+    if (value === 'closed') return ''
+    if (value === 'active') return ' · Presença: ' + PRESENCE.active
+    return ' · Presença: ' + PRESENCE.unknown + ' (' + (r.lastSignal ? 'sem sinal desde ' + esc(dateTime(r.lastSignal)) : 'nenhum sinal registrado') + '; a sessão não foi encerrada)'
+  }
+  const runView = r => '<details class="run"><summary>' + esc(r.objective || 'Sessão sem objetivo') + ' · ' + esc(runLabel(r.state)) + presence(r) + (r.demo ? ' <small>(demonstrativo)</small>' : '') + '</summary>' + fields([['ID', esc(r.id)], ['Atividade', nodeLink(r.node)], ['Início', esc(dateTime(r.start))], ['Fim', esc(dateTime(r.end))],
+    ['Sessão anterior (retomada)', r.predecessor ? esc(r.predecessor) : '—'], ['Último sinal recebido', r.lastSignal ? esc(dateTime(r.lastSignal)) : 'Nenhum registrado'], r.declaredAt ? ['Data declarada pelo agente', esc(r.declaredAt)] : null,
+    ['Contexto utilizado', (r.context || []).map(id => link('docs', esc(id), id, 'textlink')).join(', ') || '—'], ['Ações', bullets(r.actions)], ['Artefatos', bullets(r.artifacts)], ['Erros', bullets(r.errors)], ['Evidências', bullets(r.evidence)], ['Handoff', r.handoff ? link('docs', 'Abrir', r.handoff, 'textlink') : '—']]) + '</details>'
+  return head(app.project.name, 'Agentes de IA', 'Estados derivados de registros. A presença vem do último sinal recebido; sem sinal recente, ela é desconhecida e a sessão não é encerrada.') +
+    '<div class="columns">' + ids.map(i => {
+      const ref = agentRef(i), a = ref.kind === 'demo' ? agents[ref.index] : null
+      const state = agentState(app.s, i, app.p), tasks = own('nodes').filter(n => n.agent === i && !kids(n.id).length), runs = own('agentRuns').filter(r => r.agent === i)
+      const about = a ? '<p>' + esc(a[1] + ' · ' + a[2]) + ' · catálogo demonstrativo, sem conta</p>' : '<p>Identidade de agente (conta do Hermes) · <small>' + esc(i) + '</small></p>'
+      const overlap = state.overlap ? '<p class="empty" role="note">' + state.runs.length + ' sessões abertas ao mesmo tempo neste projeto: confira se há sobreposição de trabalho.</p>' : ''
+      return panel(team([i]) + ' ' + esc(agentName(i)), tag(state.label) + (state.demo ? ' <small>com base em registro demonstrativo</small>' : '') + about + overlap + '<details><summary>Atividades atribuídas (' + tasks.length + ')</summary>' + tasks.map(n => row('road', n.title, label(n), n.id)).join('') + '</details><h3>Sessões (AgentRun)</h3>' + (runs.map(runView).join('') || empty('Nenhuma sessão registrada.')) + (tasks.length ? button('handoff', 'Preparar handoff →', 'btn', data('val', tasks.find(n => n.id === state.run?.node)?.id || tasks[0].id) + ' ' + data('agent', a ? a[1] : '')) : ''))
     }).join('') + '</div>' + (ids.length ? '' : empty('Nenhum agente atribuído a este projeto.'))
 }
 
