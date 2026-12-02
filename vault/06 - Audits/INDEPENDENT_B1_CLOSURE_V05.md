@@ -1,6 +1,6 @@
 # Parecer de encerramento da auditoria B1
 
-**Parecer técnico — APTO COM RESSALVAS para G1 parcial: núcleo. A homologação permanece pendente do CI integral. Não recomendo o merge do PR #13 enquanto o job de mutações do próprio SHA estiver pendente.** A recomendação técnica passa a ser favorável quando esse run concluir com sucesso no SHA avaliado. Os bloqueios de integridade F-01a e F-01b e a falha F-02a estão encerrados dentro da política DA-V05-B1-02.
+**Parecer conclusivo — APTO COM RESSALVAS para G1 parcial: núcleo. Recomendo a integração do PR #13 no SHA auditado.** O CI integral passou com 7/7 jobs e o proprietário aceitou a ressalva não bloqueante sobre a pasta vazia. F-01a, F-01b e F-02a estão encerrados no escopo da DA-V05-B1-02.
 
 ## Identidade
 
@@ -16,12 +16,12 @@ PR #13 aberto em `e8ace839d6d6fd2589e6eeeb921b60212a9af96c`. A revisão compara 
 
 A mudança de política substitui três premissas, preservando os arquivos e restringindo o filtro do runner aos títulos completos. A variante do contrato de restauração recusa a imagem dependente e verifica o destino. A de limpeza verifica a remoção após sucesso e recusa, sem depender de retentativas por mtime. A de gerações recusa o WAL antes da cópia. Os dois contratos F-02 originais continuam executados. Aceito a redução de escopo para o B1.
 
-## Ressalvas e pendência
+## Ressalvas aceitas e condição operacional
 
-- **Não bloqueante, confirmado:** falha de renomeação com destino existente preserva banco e auxiliares, sem deixar arquivo preparado nem cópia anterior órfã. Se a pasta de destino ainda não existe, a mesma falha deixa uma pasta vazia. Isso não altera dados SQLite, mas diverge da leitura literal de “destino como estava”. A limpeza da pasta recém-criada ou a documentação explícita desse efeito pode ser feita depois.
+- **Não bloqueante, confirmado:** falha de renomeação com destino existente preserva banco e auxiliares, sem deixar arquivo preparado nem cópia anterior órfã. Se a pasta de destino ainda não existe, a mesma falha deixa uma pasta vazia. Isso não altera dados SQLite, mas diverge da leitura literal de “destino como estava”. A limpeza da pasta recém-criada ou a documentação explícita desse efeito pode ser feita depois. O proprietário aceitou expressamente esse efeito residual em 2026-12-02.
 - **Não bloqueante, diagnóstico:** a CLI mostra relatório estruturado para falhas de inspeção, inclusive F-02a. A recusa por auxiliar no destino tem o marcador `destinationDependent` na API e uma mensagem textual na CLI. Erros de instalação também seguem o formato textual da CLI. Uniformizar esses casos é melhoria de interface.
 - **Dependente de B2:** exclusão operacional servidor × CLI. O operador precisa parar o servidor e usar banco parado ou backup autocontido. Recuperação de WAL e inspeção ativa permanecem fora do B1.
-- **Bloqueio de homologação:** a última consulta ao run [46798201309](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46798201309), no SHA exato, mostrou seis jobs aprovados e mutações em execução. Os dois Windows com Node 22.13.0 e 24 passaram, ao contrário do run 46796138330 no head anterior. A evidência de CI mais antiga não substitui o resultado final deste run.
+- **CI integral aprovado:** confirmei o run [46798201309](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46798201309) no SHA exato, com 7/7 jobs aprovados, incluindo os dois Windows, navegador e smoke e a campanha completa de mutações. O resultado final está em `ci-46798201309-final.json`. O registro anterior foi preservado como evidência da consulta em andamento.
 
 ## Testes
 
