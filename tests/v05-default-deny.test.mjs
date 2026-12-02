@@ -35,7 +35,10 @@ const BASE = {
   integrations: {p: 'p1', source: 'GitHub'},
   dependencies: {from: 'n1', to: 'n2', p: 'p1'},
   connections: {id: 'c1', p: 'p1'},
-  presets: {id: 'pr1', p: 'p1'}
+  presets: {id: 'pr1', p: 'p1'},
+  // B2: sem as funções de contexto (lookup, supervises), as travas relacionais negam ao agente (contrato C6).
+  supervision: {id: 'sv1', p: 'p1', targetAgent: 'u-supervisionado', kind: 'guidance'},
+  learningLog: {id: 'll1', p: 'p1', run: 'r1', curation: 'candidate'}
 }
 const op = (collection, type) => ({type, collection, project: 'p1', key: 'k'})
 // Expectativa = papéis da tabela, restritos pelas travas cuja condição vale no registro (avaliada por papel).

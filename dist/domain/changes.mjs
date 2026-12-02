@@ -1,5 +1,5 @@
 // Conjunto de alterações por registro e mesclagem por campo (ADR-V04-003). Sem rede nem DOM.
-export const COLLECTIONS = ['projects', 'nodes', 'docs', 'decisions', 'events', 'approvals', 'dependencies', 'evidence', 'integrations', 'milestones', 'agentRuns', 'snapshots', 'links', 'syncRuns', 'connections', 'presets']
+export const COLLECTIONS = ['projects', 'nodes', 'docs', 'decisions', 'events', 'approvals', 'dependencies', 'evidence', 'integrations', 'milestones', 'agentRuns', 'snapshots', 'links', 'syncRuns', 'connections', 'presets', 'supervision', 'learningLog']
 // O histórico só recebe acréscimos; estas listas guardam o mais recente primeiro.
 export const APPEND_ONLY = ['events']
 export const PREPENDED = ['events']

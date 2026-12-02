@@ -37,7 +37,13 @@ export const CONDITIONS = {
   githubMilestone: (current, next) => !!(current || next)?.externalId,
   githubDependency: (current, next) => (current || next)?.source === 'github' || next?.source === 'github',
   runClosed: current => !!current && (current.state === 'finished' || !!current.end),
-  runOfAnotherAgent: (current, next, {actor, role}) => role === 'agent' && (current || next)?.ownerAccount !== actor.userId
+  runOfAnotherAgent: (current, next, {actor, role}) => role === 'agent' && (current || next)?.ownerAccount !== actor.userId,
+  recordOfAnotherAccount: (current, next, {actor, role}) => role === 'agent' && current?.account !== actor.userId,
+  // B2 (contrato C6): sem as funções de contexto, negam (Default Deny).
+  notSupervisorOfTarget: (current, next, {actor, role, project, supervises}) => role === 'agent' &&
+    !(typeof supervises === 'function' && supervises(project, actor.userId, (current || next)?.targetAgent) === true),
+  learningOfAnotherAgent: (current, next, {actor, role, project, lookup}) => role === 'agent' &&
+    !(typeof lookup === 'function' && !!(next || current)?.run && lookup('agentRuns', project, (next || current).run)?.ownerAccount === actor.userId)
 }
 
 // Papéis que fazem alguma escrita na coleção (para o caso de alterar registro que sumiu: vira conflito).
@@ -56,6 +62,8 @@ const need = (roles, role, message) => { if (!roles.includes(role)) throw refuse
 export function authorizeChange(actor, roleOf, options = {}) {
   // O terceiro argumento já foi a origem; hoje só aceita {now}. Nenhuma origem dispensa a tabela (DA-03).
   const now = typeof options === 'object' && typeof options?.now === 'function' ? options.now : Date.now
+  const lookup = typeof options?.lookup === 'function' ? options.lookup : null
+  const supervises = typeof options?.supervises === 'function' ? options.supervises : null
   const stampValue = kind => kind === 'name' ? actor.name || actor.userId : kind === 'id' ? actor.userId : new Date(now()).toISOString()
   const stamps = map => Object.fromEntries(Object.entries(map).map(([field, kind]) => [field, stampValue(kind)]))
 
@@ -65,7 +73,7 @@ export function authorizeChange(actor, roleOf, options = {}) {
     if (op.collection === 'projects' && op.type === 'create' && !current && !actor.isOwner) throw denied('Só o proprietário cria projetos.')
     const rules = PERMISSIONS[op.collection]
     if (!rules || !SCHEMA[op.collection]) throw denied('Coleção não autorizada.')
-    const ctx = {actor, role}
+    const ctx = {actor, role, project: op.project, lookup, supervises}
     const locks = act => (rules.locks || []).filter(lock => lock.acts.includes(act) && CONDITIONS[lock.when](current, next, ctx))
 
     // Alteração de um registro que já não existe: só confere se o papel escreve na coleção (o repositório trata o conflito).
@@ -148,6 +156,13 @@ export function authorizeChange(actor, roleOf, options = {}) {
         else delete final[field]
       }
       if (!current && authorship.create) Object.assign(final, stamps(authorship.create))
+      // B2: carimbos que só valem quando o ato é de uma conta de agente (contratos C1 e C2). O sinal só é
+      // carimbado quando o ato tem efeito além dos carimbos, para não transformar um envio sem efeito em gravação.
+      if (role === 'agent') {
+        if (!current && authorship.agentCreate) Object.assign(final, stamps(authorship.agentCreate))
+        const effective = !current || [...new Set([...Object.keys(current), ...Object.keys(final)])].some(field => rules.fields[field] !== 'stamp' && moved(current, final, field))
+        if (authorship.agentSignal && effective) Object.assign(final, stamps(authorship.agentSignal))
+      }
       for (const [field, map] of Object.entries(authorship.set || {})) if (!empty(next[field]) && (!current || moved(current, next, field))) Object.assign(final, stamps(map))
       for (const [field, byValue] of Object.entries(authorship.become || {})) for (const [value, map] of Object.entries(byValue)) if (final[field] === value && current?.[field] !== value) Object.assign(final, stamps(map))
       for (const [field, entries] of Object.entries(added)) final[field] = [...(current[field] || []), ...entries.map(entry => ({...entry, ...stamps(authorship.historyEntry || {})}))]

@@ -35,7 +35,7 @@ export function metrics(s, id) {
 }
 
 export function seed() {
-  const s = {version: VERSION, projects: [], nodes: [], docs: [], decisions: [], events: [], approvals: [], dependencies: [], evidence: [], integrations: [], milestones: [], agentRuns: [], snapshots: [], links: [], syncRuns: [], connections: [], presets: []}
+  const s = {version: VERSION, projects: [], nodes: [], docs: [], decisions: [], events: [], approvals: [], dependencies: [], evidence: [], integrations: [], milestones: [], agentRuns: [], snapshots: [], links: [], syncRuns: [], connections: [], presets: [], supervision: [], learningLog: []}
   projects.forEach(([p, name, type, desc, color, code, team], i) => {
     s.projects.push({id: p, name, type, description: desc, color, code, team: [...team], origin: 'demo'})
     let leaf = 0, idx = 0

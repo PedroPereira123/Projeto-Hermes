@@ -16,10 +16,15 @@ import {temporaryRepository} from './helpers/v04.mjs'
 
 const golden = JSON.parse(readFileSync(new URL('./fixtures/v05-authorization-golden.json', import.meta.url), 'utf8'))
 
-test('a matriz tem exatamente seis decisões `A` do agente a partir de estado ausente', () => {
+// B2: acréscimos explícitos; os seis do B1 continuam exatamente os mesmos.
+const B2_ABSENT = ['learningLog.estado:curation:null>candidate@sem-curation']
+test('a matriz tem exatamente seis decisões `A` do agente a partir de estado ausente (mais as do B2, listadas)', () => {
   assert.deepEqual(golden.cases.filter(c => /@sem-/.test(c.id) && c.expected[4] === 'A').map(c => c.id).sort(), [
     'agentRuns.estado:state:null>finished@sem-state', 'agentRuns.estado:state:null>interrupted@sem-state', 'agentRuns.estado:state:null>started@sem-state',
-    'events.estado:nature:null>agent_claim@sem-nature', 'events.estado:nature:null>operation@sem-nature', 'evidence.estado:verification:null>declared@sem-verification'])
+    'events.estado:nature:null>agent_claim@sem-nature', 'events.estado:nature:null>operation@sem-nature', 'evidence.estado:verification:null>declared@sem-verification',
+    // B2 (contratos C4 e C5): registros sem o campo de estado nas coleções novas, só na sessão própria (Learning Log)
+    // e só sobre o agente supervisionado (supervisão); a fotografia usa o contexto sintético da golden (CONTEXT).
+    ...B2_ABSENT].sort())
 })
 
 test('alcançabilidade: eventos não (só acréscimos); evidência e sessão sem estado, sim — sem escalada nem inconsistência de domínio', async t => {

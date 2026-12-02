@@ -2,6 +2,9 @@
 import {COLLECTIONS} from '../../dist/domain/changes.mjs'
 
 export const RECORD_COLLECTIONS = COLLECTIONS.filter(name => name !== 'projects')
+// Coleções que a migração 1 criou. CONGELADA: a migração 1 é publicada e não pode mudar quando COLLECTIONS cresce
+// (RB2-01). Coleção nova ganha a própria migração, mais abaixo, e entra em COLLECTIONS.
+export const COLLECTIONS_V1 = Object.freeze(['nodes', 'docs', 'decisions', 'events', 'approvals', 'dependencies', 'evidence', 'integrations', 'milestones', 'agentRuns', 'snapshots', 'links', 'syncRuns', 'connections', 'presets'])
 export const table = name => 'c_' + name.replace(/[A-Z]/g, c => '_' + c.toLowerCase())
 
 // Referências que o banco garante. A chave inclui o projeto: relações entre projetos são impossíveis.
@@ -13,7 +16,10 @@ export const REFERENCES = {
   evidence: {node_ref: ['nodes', inside('node')], doc_ref: ['docs', record => record.doc || null]},
   links: {node_ref: ['nodes', inside('node')]},
   agentRuns: {node_ref: ['nodes', inside('node')]},
-  milestones: {node_ref: ['nodes', inside('node')]}
+  milestones: {node_ref: ['nodes', inside('node')]},
+  // B2 (migração 6). Referências só de coleções novas: acrescentar uma a coleção antiga mudaria a migração 1.
+  supervision: {run_ref: ['agentRuns', record => record.targetRun || null]},
+  learningLog: {run_ref: ['agentRuns', record => record.run || null]}
 }
 
 function recordTable(name) {
@@ -30,7 +36,7 @@ export const MIGRATIONS = [
   // 1 · estado operacional
   `CREATE TABLE workspace (id INTEGER PRIMARY KEY CHECK (id = 1), epoch TEXT NOT NULL, revision INTEGER NOT NULL, next_pos INTEGER NOT NULL);
    CREATE TABLE projects (id TEXT PRIMARY KEY, version INTEGER NOT NULL CHECK (version > 0), pos INTEGER NOT NULL, body TEXT NOT NULL CHECK (json_valid(body)), updated_at TEXT NOT NULL, updated_by TEXT);
-   ${RECORD_COLLECTIONS.map(recordTable).join('\n')}
+   ${COLLECTIONS_V1.map(recordTable).join('\n')}
    CREATE TABLE changes (seq INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, user_id TEXT, origin TEXT NOT NULL, op_id TEXT NOT NULL, project_id TEXT NOT NULL, collection TEXT NOT NULL, key TEXT NOT NULL, prev_version INTEGER NOT NULL, new_version INTEGER NOT NULL, kind TEXT NOT NULL, fields TEXT NOT NULL);
    CREATE INDEX changes_record ON changes(project_id, collection, key, new_version);
    CREATE TABLE operations (op_id TEXT PRIMARY KEY, user_id TEXT, at TEXT NOT NULL, revision INTEGER NOT NULL);
@@ -50,6 +56,13 @@ export const MIGRATIONS = [
    CREATE TABLE keys (name TEXT PRIMARY KEY, public_key TEXT NOT NULL, private_key TEXT NOT NULL);
    CREATE TABLE sync_state (project_id TEXT PRIMARY KEY, status TEXT NOT NULL, last_attempt TEXT, last_success TEXT, last_failure TEXT, failure_code TEXT, requested_by TEXT);`,
   // 4 · última leitura recebida do GitHub (completa ou parcial), fora do versionamento operacional (REM-014)
-  `ALTER TABLE sync_state ADD COLUMN last_observed TEXT;`
+  `ALTER TABLE sync_state ADD COLUMN last_observed TEXT;`,
+  // 5 · B2: credenciais de agente (só hash; várias por agente, DA-04) e associação com perfil e supervisor (ADR-V05-003)
+  `CREATE TABLE agent_credentials (id TEXT PRIMARY KEY, agent_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, label TEXT NOT NULL, token_hash TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL, expires_at TEXT NOT NULL, revoked_at TEXT, last_used_at TEXT, created_by TEXT REFERENCES users(id) ON DELETE SET NULL);
+   CREATE INDEX agent_credentials_agent ON agent_credentials(agent_id);
+   ALTER TABLE memberships ADD COLUMN profile TEXT;
+   ALTER TABLE memberships ADD COLUMN supervisor_id TEXT REFERENCES users(id) ON DELETE SET NULL;`,
+  // 6 · B2: registros de supervisão e Learning Log preliminar
+  `${['supervision', 'learningLog'].map(recordTable).join('\n')}`
 ]
 export const SCHEMA_VERSION = MIGRATIONS.length

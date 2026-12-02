@@ -42,7 +42,8 @@ test('invariante ADR: observador nunca escreve, em nenhum campo, transição ou 
 
 test('invariante ADR: agente só declara eventos e evidências, e só age nas próprias sessões ativas', () => {
   const allowed = golden.cases.filter(c => c.expected[AGENT] === 'A')
-  assert.deepEqual([...new Set(allowed.map(c => parts(c).collection))].sort(), ['agentRuns', 'events', 'evidence'])
+  // B2 (contratos C4 e C5): o agente também registra aprendizado da própria sessão e supervisão de quem supervisiona.
+  assert.deepEqual([...new Set(allowed.map(c => parts(c).collection))].sort(), ['agentRuns', 'events', 'evidence', 'learningLog', 'supervision'])
   for (const c of allowed) {
     const {collection, kind} = parts(c)
     // Eventos e evidências: criar, ou declarar o estado de um registro que ainda não o tinha (null > valor declarado).
@@ -53,6 +54,10 @@ test('invariante ADR: agente só declara eventos e evidências, e só age nas pr
     if (collection === 'evidence') assert.match(c.id, /^evidence\.criar@base$|verification=declared|null>declared@sem-verification$/, c.id)
     // Criar sessão é sempre da conta autenticada (ownerAccount é carimbo); alterar só a própria, não encerrada.
     if (collection === 'agentRuns' && kind !== 'criar') assert.match(c.id, /@(base|interrompida|sem-state)$/, 'sessão encerrada ou alheia: ' + c.id)
+    // B2: aprendizado só da própria sessão (criar, ou declarar a curadoria ausente); nunca alterar o conteúdo.
+    if (collection === 'learningLog') assert.match(c.id, /^learningLog\.(criar(:curation=candidate)?@base|estado:curation:null>candidate@sem-curation)$/, c.id)
+    // B2: supervisão só sobre o agente supervisionado; depois, só o resultado do próprio registro.
+    if (collection === 'supervision') assert.match(c.id, /^supervision\.(criar(:kind=\w+)?@(base|propria)|(campo|limpar):result@propria)$/, c.id)
   }
   // Sessão alheia, legada (sem proprietário) ou encerrada: nenhuma alteração do agente.
   for (const c of golden.cases.filter(c => c.collection === 'agentRuns' && /@(alheia|legada|encerrada|comFim)$/.test(c.id) && c.op === 'update')) {
@@ -97,13 +102,17 @@ test('invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo
   }
 })
 
+const NEW_RUN_STATES = /awaiting_approval|awaiting_supervision|paused/
+const RELATIONAL = c => (c.collection === 'agentRuns' && /^agentRuns\.estado:state:/.test(c.id) && NEW_RUN_STATES.test(c.id) && /@base$/.test(c.id)) || c.collection === 'supervision'
 test('invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz', () => {
   const effective = x => x === 'A' || x === 'S'
   for (const c of golden.cases) {
     const [owner, admin, collab, , agent] = c.expected
     if (effective(admin)) assert.ok(effective(owner), c.id + ' admin > owner')
     if (effective(collab)) assert.ok(effective(admin), c.id + ' colaborador > admin')
-    if (effective(agent)) assert.ok(effective(collab), c.id + ' agente > colaborador')
+    // B2: direitos RELACIONAIS do agente (dono da sessão nos estados novos da matriz C1; supervisor em C4) não
+    // pertencem a nenhum papel humano. A arquitetura reserva ao humano só a interrupção. Fora deles, a ordem vale.
+    if (effective(agent) && !RELATIONAL(c)) assert.ok(effective(collab), c.id + ' agente > colaborador')
   }
 })
 

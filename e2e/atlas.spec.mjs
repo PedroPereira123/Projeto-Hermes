@@ -440,7 +440,7 @@ test('HOM-031-009: sem espaço para o backup, o estado original não é sobrescr
   const [download] = await Promise.all([page.waitForEvent('download'), act(page, 'download-original').click()])
   expect((await readFile(await download.path())).toString()).toBe('{estado original quebrado')
   await act(page, 'reset').click(); await act(page, 'reset-confirm').click()
-  expect((await state(page)).version).toBe(2)
+  expect((await state(page)).version).toBe(3)  // B2: estado v3 (a chave de armazenamento 'atlas-v2' é mantida)
   await go(page, 'atlas/settings')
   await expect(page.locator('[data-act="download-original"]')).toHaveCount(0)
 })

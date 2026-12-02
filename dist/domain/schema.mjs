@@ -25,7 +25,10 @@ export const STATE_VALUES = {
   decisionStatus: ['Proposta', 'Em análise', 'Aprovada', 'Rejeitada', 'Substituída'],
   verification: Object.keys(VERIFICATION),
   nature: Object.keys(NATURE),
-  runState: ['started', 'interrupted', 'finished'],
+  // B2 (contrato C1): chaves legadas preservadas; três estados novos. Rótulos em ops.mjs (RUN_STATES).
+  runState: ['started', 'awaiting_approval', 'awaiting_supervision', 'paused', 'interrupted', 'finished'],
+  supervisionKind: ['guidance', 'intervention', 'curation', 'technical_validation'],
+  curation: ['candidate'],
   flag: [true, false]
 }
 
@@ -58,14 +61,17 @@ export const SCHEMA = {
   milestones: {id: v, p: v, node: v, title: v, approval: en(STATE_VALUES.approval), members: scalars, availability: v, checkedAt: v, closedAt: v, description: v, due: v,
     externalId: v, externalProgress: v, externalState: v, url: v},
   agentRuns: {id: v, p: v, agent: v, node: v, start: v, end: v, state: en(STATE_VALUES.runState), objective: v, context: scalars, actions: scalars, artifacts: scalars,
-    errors: scalars, evidence: scalars, handoff: v, demo: v, ownerAccount: v},
+    errors: scalars, evidence: scalars, handoff: v, demo: v, ownerAccount: v, predecessor: v, lastSignal: v, declaredAt: v},
   snapshots: {id: v, p: v, label: v, date: v, kind: v, metrics: obj({execution: v, completion: v, done: v, count: v, blocked: v}), nodes: arr(snapshotNode)},
   links: {id: v, p: v, node: v, githubRef: v, notionRef: v, notionContent: v, doc: v, decision: v, evidence: v, url: v, note: v, createdAt: v, createdBy: v, removedAt: v, demo: v, account: v},
   syncRuns: {id: v, p: v, at: v, complete: v, added: v, updated: v, redacted: v, errors: scalars, changes: scalars, changed: v, summary: v},
   connections: {id: v, p: v, provider: v, mode: v, status: v, externalProjectId: v, scope: v, mapping: map, available: map,
     counts: obj({dependencies: v, hierarchyOutside: v, items: v, outOfScope: v, redacted: v}), errors: arr(mapOrText), failure: v, lastAttempt: v, lastObservedAt: v, lastSuccess: v, projectClosed: v},
   // Nenhum fluxo grava "presets": a coleção existe vazia e fica negada até ser declarada.
-  presets: {id: v, p: v}
+  presets: {id: v, p: v},
+  // B2 (contratos C4 e C5): registros do supervisor e Learning Log preliminar.
+  supervision: {id: v, p: v, targetAgent: v, targetRun: v, kind: en(STATE_VALUES.supervisionKind), reason: v, scope: v, result: v, at: v, account: v},
+  learningLog: {id: v, p: v, run: v, problem: v, context: v, attempt: v, result: v, solution: v, refs: scalars, curation: en(STATE_VALUES.curation), at: v, account: v}
 }
 
 export const fieldSpec = (collection, field) => SCHEMA[collection]?.[field] || null

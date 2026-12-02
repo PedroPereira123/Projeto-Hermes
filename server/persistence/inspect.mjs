@@ -111,7 +111,10 @@ function examine(file, options) {
       const rows = collection => collection === 'projects'
         ? db.prepare('SELECT id AS project_id, id AS key, body FROM projects ORDER BY pos').all()
         : db.prepare('SELECT project_id, key, body FROM ' + table(collection) + ' ORDER BY pos').all()
+      // Só as coleções cujas tabelas existem na versão do banco: um banco anterior ao B2 não tem as da migração 6.
+      const created = new Set(tablesUpTo(version))
       for (const collection of ['projects', ...RECORD_COLLECTIONS]) {
+        if (collection !== 'projects' && !created.has(table(collection))) continue
         const list = rows(collection)
         report.counts[collection] = list.length
         for (const row of list) {

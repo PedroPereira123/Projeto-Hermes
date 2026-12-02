@@ -31,7 +31,10 @@ export const BASE = {
   integrations: {p: 'p1', source: 'GitHub'},
   dependencies: {from: 'n1', to: 'n2', p: 'p1'},
   connections: {id: 'c1', p: 'p1'},
-  presets: {id: 'pr1', p: 'p1'}
+  presets: {id: 'pr1', p: 'p1'},
+  // B2: o agente de teste supervisiona SUPERVISED no projeto; r1 é a sessão dele (ver CONTEXT abaixo).
+  supervision: {id: 'sv1', p: 'p1', targetAgent: 'u-supervisionado', kind: 'guidance'},
+  learningLog: {id: 'll1', p: 'p1', run: 'r1', curation: 'candidate'}
 }
 
 // Contextos em que as travas do ADR (aprovado, decidido, verificado, importado, encerrado, alheio) valem.
@@ -43,7 +46,16 @@ export const CONTEXTS = {
   evidence: {base: {}, verificada: {verification: 'verified'}, importada: {origin: 'GitHub Actions', verification: 'imported'}},
   milestones: {base: {}, github: {externalId: 'ms1'}},
   dependencies: {base: {}, github: {source: 'github'}},
-  agentRuns: {base: {}, encerrada: {state: 'finished'}, comFim: {end: '2026-01-01'}, interrompida: {state: 'interrupted'}, alheia: {ownerAccount: 'outra-conta'}, legada: {ownerAccount: undefined}}
+  agentRuns: {base: {}, encerrada: {state: 'finished'}, comFim: {end: '2026-01-01'}, interrompida: {state: 'interrupted'}, alheia: {ownerAccount: 'outra-conta'}, legada: {ownerAccount: undefined}},
+  supervision: {base: {}, naoSupervisionado: {targetAgent: 'u-outro-agente'}, propria: {account: AGENT_ID}},
+  learningLog: {base: {}, sessaoAlheia: {run: 'r-alheia'}, semSessao: {run: undefined}}
+}
+
+// Contexto de autorização do B2 (contrato C6), fixo e sintético: o agente de teste supervisiona só u-supervisionado
+// em p1; a sessão r1 é dele e r-alheia é de outra conta. Casos anteriores ao B2 não consultam estas funções.
+export const CONTEXT = {
+  supervises: (project, supervisor, agent) => project === 'p1' && supervisor === AGENT_ID && agent === 'u-supervisionado',
+  lookup: (collection, project, key) => collection === 'agentRuns' && project === 'p1' ? ({r1: {id: 'r1', p: 'p1', ownerAccount: AGENT_ID}, 'r-alheia': {id: 'r-alheia', p: 'p1', ownerAccount: 'outra-conta'}})[key] || null : null
 }
 
 // Valor sintético que RESPEITA a forma declarada, em todos os níveis (A-02/A-03 da reauditoria): objeto com cada chave
@@ -58,7 +70,7 @@ export const actorFor = role => ({userId: role === 'agent' ? AGENT_ID : HUMAN_ID
 // cliente descartado). A = aceito com efeito: o registro a gravar difere do atual (ou é criação/exclusão).
 export const decide = (role, op, current, next) => {
   try {
-    const saved = authorizeChange(actorFor(role), () => role)(op, current, next)
+    const saved = authorizeChange(actorFor(role), () => role, CONTEXT)(op, current, next)
     return op.type === 'update' && same(saved, current) ? 'S' : 'A'
   } catch (error) {
     if (error.status !== 403 && error.status !== 404) throw error

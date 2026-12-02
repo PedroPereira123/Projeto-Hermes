@@ -77,10 +77,11 @@ test('IND-V04-004: banco do esquema 3 com dados migra para o 4 com cópia prévi
   raw.exec(`INSERT INTO projects (id, version, pos, body, updated_at) VALUES ('p1', 3, 1, '{"id":"p1","name":"Projeto","type":"x","color":"#000","code":"P","team":[]}', '2026-01-01')`)
   raw.exec("INSERT INTO sync_state (project_id, status, last_attempt, last_success) VALUES ('p1', 'success', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')")
   raw.close()
-  assert.equal(SCHEMA_VERSION, 4)
+  // B2: o esquema seguiu (5 e 6); a migração 4 continua aplicada a partir do 3, sem perda, e as seguintes também.
+  assert.ok(SCHEMA_VERSION >= 4)
   const repo = openRepository(file)
   try {
-    assert.equal(repo.one('PRAGMA user_version').user_version, 4)
+    assert.equal(repo.one('PRAGMA user_version').user_version, SCHEMA_VERSION)
     const row = repo.one('SELECT * FROM sync_state WHERE project_id = ?', 'p1')
     assert.equal(row.last_success, '2026-01-01T00:00:00Z')
     assert.equal(row.last_observed, null, 'a coluna nova não inventa uma leitura')

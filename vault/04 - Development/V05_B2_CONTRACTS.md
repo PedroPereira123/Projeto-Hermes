@@ -95,7 +95,7 @@ token_hash TEXT UNIQUE (sha-256 hex) · created_at, expires_at, revoked_at, last
 - Coleção nova **`supervision`** (registros do supervisor):
   `id, p, targetAgent, targetRun, kind ∈ {guidance, intervention, curation, technical_validation}, reason, scope, result, at, account`.
   - Criação: papel `agent` **só** quando `supervises(p, conta, targetAgent)`; `owner`/`admin` também. Nada mais escreve.
-  - Depois de criado, todos os campos são fixos, exceto `result` (mesma regra da criação). Exclusão: ninguém.
+  - Depois de criado, todos os campos são fixos, exceto `result`: o agente autor (`account`) que ainda supervisiona o alvo, ou `owner`/`admin`. Exclusão: ninguém.
   - `account` e `at` são carimbos do servidor.
   - O supervisor nunca altera o alvo: sessões alheias continuam protegidas por `runOfAnotherAgent`.
 
@@ -149,3 +149,11 @@ Estado do navegador: `VERSION` 2 → 3 em `dist/domain/store.mjs` (acrescenta `s
 - PR-A: `feature/v0.5-b2-agent-core`; sub-branches `b2/a-identidade`, `b2/b-agentrun`, `b2/d-r11-r12`.
 - PR-B: `feature/v0.5-b2-portability`; sub-branches `b2/c-portatil`, `b2/d-r02`.
 - Só o integrador mescla nas branches de PR. Sem force push. Ninguém escreve na `main`.
+
+## C11 · Decisões tomadas no T1 (fundação)
+
+- **D-T1-1 · Invariantes da fotografia.** Dois invariantes escritos à mão no B1 foram **estendidos, não relaxados**: (a) "agente só declara eventos e evidências e age nas próprias sessões" passa a admitir, com expressões exatas, `learningLog` (só sessão própria) e `supervision` (só sobre o supervisionado; resultado só do próprio registro); (b) a monotonicidade entre papéis vale para direitos de **papel**; os direitos **relacionais** do agente (dono da sessão nos três estados novos e supervisor) ficam fora dela, porque a arquitetura não os dá a nenhum papel humano. Nenhum caso antigo mudou (teste C0).
+- **D-T1-2 · Verificação de bancos anteriores.** `inspect.mjs` lia todas as coleções vivas e falhava em banco v4 ("no such table: c_supervision"), bloqueando `verify` e `restore` de cópias antigas. Agora lê só as tabelas criadas até a versão do banco. Defeito reproduzido antes da correção.
+- **D-T1-3 · Chave de armazenamento do navegador.** O estado passa à v3, mas a chave `atlas-v2` é mantida (migração no lugar, reversível; evita órfão no `localStorage`).
+- **D-T1-4 · Fixtures reais.** `tests/fixtures/db-v0.4.0.db` (tag v0.4.0) e `tests/fixtures/db-b1-5bfad90.db` (main do B1), gerados por `scripts/fixtures/make-db-fixture.mjs` com o código daquelas revisões; só dados sintéticos. A fotografia do B1 fica em `tests/fixtures/v05-authorization-golden-b1.json` e os digests das migrações 1–4 em `tests/fixtures/migrations-1-4.digests.json`.
+- **D-T1-5 · Supervisão.** Acrescentada a trava `recordOfAnotherAccount`: o agente só altera o resultado do **próprio** registro (C4 atualizado).

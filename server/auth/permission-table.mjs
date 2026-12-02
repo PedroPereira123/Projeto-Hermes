@@ -28,13 +28,26 @@ const AP_STATUS = ['Aguardando aprovação', 'Revisão solicitada', 'Aprovada', 
 const DEC_STATUS = ['Proposta', 'Em análise', 'Aprovada', 'Rejeitada', 'Substituída']
 const VERIF = ['declared', 'imported', 'verified']
 const NATURES = ['fact', 'agent_claim', 'ai_suggestion', 'human_decision', 'sync', 'evidence_import', 'operation', 'external_change']
-const RUN = ['started', 'interrupted', 'finished']
+const RUN = ['started', 'awaiting_approval', 'awaiting_supervision', 'paused', 'interrupted', 'finished']
+const SUPERVISION = ['guidance', 'intervention', 'curation', 'technical_validation']
+const CURATION = ['candidate']
 const FLAG = [true, false]
 
 // Funções de papel por transição, escritas por extenso para revisão.
 const approvalRole = (from, to) => ['approved', 'rejected'].includes(to) ? A
   : to === 'not_required' ? (from === null ? W : A)     // dispensar o aceite depois de pedido, aprovado ou rejeitado é de quem aprova (IND-V04-001)
   : W
+// AgentRun (B2, contrato C1). Os pares entre ausente, started, interrupted e finished mantêm a regra do B1 (WA).
+// Os pares que envolvem os estados novos seguem a matriz da arquitetura: "agente" é o dono da sessão (a trava
+// runOfAnotherAgent impede outra conta de agente); "humano" é quem aprova (owner/admin). O que não está na matriz é negado.
+const LEGACY_RUN = [null, 'started', 'interrupted', 'finished']
+const AGENT = ['agent'], AGENT_OR_HUMAN = ['agent', 'owner', 'admin']
+const WAITING = ['awaiting_approval', 'awaiting_supervision']
+const runRole = (from, to) => LEGACY_RUN.includes(from) && LEGACY_RUN.includes(to) ? WA
+  : from === 'started' ? (['paused', ...WAITING].includes(to) ? AGENT : NONE)
+  : WAITING.includes(from) ? (to === 'interrupted' ? AGENT_OR_HUMAN : ['started', 'paused', 'finished'].includes(to) ? AGENT : NONE)
+  : from === 'paused' ? (to === 'interrupted' ? AGENT_OR_HUMAN : ['started', 'finished'].includes(to) ? AGENT : NONE)
+  : NONE
 const natureRole = (from, to) => from !== null ? NONE    // eventos só recebem acréscimos
   : to === 'human_decision' ? A
   : ['sync', 'evidence_import', 'external_change'].includes(to) ? NONE   // natureza do servidor (R-03)
@@ -123,7 +136,9 @@ export const PERMISSIONS = {
   agentRuns: {
     create: WA, delete: A,
     fields: {id: 'key', p: 'key', agent: WA, node: WA, start: WA, end: WA, objective: WA, context: WA, actions: WA, artifacts: WA, errors: WA, evidence: WA, handoff: WA, demo: W,
-      state: {transitions: pairs(RUN, () => WA)}, ownerAccount: 'stamp'},
+      state: {transitions: pairs(RUN, runRole)}, ownerAccount: 'stamp',
+      // B2: predecessor fixo (validado no domínio), sinal do dono carimbado pelo servidor, data declarada pelo cliente à parte.
+      predecessor: 'fixed', lastSignal: 'stamp', declaredAt: WA},
     locks: [
       // Sessão encerrada é selada (I03). Compatível com os seis estados do B2: só "encerrada" sela.
       {when: 'runClosed', acts: ['update'], fields: '*', roles: A, message: 'Sessão encerrada é selada: alterar exige papel de administrador ou proprietário.'},
@@ -164,7 +179,23 @@ export const PERMISSIONS = {
       counts: 'server', errors: 'server', failure: 'server', lastAttempt: 'server', lastObservedAt: 'server', lastSuccess: 'server', projectClosed: 'server'},
     locks: [{when: 'always', acts: ['create', 'update', 'delete'], roles: NONE, message: 'A conexão é mantida pela sincronização.'}]
   },
-  presets: {create: NONE, delete: NONE, fields: {id: 'key', p: 'key'}}
+  presets: {create: NONE, delete: NONE, fields: {id: 'key', p: 'key'}},
+  // B2 (contrato C4): registros próprios do supervisor. Agente só registra sobre quem ele supervisiona no projeto;
+  // nada muda depois da criação além do resultado; ninguém exclui.
+  supervision: {
+    create: [...A, 'agent'], delete: NONE,
+    fields: {id: 'key', p: 'key', targetAgent: 'fixed', targetRun: 'fixed', reason: 'fixed', scope: 'fixed', result: [...A, 'agent'],
+      kind: {transitions: pairs(SUPERVISION, from => from === null ? [...A, 'agent'] : NONE)}, at: 'stamp', account: 'stamp'},
+    locks: [{when: 'notSupervisorOfTarget', acts: ['create', 'update'], fields: '*', roles: A, message: 'Só o supervisor do agente neste projeto registra supervisão sobre ele.'},
+      {when: 'recordOfAnotherAccount', acts: ['update'], fields: '*', roles: A, message: 'Uma identidade de agente só altera os próprios registros de supervisão.'}]
+  },
+  // B2 (contrato C5): Learning Log preliminar. Agente só registra sobre a própria sessão; campos fixos depois de criados.
+  learningLog: {
+    create: WA, delete: A,
+    fields: {id: 'key', p: 'key', run: 'fixed', problem: 'fixed', context: 'fixed', attempt: 'fixed', result: 'fixed', solution: 'fixed', refs: 'fixed',
+      curation: {transitions: pairs(CURATION, from => from === null ? WA : NONE)}, at: 'stamp', account: 'stamp'},
+    locks: [{when: 'learningOfAnotherAgent', acts: ['create', 'update'], fields: '*', roles: W, message: 'Uma identidade de agente só registra aprendizado das próprias sessões.'}]
+  }
 }
 
 // Autoria definida pelo servidor a partir da conta autenticada (R-03, ADR-V05-001 item 3).
@@ -175,5 +206,8 @@ export const AUTHORSHIP = {
   decisions: {create: {proposer: 'name', account: 'id'}, set: {approver: {approver: 'name', approverAccount: 'id'}}},
   evidence: {create: {account: 'id'}, become: {verification: {verified: {verifiedBy: 'name', verifiedAt: 'now', verifiedAccount: 'id'}}}},
   links: {create: {createdBy: 'name', account: 'id'}},
-  agentRuns: {create: {ownerAccount: 'id'}}
+  // B2: conta de agente que cria a sessão é o próprio agente (C2); o sinal do dono agente é a hora do servidor (C1).
+  agentRuns: {create: {ownerAccount: 'id'}, agentCreate: {agent: 'id'}, agentSignal: {lastSignal: 'now'}},
+  supervision: {create: {at: 'now', account: 'id'}},
+  learningLog: {create: {at: 'now', account: 'id'}}
 }

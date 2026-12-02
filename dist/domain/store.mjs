@@ -2,18 +2,25 @@
 import {normalizeNode} from './states.mjs'
 import {validate} from './validate.mjs'
 
-export const VERSION = 2, KEY = 'atlas-v2', LEGACY_KEY = 'atlas-v1', CORRUPT_KEY = 'atlas-corrupt-backup'
+export const VERSION = 3, KEY = 'atlas-v2', LEGACY_KEY = 'atlas-v1', CORRUPT_KEY = 'atlas-corrupt-backup'
 const COLLECTIONS = ['nodes', 'docs', 'decisions', 'events', 'approvals', 'dependencies', 'evidence', 'integrations']
-const EXTRA = ['projects', 'milestones', 'agentRuns', 'snapshots', 'links', 'syncRuns', 'connections', 'presets']
+const EXTRA = ['projects', 'milestones', 'agentRuns', 'snapshots', 'links', 'syncRuns', 'connections', 'presets', 'supervision', 'learningLog']
 
 const isShape = s => !!s && typeof s === 'object' && COLLECTIONS.every(k => Array.isArray(s[k])) &&
   s.nodes.every(n => n && typeof n.id === 'string' && typeof n.p === 'string' && typeof n.parent === 'string' && typeof n.title === 'string')
 
-// v1 → v2. Edições do usuário prevalecem; a semente só completa o que não existia.
+// v1 → v3. Edições do usuário prevalecem; a semente só completa o que não existia.
 export function migrate(input, seed) {
   if (!isShape(input)) throw Error('Estrutura de estado irreconhecível')
   if (input.version === VERSION) return input
   if (input.version > VERSION) throw Error('Estado criado por uma versão mais nova')
+  // v2 → v3 (B2): só acrescenta as coleções novas, vazias. Nada é regravado nem completado pela semente.
+  if (input.version === 2) {
+    const s = structuredClone(input)
+    for (const k of EXTRA) s[k] ??= []
+    s.version = VERSION
+    return s
+  }
   const base = seed ? seed() : null, s = structuredClone(input)
   s.version = VERSION
   s.nodes = s.nodes.map(raw => {
