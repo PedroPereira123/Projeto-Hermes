@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url'
 
 const TESTS = fileURLToPath(new URL('.', import.meta.url))
 // Exceção transitória: arquivo do integrador, reescrito em paralelo. Remover quando ele passar a usar pathToFileURL.
-const PENDING = new Set(['v05-b2-rem2-ciclo-vida.test.mjs', path.basename(fileURLToPath(import.meta.url))]) // (este arquivo contém exemplos ruins de propósito)
+const PENDING = new Set([path.basename(fileURLToPath(import.meta.url))]) // (este arquivo contém exemplos ruins de propósito)
 
 const files = dir => readdirSync(dir, {withFileTypes: true}).flatMap(e => e.isDirectory() && e.name !== 'fixtures' ? files(path.join(dir, e.name)) : /\.mjs$/.test(e.name) ? [path.join(dir, e.name)] : [])
 
