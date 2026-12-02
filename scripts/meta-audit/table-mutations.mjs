@@ -34,6 +34,8 @@ const clone = () => structuredClone({PERMISSIONS, AUTHORSHIP})
 const GROUPS = [
   {name: 'gerados', args: ['--test-name-pattern=^(completude: toda|completude: cada|Default Deny|pares gerados)', 'tests/v05-default-deny.test.mjs']},
   {name: 'E1-matriz', args: ['tests/v05-authorization-expectations.test.mjs']},
+  // B2: enunciados à mão das estruturas novas (matriz do AgentRun, supervisão, Learning Log), sem ler a tabela.
+  {name: 'E1-B2', args: ['tests/v05-b2-authorization-expectations.test.mjs']},
   {name: 'golden-campo-papel', args: ['tests/v05-authorization-golden.test.mjs']},
   {name: 'ingestao', args: ['tests/v05-ingestion-integrity.test.mjs'], onlyIfSurvived: true},
   {name: 'independentes-codex', args: ['--test-skip-pattern=^Risco 4: reclassificação mantém proveniência da evidência$', 'docs/evidence/independent-audit-v05-b1/contratos.test.mjs', 'docs/evidence/independent-audit-v05-b1/sensibilidade.test.mjs'], onlyIfSurvived: true},
@@ -153,8 +155,15 @@ const CODE = [
   ['servidor', 'server/auth/permissions.mjs', "        if (spec === 'server' && !empty(value)) throw", "        if (false) throw", 'campo do servidor na criação'],
   ['servidor', 'server/auth/permissions.mjs', "        if (spec.history && !empty(value)) throw", "        if (false) throw", 'registro nasce com histórico'],
   ['servidor', 'server/auth/permissions.mjs', "        if (spec === 'key' || spec === 'fixed') throw", "        if (false) throw", 'identificador e origem mudam'],
-  ...['githubProject', 'githubItem', 'githubBlockChange', 'approvalClosed', 'decisionDecided', 'evidenceVerified', 'evidenceImported', 'githubMilestone', 'githubDependency', 'runClosed', 'runOfAnotherAgent', 'always']
-    .map(name => ['condicao', 'server/auth/permissions.mjs', `  ${name}: `, `  ${name}: () => false, _${name}: `, `condição ${name} nunca vale` + (name === 'runOfAnotherAgent' ? ' (propriedade da sessão)' : '')])
+  ...['githubProject', 'githubItem', 'githubBlockChange', 'approvalClosed', 'decisionDecided', 'evidenceVerified', 'evidenceImported', 'githubMilestone', 'githubDependency', 'runClosed', 'runOfAnotherAgent', 'always',
+    // B2 (acrescentadas ao fim para não renumerar as do B1)
+    'notSupervisorOfTarget', 'learningOfAnotherAgent', 'recordOfAnotherAccount']
+    .map(name => ['condicao', 'server/auth/permissions.mjs', `  ${name}: `, `  ${name}: () => false, _${name}: `, `condição ${name} nunca vale` + (name === 'runOfAnotherAgent' ? ' (propriedade da sessão)' : '')]),
+  // B2: contexto relacional e carimbos que só valem para conta de agente (contratos C1, C2 e C6).
+  ['condicao', 'server/auth/permissions.mjs', "const supervises = typeof options?.supervises === 'function' ? options.supervises : null", "const supervises = () => true", 'supervisão aceita sem conferir a relação'],
+  ['condicao', 'server/auth/permissions.mjs', "const lookup = typeof options?.lookup === 'function' ? options.lookup : null", "const lookup = () => ({ownerAccount: actor.userId})", 'aprendizado aceito sem conferir o dono da sessão'],
+  ['autoria', 'server/auth/permissions.mjs', "if (!current && authorship.agentCreate) Object.assign", "if (false) Object.assign", 'sessão criada por agente guarda o agente enviado pelo cliente'],
+  ['autoria', 'server/auth/permissions.mjs', "if (authorship.agentSignal && effective) Object.assign", "if (false) Object.assign", 'sinal do dono deixa de ser carimbado pelo servidor']
 ]
 CODE.forEach(([kind, file, from, to, what], i) => add(kind === 'condicao' && what.includes('propriedade') ? 'propriedade' : kind, `codigo:${String(i + 1).padStart(2, '0')}:${kind}`, what, {file, from, to}))
 
