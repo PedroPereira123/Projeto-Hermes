@@ -11,9 +11,10 @@ import {inspectDatabase, formatReport} from './persistence/inspect.mjs'
 const args = process.argv.slice(2), flags = args.filter(item => item.startsWith('--'))
 const [command, argument] = args.filter(item => !item.startsWith('--'))
 const database = path.join(dataDirectory(process.env), 'hermes.db')
-const usage = 'Uso: npm run hermes -- backup | verify [arquivo.db] | restore <cópia.db> | reset-password <usuário> [--reativar]\nreset-password em conta desativada só funciona com --reativar (a conta volta a ficar ativa e o evento é auditado).\nverify e restore só aceitam banco parado ou cópia autocontida (sem WAL/journal); verify não migra nem corrige.\nPare o servidor antes de verificar o banco em uso ou de restaurar.'
+const usage = 'Uso: npm run hermes -- backup | verify [arquivo.db] | restore <cópia.db> | reset-password <usuário> [--reativar]\nreset-password em conta desativada só funciona com --reativar (a conta volta a ficar ativa e o evento é auditado).\nverify e restore só aceitam banco parado ou cópia autocontida (sem WAL/journal); verify não migra nem corrige.\nPare o servidor antes de verificar o banco em uso ou de restaurar.\nreset-password e agent escrevem no banco: exigem o servidor parado (com o servidor ativo, as credenciais são geridas pelas rotas do proprietário).'
 
-const AGENT_USAGE = `Agentes: npm run hermes -- agent create <usuário> [nome]
+const RESTORE_WARNING = 'Atenção: restaurar uma cópia anterior pode reverter revogações de credenciais de agente e desativações de contas feitas depois da cópia. Revise as contas e credenciais (npm run hermes -- agent credential list <usuário>) e revogue o que for devido.'
+const AGENT_USAGE = `Agentes (exigem o servidor parado): npm run hermes -- agent create <usuário> [nome]
          npm run hermes -- agent credential issue <usuário> <rótulo> [--dias N]   (N de 1 a 90; padrão 30)
          npm run hermes -- agent credential list <usuário>
          npm run hermes -- agent credential renew <id> [--dias N]
@@ -43,6 +44,7 @@ try {
     }
     if (!result.report.ok) console.log('Atenção: a cópia tem achados de verificação (nada foi corrigido):\n' + formatReport(result.report))
     console.log('Banco restaurado.' + (result.previous ? ' O anterior foi guardado em ' + result.previous : ''))
+    console.log(RESTORE_WARNING) // só em caso de sucesso (B2-ID-01); aceito apenas em sandbox descartável
   } else if (command === 'reset-password' && argument) {
     // A senha vem do ambiente ou da entrada padrão, nunca de um argumento que fique no histórico.
     let password = process.env.HERMES_NEW_PASSWORD

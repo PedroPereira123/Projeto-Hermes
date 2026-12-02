@@ -132,13 +132,23 @@ export function createAuth(repo, {now = Date.now, setupCode, scryptCost = 32768}
   async function resetPassword(username, password, {reativar = false} = {}) {
     const row = repo.one('SELECT id, kind, disabled_at FROM users WHERE username = ?', username)
     if (!row || row.kind !== 'human') throw fail(404, 'not_found', 'Usuário inexistente.')
-    const reactivate = !!row.disabled_at
-    if (reactivate && reativar !== true) throw fail(409, 'account_disabled', 'A conta está desativada. Redefinir a senha também a reativaria: confirme com a opção explícita de reativação (--reativar). Nada foi alterado.')
+    const refuse = () => fail(409, 'account_disabled', 'A conta está desativada. Redefinir a senha também a reativaria: confirme com a opção explícita de reativação (--reativar). Nada foi alterado.')
+    if (row.disabled_at && reativar !== true) throw refuse() // recusa antecipada; a decisão efetiva é refeita abaixo
     checkPassword(password)
-    repo.run('UPDATE users SET password_hash = ?, disabled_at = NULL WHERE id = ?', await hash(password), row.id)
-    revokeAll(row.id)
-    audit(row.id, 'password_reset', 'comando local')
-    if (reactivate) audit(row.id, 'user_reactivated', 'comando local: reset-password --reativar')
+    const stored = await hash(password)
+    // B2-A01: o hash é assíncrono e o estado pode mudar nesse intervalo. A decisão é tomada de novo, na mesma
+    // transação da escrita e sobre o estado então lido; a escrita só ocorre se esse estado ainda vale.
+    repo.transaction(() => {
+      const current = repo.one('SELECT id, kind, disabled_at FROM users WHERE id = ?', row.id)
+      if (!current || current.kind !== 'human') throw fail(404, 'not_found', 'Usuário inexistente.')
+      const reactivate = !!current.disabled_at
+      if (reactivate && reativar !== true) throw refuse()
+      const result = repo.run('UPDATE users SET password_hash = ?, disabled_at = NULL WHERE id = ? AND disabled_at IS ?', stored, row.id, current.disabled_at)
+      if (result.changes !== 1) throw refuse()
+      revokeAll(row.id)
+      audit(row.id, 'password_reset', 'comando local')
+      if (reactivate) audit(row.id, 'user_reactivated', 'comando local: reset-password --reativar')
+    })
   }
 
   function disable(userId) {
