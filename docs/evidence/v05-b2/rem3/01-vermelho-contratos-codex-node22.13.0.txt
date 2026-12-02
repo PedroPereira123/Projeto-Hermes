@@ -1,0 +1,103 @@
+TAP version 13
+# Subtest: R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+ok 1 - R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+  ---
+  duration_ms: 743.682065
+  ...
+# Subtest: falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+ok 2 - falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+  ---
+  duration_ms: 658.248128
+  ...
+# Subtest: falha síncrona de escuta encerra SQLite antes de liberar a trava
+not ok 3 - falha síncrona de escuta encerra SQLite antes de liberar a trava
+  ---
+  duration_ms: 165.2401
+  location: '/home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"status":1,"stderr":"(node:23652) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nnode:net:2088\n    validatePort(options.port, 'options.port');\n    ^\n\nRangeError [ERR_SOCKET_BAD_PORT]: options.port should be >= 0 and < 65536. Received type number (-1).\n    at Server.listen (node:net:2088:5)\n    at file:///home/user/wt/r-g/server/index.mjs:44:8 {\n  code: 'ERR_SOCKET_BAD_PORT'\n}\n\nNode.js v22.13.0\n","events":[],"lock":true,"dbIsDirectory":false}
+    + actual - expected
+    
+    + []
+    - [
+    -   'sqlite-fechado',
+    -   'trava-liberada'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'sqlite-fechado'
+    1: 'trava-liberada'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:58:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:932:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:629:7)
+  ...
+# Subtest: falha na inicialização preserva erro original se o fechamento tem sucesso
+ok 4 - falha na inicialização preserva erro original se o fechamento tem sucesso
+  ---
+  duration_ms: 185.510476
+  ...
+# Subtest: falha na inicialização preserva erro original e retém trava se fechar também falhar
+not ok 5 - falha na inicialização preserva erro original e retém trava se fechar também falhar
+  ---
+  duration_ms: 181.249587
+  location: '/home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: '{"status":1,"stderr":"(node:23679) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\nNão foi possível abrir o Hermes: falha sintética de fechamento SQLite\\n","events":["sqlite-aberto","sqlite-close-falhou","trava-liberada"],"lock":false,"dbIsDirectory":false}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    (node:23679) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+    (Use `node --trace-warnings ...` to show where the warning was created)
+    Não foi possível abrir o Hermes: falha sintética de fechamento SQLite
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:73:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:932:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:629:7)
+  ...
+# Subtest: SIGTERM normal fecha SQLite antes de soltar a trava
+ok 6 - SIGTERM normal fecha SQLite antes de soltar a trava
+  ---
+  duration_ms: 160.709601
+  ...
+# Subtest: SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+not ok 7 - SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+  ---
+  duration_ms: 204.361215
+  location: '/home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:86:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"status":0,"stderr":"(node:23703) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n","events":["sqlite-close-falhou","sonda-erro-desconhecido","trava-liberada"],"lock":false,"dbIsDirectory":false}
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:88:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:932:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:629:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1709.959175

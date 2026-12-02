@@ -10,7 +10,8 @@ import {RealGitHubProvider, MockGitHubProvider, restrictRepositories} from './gi
 import {createHermes} from './hermes/api.mjs'
 import {readFileSync} from 'node:fs'
 import {instanceRoot, resolveFromRoot} from './data-dir.mjs'
-import {checkpointOnShutdown, confirmClosed} from './lifecycle.mjs'
+import {checkpointOnShutdown} from './lifecycle.mjs'
+import {STORAGE} from './persistence/closing.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(ROOT, 'dist')
 const LOOPBACK = ['127.0.0.1', '::1', 'localhost']
@@ -67,10 +68,14 @@ const ownerOf = url => /github\.com\/(?:orgs|users)\/([^/]+)\//.exec(url || '')?
 const STATUS = {auth: 502, permission: 403, not_found: 404, rate_limit: 429, timeout: 504, unavailable: 502, invalid_path: 400, write_disabled: 405, read_only: 405, cancelled: 499, bad_response: 502}
 
 export function createApp(config, {fetch, now = Date.now, shutdown = {}} = {}) {
-  const provider = config.mode === 'readonly' ? new RealGitHubProvider(new GitHubClient({token: config.token, fetch})) : new MockGitHubProvider()
   const sessions = new Map()
-  const memory = createMemoryApi(config.memoryBindings || undefined)
-  const hermes = config.dataDir ? createHermes(config, {provider, now}) : null
+  // B2R-01: falha antes da persistência = nenhuma conexão aberta; as falhas de createHermes já vêm anotadas.
+  let provider, memory, hermes
+  try {
+    provider = config.mode === 'readonly' ? new RealGitHubProvider(new GitHubClient({token: config.token, fetch})) : new MockGitHubProvider()
+    memory = createMemoryApi(config.memoryBindings || undefined)
+    hermes = config.dataDir ? createHermes(config, {provider, now}) : null
+  } catch (error) { error.storage ??= STORAGE.NOT_OPENED; throw error }
   const extensions = {
     // Mesma lista de proprietários usada nas rotas de integração.
     async guardSync(input, connection) {
@@ -291,19 +296,25 @@ export function createApp(config, {fetch, now = Date.now, shutdown = {}} = {}) {
   server.hermes = hermes
   // Desligamento seguro: checkpoint TRUNCATE do WAL antes de fechar o banco (idempotente).
   let stored = false
-  // B2R-01: fecha a persistência e CONFIRMA o fechamento; uma falha é relatada (lançada) a cada chamada, para quem libera a
-  // trava saber que não pode liberá-la. Idempotente quando deu certo.
+  // B2R-01 (contrato único): fecha a persistência e devolve o estado; lança se o fechamento não foi confirmado (o erro
+  // leva `storage`). Idempotente: chamadas seguintes devolvem o mesmo estado (ou relançam a mesma falha).
   let storageFailure = null
   server.shutdownStorage = () => {
-    if (!hermes) return
-    if (stored) { if (storageFailure) throw storageFailure; return }
-    stored = true
-    try {
-      try { checkpointOnShutdown(hermes.repo.db, shutdown) } finally { hermes.close() }
-      confirmClosed(hermes.repo.db)
-    } catch (error) { storageFailure = error; throw error }
+    if (!hermes) return STORAGE.NOT_OPENED
+    if (!stored) {
+      stored = true
+      try { checkpointOnShutdown(hermes.repo.db, shutdown) } catch {}
+      try { hermes.close() } catch {}
+      if (hermes.repo.storage() === STORAGE.OPEN) hermes.repo.close()
+      const state = hermes.repo.storage()
+      if (state !== STORAGE.CLOSED) {
+        const cause = hermes.repo.closeError()
+        storageFailure = Object.assign(Error('fechamento do SQLite não confirmado' + (cause ? ': ' + cause.message : '')), {storage: state, cause})
+      }
+    }
+    if (storageFailure) throw storageFailure
+    return STORAGE.CLOSED
   }
-  // No evento, a falha fica registrada (storageFailure) e reaparece na chamada explícita de quem decide liberar a trava.
   server.on('close', () => { try { server.shutdownStorage() } catch {} })
   return server
 }

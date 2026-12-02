@@ -1,0 +1,73 @@
+✔ R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava (206.595743ms)
+✔ falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava (143.622339ms)
+✖ falha síncrona de escuta encerra SQLite antes de liberar a trava (163.261913ms)
+✔ falha na inicialização preserva erro original se o fechamento tem sucesso (158.2328ms)
+✖ falha na inicialização preserva erro original e retém trava se fechar também falhar (142.427675ms)
+✔ SIGTERM normal fecha SQLite antes de soltar a trava (166.865458ms)
+✖ SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos (188.825395ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1045.703885
+
+✖ failing tests:
+
+test at docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:54:1
+✖ falha síncrona de escuta encerra SQLite antes de liberar a trava (163.261913ms)
+  AssertionError [ERR_ASSERTION]: {"status":1,"stderr":"node:net:2614\n    validatePort(options.port, 'options.port');\n    ^\n\nRangeError [ERR_SOCKET_BAD_PORT]: options.port should be >= 0 and < 65536. Received type number (-1).\n    at Server.listen (node:net:2614:5)\n    at file:///home/user/wt/r-g/server/index.mjs:44:8 {\n  code: 'ERR_SOCKET_BAD_PORT'\n}\n\nNode.js v26.14.0\n","events":[],"lock":true,"dbIsDirectory":false}
+  + actual - expected
+  
+  + []
+  - [
+  -   'sqlite-fechado',
+  -   'trava-liberada'
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:58:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'sqlite-fechado', 'trava-liberada' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:70:1
+✖ falha na inicialização preserva erro original e retém trava se fechar também falhar (142.427675ms)
+  AssertionError [ERR_ASSERTION]: {"status":1,"stderr":"Não foi possível abrir o Hermes: falha sintética de fechamento SQLite\n","events":["sqlite-aberto","sqlite-close-falhou","trava-liberada"],"lock":false,"dbIsDirectory":false}
+      at TestContext.<anonymous> (file:///home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:73:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Não foi possível abrir o Hermes: falha sintética de fechamento SQLite\n',
+    expected: /falha sintética da inicialização SQLite/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:86:1
+✖ SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos (188.825395ms)
+  AssertionError [ERR_ASSERTION]: {"status":0,"stderr":"","events":["sqlite-close-falhou","sonda-erro-desconhecido","trava-liberada"],"lock":false,"dbIsDirectory":false}
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/user/wt/r-g/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

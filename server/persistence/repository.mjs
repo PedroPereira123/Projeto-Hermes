@@ -8,6 +8,7 @@ import {COLLECTIONS, APPEND_ONLY, PREPENDED, keyOf, recordId, flatten, mergeReco
 import {validate} from '../../dist/domain/validate.mjs'
 import {schemaIssues} from '../../dist/domain/schema.mjs'
 import {assertRecord, VERSION} from '../../dist/domain/store.mjs'
+import {STORAGE, closeDatabase} from './closing.mjs'
 import {MIGRATIONS, SCHEMA_VERSION, RECORD_COLLECTIONS, REFERENCES, table} from './schema.mjs'
 
 export {SCHEMA_VERSION}
@@ -68,8 +69,17 @@ export function restoreDatabase(backupFile, databaseFile, options = {}) {
 }
 
 export function openRepository(file, {now = Date.now} = {}) {
-  mkdirSync(path.dirname(file), {recursive: true})
-  const db = new DatabaseSync(file)
+  // B2R-01a: o estado da persistência é conhecido desde antes da abertura. Falha aqui = nenhuma conexão aberta.
+  let db
+  try { mkdirSync(path.dirname(file), {recursive: true}); db = new DatabaseSync(file) } catch (error) { error.storage = STORAGE.NOT_OPENED; throw error }
+  let storage = STORAGE.OPEN, closeError = null
+  const closeNow = () => {
+    if (storage === STORAGE.CLOSED) return storage
+    const result = closeDatabase(db)
+    storage = result.state
+    closeError = result.error || null
+    return storage
+  }
   const one = (sql, ...args) => db.prepare(sql).get(...args)
   const all = (sql, ...args) => db.prepare(sql).all(...args)
   const run = (sql, ...args) => db.prepare(sql).run(...args)
@@ -106,7 +116,12 @@ export function openRepository(file, {now = Date.now} = {}) {
       db.exec('PRAGMA user_version = ' + (version + 1))
     })
     run('INSERT OR IGNORE INTO workspace (id, epoch, revision, next_pos) VALUES (1, ?, 0, 1)', newEpoch())
-  } catch (error) { db.close(); throw error }
+  } catch (error) {
+    // B2R-01a: o erro original é preservado; o resultado do fechamento viaja anotado nele até quem detém a trava.
+    error.storage = closeNow()
+    if (closeError) error.closeError = closeError
+    throw error
+  }
 
   const workspace = () => one('SELECT epoch, revision, next_pos AS nextPos FROM workspace WHERE id = 1')
   const bumpRevision = () => one('UPDATE workspace SET revision = revision + 1 WHERE id = 1 RETURNING revision').revision
@@ -410,6 +425,9 @@ export function openRepository(file, {now = Date.now} = {}) {
     },
     imported: hash => { const row = one('SELECT report FROM imports WHERE hash = ?', hash); return row ? JSON.parse(row.report) : null },
     quarantine: () => all('SELECT import_hash, project_id, collection, key, reason, body FROM quarantine ORDER BY id').map(row => ({hash: row.import_hash, project: row.project_id, collection: row.collection, key: row.key, reason: row.reason, record: JSON.parse(row.body)})),
-    close() { try { db.close() } catch {} }
+    // Devolve o estado depois da tentativa (closed ou close-failed); não lança, como antes.
+    close() { return closeNow() },
+    storage: () => storage,
+    closeError: () => closeError
   }
 }
