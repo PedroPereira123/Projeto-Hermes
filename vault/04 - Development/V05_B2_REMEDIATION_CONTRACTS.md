@@ -52,6 +52,7 @@ Origem: parecer **NÃO APTO** do Codex (`audit/v0.5-b2`, `9e5bb33`, `vault/06 - 
 - **A01:** a decisão "exige confirmação de reativação" é tomada **na mesma transação** da escrita, depois do `hash`; a escrita é condicionada ao estado lido; a auditoria registra a transição efetiva.
 - **ID-01:** todo caminho de restauração do PR-A (CLI `restore`) avisa que revogações e desativações posteriores à cópia são revertidas. **Aceito só em sandbox descartável.**
 - **Condição obrigatória do G1 integral (registrada, não implementada aqui):** antes de qualquer credencial real, política segura de invalidação de credenciais restauradas ou fonte de revogação independente do snapshot, validada para restauração clara e cifrada, desativações, sessões e o transporte do B3.
+- Registro da condição (B2R/B, sem acréscimo de requisito): a nota `docs/evidence/v05-b2/rem-b/CONDICAO_G1_CREDENCIAIS_RESTAURADAS.md` descreve o risco e os requisitos mínimos acima. Nada além disso é exigido ou implementado aqui.
 
 ## R4 · Backup, restauração e desligamento (PR-B)
 
