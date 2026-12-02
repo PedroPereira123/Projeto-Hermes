@@ -1,6 +1,15 @@
-# Checkpoint de execução · v0.5 em preparação (B0 documental)
+# Checkpoint de execução · v0.5 (B1 encerrado, B2 em planejamento)
 
-## Estado do B1 da v0.5 (atualizado em 2026-12-01, após a auditoria independente)
+## Estado atual (2026-12-02): B1 encerrado · G1 parcial: núcleo aprovado
+
+- **`main` = `5bfad90`** (merge do PR #13 pelo proprietário; árvore idêntica ao candidato auditado `e8ace83`). CI pós-merge [46861503252](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46861503252) verde; CI do PR 7/7 ([46798201309](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46798201309)). Homologação local: `npm test` 560/560, navegador 37/37, smoke aprovado.
+- **Parecer independente final** (Codex): APTO COM RESSALVAS para G1 parcial: núcleo, na branch `audit/v0.5-g1-core-b1-closure` (`9db0d01`). Ressalva da pasta vazia aceita pelo proprietário em 2026-12-02.
+- **Registro formal:** `vault/06 - Audits/ENCERRAMENTO_B1_G1_PARCIAL_V05.md`.
+- **G1 integral: NÃO aprovado.** Depende de B2/B3 (E4 do plano do B1). **Credenciais reais de agentes: NÃO habilitadas.**
+- **Próximo passo:** decisões D-B2-1 a D-B2-8 e autorização do proprietário para o B2. Plano executivo: `vault/04 - Development/V05_B2_EXECUTION_PLAN.md`. **B2 não iniciado.**
+- **Abertos:** REM-004; R-02, R-10, R-11, R-12 (blocos B2/B3); ressalvas não bloqueantes do parecer (pasta vazia, uniformização da CLI, exclusão servidor × CLI → B2).
+
+## Histórico: estado do B1 antes do merge (2026-12-01)
 
 - **Branch/PR:** `feature/v0.5-agent-integration`, PR #13 (aberto, sem merge). Auditoria independente do Codex em `audit/v0.5-g1-core` (`78c3238`), parecer **NÃO APTO para G1 parcial: núcleo** (lacunas de evidência A-02, A-03, A-04; nenhuma vulnerabilidade confirmada).
 - **Remediação dirigida concluída:** versão final candidata do código `2f329bf`; relatório com rastreabilidade A-01 a A-04 em `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md`. Resultados: `npm test` 518/518; navegador 37/37; smoke aprovado; testes do Codex 12/12; campanha de 2.787 mutações sem sobreviventes (169 equivalentes, 2 equivalências da auditoria refutadas).
