@@ -1,0 +1,8 @@
+npm test (commit 1c0f623, v22.23.5)
+# tests 597
+# suites 1
+# pass 597
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

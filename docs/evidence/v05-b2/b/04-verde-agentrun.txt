@@ -1,0 +1,150 @@
+TAP version 13
+# Subtest: C1: os seis estados têm rótulo em português, na ordem do esquema, sem chave nova
+ok 1 - C1: os seis estados têm rótulo em português, na ordem do esquema, sem chave nova
+  ---
+  duration_ms: 1.296707
+  type: 'test'
+  ...
+# Subtest: AC-13: presença derivada do último sinal, com relógio injetado; nunca muda o estado
+ok 2 - AC-13: presença derivada do último sinal, com relógio injetado; nunca muda o estado
+  ---
+  duration_ms: 1.101645
+  type: 'test'
+  ...
+# Subtest: C2/AC-17: agentRef distingue catálogo demonstrativo, identidade e ausência
+ok 3 - C2/AC-17: agentRef distingue catálogo demonstrativo, identidade e ausência
+  ---
+  duration_ms: 8.479175
+  type: 'test'
+  ...
+# Subtest: AC-15: agentState agrega N sessões abertas do mesmo agente no mesmo projeto
+ok 4 - AC-15: agentState agrega N sessões abertas do mesmo agente no mesmo projeto
+  ---
+  duration_ms: 5.75903
+  type: 'test'
+  ...
+# Subtest: agentState preserva o comportamento anterior com o catálogo demonstrativo
+ok 5 - agentState preserva o comportamento anterior com o catálogo demonstrativo
+  ---
+  duration_ms: 0.267964
+  type: 'test'
+  ...
+# Subtest: AC-15: nextActions troca a penalidade por alerta de sobreposição, sem rebaixar a ação
+ok 6 - AC-15: nextActions troca a penalidade por alerta de sobreposição, sem rebaixar a ação
+  ---
+  duration_ms: 1.146764
+  type: 'test'
+  ...
+# Subtest: AC-14: predecessor válido é aceito pelo domínio
+ok 7 - AC-14: predecessor válido é aceito pelo domínio
+  ---
+  duration_ms: 0.518755
+  type: 'test'
+  ...
+# Subtest: AC-14: predecessor inválido é recusado pelo domínio
+ok 8 - AC-14: predecessor inválido é recusado pelo domínio
+  ---
+  duration_ms: 0.473347
+  type: 'test'
+  ...
+# Subtest: C5: learningLog.run aponta sessão existente do mesmo projeto
+ok 9 - C5: learningLog.run aponta sessão existente do mesmo projeto
+  ---
+  duration_ms: 0.327007
+  type: 'test'
+  ...
+# Subtest: a semente demonstrativa continua íntegra e sem sessões com estado desconhecido
+ok 10 - a semente demonstrativa continua íntegra e sem sessões com estado desconhecido
+  ---
+  duration_ms: 5.741664
+  type: 'test'
+  ...
+# (node:23016) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-11/AC-12: matriz 6×6 de ponta a ponta pelo repositório, por ator, conforme C1
+ok 11 - AC-11/AC-12: matriz 6×6 de ponta a ponta pelo repositório, por ator, conforme C1
+  ---
+  duration_ms: 1049.275673
+  type: 'test'
+  ...
+# Subtest: AC-11: criação (ausente → estado) por ator: só os pares legados; o agente cria a própria sessão
+ok 12 - AC-11: criação (ausente → estado) por ator: só os pares legados; o agente cria a própria sessão
+  ---
+  duration_ms: 136.533057
+  type: 'test'
+  ...
+# Subtest: AC-12: sessão encerrada é selada para o dono; sessão aberta alheia é inalterável por qualquer agente
+ok 13 - AC-12: sessão encerrada é selada para o dono; sessão aberta alheia é inalterável por qualquer agente
+  ---
+  duration_ms: 85.571494
+  type: 'test'
+  ...
+# Subtest: AC-13: o sinal é carimbado pelo servidor com o relógio injetado; sem sinal no limite, presença desconhecida e estado intacto
+ok 14 - AC-13: o sinal é carimbado pelo servidor com o relógio injetado; sem sinal no limite, presença desconhecida e estado intacto
+  ---
+  duration_ms: 53.471858
+  type: 'test'
+  ...
+# Subtest: AC-14: retomada como nova sessão com predecessor válido é aceita; inválida é recusada pelo domínio no repositório
+ok 15 - AC-14: retomada como nova sessão com predecessor válido é aceita; inválida é recusada pelo domínio no repositório
+  ---
+  duration_ms: 93.586176
+  type: 'test'
+  ...
+# Subtest: AC-15: duas sessões abertas do mesmo agente no mesmo projeto são aceitas, agregadas e alertadas
+ok 16 - AC-15: duas sessões abertas do mesmo agente no mesmo projeto são aceitas, agregadas e alertadas
+  ---
+  duration_ms: 64.649861
+  type: 'test'
+  ...
+# Subtest: C5: Learning Log — agente só registra da própria sessão; conteúdo fixo; autoria do servidor
+ok 17 - C5: Learning Log — agente só registra da própria sessão; conteúdo fixo; autoria do servidor
+  ---
+  duration_ms: 97.789734
+  type: 'test'
+  ...
+# Subtest: AC-17: identidade demonstrativa nunca vira conta: humano mantém o índice; conta de agente substitui pelo próprio id
+ok 18 - AC-17: identidade demonstrativa nunca vira conta: humano mantém o índice; conta de agente substitui pelo próprio id
+  ---
+  duration_ms: 46.140182
+  type: 'test'
+  ...
+# Subtest: AC-16/C2: bancos reais anteriores — team, nodes.agent e agentRuns.agent não são regravados; estados legados rotulados
+ok 19 - AC-16/C2: bancos reais anteriores — team, nodes.agent e agentRuns.agent não são regravados; estados legados rotulados
+  ---
+  duration_ms: 61.358241
+  type: 'test'
+  ...
+# Subtest: C2: nomes de agente nos dois formatos; catálogo marcado como demonstrativo; identidade sem nome tem rótulo neutro
+ok 20 - C2: nomes de agente nos dois formatos; catálogo marcado como demonstrativo; identidade sem nome tem rótulo neutro
+  ---
+  duration_ms: 19.436596
+  type: 'test'
+  ...
+# Subtest: agentes: identidade, N sessões, rótulos novos, presença desconhecida e escape
+ok 21 - agentes: identidade, N sessões, rótulos novos, presença desconhecida e escape
+  ---
+  duration_ms: 13.124064
+  type: 'test'
+  ...
+# Subtest: estado desconhecido de sessão aparece como tal, sem ser traduzido para outro
+ok 22 - estado desconhecido de sessão aparece como tal, sem ser traduzido para outro
+  ---
+  duration_ms: 0.667767
+  type: 'test'
+  ...
+# Subtest: roadmap e minimapa renderizam com agentes de identidade sem lacunas
+ok 23 - roadmap e minimapa renderizam com agentes de identidade sem lacunas
+  ---
+  duration_ms: 3.935647
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1758.096393
