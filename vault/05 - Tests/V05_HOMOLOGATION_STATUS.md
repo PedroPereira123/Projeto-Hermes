@@ -21,7 +21,7 @@ Registro vivo. Atualize uma linha só com evidência nova. Nunca promova um nív
 | **HP** · Homologação parcial | Exercida em cliente, máquina ou serviço real, mas sem todos os cenários do critério. A parte coberta é indicada | Não |
 | **HR** · Homologação real concluída | Todos os cenários do critério executados em ambiente real, com evidência registrada e aceita pelo proprietário | Sim (os critérios D02, D09 e D11 exigem HR) |
 
-## Situação em 2026-12-01 (B0)
+## Situação em 2026-12-01 (B0), com a linha da tabela Default Deny atualizada em 2026-12-02
 
 | Item | Gate | Critério | Nível | Evidência | Falta | Ação do proprietário |
 |---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Registro vivo. Atualize uma linha só com evidência nova. Nunca promova um nív
 | Conector Notion próprio no Claude Code | G3 | D02, EXT-01 | NI | — | Consulta e edição de página de teste autorizada | Configurar o conector no cliente (DA-08) |
 | Conector Notion próprio no Codex | G3 | D02, EXT-01 | NI | — | Idem | Idem |
 | Acesso ao vault autorizado pelos clientes | G3 | EXT-02 | NI | — | Leitura e escrita na raiz autorizada; consolidação; reindexação | Indicar a raiz autorizada |
-| Tabela Default Deny | G1 | D01 | **VT** (implementada no B1, núcleo) | [[CP-V05-B1]]: tabela, esquema, testes gerados e independentes, mutações | Revisão do Codex ([[G1-REVIEW-V05]]); comprovações do B3. Máximo atual: "G1 parcial: núcleo" | Receber o parecer do Codex |
+| Tabela Default Deny | G1 | D01 | **VT** (implementada no B1, núcleo); **G1 parcial: núcleo aprovado em 2026-12-02** | [[CLOSE-V05-B1]]: `main` `5bfad90` (árvore = `e8ace83`), 560/560, navegador 37/37, smoke, CI 7/7 no PR e verde pós-merge; parecer independente APTO COM RESSALVAS | G1 integral: itens que dependem de B2/B3 (E4); revalidação com coleções e regras novas | Decidir o B2 ([[PLAN-V05-B2]]) |
 | R-10 (segredos e informações não autorizadas) | G3 | D11, D12 | NI | — | Redação, modo estrito e categorias no conteúdo servido (B3) | — |
 | R-02 (hardlink) | G3 | EXT-02 | NI | — | `nlink > 1` recusado (B2) | — |
 | REM-004 | G4 | D14 | aberto | Sem recorrência em 37/37 na auditoria (não o resolve) | Causa ou aceite formal | Decidir no D14 |
