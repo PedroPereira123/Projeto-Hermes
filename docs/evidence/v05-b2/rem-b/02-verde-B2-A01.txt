@@ -1,0 +1,30 @@
+TAP version 13
+# (node:481) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B2-A01: desativação durante o hash, sem confirmação: continua desativada e a senha não muda
+ok 1 - B2-A01: desativação durante o hash, sem confirmação: continua desativada e a senha não muda
+  ---
+  duration_ms: 41.003602
+  type: 'test'
+  ...
+# Subtest: B2-A01: desativação durante o hash, com confirmação: reativa e audita a transição efetiva
+ok 2 - B2-A01: desativação durante o hash, com confirmação: reativa e audita a transição efetiva
+  ---
+  duration_ms: 41.545277
+  type: 'test'
+  ...
+# Subtest: B2-A01: conta ativa e confirmação sem efeito: nenhum evento de reativação
+ok 3 - B2-A01: conta ativa e confirmação sem efeito: nenhum evento de reativação
+  ---
+  duration_ms: 28.729549
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 192.71582

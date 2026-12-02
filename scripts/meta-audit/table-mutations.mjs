@@ -35,7 +35,7 @@ const GROUPS = [
   {name: 'gerados', args: ['--test-name-pattern=^(completude: toda|completude: cada|Default Deny|pares gerados)', 'tests/v05-default-deny.test.mjs']},
   {name: 'E1-matriz', args: ['tests/v05-authorization-expectations.test.mjs']},
   // B2: enunciados à mão das estruturas novas (matriz do AgentRun, supervisão, Learning Log), sem ler a tabela.
-  {name: 'E1-B2', args: ['tests/v05-b2-authorization-expectations.test.mjs', 'tests/v05-b2-integrador-rota-contexto.test.mjs']},
+  {name: 'E1-B2', args: ['tests/v05-b2-authorization-expectations.test.mjs', 'tests/v05-b2-integrador-rota-contexto.test.mjs', 'tests/v05-b2-integrador-curadoria.test.mjs']},
   {name: 'golden-campo-papel', args: ['tests/v05-authorization-golden.test.mjs']},
   {name: 'ingestao', args: ['tests/v05-ingestion-integrity.test.mjs'], onlyIfSurvived: true},
   {name: 'independentes-codex', args: ['--test-skip-pattern=^Risco 4: reclassificação mantém proveniência da evidência$', 'docs/evidence/independent-audit-v05-b1/contratos.test.mjs', 'docs/evidence/independent-audit-v05-b1/sensibilidade.test.mjs'], onlyIfSurvived: true},

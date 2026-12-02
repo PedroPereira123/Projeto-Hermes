@@ -1,0 +1,49 @@
+# git 7de9ceb · node v22.23.5
+TAP version 13
+# (node:11306) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S01: ciclo indireto de dois, três e quatro elos é recusado e cada sessão do ciclo é apontada
+ok 1 - S01: ciclo indireto de dois, três e quatro elos é recusado e cada sessão do ciclo é apontada
+  ---
+  duration_ms: 2.730965
+  type: 'test'
+  ...
+# Subtest: S01: cadeia linear continua aceita; ciclo com cauda aponta só os elos do ciclo
+ok 2 - S01: cadeia linear continua aceita; ciclo com cauda aponta só os elos do ciclo
+  ---
+  duration_ms: 1.313091
+  type: 'test'
+  ...
+# Subtest: S01: o ciclo é por projeto; chaves iguais em projetos diferentes não formam ciclo
+ok 3 - S01: o ciclo é por projeto; chaves iguais em projetos diferentes não formam ciclo
+  ---
+  duration_ms: 0.426644
+  type: 'test'
+  ...
+# Subtest: S01: um predecessor tem no máximo uma sucessora direta (R2)
+ok 4 - S01: um predecessor tem no máximo uma sucessora direta (R2)
+  ---
+  duration_ms: 0.408652
+  type: 'test'
+  ...
+# Subtest: S01 (repositório): lote que fecha o ciclo em duas operações é recusado e nada é gravado
+ok 5 - S01 (repositório): lote que fecha o ciclo em duas operações é recusado e nada é gravado
+  ---
+  duration_ms: 110.461484
+  type: 'test'
+  ...
+# Subtest: S01 (repositório): segunda sucessora do mesmo predecessor é recusada, no mesmo lote ou depois
+ok 6 - S01 (repositório): segunda sucessora do mesmo predecessor é recusada, no mesmo lote ou depois
+  ---
+  duration_ms: 109.238619
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 331.372324

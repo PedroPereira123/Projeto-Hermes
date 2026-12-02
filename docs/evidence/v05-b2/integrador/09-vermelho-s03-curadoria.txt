@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: S03: criação sem curadoria recebe candidate, para quem pode criar
+not ok 1 - S03: criação sem curadoria recebe candidate, para quem pode criar
+  ---
+  duration_ms: 2.000552
+  type: 'test'
+  location: '/home/user/Projeto-Hermes/tests/v05-b2-integrador-curadoria.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    owner
+    + actual - expected
+    
+    + undefined
+    - 'candidate'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'candidate'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-integrador-curadoria.test.mjs:12:74)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.641771

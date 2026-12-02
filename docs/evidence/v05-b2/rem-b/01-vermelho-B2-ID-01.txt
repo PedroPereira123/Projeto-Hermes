@@ -1,0 +1,76 @@
+TAP version 13
+# (node:666) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B2-ID-01: restore bem-sucedido imprime o aviso de reversão; restore recusado não
+not ok 1 - B2-ID-01: restore bem-sucedido imprime o aviso de reversão; restore recusado não
+  ---
+  duration_ms: 169.241894
+  type: 'test'
+  location: '/home/user/wt/r-b/tests/v05-b2-rem-b-restore-aviso.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Banco restaurado. O anterior foi guardado em /tmp/hermes-idrestore-nGr3s1/hermes.db.antes-da-restauracao-2026-12-02T17-02-36-609Z-d4f7e6
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-b/tests/v05-b2-rem-b-restore-aviso.test.mjs:28:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: B2-ID-01: o uso do CLI declara que reset-password e agent exigem o servidor parado
+not ok 2 - B2-ID-01: o uso do CLI declara que reset-password e agent exigem o servidor parado
+  ---
+  duration_ms: 56.714511
+  type: 'test'
+  location: '/home/user/wt/r-b/tests/v05-b2-rem-b-restore-aviso.test.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /reset-password e agent[^\n]*servidor parado/i. Input:
+    
+    'Uso: npm run hermes -- backup | verify [arquivo.db] | restore <cópia.db> | reset-password <usuário> [--reativar]\n' +
+      'reset-password em conta desativada só funciona com --reativar (a conta volta a ficar ativa e o evento é auditado).\n' +
+      'verify e restore só aceitam banco parado ou cópia autocontida (sem WAL/journal); verify não migra nem corrige.\n' +
+      'Pare o servidor antes de verificar o banco em uso ou de restaurar.\n' +
+      'Agentes: npm run hermes -- agent create <usuário> [nome]\n' +
+      '         npm run hermes -- agent credential issue <usuário> <rótulo> [--dias N]   (N de 1 a 90; padrão 30)\n' +
+      '         npm run hermes -- agent credential list <usuário>\n' +
+      '         npm run hermes -- agent credential renew <id> [--dias N]\n' +
+      '         npm run hermes -- agent credential revoke <id>\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    Uso: npm run hermes -- backup | verify [arquivo.db] | restore <cópia.db> | reset-password <usuário> [--reativar]
+    reset-password em conta desativada só funciona com --reativar (a conta volta a ficar ativa e o evento é auditado).
+    verify e restore só aceitam banco parado ou cópia autocontida (sem WAL/journal); verify não migra nem corrige.
+    Pare o servidor antes de verificar o banco em uso ou de restaurar.
+    Agentes: npm run hermes -- agent create <usuário> [nome]
+             npm run hermes -- agent credential issue <usuário> <rótulo> [--dias N]   (N de 1 a 90; padrão 30)
+             npm run hermes -- agent credential list <usuário>
+             npm run hermes -- agent credential renew <id> [--dias N]
+             npm run hermes -- agent credential revoke <id>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-b/tests/v05-b2-rem-b-restore-aviso.test.mjs:34:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 300.311613

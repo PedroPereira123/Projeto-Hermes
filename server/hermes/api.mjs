@@ -8,6 +8,7 @@ import {previewMigration, applyMigration, readImport} from '../persistence/migra
 import {createSyncService} from './sync.mjs'
 import {createHub} from '../bridge/hub.mjs'
 import {VERSION} from '../../dist/domain/store.mjs'
+import {presenceLimitMs} from '../../dist/domain/ops.mjs'
 import {seed} from '../../dist/model.mjs'
 import path from 'node:path'
 
@@ -20,6 +21,8 @@ export const sessionToken = req => new RegExp('(?:^|;\\s*)' + COOKIE + '=([\\w-]
 const cookie = (token, age) => COOKIE + '=' + token + '; HttpOnly; SameSite=Strict; Path=/api; Max-Age=' + age
 
 export function createHermes(config, {provider, now = Date.now}) {
+  // AC-13 (B2-S02): limite de presença do operador, validado antes de abrir o banco e entregue à interface pelo status.
+  const presenceLimit = presenceLimitMs(config.presenceMinutes ?? process.env.ATLAS_PRESENCE_MINUTES)
   const repo = openRepository(path.join(config.dataDir, 'hermes.db'), {now})
   const auth = createAuth(repo, {now, setupCode: config.setupCode, scryptCost: config.scryptCost})
   const sync = createSyncService({repo, provider, config, now})
@@ -55,7 +58,7 @@ export function createHermes(config, {provider, now = Date.now}) {
     const method = req.method
     if (route === 'status' && method === 'GET') {
       const session = identify(req)
-      return [200, {persistence: true, setupRequired: auth.needsSetup(), authenticated: !!session, user: session?.user || null, githubMode: config.mode}]
+      return [200, {persistence: true, setupRequired: auth.needsSetup(), authenticated: !!session, user: session?.user || null, githubMode: config.mode, presenceLimitMs: presenceLimit}]
     }
     const open = async (token, user) => [200, {ok: true, user}, {'Set-Cookie': cookie(token, SESSION_ABSOLUTE_MS / 1000)}]
     if (route === 'setup' && method === 'POST') {

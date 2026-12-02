@@ -52,6 +52,7 @@ Origem: parecer **NÃO APTO** do Codex (`audit/v0.5-b2`, `9e5bb33`, `vault/06 - 
 - **A01:** a decisão "exige confirmação de reativação" é tomada **na mesma transação** da escrita, depois do `hash`; a escrita é condicionada ao estado lido; a auditoria registra a transição efetiva.
 - **ID-01:** todo caminho de restauração do PR-A (CLI `restore`) avisa que revogações e desativações posteriores à cópia são revertidas. **Aceito só em sandbox descartável.**
 - **Condição obrigatória do G1 integral (registrada, não implementada aqui):** antes de qualquer credencial real, política segura de invalidação de credenciais restauradas ou fonte de revogação independente do snapshot, validada para restauração clara e cifrada, desativações, sessões e o transporte do B3.
+- Registro da condição (B2R/B, sem acréscimo de requisito): a nota `docs/evidence/v05-b2/rem-b/CONDICAO_G1_CREDENCIAIS_RESTAURADAS.md` descreve o risco e os requisitos mínimos acima. Nada além disso é exigido ou implementado aqui.
 
 ## R4 · Backup, restauração e desligamento (PR-B)
 
@@ -78,3 +79,10 @@ Origem: parecer **NÃO APTO** do Codex (`audit/v0.5-b2`, `9e5bb33`, `vault/06 - 
 - PR-A `feature/v0.5-b2-agent-core` ← `b2r/a-core` (Agente A), `b2r/b-identidade` (Agente B).
 - PR-B `feature/v0.5-b2-portability` (com `566307a`) ← `b2r/c-exclusao` (Agente C), `b2r/d-backup` (Agente D).
 - `b2/integracao-ab` refeita por merge dos dois heads finais. Publicação dos PRs em um único push cada, depois da revisão interna.
+
+## R7 · Decisões tomadas durante a remediação
+
+- **R2 substitui a redação de C1** "mesmo `ownerAccount` quando o dono é agente": a retomada exige o **mesmo `ownerAccount` sempre** que a sessão nova o tem. O subcaso humano do teste `AC-14` do B2 (escrito pela equipe, não pelo Codex) passou a esperar recusa em commit próprio (`67ec971`), com caso positivo equivalente acrescentado. Os testes independentes do Codex continuam verdes.
+- **S01:** código novo `predecessor-cycle` (não fatal no carregamento); com duas sucessoras, todas são marcadas.
+- **S02:** `ATLAS_PRESENCE_MINUTES` aceita inteiros de 1 a 1440 (padrão 5); valor inválido recusa a inicialização. O valor chega à interface por `/api/hermes/status` (`presenceLimitMs`; linha em `dist/features/hermes/index.mjs`, fora da tabela R5, aceita pelo integrador). No modo só navegador vale o padrão. A leitura fica em `createHermes` (não em `readConfig`), para não abrir conflito com o PR-B em `server/app.mjs`.
+- **S03:** domínio recusa `learningLog` sem `curation` (`invalid-state`), além do padrão carimbado pelo servidor.
