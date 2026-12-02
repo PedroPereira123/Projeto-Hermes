@@ -1,0 +1,43 @@
+# git 7de9ceb
+TAP version 13
+# (node:11452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: migração e reabertura preservam todas as linhas e colunas publicadas: db-v0.4.0.db
+ok 1 - migração e reabertura preservam todas as linhas e colunas publicadas: db-v0.4.0.db
+  ---
+  duration_ms: 57.985239
+  type: 'test'
+  ...
+# Subtest: migração e reabertura preservam todas as linhas e colunas publicadas: db-b1-5bfad90.db
+ok 2 - migração e reabertura preservam todas as linhas e colunas publicadas: db-b1-5bfad90.db
+  ---
+  duration_ms: 47.421448
+  type: 'test'
+  ...
+# Subtest: cadeia acíclica de retomada preserva a sessão mais recente em aberto
+ok 3 - cadeia acíclica de retomada preserva a sessão mais recente em aberto
+  ---
+  duration_ms: 1.79331
+  type: 'test'
+  ...
+# Subtest: validação de integridade rejeita ciclos indiretos na cadeia de retomada
+ok 4 - validação de integridade rejeita ciclos indiretos na cadeia de retomada
+  ---
+  duration_ms: 0.384286
+  type: 'test'
+  ...
+# Subtest: Learning Log nasce candidato ou é recusado antes de persistir (C5)
+ok 5 - Learning Log nasce candidato ou é recusado antes de persistir (C5)
+  ---
+  duration_ms: 86.061308
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 275.320769
