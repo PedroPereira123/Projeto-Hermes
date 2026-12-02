@@ -182,16 +182,48 @@ export function markReviewed(s, node) {
   node.reviewStale = null
 }
 
-export const AGENT_STATES = {registered: 'Agente cadastrado', available: 'Agente disponível', assigned: 'Com atividade atribuída', started: 'Execução iniciada', interrupted: 'Execução interrompida', finished: 'Execução concluída', waiting_review: 'Aguardando revisão', waiting_approval: 'Aguardando aprovação'}
+// AgentRun (B2, contrato C1): as chaves legadas são preservadas; só os rótulos mudam.
+export const RUN_STATES = {started: 'Em execução', awaiting_approval: 'Aguardando aprovação', awaiting_supervision: 'Aguardando supervisão', paused: 'Pausada', interrupted: 'Interrompida', finished: 'Encerrada'}
+export const runLabel = state => Object.hasOwn(RUN_STATES, state ?? '') ? RUN_STATES[state] : 'Estado desconhecido'
+// Aberta = estado conhecido diferente de encerrada e sem fim registrado (a sessão com fim já é selada no servidor).
+export const isOpenRun = run => !!run && Object.hasOwn(RUN_STATES, run.state ?? '') && run.state !== 'finished' && !run.end
 
-// Estado derivado dos registros. Sem AgentRun aberto, nenhum agente aparece em execução.
+// Presença é derivada, nunca gravada: vem do último sinal carimbado pelo servidor (lastSignal). Sem sinal dentro do
+// limite, a presença é desconhecida; o estado da sessão não muda por isso (C1).
+export const PRESENCE = {active: 'Ativa', unknown: 'Desconhecida', closed: 'Encerrada'}
+export const PRESENCE_LIMIT_MS = 5 * 60 * 1000
+export function runPresence(run, now = Date.now(), limitMs = PRESENCE_LIMIT_MS) {
+  if (run?.state === 'finished') return 'closed'
+  const signal = Date.parse(run?.lastSignal ?? ''), at = now instanceof Date ? now.getTime() : Number(now)
+  // Sinal no futuro além do limite (relógio adiantado) também não sustenta presença ativa.
+  return Number.isFinite(signal) && Number.isFinite(at) && Math.abs(at - signal) <= limitMs ? 'active' : 'unknown'
+}
+
+// Referência de agente nos registros (C2): número = entrada do catálogo demonstrativo (model.mjs, índice estável);
+// texto "usr-…" = identidade persistente (conta de agente). Qualquer outro valor não é agente.
+const IDENTITY = /^usr-[A-Za-z0-9_-]{1,100}$/
+export function agentRef(value) {
+  if (Number.isInteger(value) && value >= 0) return {kind: 'demo', index: value}
+  if (typeof value === 'string' && IDENTITY.test(value)) return {kind: 'identity', id: value}
+  return {kind: 'none'}
+}
+
+export const AGENT_STATES = {registered: 'Agente cadastrado', available: 'Agente disponível', assigned: 'Com atividade atribuída', ...RUN_STATES, waiting_review: 'Aguardando revisão', waiting_approval: 'Aguardando aprovação'}
+// Ordem de prevalência entre sessões abertas: a mais ativa define o estado mostrado do agente.
+const OPEN_ORDER = ['started', 'awaiting_approval', 'awaiting_supervision', 'paused', 'interrupted']
+
+// Estado derivado dos registros. Agrega todas as sessões abertas do agente no projeto (N sessões, C1);
+// sem sessão aberta, nenhum agente aparece em execução.
 export function agentState(s, agent, p) {
   const leaves = childIndex(s.nodes)
   const mine = s.nodes.filter(n => n.p === p && n.agent === agent && !leaves.has(n.id)).map(normalizeNode)
-  const runs = (s.agentRuns || []).filter(r => r.agent === agent && r.p === p).sort((a, b) => b.start.localeCompare(a.start))
-  const open = runs.find(r => !r.end && r.state === 'started')
-  const result = (key, run) => ({key, label: AGENT_STATES[key], run: run || null, demo: !!run?.demo})
-  if (open) return result('started', open)
+  const runs = (s.agentRuns || []).filter(r => r.agent === agent && r.p === p).sort((a, b) => String(b.start || '').localeCompare(String(a.start || '')))
+  const open = runs.filter(isOpenRun)
+  const result = (key, run) => ({key, label: AGENT_STATES[key], run: run || null, demo: !!run?.demo, runs: open, overlap: open.length > 1})
+  if (open.length) {
+    const key = OPEN_ORDER.find(k => open.some(r => r.state === k))
+    return result(key, open.find(r => r.state === key))
+  }
   const last = runs[0]
   if (last) {
     const node = mine.find(n => n.id === last.node)

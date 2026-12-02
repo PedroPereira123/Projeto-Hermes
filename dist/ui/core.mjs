@@ -3,6 +3,7 @@ import {seed, agents} from '../model.mjs'
 import {createStore} from '../domain/store.mjs'
 import {progressOf, childIndex, progressText} from '../domain/progress.mjs'
 import {statusLabel} from '../domain/states.mjs'
+import {agentRef} from '../domain/ops.mjs'
 import {icon as I} from '../icons.mjs'
 import {esc} from './markdown.mjs'
 export {esc, I, agents}
@@ -69,7 +70,7 @@ export const data = (name, value) => 'data-' + name + '="' + esc(value) + '"'
 export const options = (entries, selected) => entries.map(e => { const [v, label] = Array.isArray(e) ? e : [e, e]; return '<option value="' + esc(v) + '"' + (String(v) === String(selected ?? '') ? ' selected' : '') + '>' + esc(label) + '</option>' }).join('')
 export const select = (key, label, entries, selected) => '<label>' + esc(label) + ' <select data-view="' + key + '">' + options(entries, selected) + '</select></label>'
 
-const TONE = {'Aguardando dependências': 'orange', 'Preliminar · rascunho do GitHub': 'neutral', Bloqueada: 'orange', Rejeitada: 'orange', 'Correções necessárias': 'orange', 'Revisão solicitada': 'orange', 'Aguardando revisão': 'purple', 'Aguardando aprovação': 'purple', 'Em revisão': 'purple', 'Não iniciada': 'neutral', Cancelada: 'neutral', Simulada: 'neutral', 'Modo demonstração': 'neutral', 'Não configurado': 'neutral', Desconectado: 'neutral', 'Sincronização parcial': 'orange', Erro: 'orange', 'Acesso insuficiente': 'orange', 'Credencial expirada ou revogada': 'orange', Proposta: 'neutral', Substituída: 'neutral', 'Em análise': 'purple'}
+const TONE = {'Aguardando dependências': 'orange', 'Preliminar · rascunho do GitHub': 'neutral', Bloqueada: 'orange', Rejeitada: 'orange', 'Correções necessárias': 'orange', 'Revisão solicitada': 'orange', 'Aguardando revisão': 'purple', 'Aguardando aprovação': 'purple', 'Em revisão': 'purple', 'Não iniciada': 'neutral', Cancelada: 'neutral', Simulada: 'neutral', 'Modo demonstração': 'neutral', 'Não configurado': 'neutral', Desconectado: 'neutral', 'Sincronização parcial': 'orange', Erro: 'orange', 'Acesso insuficiente': 'orange', 'Credencial expirada ou revogada': 'orange', Proposta: 'neutral', Substituída: 'neutral', 'Em análise': 'purple', 'Aguardando supervisão': 'purple', Pausada: 'neutral', Interrompida: 'orange', Encerrada: 'neutral'}
 export const tag = text => '<span class="tag ' + (TONE[text] || '') + '"><i></i>' + esc(text) + '</span>'
 
 export const panel = (title, body, cls = '') => '<section class="panel ' + cls + '"><h2>' + title + '</h2>' + body + '</section>'
@@ -97,9 +98,28 @@ export const label = n => {
   const m = metric(n.id)
   return m.complete ? 'Concluída' : m.state === 'empty' ? 'Sem tarefas' : m.state === 'cancelled' ? 'Cancelada' : m.execution >= 100 ? 'Aguardando aceite' : m.execution > 0 ? 'Em andamento' : 'Não iniciada'
 }
-export const agentName = i => agents[i]?.[0] || 'Sem agente'
+// Agente nos dois formatos do contrato C2: número = catálogo demonstrativo (sem conta); "usr-…" = identidade.
+// O nome de uma identidade vem só do que o estado registra (autoria carimbada pelo servidor); sem ele, rótulo neutro.
+function identityName(id) {
+  if (app.user?.id === id && app.user.displayName) return app.user.displayName
+  for (const e of app.s.events || []) if (e.account === id && typeof e.by === 'string' && e.by) return e.by
+  for (const l of app.s.links || []) if (l.account === id && typeof l.createdBy === 'string' && l.createdBy) return l.createdBy
+  return null
+}
+export function agentName(value) {
+  const ref = agentRef(value)
+  if (ref.kind === 'demo') return agents[ref.index] ? agents[ref.index][0] + ' (demonstrativo)' : 'Agente demonstrativo desconhecido'
+  if (ref.kind === 'identity') return identityName(ref.id) || 'Agente sem nome registrado (' + ref.id.slice(4, 12) + ')'
+  return 'Sem agente'
+}
+// Agentes exibíveis: identidades e entradas existentes do catálogo.
+export const isShownAgent = value => { const ref = agentRef(value); return ref.kind === 'identity' || (ref.kind === 'demo' && !!agents[ref.index]) }
 
-export const team = list => '<span class="team">' + list.filter(i => agents[i]).map(i => '<i title="' + agents[i][0] + ' · ' + agents[i][1] + '" style="--avatar:' + ['#7ce0b2', '#afaff5', '#eab281', '#8cd4e8', '#eaa5c3'][i] + '">' + agents[i][0][0] + '</i>').join('') + '</span>'
+const AVATAR = ['#7ce0b2', '#afaff5', '#eab281', '#8cd4e8', '#eaa5c3']
+export const team = list => '<span class="team">' + list.filter(isShownAgent).map(i => {
+  const ref = agentRef(i), name = agentName(i), role = ref.kind === 'demo' ? agents[ref.index][1] : 'Identidade de agente'
+  return '<i title="' + esc(name + ' · ' + role) + '" style="--avatar:' + (ref.kind === 'demo' ? AVATAR[ref.index % AVATAR.length] : '#9fb4c8') + '">' + esc(name.charAt(0)) + '</i>'
+}).join('') + '</span>'
 
 export const docRows = list => list.map(d => row('docs', d.title, d.category + ' · ' + d.source + (d.origin === 'demo' ? ' simulado' : '') + ' · v' + d.version, d.id, d.p)).join('') || empty('Nenhum documento associado.')
 export const decisionRows = list => list.map(d => row('decisions', d.title, d.status + ' · ' + d.category, d.id, d.p)).join('') || empty('Nenhuma decisão associada.')

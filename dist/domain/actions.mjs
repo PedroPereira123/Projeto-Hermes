@@ -1,5 +1,6 @@
 import {normalizeNode, isComplete, isActive} from './states.mjs'
 import {childIndex, progressOf, ancestors, descendants} from './progress.mjs'
+import {agentRef, isOpenRun} from './ops.mjs'
 
 export const GROUPS = {ready: 'Prontas para execução', in_progress: 'Em andamento', waiting_deps: 'Aguardando dependências', waiting_human: 'Aguardando decisão humana', waiting_review: 'Aguardando revisão', needs_data: 'Aguardando dados da origem', blocked: 'Bloqueadas'}
 const DAY = 864e5
@@ -75,9 +76,12 @@ export function nextActions(s, p, now = new Date()) {
       reasons.push(days < 0 ? 'Prazo vencido em ' + node.due : 'Prazo em ' + node.due)
     }
     if (unblocks) reasons.push('Libera ' + unblocks + (unblocks === 1 ? ' atividade' : ' atividades'))
-    const busy = (s.agentRuns || []).find(r => r.agent === node.agent && !r.end && r.node !== node.id && r.state === 'started')
-    if (busy) { score -= 2; reasons.push('Agente com outra execução aberta') }
-    groups[group].push({node: raw, group, score, reasons, unblocks})
+    // N sessões por agente são permitidas (C1): outra sessão aberta vira alerta de sobreposição, sem rebaixar a ação.
+    const alerts = []
+    const others = agentRef(node.agent).kind === 'none' ? [] : (s.agentRuns || []).filter(r => r.p === p && r.agent === node.agent && r.node !== node.id && isOpenRun(r))
+    if (others.length) alerts.push('Alerta de sobreposição: o agente tem ' + (others.length === 1 ? '1 sessão aberta' : others.length + ' sessões abertas') + ' em outra atividade')
+    reasons.push(...alerts)
+    groups[group].push({node: raw, group, score, reasons, unblocks, alerts})
   }
   for (const list of Object.values(groups)) list.sort((a, b) => b.score - a.score)
   const recommended = [...groups.in_progress, ...groups.ready].sort((a, b) => b.score - a.score)
