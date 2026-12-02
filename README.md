@@ -15,7 +15,7 @@ npm test
 
 No primeiro acesso, informe o **código de configuração** impresso no terminal e crie a conta proprietária. Depois escolha entre migrar os dados deste navegador, importar um backup ou carregar a demonstração. Os dados antigos do navegador não são apagados.
 
-Para o modo anterior, só no navegador, defina `ATLAS_PERSISTENCE=off`. Manutenção, com o servidor PARADO: `npm run hermes -- backup | verify [arquivo] | restore <arquivo> | reset-password <usuário>`. `verify` e `restore` só aceitam banco parado ou cópia autocontida (a de `backup`): fonte com `-wal`/`-journal` com conteúdo é recusada, sem alterar nada; o Hermes não consegue verificar que o servidor está parado, e essa precondição é sua (DA-V05-B1-02). Para ler repositórios pela ponte local: gere um código em Infraestrutura e use `npm run bridge -- pair <url> <código>` e `npm run bridge -- run` (veja a [arquitetura da ponte](vault/02%20-%20Architecture/LOCAL_BRIDGE_ARCHITECTURE.md)).
+Para o modo anterior, só no navegador, defina `ATLAS_PERSISTENCE=off`. Manutenção (a CLI recusa se o servidor estiver ativo; veja a trava abaixo): `npm run hermes -- backup | verify [arquivo] | restore <arquivo> | reset-password <usuário>`. `verify` e `restore` só aceitam banco parado ou cópia autocontida (a de `backup`): fonte com `-wal`/`-journal` com conteúdo é recusada, sem alterar nada; o Hermes não consegue verificar que o servidor está parado, e essa precondição é sua (DA-V05-B1-02). Para ler repositórios pela ponte local: gere um código em Infraestrutura e use `npm run bridge -- pair <url> <código>` e `npm run bridge -- run` (veja a [arquitetura da ponte](vault/02%20-%20Architecture/LOCAL_BRIDGE_ARCHITECTURE.md)).
 
 O CI do GitHub Actions roda em Pull Requests e na `main`, sem credenciais. Para os testes de navegador: `npm install` e `npm run test:browser` (usa o Edge instalado; `ATLAS_BROWSER=chrome` troca). `npm run bench` mede com dados sintéticos.
 
@@ -57,6 +57,15 @@ Até a v0.4, o Markdown versionado era a memória técnica primária, e o Notion
 ## Vault local e comparação Git
 
 Veja [Atlas Memory e Branch Intelligence](vault/00%20-%20Overview/ATLAS_MEMORY_V03.md) para autorizar o vault e consultar revisões.
+
+## Modo portátil, trava e backup cifrado (v0.5 B2)
+
+- **Raiz da instância:** `ATLAS_DATA_DIR` relativo é resolvido contra `ATLAS_INSTANCE_ROOT` (padrão: a pasta do repositório), nunca contra o diretório de trabalho; caminhos absolutos seguem valendo. Para alternar de máquina com um SSD, use `ATLAS_INSTANCE_ROOT` e dados relativos.
+- **Perfis de máquina:** `ATLAS_MACHINE_PROFILE=<perfil>` escolhe a entrada de `<dados>/machines.json`, no formato `{"notebook": {"memoryBindings": {"vault": {"directory": "repos/projeto", "roots": ["vault"], "projects": ["atlas"]}}}}`. `directory` relativo é resolvido contra a raiz da instância. `ATLAS_MEMORY_BINDINGS` continua aceito (só caminhos absolutos) e tem precedência sobre o perfil.
+- **Trava de instância:** o servidor com persistência cria `<dados>/hermes.lock` (`{host, pid, startedAt, kind}`); uma segunda instância é recusada com host, PID e início. A CLI segura a mesma trava (`kind: "cli"`) durante `backup`, `verify` (do banco padrão), `restore` e os comandos cifrados, e recusa se o servidor estiver ativo; `verify <arquivo>` de outra cópia não usa a trava. Trava obsoleta (mesmo host, PID inexistente) só é recuperada com `--recuperar-trava` (ou `ATLAS_RECUPERAR_TRAVA=1`); trava de outro host nunca é recuperada, e se o PID foi reaproveitado por outro processo a trava parece viva (lado seguro).
+- **Desligamento seguro:** SIGINT/SIGTERM param de aceitar requisições, fazem `PRAGMA wal_checkpoint(TRUNCATE)`, fecham o banco e removem a trava. No Windows, `SIGTERM` enviado de fora encerra o processo à força (sem desligamento limpo): feche com Ctrl+C no terminal do servidor; se sobrar trava, use `--recuperar-trava`.
+- **Ambiente:** Node 22.13 ou superior é exigido (mensagem clara e saída com erro). Sem Git, o servidor avisa e a memória Git fica indisponível.
+- **Backup cifrado (`HERMES-ENC1`):** `npm run hermes -- backup-cifrado [destino.enc]`, `verify-cifrado <arquivo.enc>` e `restore-cifrado <arquivo.enc>`. AES-256-GCM com chave por scrypt (N=2^17, r=8, p=1, salt de 16 B, nonce de 12 B), cabeçalho autenticado. A frase (mínimo de 12 caracteres) vem só de `HERMES_BACKUP_PASSPHRASE` ou da entrada padrão, nunca de argumento; perdê-la é perder o backup. O arquivo inteiro cabe em memória: limite de 512 MiB de banco em claro. A restauração decifra para uma pasta temporária e usa a restauração validada do B1. A cifragem não protege o banco vivo nem o WAL (isso depende de cifragem de volume).
 
 ## Limitações
 

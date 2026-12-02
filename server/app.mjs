@@ -8,6 +8,8 @@ import {createMemoryApi, parseMemoryBindings} from './memory/api.mjs'
 import {GitHubClient, GitHubError} from './github/client.mjs'
 import {RealGitHubProvider, MockGitHubProvider, restrictRepositories} from './github/provider.mjs'
 import {createHermes} from './hermes/api.mjs'
+import {readFileSync} from 'node:fs'
+import {instanceRoot, resolveFromRoot} from './data-dir.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(ROOT, 'dist')
 const LOOPBACK = ['127.0.0.1', '::1', 'localhost']
@@ -16,6 +18,23 @@ const DOCS = ['README', 'ARCHITECTURE', 'DESIGN_SYSTEM', 'INTEGRATION_PLAN', 'CH
 const SESSION_MS = 8 * 3600e3, MAX_SESSIONS = 20
 
 const list = text => (text || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean)
+
+// Perfil de máquina (C8): ATLAS_MACHINE_PROFILE escolhe a entrada de <dataDir>/machines.json ({perfil: {memoryBindings}}).
+function machineBindings(env, dataDir) {
+  const profile = env.ATLAS_MACHINE_PROFILE
+  if (!profile) return null
+  if (!/^[\w.-]{1,64}$/.test(profile)) throw Error('ATLAS_MACHINE_PROFILE inválido: use até 64 letras, números, ponto, hífen ou sublinhado (perfil).')
+  if (!dataDir) throw Error('ATLAS_MACHINE_PROFILE exige a persistência ligada: o perfil é lido de machines.json na pasta de dados.')
+  const file = path.join(dataDir, 'machines.json')
+  let machines
+  try { machines = JSON.parse(readFileSync(file, 'utf8')) } catch (error) {
+    throw Error(error.code === 'ENOENT' ? 'ATLAS_MACHINE_PROFILE definido, mas ' + file + ' não existe (perfil ' + profile + ').' : 'machines.json ilegível ou com JSON inválido em ' + file + '.')
+  }
+  if (!machines || typeof machines !== 'object' || Array.isArray(machines) || !Object.hasOwn(machines, profile)) throw Error('Perfil de máquina "' + profile + '" não consta em machines.json.')
+  const entry = machines[profile]
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw Error('Perfil de máquina "' + profile + '" inválido em machines.json.')
+  return entry.memoryBindings === undefined ? null : parseMemoryBindings(JSON.stringify(entry.memoryBindings), {root: instanceRoot(env)})
+}
 
 export function readConfig(env = process.env) {
   const mode = env.ATLAS_GITHUB_MODE || 'demo', host = env.ATLAS_HOST || '127.0.0.1'
@@ -26,14 +45,15 @@ export function readConfig(env = process.env) {
     if (!env.GITHUB_TOKEN) throw Error('Defina GITHUB_TOKEN no ambiente do servidor para o modo readonly.')
     if (env.ATLAS_ACCESS_KEY && env.ATLAS_ACCESS_KEY.length < 16) throw Error('ATLAS_ACCESS_KEY precisa de ao menos 16 caracteres.')
   }
-  const memoryBindings = parseMemoryBindings(env.ATLAS_MEMORY_BINDINGS)
-  if (memoryBindings && !LOOPBACK.includes(host)) throw Error('A memória só pode escutar em endereço local.')
-  if (memoryBindings && env.ATLAS_ACCESS_KEY && env.ATLAS_ACCESS_KEY.length < 16) throw Error('ATLAS_ACCESS_KEY precisa de ao menos 16 caracteres.')
   // A persistência central é ligada por ATLAS_DATA_DIR (o "npm start" define um padrão).
   const persistence = env.ATLAS_PERSISTENCE || (env.ATLAS_DATA_DIR ? 'on' : 'off')
   if (!['on', 'off'].includes(persistence)) throw Error('ATLAS_PERSISTENCE aceita "on" ou "off".')
   if (persistence === 'on' && !env.ATLAS_DATA_DIR) throw Error('Defina ATLAS_DATA_DIR para ligar a persistência.')
-  const dataDir = persistence === 'on' ? path.resolve(env.ATLAS_DATA_DIR) : null
+  // Relativo: contra a raiz da instância (ATLAS_INSTANCE_ROOT), não contra o diretório de trabalho.
+  const dataDir = persistence === 'on' ? resolveFromRoot(env.ATLAS_DATA_DIR, env) : null
+  const memoryBindings = env.ATLAS_MEMORY_BINDINGS ? parseMemoryBindings(env.ATLAS_MEMORY_BINDINGS) : machineBindings(env, dataDir)
+  if (memoryBindings && !LOOPBACK.includes(host)) throw Error('A memória só pode escutar em endereço local.')
+  if (memoryBindings && env.ATLAS_ACCESS_KEY && env.ATLAS_ACCESS_KEY.length < 16) throw Error('ATLAS_ACCESS_KEY precisa de ao menos 16 caracteres.')
   if (dataDir && !LOOPBACK.includes(host)) throw Error('A persistência só pode escutar em endereço local (ADR-V04-006).')
   const generated = !env.ATLAS_ACCESS_KEY
   return {mode, host, memoryBindings, dataDir, port: Number(env.ATLAS_PORT || 8000), token: env.GITHUB_TOKEN || null, generated,
@@ -268,6 +288,14 @@ export function createApp(config, {fetch, now = Date.now} = {}) {
     }
   })
   server.hermes = hermes
-  server.on('close', () => hermes?.close())
+  // Desligamento seguro: checkpoint TRUNCATE do WAL antes de fechar o banco (idempotente).
+  let stored = false
+  server.shutdownStorage = () => {
+    if (!hermes || stored) return
+    stored = true
+    try { hermes.repo.db.exec('PRAGMA wal_checkpoint(TRUNCATE)') } catch {}
+    hermes.close()
+  }
+  server.on('close', () => server.shutdownStorage())
   return server
 }

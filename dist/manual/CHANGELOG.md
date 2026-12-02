@@ -2,6 +2,11 @@
 
 ## Não publicado · v0.5 em preparação
 
+### B2/C · modo portátil, trava e backup cifrado (PR-B)
+- `ATLAS_DATA_DIR` relativo resolvido contra `ATLAS_INSTANCE_ROOT`; perfis de máquina em `machines.json` (`ATLAS_MACHINE_PROFILE`).
+- Trava `hermes.lock` (servidor e CLI), recuperação de trava obsoleta com `--recuperar-trava`, exclusão servidor × CLI, desligamento seguro por sinal, verificação de Node e Git.
+- Backup cifrado `HERMES-ENC1` (`backup-cifrado`, `verify-cifrado`, `restore-cifrado`).
+
 ### Documentação (B0, branch `docs/v0.5-especificacao`; sem código funcional)
 - Especificação auditada da v0.5 no vault:
   - PRD com matriz de rastreabilidade Q01–Q66 e DA-01–DA-10;
