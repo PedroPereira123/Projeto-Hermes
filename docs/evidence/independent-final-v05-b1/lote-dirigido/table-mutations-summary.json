@@ -1,0 +1,28 @@
+{
+ "total": 3,
+ "byStatus": {
+  "MORTA": 2,
+  "EQUIVALENTE": 1
+ },
+ "byKind": {
+  "transicao-indevida": {
+   "MORTA": 1
+  },
+  "campo-papel": {
+   "MORTA": 1,
+   "EQUIVALENTE": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 0,
+  "E1Matriz": 2,
+  "ambos": 0,
+  "outros": 0
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp:snapshots.nodes:collaborator": "trava-domina: a trava always cobre snapshots.nodes e exige owner+admin: collaborator é negado antes e depois"
+ }
+}

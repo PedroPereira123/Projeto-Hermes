@@ -1,0 +1,13 @@
+✔ DA-V05-B1-01: owner muda somente verification e mantém toda a linha de criação (151.973834ms)
+✔ DA-V05-B1-01: admin muda somente verification e mantém toda a linha de criação (100.491995ms)
+✔ caracterização: sessão própria legada sem estado pode receber started (73.515375ms)
+✔ caracterização: sessão própria legada sem estado pode receber interrupted (67.136671ms)
+✔ caracterização: sessão própria legada sem estado pode receber finished (61.436237ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 634.696687
