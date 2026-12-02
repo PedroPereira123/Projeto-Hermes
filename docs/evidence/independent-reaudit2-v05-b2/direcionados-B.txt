@@ -1,0 +1,18 @@
+
+added 4 packages in 926ms
+✔ R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava (765.285987ms)
+✔ B2R-01: falha de escuta com fechamento que não acontece mantém a trava e preserva o diagnóstico original (464.981356ms)
+✔ B2R-01: falha na inicialização depois de abrir o banco fecha o SQLite antes de liberar a trava (346.608662ms)
+✔ B2R-01: falha na inicialização com fechamento que não acontece mantém a trava (294.584224ms)
+✔ B2R-01: desligamento por sinal não libera a trava se a persistência não fechar (3.769549ms)
+✔ B2R-01: confirmClosed distingue banco fechado de banco ainda aberto (3.988029ms)
+✔ B2R-02: com a linha do código atrasada, a prontidão específica espera por ela (1211.554986ms)
+✔ B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM (243.67171ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1566.327326

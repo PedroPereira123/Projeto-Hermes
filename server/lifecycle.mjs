@@ -1,3 +1,5 @@
+import {STORAGE, releasable} from './persistence/closing.mjs'
+
 // Desligamento seguro (C8): para de aceitar requisições, checkpoint TRUNCATE do WAL, fecha o banco e remove a trava.
 const pending = new WeakMap()
 
@@ -27,17 +29,11 @@ export function checkpointOnShutdown(db, {attempts = 4, delayMs = 250, busyTimeo
   return {ok: false, busy: true, attempts, ...row}
 }
 
-// B2R-01: o fechamento do SQLite é CONFIRMADO, não presumido: num banco fechado, preparar uma consulta falha.
-export function confirmClosed(db) {
-  if (!db) return
-  try { db.prepare('SELECT 1') } catch { return }
-  throw Error('o banco SQLite continua aberto')
-}
-
-// B2R-01 (R1): só libera a trava depois de fechar e confirmar o fechamento da persistência. Se o fechamento falhar, a trava
-// é MANTIDA (a exclusão operacional continua; a recuperação exige --recuperar-trava) e o erro sobe a quem chamou.
+// B2R-01 (R1, contrato único em persistence/closing.mjs): libera a trava SÓ se a persistência não foi aberta ou se o
+// fechamento foi confirmado. shutdownStorage lança quando não há confirmação: a trava fica e o erro sobe a quem chamou.
 export function closeStorageThenRelease(server, lock) {
-  server?.shutdownStorage?.()
+  const state = server?.shutdownStorage ? server.shutdownStorage() : STORAGE.NOT_OPENED
+  if (!releasable(state)) throw Object.assign(Error('fechamento do SQLite não confirmado (estado: ' + state + ')'), {storage: state})
   lock?.release()
 }
 

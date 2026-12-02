@@ -1,0 +1,13 @@
+Wed Dec  2 18:27:34 UTC 2026
+Linux x86_64
+v24.22.3
+11.19.1
+9ebeaf66e248af37cd4cc918e3ba8db80354440d	refs/heads/b2/integracao-ab
+813dac71a261dad7ae844f8d8974c0e6b6d17925	refs/heads/feature/v0.5-b2-agent-core
+e61f5d4e10fe4a2365e845053b35d38c405231c0	refs/heads/feature/v0.5-b2-portability
+Combinado 9ebeaf66e248af37cd4cc918e3ba8db80354440d
+Pais 367fbc21f4beb5eb5c5f287d75c273a9ca2a6a62 e61f5d4e10fe4a2365e845053b35d38c405231c0
+PR-A exato é ancestral do combinado
+PR-B sem delta em server/, tests/ e scripts/ entre 48c7d08 e o head publicado
+Contrato independente e observador idênticos ao 11bb7ac
+{"conclusion":"failure","headSha":"e61f5d4e10fe4a2365e845053b35d38c405231c0","status":"completed","url":"https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46939324436"}

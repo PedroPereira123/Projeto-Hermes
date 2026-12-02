@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: matriz · antes da abertura: sem conexão SQLite, libera a trava e preserva o diagnóstico
+ok 1 - matriz · antes da abertura: sem conexão SQLite, libera a trava e preserva o diagnóstico
+  ---
+  duration_ms: 192.105928
+  type: 'test'
+  ...
+# Subtest: matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava
+ok 2 - matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava
+  ---
+  duration_ms: 240.605633
+  type: 'test'
+  ...
+# Subtest: matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1
+ok 3 - matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1
+  ---
+  duration_ms: 188.064854
+  type: 'test'
+  ...
+# Subtest: matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava
+ok 4 - matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava
+  ---
+  duration_ms: 437.751884
+  type: 'test'
+  ...
+# Subtest: matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém
+ok 5 - matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém
+  ---
+  duration_ms: 689.621918
+  type: 'test'
+  ...
+# Subtest: matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1
+ok 6 - matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1
+  ---
+  duration_ms: 430.788971
+  type: 'test'
+  ...
+# Subtest: matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera
+ok 7 - matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera
+  ---
+  duration_ms: 1.619336
+  type: 'test'
+  ...
+# Subtest: matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova
+ok 8 - matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova
+  ---
+  duration_ms: 0.87912
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2303.549017

@@ -2,7 +2,7 @@
 import {createAuth, SESSION_ABSOLUTE_MS} from '../auth/auth.mjs'
 import {authorizeChange, canExport, canManage, canWrite} from '../auth/permissions.mjs'
 import {openRepository} from '../persistence/repository.mjs'
-import {confirmClosed} from '../lifecycle.mjs'
+import {STORAGE} from '../persistence/closing.mjs'
 import {previewMigration, applyMigration, readImport} from '../persistence/migration.mjs'
 import {createSyncService} from './sync.mjs'
 import {createHub} from '../bridge/hub.mjs'
@@ -19,17 +19,19 @@ export const sessionToken = req => new RegExp('(?:^|;\\s*)' + COOKIE + '=([\\w-]
 const cookie = (token, age) => COOKIE + '=' + token + '; HttpOnly; SameSite=Strict; Path=/api; Max-Age=' + age
 
 export function createHermes(config, {provider, now = Date.now}) {
-  const repo = openRepository(path.join(config.dataDir, 'hermes.db'), {now})
-  // B2R-01: uma falha depois de abrir o banco (por exemplo, a ponte consulta tabelas ao ser criada) fecha o banco antes de
-  // subir o erro, para que quem detém a trava só a libere com o SQLite fechado. Se nem o fechamento puder ser confirmado,
-  // o erro sai marcado com storageStillOpen e a trava deve ser mantida.
-  let auth, sync, bridge
+  // B2R-01 (contrato único, server/persistence/closing.mjs): toda falha da construção sai anotada com o estado da
+  // persistência. openRepository anota as próprias falhas; depois dele, o banco é fechado aqui e o resultado anotado.
+  let repo, auth, sync, bridge
   try {
+    repo = openRepository(path.join(config.dataDir, 'hermes.db'), {now})
     auth = createAuth(repo, {now, setupCode: config.setupCode, scryptCost: config.scryptCost})
     sync = createSyncService({repo, provider, config, now})
     bridge = createHub(repo, {now})
   } catch (error) {
-    try { repo.close(); confirmClosed(repo.db) } catch (cleanup) { error.storageStillOpen = true; error.message += ' (e o banco não pôde ser fechado: ' + cleanup.message + ')' }
+    if (!error.storage) {
+      error.storage = repo ? repo.close() : STORAGE.NOT_OPENED
+      if (repo?.closeError()) error.closeError = repo.closeError()
+    }
     throw error
   }
 

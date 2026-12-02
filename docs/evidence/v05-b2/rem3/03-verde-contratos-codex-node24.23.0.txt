@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+ok 1 - R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+  ---
+  duration_ms: 337.667797
+  type: 'test'
+  ...
+# Subtest: falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+ok 2 - falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+  ---
+  duration_ms: 285.380826
+  type: 'test'
+  ...
+# Subtest: falha síncrona de escuta encerra SQLite antes de liberar a trava
+ok 3 - falha síncrona de escuta encerra SQLite antes de liberar a trava
+  ---
+  duration_ms: 250.770989
+  type: 'test'
+  ...
+# Subtest: falha na inicialização preserva erro original se o fechamento tem sucesso
+ok 4 - falha na inicialização preserva erro original se o fechamento tem sucesso
+  ---
+  duration_ms: 195.429567
+  type: 'test'
+  ...
+# Subtest: falha na inicialização preserva erro original e retém trava se fechar também falhar
+ok 5 - falha na inicialização preserva erro original e retém trava se fechar também falhar
+  ---
+  duration_ms: 183.144657
+  type: 'test'
+  ...
+# Subtest: SIGTERM normal fecha SQLite antes de soltar a trava
+ok 6 - SIGTERM normal fecha SQLite antes de soltar a trava
+  ---
+  duration_ms: 234.103828
+  type: 'test'
+  ...
+# Subtest: SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+ok 7 - SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+  ---
+  duration_ms: 244.791141
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1516.34511
