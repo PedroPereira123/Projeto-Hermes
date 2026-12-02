@@ -1,0 +1,2 @@
+Base: 1336 casos; decisões sem alteração: 6680
+Head: 1745 casos; fotos completas comparadas com 5bfad90, sem usar a cópia da fixture no PR

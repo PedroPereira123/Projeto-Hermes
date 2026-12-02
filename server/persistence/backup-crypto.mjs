@@ -5,7 +5,7 @@
 // LIMITE: o arquivo inteiro cabe em memória (leitura única, sem streaming). MAX_BYTES = 512 MiB de banco em claro, imposto
 // ao cifrar e ao decifrar; acima disso a operação é recusada antes de gastar memória. A frase NUNCA vem de argumento.
 import {createCipheriv, createDecipheriv, randomBytes, scryptSync} from 'node:crypto'
-import {mkdtempSync, readFileSync, writeFileSync, renameSync, rmSync, statSync, existsSync} from 'node:fs'
+import {mkdtempSync, readFileSync, writeFileSync, linkSync, unlinkSync, openSync, writeSync, closeSync, rmSync, statSync, existsSync} from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {restoreDatabase} from './repository.mjs'
@@ -56,14 +56,47 @@ export function decryptBuffer(sealed, passphrase, {maxBytes = MAX_BYTES} = {}) {
   try { return Buffer.concat([decipher.update(body), decipher.final()]) } catch { throw fail('Frase incorreta ou backup cifrado adulterado.') }
 }
 
-// Cifra a cópia autocontida produzida por repo.backup(). Não sobrescreve um destino existente.
-export function encryptFile(source, destination, passphrase, {maxBytes = MAX_BYTES} = {}) {
+// Cifra a cópia autocontida produzida por repo.backup(). Nunca sobrescreve nem apaga arquivo alheio (B2-INF-04):
+// o temporário tem nome exclusivo da operação (criado com 'wx'; só ele é removido, e só se esta operação o criou) e a publicação
+// é por hard link, que falha com EEXIST se o destino já existe (atômica, sem janela entre checagem e publicação).
+// Onde o sistema de arquivos não suporta hard link (EPERM/ENOTSUP/EXDEV/ENOSYS, p.ex. exFAT/FAT), o fallback cria o destino com 'wx'
+// (exclusivo, também sem sobrescrever) e grava nele; essa gravação não é atômica, e uma falha remove só o destino criado por esta operação.
+// `ops` e `hooks` existem para teste determinístico (injeção entre a checagem e a publicação).
+const NO_LINK = new Set(['EPERM', 'ENOTSUP', 'EOPNOTSUPP', 'EXDEV', 'ENOSYS', 'EACCES', 'EMLINK'])
+const exists = destination => Object.assign(Error('O destino já existe: ' + destination), {code: 'DESTINO_EXISTE'})
+
+const writeAll = (write, fd, buffer) => { let at = 0; while (at < buffer.length) at += write(fd, buffer, at) }
+
+// Fallback sem hard link: cria o destino com 'wx' (nunca sobrescreve) e grava; só remove o que ele mesmo criou.
+function createExclusive(destination, sealed, {open, write, close, unlink}) {
+  let fd
+  try { fd = open(destination, 'wx') } catch (error) { throw error.code === 'EEXIST' ? exists(destination) : error }
+  try { writeAll(write, fd, sealed) } catch (error) { try { close(fd) } catch {} try { unlink(destination) } catch {} throw error }
+  close(fd)
+}
+
+export function encryptFile(source, destination, passphrase, {maxBytes = MAX_BYTES, ops = {}, hooks = {}} = {}) {
+  const {linkSync: link = linkSync, unlinkSync: unlink = unlinkSync, openSync: open = openSync, writeSync: writeFd = writeSync, closeSync: close = closeSync} = ops
   checkPassphrase(passphrase)
   checkSize(statSync(source).size, maxBytes)
-  if (existsSync(destination)) throw fail('O destino já existe: ' + destination)
+  if (existsSync(destination)) throw exists(destination) // recusa antecipada (barata); a garantia real é a publicação exclusiva abaixo
   const sealed = encryptBuffer(readFileSync(source), passphrase, {maxBytes})
-  const staged = destination + '.parcial'
-  try { writeFileSync(staged, sealed, {flag: 'wx'}); renameSync(staged, destination) } catch (error) { rmSync(staged, {force: true}); throw error }
+  hooks.beforeStage?.()
+  const staged = destination + '.' + process.pid + '-' + randomBytes(6).toString('hex') + '.parcial'
+  let stagedByMe = false
+  try {
+    const fd = open(staged, 'wx') // exclusivo: se falhar, o nome não é nosso e nada é removido
+    stagedByMe = true
+    try { writeAll(writeFd, fd, sealed) } finally { close(fd) }
+    hooks.beforePublish?.()
+    try { link(staged, destination) } catch (error) {
+      if (error.code === 'EEXIST') throw exists(destination)
+      if (!NO_LINK.has(error.code)) throw error
+      createExclusive(destination, sealed, {open, write: writeFd, close, unlink})
+    }
+  } finally {
+    if (stagedByMe) try { unlink(staged) } catch {}
+  }
   return destination
 }
 

@@ -1,0 +1,56 @@
+✔ migração e reabertura preservam todas as linhas e colunas publicadas: db-v0.4.0.db (143.736254ms)
+✔ migração e reabertura preservam todas as linhas e colunas publicadas: db-b1-5bfad90.db (137.411528ms)
+✔ cadeia acíclica de retomada preserva a sessão mais recente em aberto (1.781662ms)
+✖ validação de integridade rejeita ciclos indiretos na cadeia de retomada (2.488149ms)
+✖ Learning Log nasce candidato ou é recusado antes de persistir (C5) (224.793392ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 937.850014
+
+✖ failing tests:
+
+test at docs/evidence/independent-audit-v05-b2/sessions/integridade-sessoes.test.mjs:61:1
+✖ validação de integridade rejeita ciclos indiretos na cadeia de retomada (2.488149ms)
+  AssertionError [ERR_ASSERTION]: uma cadeia circular não pode suprimir todas as sessões da projeção de abertas
+      at TestContext.<anonymous> (file:///tmp/hermes-agent-audit-sessions.cC4D3C/docs/evidence/independent-audit-v05-b2/sessions/integridade-sessoes.test.mjs:63:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at docs/evidence/independent-audit-v05-b2/sessions/integridade-sessoes.test.mjs:67:1
+✖ Learning Log nasce candidato ou é recusado antes de persistir (C5) (224.793392ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'candidate'
+
+      at TestContext.<anonymous> (file:///tmp/hermes-agent-audit-sessions.cC4D3C/docs/evidence/independent-audit-v05-b2/sessions/integridade-sessoes.test.mjs:85:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'candidate',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

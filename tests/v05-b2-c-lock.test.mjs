@@ -11,7 +11,19 @@ import {acquireInstanceLock, readInstanceLock, pidAlive} from '../server/instanc
 import {openRepository} from '../server/persistence/repository.mjs'
 import {startServer, runCli, ROOT} from './helpers/v05-b2-c.mjs'
 
-const temp = async t => { const dir = await mkdtemp(path.join(os.tmpdir(), 'hermes-c-lock-')); t.after(() => rm(dir, {recursive: true, force: true})); return dir }
+// Windows (CI 46875198043): os hooks t.after rodam na ordem de registro; a pasta era apagada ANTES de encerrar o servidor,
+// o unlink falhava com EBUSY, o hook seguinte (kill) não rodava e o processo ficava vivo até o tempo do job esgotar.
+// Agora a limpeza da pasta encerra antes os servidores do teste e aguarda a saída; a remoção tenta de novo enquanto o SO libera.
+const servers = new WeakMap()
+const own = (t, server) => servers.set(t, [...(servers.get(t) || []), server])
+const temp = async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'hermes-c-lock-'))
+  t.after(async () => {
+    for (const server of servers.get(t) || []) { server.child.kill('SIGKILL'); await server.exit }
+    await rm(dir, {recursive: true, force: true, maxRetries: 10, retryDelay: 200})
+  })
+  return dir
+}
 const lockFile = dir => path.join(dir, 'hermes.lock')
 const deadPid = () => { const r = spawnSync(process.execPath, ['-e', '']); return r.pid }
 const child = (dir, hold) => {
@@ -110,7 +122,7 @@ test('AC-22: com servidor real ativo, backup, verify, restore e backup cifrado d
   const seeded = openRepository(path.join(dir, 'origem.db')); const made = seeded.backup('x'); seeded.close()
   await writeFile(copy, readFileSync(made))
   const server = await startServer(env)
-  t.after(() => server.child.kill('SIGKILL'))
+  own(t, server)
   const held = readInstanceLock(data)
   assert.equal(held.kind, 'server')
   assert.equal(held.pid, server.child.pid)
@@ -158,7 +170,7 @@ test('AC-22: trava obsoleta de servidor: CLI e servidor pedem --recuperar-trava;
   assert.equal(existsSync(lockFile(data)), false)
   await writeFile(lockFile(data), JSON.stringify({host: os.hostname(), pid: deadPid(), startedAt: '2026-01-01T00:00:00.000Z', kind: 'server'}))
   const server = await startServer(env, {args: ['--recuperar-trava']})
-  t.after(() => server.child.kill('SIGKILL'))
+  own(t, server)
   assert.equal(readInstanceLock(data).pid, server.child.pid)
 })
 

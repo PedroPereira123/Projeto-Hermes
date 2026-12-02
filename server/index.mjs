@@ -23,9 +23,11 @@ if (config.dataDir) {
   try { lock = acquireInstanceLock(config.dataDir, {kind: 'server', recover: process.argv.includes(RECOVER_FLAG) || process.env.ATLAS_RECUPERAR_TRAVA === '1'}) } catch (error) { console.error(error.message); process.exit(1) }
 }
 
+// Falha antes de servir: libera a trava; falha da liberação é relatada, não engolida (R1).
+const releaseLock = () => { try { lock?.release() } catch (error) { console.error('Falha ao liberar a trava: ' + error.message) } }
 let server
-try { server = createApp(config) } catch (error) { lock?.release(); console.error('Não foi possível abrir o Hermes: ' + error.message); process.exit(1) }
-server.once('error', error => { lock?.release(); console.error('Não foi possível escutar: ' + error.message); process.exit(1) })
+try { server = createApp(config) } catch (error) { releaseLock(); console.error('Não foi possível abrir o Hermes: ' + error.message); process.exit(1) }
+server.once('error', error => { releaseLock(); console.error('Não foi possível escutar: ' + error.message); process.exit(1) })
 
 server.listen(config.port, config.host, () => {
   console.log('Project Atlas em http://127.0.0.1:' + config.port + ' · modo GitHub: ' + config.mode)

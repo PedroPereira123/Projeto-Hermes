@@ -10,6 +10,7 @@ import {RealGitHubProvider, MockGitHubProvider, restrictRepositories} from './gi
 import {createHermes} from './hermes/api.mjs'
 import {readFileSync} from 'node:fs'
 import {instanceRoot, resolveFromRoot} from './data-dir.mjs'
+import {checkpointOnShutdown} from './lifecycle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(ROOT, 'dist')
 const LOOPBACK = ['127.0.0.1', '::1', 'localhost']
@@ -65,7 +66,7 @@ const digest = x => createHash('sha256').update(String(x)).digest()
 const ownerOf = url => /github\.com\/(?:orgs|users)\/([^/]+)\//.exec(url || '')?.[1]?.toLowerCase()
 const STATUS = {auth: 502, permission: 403, not_found: 404, rate_limit: 429, timeout: 504, unavailable: 502, invalid_path: 400, write_disabled: 405, read_only: 405, cancelled: 499, bad_response: 502}
 
-export function createApp(config, {fetch, now = Date.now} = {}) {
+export function createApp(config, {fetch, now = Date.now, shutdown = {}} = {}) {
   const provider = config.mode === 'readonly' ? new RealGitHubProvider(new GitHubClient({token: config.token, fetch})) : new MockGitHubProvider()
   const sessions = new Map()
   const memory = createMemoryApi(config.memoryBindings || undefined)
@@ -293,8 +294,7 @@ export function createApp(config, {fetch, now = Date.now} = {}) {
   server.shutdownStorage = () => {
     if (!hermes || stored) return
     stored = true
-    try { hermes.repo.db.exec('PRAGMA wal_checkpoint(TRUNCATE)') } catch (error) { console.error('Aviso: o checkpoint do WAL falhou no desligamento (' + error.message + '); o -wal pode permanecer com conteúdo.') }
-    hermes.close()
+    try { checkpointOnShutdown(hermes.repo.db, shutdown) } finally { hermes.close() }
   }
   server.on('close', () => server.shutdownStorage())
   return server

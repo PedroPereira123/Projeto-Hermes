@@ -1,0 +1,10 @@
+✔ C4/C6: remover associação de supervisão retira a autoridade de registro próprio (533.678021ms)
+✔ C3/DA-04: autenticação do núcleo identifica a mesma conta com credenciais distintas, sem conceder papel no outro projeto (1214.768905ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2183.049117

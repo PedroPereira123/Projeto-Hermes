@@ -1,0 +1,225 @@
+TAP version 13
+# Subtest: INF-03: uma segunda recuperação completa no instante em que a primeira vai remover a trava obsoleta não produz dois donos
+not ok 1 - INF-03: uma segunda recuperação completa no instante em que a primeira vai remover a trava obsoleta não produz dois donos
+  ---
+  duration_ms: 17.008375
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    exatamente um dono; erros: 
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:60:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: INF-03: recuperação que termina entre a leitura da trava obsoleta e a trava de recuperação da outra faz a outra recusar sem tocar a trava nova
+not ok 2 - INF-03: recuperação que termina entre a leitura da trava obsoleta e a trava de recuperação da outra faz a outra recusar sem tocar a trava nova
+  ---
+  duration_ms: 5.810516
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:74:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: com a trava de recuperação detida, outra recuperação é recusada ("em andamento") e a trava principal não é tocada
+not ok 3 - INF-03: com a trava de recuperação detida, outra recuperação é recusada ("em andamento") e a trava principal não é tocada
+  ---
+  duration_ms: 14.020604
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(refused)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:89:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: aquisição comum durante a recuperação (depois de remover a obsoleta) vence; a recuperação recusa sem remover a trava nova
+not ok 4 - INF-03: aquisição comum durante a recuperação (depois de remover a obsoleta) vence; a recuperação recusa sem remover a trava nova
+  ---
+  duration_ms: 3.610147
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:101:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: trava de recuperação obsoleta (processo morto), de outro host ou ilegível: recusa conservadora com procedimento manual; nada é removido
+not ok 5 - INF-03: trava de recuperação obsoleta (processo morto), de outro host ou ilegível: recusa conservadora com procedimento manual; nada é removido
+  ---
+  duration_ms: 5.321568
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:112:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: trava principal vazia é tratada como OCUPADA (nunca "remova manualmente"), com ou sem recuperação
+not ok 6 - INF-03: trava principal vazia é tratada como OCUPADA (nunca "remova manualmente"), com ou sem recuperação
+  ---
+  duration_ms: 7.648525
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:125:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'LOCK_INVALID'
+    - 'LOCK_BUSY'
+            ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'LOCK_BUSY'
+  actual: 'LOCK_INVALID'
+  operator: 'strictEqual'
+  stack: |-
+    Object.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:129:12)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.throws (node:assert:757:3)
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:128:47)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: falhas injetadas de link, write e unlink: erro relatado, trava obsoleta preservada, sem trava de recuperação nem temporários
+not ok 7 - INF-03: falhas injetadas de link, write e unlink: erro relatado, trava obsoleta preservada, sem trava de recuperação nem temporários
+  ---
+  duration_ms: 5.381406
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:136:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:140:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: sem hard link (EPERM no link) a trava é criada por "wx" com conteúdo completo; falha de write no fallback não deixa trava vazia
+not ok 8 - INF-03: sem hard link (EPERM no link) a trava é criada por "wx" com conteúdo completo; falha de write no fallback não deixa trava vazia
+  ---
+  duration_ms: 6.873536
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:159:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:168:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: liberação não engole falha de remoção e nunca remove trava alheia
+not ok 9 - INF-03: liberação não engole falha de remoção e nunca remove trava alheia
+  ---
+  duration_ms: 5.255842
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:172:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:178:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: falha ao liberar a trava de recuperação desfaz a aquisição (libera a principal) e relata
+not ok 10 - INF-03: falha ao liberar a trava de recuperação desfaz a aquisição (libera a principal) e relata
+  ---
+  duration_ms: 5.259332
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:189:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:194:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-03: a pasta removida entre a criação e a publicação (limpeza de outra operação) é recriada e a aquisição segue
+ok 11 - INF-03: a pasta removida entre a criação e a publicação (limpeza de outra operação) é recriada e a aquisição segue
+  ---
+  duration_ms: 3.62494
+  type: 'test'
+  ...
+# Subtest: INF-03 (processos reais): recuperação pausada antes de remover a trava obsoleta; a outra recuperação é recusada; exatamente um dono
+not ok 12 - INF-03 (processos reais): recuperação pausada antes de remover a trava obsoleta; a outra recuperação é recusada; exatamente um dono
+  ---
+  duration_ms: 188.574673
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:207:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ACQUIRED 11345
+     | ACQUIRED 11359
+    
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-recuperacao.test.mjs:219:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 1
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 343.584217
