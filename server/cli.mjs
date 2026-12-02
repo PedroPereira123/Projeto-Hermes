@@ -7,9 +7,10 @@ import {createAuth} from './auth/auth.mjs'
 import {dataDirectory} from './data-dir.mjs'
 import {inspectDatabase, formatReport} from './persistence/inspect.mjs'
 
-const [command, argument] = process.argv.slice(2)
+const args = process.argv.slice(2), flags = args.filter(item => item.startsWith('--'))
+const [command, argument] = args.filter(item => !item.startsWith('--'))
 const database = path.join(dataDirectory(process.env), 'hermes.db')
-const usage = 'Uso: npm run hermes -- backup | verify [arquivo.db] | restore <cópia.db> | reset-password <usuário>\nverify e restore só aceitam banco parado ou cópia autocontida (sem WAL/journal); verify não migra nem corrige.\nPare o servidor antes de verificar o banco em uso ou de restaurar.'
+const usage = 'Uso: npm run hermes -- backup | verify [arquivo.db] | restore <cópia.db> | reset-password <usuário> [--reativar]\nreset-password em conta desativada só funciona com --reativar (a conta volta a ficar ativa e o evento é auditado).\nverify e restore só aceitam banco parado ou cópia autocontida (sem WAL/journal); verify não migra nem corrige.\nPare o servidor antes de verificar o banco em uso ou de restaurar.'
 
 try {
   if (command === 'backup') {
@@ -43,9 +44,8 @@ try {
       reader.close()
     }
     const repo = openRepository(database)
-    await createAuth(repo).resetPassword(argument, password)
+    try { await createAuth(repo).resetPassword(argument, password, {reativar: flags.includes('--reativar')}) } finally { repo.close() }
     console.log('Senha redefinida e sessões encerradas.')
-    repo.close()
   } else {
     console.log(usage)
     process.exitCode = 1
