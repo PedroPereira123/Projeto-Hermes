@@ -1,0 +1,77 @@
+{
+ "total": 307,
+ "byStatus": {
+  "MORTA": 284,
+  "EQUIVALENTE": 23
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 51
+  },
+  "remocao-selo": {
+   "MORTA": 2
+  },
+  "transicao-indevida": {
+   "MORTA": 13
+  },
+  "servidor-para-cliente": {
+   "MORTA": 10
+  },
+  "ampliacao-observador": {
+   "MORTA": 2
+  },
+  "papel-minimo": {
+   "MORTA": 1
+  },
+  "ampliacao-agente": {
+   "MORTA": 1
+  },
+  "autoria": {
+   "MORTA": 6
+  },
+  "campo-papel": {
+   "MORTA": 183,
+   "EQUIVALENTE": 23
+  },
+  "condicao": {
+   "MORTA": 14
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 50,
+  "E1Matriz": 32,
+  "ambos": 12,
+  "outros": 190
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp:agentRuns.state:finished>started:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>started:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>started:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp-trava:agentRuns:runOfIdentity:update:owner": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:agentRuns:runOfIdentity:update:admin": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:agentRuns:runOfIdentity:update:collaborator": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:agentRuns:runOfIdentity:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:owner": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:admin": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:collaborator": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)"
+ }
+}

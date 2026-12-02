@@ -1,4 +1,10 @@
-# Checkpoint de execução · v0.5 (B2 implementado, aguardando auditoria independente)
+# Checkpoint de execução · v0.5 (B2 remediado, aguardando reauditoria dirigida)
+
+## Estado atual (2026-12-02): remediação do B2 concluída, sem merge
+
+- Auditoria do Codex `9e5bb33`: NÃO APTO (13 achados). Remediação: `docs/evidence/v05-b2/REMEDIACAO_B2.md`; contratos R0–R7; reauditoria: `vault/09 - Handoffs/HANDOFF_REAUDIT_V05_B2.md`.
+- Código final: PR-A `966e9e7`, PR-B `6de39ed`, combinado em `b2/integracao-ab`. G1 integral não aprovado; sem credenciais ou dados reais; B3 não iniciado.
+
 
 ## Estado atual (2026-12-02): B2 implementado em dois PRs, sem merge
 
