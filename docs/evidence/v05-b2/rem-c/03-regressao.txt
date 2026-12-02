@@ -1,0 +1,412 @@
+TAP version 13
+# (node:18568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-26: ida e volta preserva o conteúdo; cabeçalho declara versão, scrypt N=2^17 r=8 p=1, salt 16 B e nonce 12 B
+ok 1 - AC-26: ida e volta preserva o conteúdo; cabeçalho declara versão, scrypt N=2^17 r=8 p=1, salt 16 B e nonce 12 B
+  ---
+  duration_ms: 1144.277909
+  type: 'test'
+  ...
+# Subtest: AC-27: adulteração de cabeçalho, corpo, tag e truncamento são detectados
+ok 2 - AC-27: adulteração de cabeçalho, corpo, tag e truncamento são detectados
+  ---
+  duration_ms: 2704.564762
+  type: 'test'
+  ...
+# Subtest: AC-26: parâmetros do cabeçalho fora do padrão são recusados antes de gastar memória
+ok 3 - AC-26: parâmetros do cabeçalho fora do padrão são recusados antes de gastar memória
+  ---
+  duration_ms: 408.104317
+  type: 'test'
+  ...
+# Subtest: AC-27: frase errada é recusada sem revelar a frase; frase curta é recusada ao cifrar e ao decifrar
+ok 4 - AC-27: frase errada é recusada sem revelar a frase; frase curta é recusada ao cifrar e ao decifrar
+  ---
+  duration_ms: 1154.604662
+  type: 'test'
+  ...
+# Subtest: AC-26: o limite de tamanho é documentado (constante) e imposto ao cifrar e ao decifrar
+ok 5 - AC-26: o limite de tamanho é documentado (constante) e imposto ao cifrar e ao decifrar
+  ---
+  duration_ms: 762.484045
+  type: 'test'
+  ...
+# Subtest: AC-28: backup cifrado de repo.backup() restaura em outro banco com integrity_check ok e conteúdo igual
+ok 6 - AC-28: backup cifrado de repo.backup() restaura em outro banco com integrity_check ok e conteúdo igual
+  ---
+  duration_ms: 1190.087915
+  type: 'test'
+  ...
+# Subtest: AC-28: restauração com frase errada ou arquivo adulterado não altera o destino nem deixa temporários
+ok 7 - AC-28: restauração com frase errada ou arquivo adulterado não altera o destino nem deixa temporários
+  ---
+  duration_ms: 1166.726611
+  type: 'test'
+  ...
+# Subtest: AC-29: CLI ponta a ponta com a frase por variável de ambiente; nada da frase em argv, saída, nome ou conteúdo do arquivo
+ok 8 - AC-29: CLI ponta a ponta com a frase por variável de ambiente; nada da frase em argv, saída, nome ou conteúdo do arquivo
+  ---
+  duration_ms: 1986.155454
+  type: 'test'
+  ...
+# Subtest: AC-29: a frase pode vir da entrada padrão; frase curta no ambiente é recusada; a frase não é aceita como argumento
+ok 9 - AC-29: a frase pode vir da entrada padrão; frase curta no ambiente é recusada; a frase não é aceita como argumento
+  ---
+  duration_ms: 1128.124553
+  type: 'test'
+  ...
+# (node:18569) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-21: a trava é criada com host, PID, início e tipo, e removida ao liberar
+ok 10 - AC-21: a trava é criada com host, PID, início e tipo, e removida ao liberar
+  ---
+  duration_ms: 9.961214
+  type: 'test'
+  ...
+# Subtest: AC-21: segunda instância escritora é recusada com host, PID e início
+ok 11 - AC-21: segunda instância escritora é recusada com host, PID e início
+  ---
+  duration_ms: 3.417047
+  type: 'test'
+  ...
+# Subtest: AC-21: dois processos reais disputando a trava: exatamente um vence
+ok 12 - AC-21: dois processos reais disputando a trava: exatamente um vence
+  ---
+  duration_ms: 1638.133883
+  type: 'test'
+  ...
+# Subtest: AC-21: trava obsoleta (mesmo host, PID inexistente) exige confirmação explícita para ser recuperada
+ok 13 - AC-21: trava obsoleta (mesmo host, PID inexistente) exige confirmação explícita para ser recuperada
+  ---
+  duration_ms: 32.286951
+  type: 'test'
+  ...
+# Subtest: AC-21: PID vivo no mesmo host nunca é recuperado, mesmo com confirmação
+ok 14 - AC-21: PID vivo no mesmo host nunca é recuperado, mesmo com confirmação
+  ---
+  duration_ms: 2.608762
+  type: 'test'
+  ...
+# Subtest: AC-21: trava de outro host é recusada, inclusive com confirmação; conteúdo inválido também
+ok 15 - AC-21: trava de outro host é recusada, inclusive com confirmação; conteúdo inválido também
+  ---
+  duration_ms: 31.650217
+  type: 'test'
+  ...
+# Subtest: AC-21: liberar não apaga a trava de outro dono
+ok 16 - AC-21: liberar não apaga a trava de outro dono
+  ---
+  duration_ms: 5.980234
+  type: 'test'
+  ...
+# Subtest: AC-22: com servidor real ativo, backup, verify, restore e backup cifrado do CLI recusam; verify de outra cópia segue livre
+ok 17 - AC-22: com servidor real ativo, backup, verify, restore e backup cifrado do CLI recusam; verify de outra cópia segue livre
+  ---
+  duration_ms: 530.476151
+  type: 'test'
+  ...
+# Subtest: AC-22: sem servidor, o CLI funciona e libera a trava; trava de CLI ativa impede o servidor de subir
+ok 18 - AC-22: sem servidor, o CLI funciona e libera a trava; trava de CLI ativa impede o servidor de subir
+  ---
+  duration_ms: 327.855126
+  type: 'test'
+  ...
+# Subtest: AC-22: trava obsoleta de servidor: CLI e servidor pedem --recuperar-trava; com ele, seguem
+ok 19 - AC-22: trava obsoleta de servidor: CLI e servidor pedem --recuperar-trava; com ele, seguem
+  ---
+  duration_ms: 317.283805
+  type: 'test'
+  ...
+# Subtest: AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0
+ok 20 - AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0
+  ---
+  duration_ms: 286.785763
+  type: 'test'
+  ...
+# Subtest: AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0
+ok 21 - AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0
+  ---
+  duration_ms: 300.245514
+  type: 'test'
+  ...
+# Subtest: AC-24: gracefulStop (multiplataforma) para de aceitar, faz checkpoint TRUNCATE, fecha o banco e remove a trava
+ok 22 - AC-24: gracefulStop (multiplataforma) para de aceitar, faz checkpoint TRUNCATE, fecha o banco e remove a trava
+  ---
+  duration_ms: 99.457907
+  type: 'test'
+  ...
+# (node:18575) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho
+ok 23 - AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho
+  ---
+  duration_ms: 15.464439
+  type: 'test'
+  ...
+# Subtest: AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo
+ok 24 - AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo
+  ---
+  duration_ms: 1.88113
+  type: 'test'
+  ...
+# Subtest: AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância
+ok 25 - AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância
+  ---
+  duration_ms: 164.384004
+  type: 'test'
+  ...
+# Subtest: AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo
+ok 26 - AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo
+  ---
+  duration_ms: 2.814901
+  type: 'test'
+  ...
+# Subtest: AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado
+ok 27 - AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado
+  ---
+  duration_ms: 4.11932
+  type: 'test'
+  ...
+# Subtest: AC-20: machines.json malformado dá diagnóstico claro
+ok 28 - AC-20: machines.json malformado dá diagnóstico claro
+  ---
+  duration_ms: 2.257756
+  type: 'test'
+  ...
+# Subtest: AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova
+ok 29 - AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova
+  ---
+  duration_ms: 7.505019
+  type: 'test'
+  ...
+# Subtest: AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa
+ok 30 - AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa
+  ---
+  duration_ms: 0.499472
+  type: 'test'
+  ...
+# (node:18619) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas
+ok 31 - A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas
+  ---
+  duration_ms: 962.433123
+  type: 'test'
+  ...
+# Subtest: A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço
+ok 32 - A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço
+  ---
+  duration_ms: 94.222053
+  type: 'test'
+  ...
+# Subtest: A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado
+ok 33 - A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado
+  ---
+  duration_ms: 68.508189
+  type: 'test'
+  ...
+# Subtest: A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada
+ok 34 - A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada
+  ---
+  duration_ms: 0.52028
+  type: 'test'
+  ...
+# Subtest: A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite
+ok 35 - A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite
+  ---
+  duration_ms: 0.237497
+  type: 'test'
+  ...
+# Subtest: AC-25: hardlink para arquivo de fora da raiz é recusado e o conteúdo não aparece
+ok 36 - AC-25: hardlink para arquivo de fora da raiz é recusado e o conteúdo não aparece
+  ---
+  duration_ms: 15.228046
+  type: 'test'
+  ...
+# Subtest: AC-25: arquivo comum com um único nome continua lido
+ok 37 - AC-25: arquivo comum com um único nome continua lido
+  ---
+  duration_ms: 7.237538
+  type: 'test'
+  ...
+# Subtest: AC-25: troca do arquivo por hardlink entre a verificação e a leitura não vaza conteúdo
+ok 38 - AC-25: troca do arquivo por hardlink entre a verificação e a leitura não vaza conteúdo
+  ---
+  duration_ms: 4.57403
+  type: 'test'
+  ...
+# Subtest: AC-25: troca por link simbólico entre a verificação e a leitura não vaza conteúdo
+ok 39 - AC-25: troca por link simbólico entre a verificação e a leitura não vaza conteúdo
+  ---
+  duration_ms: 9.704709
+  type: 'test'
+  ...
+# Subtest: AC-25: o modo estrito (somente objetos Git) não abre arquivos do worktree
+ok 40 - AC-25: o modo estrito (somente objetos Git) não abre arquivos do worktree
+  ---
+  duration_ms: 4.160462
+  type: 'test'
+  ...
+# (node:18679) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: banco WAL fechado, só com o principal: nada é criado no diretório e o principal é preservado
+ok 41 - banco WAL fechado, só com o principal: nada é criado no diretório e o principal é preservado
+  ---
+  duration_ms: 92.158911
+  type: 'test'
+  ...
+# Subtest: F-01b fonte com WAL (imagem de queda) é RECUSADA com diagnóstico e nenhum byte do diretório muda
+ok 42 - F-01b fonte com WAL (imagem de queda) é RECUSADA com diagnóstico e nenhum byte do diretório muda
+  ---
+  duration_ms: 64.631669
+  type: 'test'
+  ...
+# Subtest: banco ATIVO com transações no WAL é recusado (não é lido, não é copiado às cegas) e o dono continua gravando
+ok 43 - banco ATIVO com transações no WAL é recusado (não é lido, não é copiado às cegas) e o dono continua gravando
+  ---
+  duration_ms: 61.902544
+  type: 'test'
+  ...
+# Subtest: journal com conteúdo também torna a fonte dependente: recusa
+ok 44 - journal com conteúdo também torna a fonte dependente: recusa
+  ---
+  duration_ms: 52.129761
+  type: 'test'
+  ...
+# Subtest: tamanho e data de modificação não são usados como prova: mudar a data durante a cópia não altera o resultado
+ok 45 - tamanho e data de modificação não são usados como prova: mudar a data durante a cópia não altera o resultado
+  ---
+  duration_ms: 56.065464
+  type: 'test'
+  ...
+# Subtest: F-02a falha ao criar o diretório temporário: diagnóstico estruturado de isolamento, sem tocar na origem
+ok 46 - F-02a falha ao criar o diretório temporário: diagnóstico estruturado de isolamento, sem tocar na origem
+  ---
+  duration_ms: 55.649967
+  type: 'test'
+  ...
+# Subtest: F-02 esquema incompleto: relatório estruturado com o banco e a estrutura ausente, sem alterar o arquivo
+ok 47 - F-02 esquema incompleto: relatório estruturado com o banco e a estrutura ausente, sem alterar o arquivo
+  ---
+  duration_ms: 55.906478
+  type: 'test'
+  ...
+# Subtest: F-02 coluna obrigatória ausente e qualquer outra falha de leitura do SQLite viram diagnóstico, não exceção
+ok 48 - F-02 coluna obrigatória ausente e qualquer outra falha de leitura do SQLite viram diagnóstico, não exceção
+  ---
+  duration_ms: 56.453393
+  type: 'test'
+  ...
+# Subtest: arquivo inválido, vazio, inexistente e de versão futura: diagnóstico com a identificação do banco, arquivos intactos
+ok 49 - arquivo inválido, vazio, inexistente e de versão futura: diagnóstico com a identificação do banco, arquivos intactos
+  ---
+  duration_ms: 7.141691
+  type: 'test'
+  ...
+# Subtest: CLI verify (caso do Codex): banco WAL fechado preserva conteúdo e listagem; esquema incompleto sai 1 com relatório legível
+ok 50 - CLI verify (caso do Codex): banco WAL fechado preserva conteúdo e listagem; esquema incompleto sai 1 com relatório legível
+  ---
+  duration_ms: 194.677851
+  type: 'test'
+  ...
+# Subtest: CLI verify recusa fonte dependente de WAL com saída 1 e diagnóstico
+ok 51 - CLI verify recusa fonte dependente de WAL com saída 1 e diagnóstico
+  ---
+  duration_ms: 127.835967
+  type: 'test'
+  ...
+# Subtest: CLI restore: esquema incompleto é recusado com o diagnóstico e o destino não muda; cópia íntegra restaura
+ok 52 - CLI restore: esquema incompleto é recusado com o diagnóstico e o destino não muda; cópia íntegra restaura
+  ---
+  duration_ms: 335.64619
+  type: 'test'
+  ...
+# Subtest: CLI restore recusa imagem que depende de WAL: origem e destino intactos, destino inexistente não é criado
+ok 53 - CLI restore recusa imagem que depende de WAL: origem e destino intactos, destino inexistente não é criado
+  ---
+  duration_ms: 252.648961
+  type: 'test'
+  ...
+# Subtest: F-01b a fonte trocada entre a inspeção e a instalação não é instalada: o destino recebe exatamente a cópia validada
+ok 54 - F-01b a fonte trocada entre a inspeção e a instalação não é instalada: o destino recebe exatamente a cópia validada
+  ---
+  duration_ms: 137.715212
+  type: 'test'
+  ...
+# Subtest: restoreDatabase recusa destino que depende de WAL: nada é removido nem reescrito (inclusive com o banco aberto)
+ok 55 - restoreDatabase recusa destino que depende de WAL: nada é removido nem reescrito (inclusive com o banco aberto)
+  ---
+  duration_ms: 215.269848
+  type: 'test'
+  ...
+# Subtest: restoreDatabase em destino autocontido: instala exatamente a cópia validada, guarda o anterior e não cria nem remove auxiliares
+ok 56 - restoreDatabase em destino autocontido: instala exatamente a cópia validada, guarda o anterior e não cria nem remove auxiliares
+  ---
+  duration_ms: 189.269583
+  type: 'test'
+  ...
+# Subtest: falha de instalação (renomeação recusada, como EBUSY/EPERM no Windows): o destino fica integralmente como estava e nada é deixado para trás
+ok 57 - falha de instalação (renomeação recusada, como EBUSY/EPERM no Windows): o destino fica integralmente como estava e nada é deixado para trás
+  ---
+  duration_ms: 155.768442
+  type: 'test'
+  ...
+# Subtest: VARIANTE do contrato F-01 (restauração): imagem com documento confirmado só no WAL é recusada e o destino é preservado
+ok 58 - VARIANTE do contrato F-01 (restauração): imagem com documento confirmado só no WAL é recusada e o destino é preservado
+  ---
+  duration_ms: 127.31729
+  type: 'test'
+  ...
+# Subtest: VARIANTE do contrato F-01 (temporários): removidos após sucesso e após qualquer recusa
+ok 59 - VARIANTE do contrato F-01 (temporários): removidos após sucesso e após qualquer recusa
+  ---
+  duration_ms: 75.677644
+  type: 'test'
+  ...
+# Subtest: VARIANTE do contrato F-01 (gerações): principal e WAL com tamanho e mtime iguais não são aceitos como consistentes — a fonte com WAL é recusada
+ok 60 - VARIANTE do contrato F-01 (gerações): principal e WAL com tamanho e mtime iguais não são aceitos como consistentes — a fonte com WAL é recusada
+  ---
+  duration_ms: 66.789988
+  type: 'test'
+  ...
+# (node:18914) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: banco íntegro: sem achados, e nada é escrito
+ok 61 - banco íntegro: sem achados, e nada é escrito
+  ---
+  duration_ms: 101.794291
+  type: 'test'
+  ...
+# Subtest: registro fora do esquema, identidade e projeto incoerentes são relatados sem correção
+ok 62 - registro fora do esquema, identidade e projeto incoerentes são relatados sem correção
+  ---
+  duration_ms: 91.167864
+  type: 'test'
+  ...
+# Subtest: banco de versão futura, vazio de esquema ou corrompido: relatório fatal, sem exceção e sem escrita
+ok 63 - banco de versão futura, vazio de esquema ou corrompido: relatório fatal, sem exceção e sem escrita
+  ---
+  duration_ms: 73.04473
+  type: 'test'
+  ...
+# Subtest: banco de versão anterior do esquema (migrações pendentes) é lido sem migrar
+ok 64 - banco de versão anterior do esquema (migrações pendentes) é lido sem migrar
+  ---
+  duration_ms: 209.209693
+  type: 'test'
+  ...
+# Subtest: CLI: verify relata e sai com 1 se houver achados, 0 se íntegro, e não altera o arquivo
+ok 65 - CLI: verify relata e sai com 1 se houver achados, 0 se íntegro, e não altera o arquivo
+  ---
+  duration_ms: 312.395359
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11719.145385

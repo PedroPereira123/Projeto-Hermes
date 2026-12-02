@@ -1,0 +1,222 @@
+TAP version 13
+# (node:10949) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INF-01: withInstanceLock existe e é exportada (interface R1)
+not ok 1 - INF-01: withInstanceLock existe e é exportada (interface R1)
+  ---
+  duration_ms: 1.644413
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:50:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: INF-01: restore para pasta inexistente cria a pasta e segura a trava até instalar; servidor e outro restore são recusados nesse intervalo
+not ok 2 - INF-01: restore para pasta inexistente cria a pasta e segura a trava até instalar; servidor e outro restore são recusados nesse intervalo
+  ---
+  duration_ms: 226.047074
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: 'a restauração em andamento segura a trava da pasta que criou'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:63:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-01: restore recusado para pasta inexistente não deixa pasta, nem pasta vazia, nem ancestrais criados
+ok 3 - INF-01: restore recusado para pasta inexistente não deixa pasta, nem pasta vazia, nem ancestrais criados
+  ---
+  duration_ms: 161.645868
+  type: 'test'
+  ...
+# Subtest: INF-01: withInstanceLock({createIfMissing}) remove só pastas criadas por ela e só se vazias; preserva conteúdo; sem createIfMissing recusa sem criar
+not ok 4 - INF-01: withInstanceLock({createIfMissing}) remove só pastas criadas por ela e só se vazias; preserva conteúdo; sem createIfMissing recusa sem criar
+  ---
+  duration_ms: 1.782699
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:98:1'
+  failureType: 'testCodeFailure'
+  error: 'withInstanceLock is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:101:24)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-01: falha ao adquirir a trava numa pasta criada pela operação remove a pasta e relata o erro
+not ok 5 - INF-01: falha ao adquirir a trava numa pasta criada pela operação remove a pasta e relata o erro
+  ---
+  duration_ms: 1.760324
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:126:1'
+  failureType: 'testCodeFailure'
+  error: 'withInstanceLock is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:129:24)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-02: reset-password com servidor ativo é recusado e não altera o banco
+not ok 6 - INF-02: reset-password com servidor ativo é recusado e não altera o banco
+  ---
+  duration_ms: 412.784536
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:135:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Senha redefinida e sessões encerradas.
+    (node:11000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+    (Use `node --trace-warnings ...` to show where the warning was created)
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:141:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-02: reset-password durante uma restauração em andamento é recusado (nenhuma escrita no banco que será substituído)
+not ok 7 - INF-02: reset-password durante uma restauração em andamento é recusado (nenhuma escrita no banco que será substituído)
+  ---
+  duration_ms: 405.832346
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:150:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a redefinição não pode escrever no banco prestes a ser substituído: Senha redefinida e sessões encerradas.
+    (node:11020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+    (Use `node --trace-warnings ...` to show where the warning was created)
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:159:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-02: sem servidor, reset-password funciona, segura a trava só durante a operação e a libera
+ok 8 - INF-02: sem servidor, reset-password funciona, segura a trava só durante a operação e a libera
+  ---
+  duration_ms: 402.533368
+  type: 'test'
+  ...
+# Subtest: INF-02: reset-password em pasta de dados inexistente recusa sem criar pasta nem banco
+not ok 9 - INF-02: reset-password em pasta de dados inexistente recusa sem criar pasta nem banco
+  ---
+  duration_ms: 86.700805
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:179:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:184:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-02: verify <arquivo> apontando para o banco ativo da instância usa a trava (recusa com servidor ativo)
+not ok 10 - INF-02: verify <arquivo> apontando para o banco ativo da instância usa a trava (recusa com servidor ativo)
+  ---
+  duration_ms: 322.991383
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:187:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /em uso/. Input:
+    
+    'Banco: /tmp/hermes-c-excl-Xqst17/dados/hermes.db\n' +
+      'Esquema: ? (atual 4)\n' +
+      'FALHA [dependente-de-wal]: A fonte depende de hermes.db-wal (8272 bytes): há estado confirmado fora do arquivo principal. O B1 só aceita banco parado ou cópia de segurança autocontida; gere uma com "backup" ou pare o servidor. Nada foi alterado.\n' +
+      'Resultado: falha na verificação (somente leitura; nada foi alterado).\n' +
+      '(node:11068) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n' +
+      '(Use `node --trace-warnings ...` to show where the warning was created)\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    Banco: /tmp/hermes-c-excl-Xqst17/dados/hermes.db
+    Esquema: ? (atual 4)
+    FALHA [dependente-de-wal]: A fonte depende de hermes.db-wal (8272 bytes): há estado confirmado fora do arquivo principal. O B1 só aceita banco parado ou cópia de segurança autocontida; gere uma com "backup" ou pare o servidor. Nada foi alterado.
+    Resultado: falha na verificação (somente leitura; nada foi alterado).
+    (node:11068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+    (Use `node --trace-warnings ...` to show where the warning was created)
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:193:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-01: restore-cifrado para pasta inexistente adquire a trava antes de decifrar e instalar; recusa (frase errada) não deixa a pasta
+not ok 11 - INF-01: restore-cifrado para pasta inexistente adquire a trava antes de decifrar e instalar; recusa (frase errada) não deixa a pasta
+  ---
+  duration_ms: 1457.748292
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:197:1'
+  failureType: 'testCodeFailure'
+  error: 'a trava está publicada antes da instalação'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-exclusao.test.mjs:213:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 2
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3551.796749
