@@ -142,6 +142,8 @@ export const PERMISSIONS = {
     locks: [
       // Sessão encerrada é selada (I03). Compatível com os seis estados do B2: só "encerrada" sela.
       {when: 'runClosed', acts: ['update'], fields: '*', roles: A, message: 'Sessão encerrada é selada: alterar exige papel de administrador ou proprietário.'},
+      // B2 (revisão interna A-01, contrato C2): sessão de identidade não é reatribuída pela conta de agente.
+      {when: 'runOfIdentity', acts: ['update'], fields: ['agent'], roles: W, message: 'A sessão pertence à identidade que a abriu: uma conta de agente não a reatribui.'},
       // R-13: um agente só altera a sessão que ele mesmo abriu.
       {when: 'runOfAnotherAgent', acts: ['update'], fields: '*', roles: W, message: 'Uma identidade de agente só altera as próprias sessões.'}
     ]

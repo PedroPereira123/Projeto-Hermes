@@ -53,7 +53,7 @@ test('invariante ADR: agente só declara eventos e evidências, e só age nas pr
     // A evidência de base já é "declared"; criada como verificada ou importada, o agente não pode.
     if (collection === 'evidence') assert.match(c.id, /^evidence\.criar@base$|verification=declared|null>declared@sem-verification$/, c.id)
     // Criar sessão é sempre da conta autenticada (ownerAccount é carimbo); alterar só a própria, não encerrada.
-    if (collection === 'agentRuns' && kind !== 'criar') assert.match(c.id, /@(base|interrompida|sem-state)$/, 'sessão encerrada ou alheia: ' + c.id)
+    if (collection === 'agentRuns' && kind !== 'criar') assert.match(c.id, /@(base|interrompida|sem-state|identidade)$/, 'sessão encerrada ou alheia: ' + c.id)
     // B2: aprendizado só da própria sessão (criar, ou declarar a curadoria ausente); nunca alterar o conteúdo.
     if (collection === 'learningLog') assert.match(c.id, /^learningLog\.(criar(:curation=candidate)?@base|estado:curation:null>candidate@sem-curation)$/, c.id)
     // B2: supervisão só sobre o agente supervisionado; depois, só o resultado do próprio registro.
@@ -103,7 +103,7 @@ test('invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo
 })
 
 const NEW_RUN_STATES = /awaiting_approval|awaiting_supervision|paused/
-const RELATIONAL = c => (c.collection === 'agentRuns' && /^agentRuns\.estado:state:/.test(c.id) && NEW_RUN_STATES.test(c.id) && /@base$/.test(c.id)) || c.collection === 'supervision'
+const RELATIONAL = c => (c.collection === 'agentRuns' && /^agentRuns\.estado:state:/.test(c.id) && NEW_RUN_STATES.test(c.id) && /@(base|identidade)$/.test(c.id)) || c.collection === 'supervision'
 test('invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz', () => {
   const effective = x => x === 'A' || x === 'S'
   for (const c of golden.cases) {

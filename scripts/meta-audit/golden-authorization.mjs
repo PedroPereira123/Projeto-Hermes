@@ -46,7 +46,7 @@ export const CONTEXTS = {
   evidence: {base: {}, verificada: {verification: 'verified'}, importada: {origin: 'GitHub Actions', verification: 'imported'}},
   milestones: {base: {}, github: {externalId: 'ms1'}},
   dependencies: {base: {}, github: {source: 'github'}},
-  agentRuns: {base: {}, encerrada: {state: 'finished'}, comFim: {end: '2026-01-01'}, interrompida: {state: 'interrupted'}, alheia: {ownerAccount: 'outra-conta'}, legada: {ownerAccount: undefined}},
+  agentRuns: {base: {}, encerrada: {state: 'finished'}, comFim: {end: '2026-01-01'}, interrompida: {state: 'interrupted'}, alheia: {ownerAccount: 'outra-conta'}, legada: {ownerAccount: undefined}, identidade: {agent: 'usr-agente'}},
   supervision: {base: {}, naoSupervisionado: {targetAgent: 'u-outro-agente'}, propria: {account: AGENT_ID}},
   learningLog: {base: {}, sessaoAlheia: {run: 'r-alheia'}, semSessao: {run: undefined}}
 }

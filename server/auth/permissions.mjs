@@ -38,6 +38,7 @@ export const CONDITIONS = {
   githubDependency: (current, next) => (current || next)?.source === 'github' || next?.source === 'github',
   runClosed: current => !!current && (current.state === 'finished' || !!current.end),
   runOfAnotherAgent: (current, next, {actor, role}) => role === 'agent' && (current || next)?.ownerAccount !== actor.userId,
+  runOfIdentity: (current, next, {role}) => role === 'agent' && typeof current?.agent === 'string' && current.agent.startsWith('usr-'),
   recordOfAnotherAccount: (current, next, {actor, role}) => role === 'agent' && current?.account !== actor.userId,
   // B2 (contrato C6): sem as funções de contexto, negam (Default Deny).
   notSupervisorOfTarget: (current, next, {actor, role, project, supervises}) => role === 'agent' &&

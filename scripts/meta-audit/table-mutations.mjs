@@ -157,7 +157,7 @@ const CODE = [
   ['servidor', 'server/auth/permissions.mjs', "        if (spec === 'key' || spec === 'fixed') throw", "        if (false) throw", 'identificador e origem mudam'],
   ...['githubProject', 'githubItem', 'githubBlockChange', 'approvalClosed', 'decisionDecided', 'evidenceVerified', 'evidenceImported', 'githubMilestone', 'githubDependency', 'runClosed', 'runOfAnotherAgent', 'always',
     // B2 (acrescentadas ao fim para não renumerar as do B1)
-    'notSupervisorOfTarget', 'learningOfAnotherAgent', 'recordOfAnotherAccount']
+    'notSupervisorOfTarget', 'learningOfAnotherAgent', 'recordOfAnotherAccount', 'runOfIdentity']
     .map(name => ['condicao', 'server/auth/permissions.mjs', `  ${name}: `, `  ${name}: () => false, _${name}: `, `condição ${name} nunca vale` + (name === 'runOfAnotherAgent' ? ' (propriedade da sessão)' : '')]),
   // B2: contexto relacional e carimbos que só valem para conta de agente (contratos C1, C2 e C6).
   ['condicao', 'server/auth/permissions.mjs', "const supervises = typeof options?.supervises === 'function' ? options.supervises : null", "const supervises = () => true", 'supervisão aceita sem conferir a relação'],

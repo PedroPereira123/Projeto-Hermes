@@ -110,7 +110,7 @@ const v1 = () => ({nodes: [{id: 'atlas-3', p: 'atlas', parent: 'atlas', title: '
   docs: [], decisions: [], events: [], approvals: [], dependencies: [], evidence: [{p: 'atlas', node: 'atlas-3', title: 'ok', doc: 'atlas-doc11'}], integrations: []})
 test('migração v1 preserva edições e separa os estados', () => {
   const s = migrate(v1()), n = s.nodes[0]
-  assert.equal(s.version, 3); assert.equal(n.weight, 5);  // B2: v1 migra direto para a v3 assert.equal(n.title, 'Título editado')
+  assert.equal(s.version, 3); assert.equal(n.weight, 5); assert.equal(n.title, 'Título editado')  // B2: v1 migra direto para a v3
   assert.deepEqual([n.execution, n.review], ['executed', 'awaiting']); assert.equal(s.evidence[0].verification, 'declared')
 })
 test('armazenamento migra a chave antiga sem apagá-la', () => {

@@ -113,3 +113,13 @@ test('regra · Learning Log: agente registra só da própria sessão; quem escre
   const saved = check('agent')(op('learningLog', 'create'), null, {...LOG, account: 'forjado'})
   assert.equal(saved.account, ME)
 })
+
+// Revisão interna A-01: o servidor grava agent = conta na criação; depois, a conta de agente dona não reatribui a
+// sessão a outra identidade (sessão com agente identidade). Sessões com índice do catálogo seguem a regra do B1.
+test('regra · AgentRun: agente dono não reatribui a sessão de identidade a outro agente', () => {
+  // Identidade = texto usr-… (contrato C2).
+  const run = {...RUN, state: 'started', agent: 'usr-eu'}
+  only(WRITERS, 'agentRuns', run, {...run, agent: 'usr-outro'}, 'trocar a identidade do agente')
+  only(WRITERS, 'agentRuns', run, {...run, agent: 3}, 'trocar a identidade por índice do catálogo')
+  only([...WRITERS, 'agent'], 'agentRuns', {...RUN, state: 'started', agent: 3}, {...RUN, state: 'started', agent: 4}, 'sessão com índice do catálogo (B1)')
+})
