@@ -1,0 +1,36 @@
+TAP version 13
+# (node:199152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: somente dois estados explícitos autorizam liberar a trava
+ok 1 - somente dois estados explícitos autorizam liberar a trava
+  ---
+  duration_ms: 1.600856
+  ...
+# Subtest: conexão real comprova fechamento e condição de já fechado
+ok 2 - conexão real comprova fechamento e condição de já fechado
+  ---
+  duration_ms: 6.728514
+  ...
+# {"node":"v22.13.0","reportsIsOpen":false}
+# Subtest: caracterização: estado do handle nativo após erro SQLite ao abrir um diretório
+ok 3 - caracterização: estado do handle nativo após erro SQLite ao abrir um diretório
+  ---
+  duration_ms: 3.054881
+  ...
+# {"node":"v22.13.0","repositoryState":"not-opened","connectionRemained":true}
+# Subtest: caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite
+ok 4 - caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite
+  ---
+  duration_ms: 36.128773
+  ...
+# gracefulStop resolveu sem propagar a falha sintética da ponte
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 280.699133
+status=0

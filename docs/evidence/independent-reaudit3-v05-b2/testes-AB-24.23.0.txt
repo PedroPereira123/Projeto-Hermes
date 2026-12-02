@@ -1,0 +1,45 @@
+✔ R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava (305.238185ms)
+✔ falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava (310.260568ms)
+✔ falha síncrona de escuta encerra SQLite antes de liberar a trava (289.113733ms)
+✔ falha na inicialização preserva erro original se o fechamento tem sucesso (310.790873ms)
+✔ falha na inicialização preserva erro original e retém trava se fechar também falhar (220.971334ms)
+✔ SIGTERM normal fecha SQLite antes de soltar a trava (292.196849ms)
+✔ SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos (276.779033ms)
+✔ AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho (14.194175ms)
+✔ AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo (2.008441ms)
+✔ AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância (252.356469ms)
+✔ AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo (5.287918ms)
+✔ AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado (10.701323ms)
+✔ AC-20: machines.json malformado dá diagnóstico claro (4.473393ms)
+✔ AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova (13.531863ms)
+✔ AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa (1.135853ms)
+✔ INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho (19.424932ms)
+✔ INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho (315.449721ms)
+✔ A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas (2012.177511ms)
+✔ A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço (259.840525ms)
+ℹ leituras=2111 vazias=0 parciais=0 transitórias={} inesperadas={}
+✔ A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado (165.199659ms)
+✔ A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada (0.756112ms)
+✔ A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite (0.63923ms)
+✔ INF-06: leitor concorrente real gera busy; há novas tentativas limitadas, aviso explícito, banco fechado e nada apagado/perdido (63.383428ms)
+✔ INF-06: busy que se resolve numa nova tentativa não gera aviso (19.566711ms)
+✔ INF-06: sem conflito, uma tentativa e WAL truncado (11.530722ms)
+✔ matriz · antes da abertura: sem conexão SQLite, libera a trava e preserva o diagnóstico (253.059222ms)
+✔ matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava (279.890527ms)
+✔ matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1 (271.566487ms)
+✔ matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava (562.588706ms)
+✔ matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém (779.137205ms)
+✔ matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1 (718.074763ms)
+✔ matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera (1.850817ms)
+✔ matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova (0.906305ms)
+✔ detector: caminho absoluto via fileURLToPath é reprovado; URL file: e relativo são aceitos (1.984512ms)
+✔ nenhum teste passa caminho de arquivo absoluto a --import (Windows: ERR_UNSUPPORTED_ESM_URL_SCHEME) (15.510945ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5100.587716
+status=0

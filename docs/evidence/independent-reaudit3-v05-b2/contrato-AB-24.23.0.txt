@@ -1,0 +1,16 @@
+✔ somente dois estados explícitos autorizam liberar a trava (3.070943ms)
+✔ conexão real comprova fechamento e condição de já fechado (1.869146ms)
+ℹ {"node":"v24.23.0","reportsIsOpen":true}
+✔ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (1.715597ms)
+ℹ {"node":"v24.23.0","repositoryState":"not-opened","connectionRemained":false}
+✔ caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite (29.363144ms)
+ℹ gracefulStop resolveu sem propagar a falha sintética da ponte
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.522301
+status=0

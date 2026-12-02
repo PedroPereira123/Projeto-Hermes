@@ -1,0 +1,195 @@
+TAP version 13
+# Subtest: R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+ok 1 - R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+  ---
+  duration_ms: 406.030048
+  ...
+# Subtest: falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+ok 2 - falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+  ---
+  duration_ms: 373.253322
+  ...
+# Subtest: falha síncrona de escuta encerra SQLite antes de liberar a trava
+ok 3 - falha síncrona de escuta encerra SQLite antes de liberar a trava
+  ---
+  duration_ms: 365.756153
+  ...
+# Subtest: falha na inicialização preserva erro original se o fechamento tem sucesso
+ok 4 - falha na inicialização preserva erro original se o fechamento tem sucesso
+  ---
+  duration_ms: 345.839976
+  ...
+# Subtest: falha na inicialização preserva erro original e retém trava se fechar também falhar
+ok 5 - falha na inicialização preserva erro original e retém trava se fechar também falhar
+  ---
+  duration_ms: 248.328693
+  ...
+# Subtest: SIGTERM normal fecha SQLite antes de soltar a trava
+ok 6 - SIGTERM normal fecha SQLite antes de soltar a trava
+  ---
+  duration_ms: 316.161535
+  ...
+# Subtest: SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+ok 7 - SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+  ---
+  duration_ms: 376.305477
+  ...
+# (node:196786) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho
+ok 8 - AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho
+  ---
+  duration_ms: 27.882945
+  ...
+# Subtest: AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo
+ok 9 - AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo
+  ---
+  duration_ms: 3.268866
+  ...
+# Subtest: AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância
+ok 10 - AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância
+  ---
+  duration_ms: 371.692316
+  ...
+# Subtest: AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo
+ok 11 - AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo
+  ---
+  duration_ms: 6.249231
+  ...
+# Subtest: AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado
+ok 12 - AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado
+  ---
+  duration_ms: 8.366973
+  ...
+# Subtest: AC-20: machines.json malformado dá diagnóstico claro
+ok 13 - AC-20: machines.json malformado dá diagnóstico claro
+  ---
+  duration_ms: 7.698624
+  ...
+# Subtest: AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova
+ok 14 - AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova
+  ---
+  duration_ms: 13.649641
+  ...
+# Subtest: AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa
+ok 15 - AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa
+  ---
+  duration_ms: 0.955905
+  ...
+# Subtest: INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho
+ok 16 - INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho
+  ---
+  duration_ms: 10.294676
+  ...
+# Subtest: INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho
+ok 17 - INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho
+  ---
+  duration_ms: 347.167224
+  ...
+# (node:196963) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas
+ok 18 - A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas
+  ---
+  duration_ms: 2480.216079
+  ...
+# Subtest: A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço
+ok 19 - A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço
+  ---
+  duration_ms: 520.236811
+  ...
+# leituras=5843 vazias=0 parciais=0 transitórias={} inesperadas={}
+# Subtest: A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado
+ok 20 - A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado
+  ---
+  duration_ms: 191.658792
+  ...
+# Subtest: A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada
+ok 21 - A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada
+  ---
+  duration_ms: 0.772371
+  ...
+# Subtest: A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite
+ok 22 - A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite
+  ---
+  duration_ms: 1.695976
+  ...
+# (node:197008) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INF-06: leitor concorrente real gera busy; há novas tentativas limitadas, aviso explícito, banco fechado e nada apagado/perdido
+ok 23 - INF-06: leitor concorrente real gera busy; há novas tentativas limitadas, aviso explícito, banco fechado e nada apagado/perdido
+  ---
+  duration_ms: 57.820714
+  ...
+# Subtest: INF-06: busy que se resolve numa nova tentativa não gera aviso
+ok 24 - INF-06: busy que se resolve numa nova tentativa não gera aviso
+  ---
+  duration_ms: 23.675058
+  ...
+# Subtest: INF-06: sem conflito, uma tentativa e WAL truncado
+ok 25 - INF-06: sem conflito, uma tentativa e WAL truncado
+  ---
+  duration_ms: 17.796644
+  ...
+# (node:197025) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: matriz · antes da abertura: sem conexão SQLite, libera a trava e preserva o diagnóstico
+ok 26 - matriz · antes da abertura: sem conexão SQLite, libera a trava e preserva o diagnóstico
+  ---
+  duration_ms: 318.555065
+  ...
+# Subtest: matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava
+ok 27 - matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava
+  ---
+  duration_ms: 202.074832
+  ...
+# Subtest: matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1
+ok 28 - matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1
+  ---
+  duration_ms: 371.549318
+  ...
+# Subtest: matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava
+ok 29 - matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava
+  ---
+  duration_ms: 947.905359
+  ...
+# Subtest: matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém
+ok 30 - matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém
+  ---
+  duration_ms: 1165.232818
+  ...
+# Subtest: matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1
+ok 31 - matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1
+  ---
+  duration_ms: 415.999568
+  ...
+# Subtest: matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera
+ok 32 - matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera
+  ---
+  duration_ms: 0.928736
+  ...
+# Subtest: matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova
+ok 33 - matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova
+  ---
+  duration_ms: 0.546039
+  ...
+# Subtest: detector: caminho absoluto via fileURLToPath é reprovado; URL file: e relativo são aceitos
+ok 34 - detector: caminho absoluto via fileURLToPath é reprovado; URL file: e relativo são aceitos
+  ---
+  duration_ms: 1.099974
+  ...
+# Subtest: nenhum teste passa caminho de arquivo absoluto a --import (Windows: ERR_UNSUPPORTED_ESM_URL_SCHEME)
+ok 35 - nenhum teste passa caminho de arquivo absoluto a --import (Windows: ERR_UNSUPPORTED_ESM_URL_SCHEME)
+  ---
+  duration_ms: 11.547072
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5951.607468
+status=0
