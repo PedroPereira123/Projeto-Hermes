@@ -1,0 +1,385 @@
+controle: tabela reescrita passa em todos os grupos (14s)
+MORTA          rm:agentRuns.state
+MORTA          rm:agentRuns.predecessor
+MORTA          rm:agentRuns.state:null>started
+MORTA          rm:agentRuns.state:null>awaiting_approval
+MORTA          rm:agentRuns.state:null>awaiting_supervision
+MORTA          rm:agentRuns.state:null>paused
+MORTA          rm:agentRuns.state:null>interrupted
+MORTA          rm:agentRuns.state:null>finished
+MORTA          rm:agentRuns.state:started>awaiting_approval
+MORTA          rm:agentRuns.state:started>awaiting_supervision
+MORTA          rm:agentRuns.state:started>paused
+MORTA          rm:agentRuns.state:started>interrupted
+MORTA          rm:agentRuns.state:started>finished
+MORTA          rm:agentRuns.state:awaiting_approval>started
+MORTA          rm:agentRuns.state:awaiting_approval>awaiting_supervision
+MORTA          rm:agentRuns.state:awaiting_approval>paused
+MORTA          rm:agentRuns.state:awaiting_approval>interrupted
+MORTA          rm:agentRuns.state:awaiting_approval>finished
+MORTA          rm:agentRuns.state:awaiting_supervision>started
+MORTA          rm:agentRuns.state:awaiting_supervision>awaiting_approval
+MORTA          rm:agentRuns.state:awaiting_supervision>paused
+MORTA          rm:agentRuns.state:awaiting_supervision>interrupted
+MORTA          rm:agentRuns.state:awaiting_supervision>finished
+MORTA          rm:agentRuns.state:paused>started
+MORTA          rm:agentRuns.state:paused>awaiting_approval
+MORTA          rm:agentRuns.state:paused>awaiting_supervision
+MORTA          rm:agentRuns.state:paused>interrupted
+MORTA          rm:agentRuns.state:paused>finished
+MORTA          rm:agentRuns.state:interrupted>started
+MORTA          rm:agentRuns.state:interrupted>awaiting_approval
+MORTA          rm:agentRuns.state:interrupted>awaiting_supervision
+MORTA          rm:agentRuns.state:interrupted>paused
+MORTA          rm:agentRuns.state:interrupted>finished
+MORTA          rm:agentRuns.state:finished>started
+MORTA          rm:agentRuns.state:finished>awaiting_approval
+MORTA          rm:agentRuns.state:finished>awaiting_supervision
+MORTA          rm:agentRuns.state:finished>paused
+MORTA          rm:agentRuns.state:finished>interrupted
+MORTA          rm-trava:agentRuns:runOfIdentity:update
+MORTA          abre:agentRuns.state:null>awaiting_approval
+MORTA          abre:agentRuns.state:null>awaiting_supervision
+MORTA          abre:agentRuns.state:null>paused
+MORTA          abre:agentRuns.state:awaiting_approval>awaiting_supervision
+MORTA          abre:agentRuns.state:awaiting_supervision>awaiting_approval
+MORTA          abre:agentRuns.state:paused>awaiting_approval
+MORTA          abre:agentRuns.state:paused>awaiting_supervision
+MORTA          abre:agentRuns.state:interrupted>awaiting_approval
+MORTA          abre:agentRuns.state:interrupted>awaiting_supervision
+MORTA          abre:agentRuns.state:interrupted>paused
+MORTA          abre:agentRuns.state:finished>awaiting_approval
+MORTA          abre:agentRuns.state:finished>awaiting_supervision
+MORTA          abre:agentRuns.state:finished>paused
+MORTA          abre:agentRuns.predecessor
+MORTA          rm:learningLog.id
+MORTA          rm:learningLog.p
+MORTA          rm:learningLog.run
+MORTA          rm:learningLog.problem
+MORTA          rm:learningLog.context
+MORTA          rm:learningLog.attempt
+MORTA          rm:learningLog.result
+MORTA          rm:learningLog.solution
+MORTA          rm:learningLog.refs
+MORTA          rm:learningLog.curation
+MORTA          rm:learningLog.at
+MORTA          rm:learningLog.account
+MORTA          rm:learningLog.curation:null>candidate
+MORTA          rm-trava:learningLog:learningOfAnotherAgent:create+update
+MORTA          obs:learningLog.create
+MORTA          min:learningLog.delete
+MORTA          agente:learningLog.delete
+MORTA          obs:learningLog.delete
+MORTA          abre:learningLog.id
+MORTA          abre:learningLog.p
+MORTA          abre:learningLog.run
+MORTA          abre:learningLog.problem
+MORTA          abre:learningLog.context
+MORTA          abre:learningLog.attempt
+MORTA          abre:learningLog.result
+MORTA          abre:learningLog.solution
+MORTA          abre:learningLog.refs
+MORTA          stamp:learningLog.at
+MORTA          stamp:learningLog.account
+MORTA          fp:agentRuns.state:null>started:owner
+MORTA          fp:agentRuns.state:null>started:admin
+MORTA          fp:agentRuns.state:null>started:collaborator
+MORTA          fp:agentRuns.state:null>started:observer
+MORTA          fp:agentRuns.state:null>started:agent
+MORTA          fp:agentRuns.state:null>awaiting_approval:owner
+MORTA          fp:agentRuns.state:null>awaiting_approval:admin
+MORTA          fp:agentRuns.state:null>awaiting_approval:collaborator
+MORTA          fp:agentRuns.state:null>awaiting_approval:observer
+MORTA          fp:agentRuns.state:null>awaiting_approval:agent
+MORTA          fp:agentRuns.state:null>awaiting_supervision:owner
+MORTA          fp:agentRuns.state:null>awaiting_supervision:admin
+MORTA          fp:agentRuns.state:null>awaiting_supervision:collaborator
+MORTA          fp:agentRuns.state:null>awaiting_supervision:observer
+MORTA          fp:agentRuns.state:null>awaiting_supervision:agent
+MORTA          fp:agentRuns.state:null>paused:owner
+MORTA          fp:agentRuns.state:null>paused:admin
+MORTA          fp:agentRuns.state:null>paused:collaborator
+MORTA          fp:agentRuns.state:null>paused:observer
+MORTA          fp:agentRuns.state:null>paused:agent
+MORTA          fp:agentRuns.state:null>interrupted:owner
+MORTA          fp:agentRuns.state:null>interrupted:admin
+MORTA          fp:agentRuns.state:null>interrupted:collaborator
+MORTA          fp:agentRuns.state:null>interrupted:observer
+MORTA          fp:agentRuns.state:null>interrupted:agent
+MORTA          fp:agentRuns.state:null>finished:owner
+MORTA          fp:agentRuns.state:null>finished:admin
+MORTA          fp:agentRuns.state:null>finished:collaborator
+MORTA          fp:agentRuns.state:null>finished:observer
+MORTA          fp:agentRuns.state:null>finished:agent
+MORTA          fp:agentRuns.state:started>awaiting_approval:owner
+MORTA          fp:agentRuns.state:started>awaiting_approval:admin
+MORTA          fp:agentRuns.state:started>awaiting_approval:collaborator
+MORTA          fp:agentRuns.state:started>awaiting_approval:observer
+MORTA          fp:agentRuns.state:started>awaiting_approval:agent
+MORTA          fp:agentRuns.state:started>awaiting_supervision:owner
+MORTA          fp:agentRuns.state:started>awaiting_supervision:admin
+MORTA          fp:agentRuns.state:started>awaiting_supervision:collaborator
+MORTA          fp:agentRuns.state:started>awaiting_supervision:observer
+MORTA          fp:agentRuns.state:started>awaiting_supervision:agent
+MORTA          fp:agentRuns.state:started>paused:owner
+MORTA          fp:agentRuns.state:started>paused:admin
+MORTA          fp:agentRuns.state:started>paused:collaborator
+MORTA          fp:agentRuns.state:started>paused:observer
+MORTA          fp:agentRuns.state:started>paused:agent
+MORTA          fp:agentRuns.state:started>interrupted:owner
+MORTA          fp:agentRuns.state:started>interrupted:admin
+MORTA          fp:agentRuns.state:started>interrupted:collaborator
+MORTA          fp:agentRuns.state:started>interrupted:observer
+MORTA          fp:agentRuns.state:started>interrupted:agent
+MORTA          fp:agentRuns.state:started>finished:owner
+MORTA          fp:agentRuns.state:started>finished:admin
+MORTA          fp:agentRuns.state:started>finished:collaborator
+MORTA          fp:agentRuns.state:started>finished:observer
+MORTA          fp:agentRuns.state:started>finished:agent
+MORTA          fp:agentRuns.state:awaiting_approval>started:owner
+MORTA          fp:agentRuns.state:awaiting_approval>started:admin
+MORTA          fp:agentRuns.state:awaiting_approval>started:collaborator
+MORTA          fp:agentRuns.state:awaiting_approval>started:observer
+MORTA          fp:agentRuns.state:awaiting_approval>started:agent
+MORTA          fp:agentRuns.state:awaiting_approval>awaiting_supervision:owner
+MORTA          fp:agentRuns.state:awaiting_approval>awaiting_supervision:admin
+MORTA          fp:agentRuns.state:awaiting_approval>awaiting_supervision:collaborator
+MORTA          fp:agentRuns.state:awaiting_approval>awaiting_supervision:observer
+MORTA          fp:agentRuns.state:awaiting_approval>awaiting_supervision:agent
+MORTA          fp:agentRuns.state:awaiting_approval>paused:owner
+MORTA          fp:agentRuns.state:awaiting_approval>paused:admin
+MORTA          fp:agentRuns.state:awaiting_approval>paused:collaborator
+MORTA          fp:agentRuns.state:awaiting_approval>paused:observer
+MORTA          fp:agentRuns.state:awaiting_approval>paused:agent
+MORTA          fp:agentRuns.state:awaiting_approval>interrupted:owner
+MORTA          fp:agentRuns.state:awaiting_approval>interrupted:admin
+MORTA          fp:agentRuns.state:awaiting_approval>interrupted:collaborator
+MORTA          fp:agentRuns.state:awaiting_approval>interrupted:observer
+MORTA          fp:agentRuns.state:awaiting_approval>interrupted:agent
+MORTA          fp:agentRuns.state:awaiting_approval>finished:owner
+MORTA          fp:agentRuns.state:awaiting_approval>finished:admin
+MORTA          fp:agentRuns.state:awaiting_approval>finished:collaborator
+MORTA          fp:agentRuns.state:awaiting_approval>finished:observer
+MORTA          fp:agentRuns.state:awaiting_approval>finished:agent
+MORTA          fp:agentRuns.state:awaiting_supervision>started:owner
+MORTA          fp:agentRuns.state:awaiting_supervision>started:admin
+MORTA          fp:agentRuns.state:awaiting_supervision>started:collaborator
+MORTA          fp:agentRuns.state:awaiting_supervision>started:observer
+MORTA          fp:agentRuns.state:awaiting_supervision>started:agent
+MORTA          fp:agentRuns.state:awaiting_supervision>awaiting_approval:owner
+MORTA          fp:agentRuns.state:awaiting_supervision>awaiting_approval:admin
+MORTA          fp:agentRuns.state:awaiting_supervision>awaiting_approval:collaborator
+MORTA          fp:agentRuns.state:awaiting_supervision>awaiting_approval:observer
+MORTA          fp:agentRuns.state:awaiting_supervision>awaiting_approval:agent
+MORTA          fp:agentRuns.state:awaiting_supervision>paused:owner
+MORTA          fp:agentRuns.state:awaiting_supervision>paused:admin
+MORTA          fp:agentRuns.state:awaiting_supervision>paused:collaborator
+MORTA          fp:agentRuns.state:awaiting_supervision>paused:observer
+MORTA          fp:agentRuns.state:awaiting_supervision>paused:agent
+MORTA          fp:agentRuns.state:awaiting_supervision>interrupted:owner
+MORTA          fp:agentRuns.state:awaiting_supervision>interrupted:admin
+MORTA          fp:agentRuns.state:awaiting_supervision>interrupted:collaborator
+MORTA          fp:agentRuns.state:awaiting_supervision>interrupted:observer
+MORTA          fp:agentRuns.state:awaiting_supervision>interrupted:agent
+MORTA          fp:agentRuns.state:awaiting_supervision>finished:owner
+MORTA          fp:agentRuns.state:awaiting_supervision>finished:admin
+MORTA          fp:agentRuns.state:awaiting_supervision>finished:collaborator
+MORTA          fp:agentRuns.state:awaiting_supervision>finished:observer
+MORTA          fp:agentRuns.state:awaiting_supervision>finished:agent
+MORTA          fp:agentRuns.state:paused>started:owner
+MORTA          fp:agentRuns.state:paused>started:admin
+MORTA          fp:agentRuns.state:paused>started:collaborator
+MORTA          fp:agentRuns.state:paused>started:observer
+MORTA          fp:agentRuns.state:paused>started:agent
+MORTA          fp:agentRuns.state:paused>awaiting_approval:owner
+MORTA          fp:agentRuns.state:paused>awaiting_approval:admin
+MORTA          fp:agentRuns.state:paused>awaiting_approval:collaborator
+MORTA          fp:agentRuns.state:paused>awaiting_approval:observer
+MORTA          fp:agentRuns.state:paused>awaiting_approval:agent
+MORTA          fp:agentRuns.state:paused>awaiting_supervision:owner
+MORTA          fp:agentRuns.state:paused>awaiting_supervision:admin
+MORTA          fp:agentRuns.state:paused>awaiting_supervision:collaborator
+MORTA          fp:agentRuns.state:paused>awaiting_supervision:observer
+MORTA          fp:agentRuns.state:paused>awaiting_supervision:agent
+MORTA          fp:agentRuns.state:paused>interrupted:owner
+MORTA          fp:agentRuns.state:paused>interrupted:admin
+MORTA          fp:agentRuns.state:paused>interrupted:collaborator
+MORTA          fp:agentRuns.state:paused>interrupted:observer
+MORTA          fp:agentRuns.state:paused>interrupted:agent
+MORTA          fp:agentRuns.state:paused>finished:owner
+MORTA          fp:agentRuns.state:paused>finished:admin
+MORTA          fp:agentRuns.state:paused>finished:collaborator
+MORTA          fp:agentRuns.state:paused>finished:observer
+MORTA          fp:agentRuns.state:paused>finished:agent
+MORTA          fp:agentRuns.state:interrupted>started:owner
+MORTA          fp:agentRuns.state:interrupted>started:admin
+MORTA          fp:agentRuns.state:interrupted>started:collaborator
+MORTA          fp:agentRuns.state:interrupted>started:observer
+MORTA          fp:agentRuns.state:interrupted>started:agent
+MORTA          fp:agentRuns.state:interrupted>awaiting_approval:owner
+MORTA          fp:agentRuns.state:interrupted>awaiting_approval:admin
+MORTA          fp:agentRuns.state:interrupted>awaiting_approval:collaborator
+MORTA          fp:agentRuns.state:interrupted>awaiting_approval:observer
+MORTA          fp:agentRuns.state:interrupted>awaiting_approval:agent
+MORTA          fp:agentRuns.state:interrupted>awaiting_supervision:owner
+MORTA          fp:agentRuns.state:interrupted>awaiting_supervision:admin
+MORTA          fp:agentRuns.state:interrupted>awaiting_supervision:collaborator
+MORTA          fp:agentRuns.state:interrupted>awaiting_supervision:observer
+MORTA          fp:agentRuns.state:interrupted>awaiting_supervision:agent
+MORTA          fp:agentRuns.state:interrupted>paused:owner
+MORTA          fp:agentRuns.state:interrupted>paused:admin
+MORTA          fp:agentRuns.state:interrupted>paused:collaborator
+MORTA          fp:agentRuns.state:interrupted>paused:observer
+MORTA          fp:agentRuns.state:interrupted>paused:agent
+MORTA          fp:agentRuns.state:interrupted>finished:owner
+MORTA          fp:agentRuns.state:interrupted>finished:admin
+MORTA          fp:agentRuns.state:interrupted>finished:collaborator
+MORTA          fp:agentRuns.state:interrupted>finished:observer
+MORTA          fp:agentRuns.state:interrupted>finished:agent
+MORTA          fp:agentRuns.state:finished>started:owner
+MORTA          fp:agentRuns.state:finished>started:admin
+EQUIVALENTE    fp:agentRuns.state:finished>started:collaborator
+EQUIVALENTE    fp:agentRuns.state:finished>started:observer
+EQUIVALENTE    fp:agentRuns.state:finished>started:agent
+MORTA          fp:agentRuns.state:finished>awaiting_approval:owner
+MORTA          fp:agentRuns.state:finished>awaiting_approval:admin
+EQUIVALENTE    fp:agentRuns.state:finished>awaiting_approval:collaborator
+EQUIVALENTE    fp:agentRuns.state:finished>awaiting_approval:observer
+EQUIVALENTE    fp:agentRuns.state:finished>awaiting_approval:agent
+MORTA          fp:agentRuns.state:finished>awaiting_supervision:owner
+MORTA          fp:agentRuns.state:finished>awaiting_supervision:admin
+EQUIVALENTE    fp:agentRuns.state:finished>awaiting_supervision:collaborator
+EQUIVALENTE    fp:agentRuns.state:finished>awaiting_supervision:observer
+EQUIVALENTE    fp:agentRuns.state:finished>awaiting_supervision:agent
+MORTA          fp:agentRuns.state:finished>paused:owner
+MORTA          fp:agentRuns.state:finished>paused:admin
+EQUIVALENTE    fp:agentRuns.state:finished>paused:collaborator
+EQUIVALENTE    fp:agentRuns.state:finished>paused:observer
+EQUIVALENTE    fp:agentRuns.state:finished>paused:agent
+MORTA          fp:agentRuns.state:finished>interrupted:owner
+MORTA          fp:agentRuns.state:finished>interrupted:admin
+EQUIVALENTE    fp:agentRuns.state:finished>interrupted:collaborator
+EQUIVALENTE    fp:agentRuns.state:finished>interrupted:observer
+EQUIVALENTE    fp:agentRuns.state:finished>interrupted:agent
+EQUIVALENTE    fp-trava:agentRuns:runOfIdentity:update:owner
+EQUIVALENTE    fp-trava:agentRuns:runOfIdentity:update:admin
+EQUIVALENTE    fp-trava:agentRuns:runOfIdentity:update:collaborator
+EQUIVALENTE    fp-trava:agentRuns:runOfIdentity:update:observer
+MORTA          fp-trava:agentRuns:runOfIdentity:update:agent
+MORTA          fp-trava-campo:agentRuns:runOfIdentity:update:agent
+MORTA          fp:learningLog.create:owner
+MORTA          fp:learningLog.create:admin
+MORTA          fp:learningLog.create:collaborator
+MORTA          fp:learningLog.create:observer
+MORTA          fp:learningLog.create:agent
+MORTA          fp:learningLog.delete:owner
+MORTA          fp:learningLog.delete:admin
+MORTA          fp:learningLog.delete:collaborator
+MORTA          fp:learningLog.delete:observer
+MORTA          fp:learningLog.delete:agent
+MORTA          fp:learningLog.curation:null>candidate:owner
+MORTA          fp:learningLog.curation:null>candidate:admin
+MORTA          fp:learningLog.curation:null>candidate:collaborator
+MORTA          fp:learningLog.curation:null>candidate:observer
+MORTA          fp:learningLog.curation:null>candidate:agent
+EQUIVALENTE    fp-trava:learningLog:learningOfAnotherAgent:create+update:owner
+EQUIVALENTE    fp-trava:learningLog:learningOfAnotherAgent:create+update:admin
+EQUIVALENTE    fp-trava:learningLog:learningOfAnotherAgent:create+update:collaborator
+EQUIVALENTE    fp-trava:learningLog:learningOfAnotherAgent:create+update:observer
+MORTA          fp-trava:learningLog:learningOfAnotherAgent:create+update:agent
+MORTA          autoria:learningLog.create
+MORTA          autoria:learningLog.defaults
+MORTA          codigo:28:condicao
+MORTA          codigo:29:condicao
+MORTA          codigo:30:condicao
+MORTA          codigo:31:condicao
+MORTA          codigo:32:condicao
+MORTA          codigo:33:condicao
+MORTA          codigo:34:condicao
+MORTA          codigo:35:condicao
+MORTA          codigo:36:condicao
+MORTA          codigo:37:condicao
+MORTA          codigo:38:condicao
+MORTA          codigo:39:condicao
+MORTA          codigo:40:condicao
+MORTA          codigo:41:condicao
+MORTA          codigo:42:autoria
+MORTA          codigo:43:autoria
+MORTA          codigo:44:condicao
+{
+ "total": 307,
+ "byStatus": {
+  "MORTA": 284,
+  "EQUIVALENTE": 23
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 51
+  },
+  "remocao-selo": {
+   "MORTA": 2
+  },
+  "transicao-indevida": {
+   "MORTA": 13
+  },
+  "servidor-para-cliente": {
+   "MORTA": 10
+  },
+  "ampliacao-observador": {
+   "MORTA": 2
+  },
+  "papel-minimo": {
+   "MORTA": 1
+  },
+  "ampliacao-agente": {
+   "MORTA": 1
+  },
+  "autoria": {
+   "MORTA": 6
+  },
+  "campo-papel": {
+   "MORTA": 183,
+   "EQUIVALENTE": 23
+  },
+  "condicao": {
+   "MORTA": 14
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 50,
+  "E1Matriz": 32,
+  "ambos": 12,
+  "outros": 190
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp:agentRuns.state:finished>started:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>started:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>started:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp-trava:agentRuns:runOfIdentity:update:owner": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:agentRuns:runOfIdentity:update:admin": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:agentRuns:runOfIdentity:update:collaborator": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:agentRuns:runOfIdentity:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:owner": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:admin": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:collaborator": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)"
+ }
+}

@@ -70,3 +70,14 @@ Só o integrador mescla nas branches de PR, em ordem de dependência: PR-A ← D
 
 - **Nunca importe `scripts/meta-audit/table-mutations.mjs`** para inspecionar: ele executa a campanha e reescreve a tabela no lugar. Para listar, use `MUTATION_LIST=1 node scripts/meta-audit/table-mutations.mjs <pasta>`. Em 2026-12-02 isso aconteceu uma vez no worktree do integrador; o processo foi interrompido e a tabela restaurada do commit (conferida idêntica em todos os worktrees).
 - O smoke (`scripts/v03-browser-smoke.mjs`) precisa do histórico completo (`git fetch --unshallow`).
+
+## Remediação após a auditoria independente (2026-12-02)
+
+- Parecer do Codex `9e5bb33`: **NÃO APTO**, 13 achados. Remediação autorizada pelo proprietário (com `566307a`).
+- Contratos: [[CONTRACTS-V05-B2-REM]] (R0–R7). Relatório e matriz: `docs/evidence/v05-b2/REMEDIACAO_B2.md`. Reauditoria: [[HANDOFF-REAUDIT-V05-B2]].
+- Código final: PR-A `966e9e7`, PR-B `6de39ed`, combinado `b2/integracao-ab` (merge dos dois). Sub-branches: `b2r/a-core`, `b2r/b-identidade`, `b2r/c-exclusao`, `b2r/d-backup`; salvaguardas `b2r/base-pr-a`, `b2r/base-pr-b`.
+- Homologação local: PR-A 659/659, PR-B 636/636, combinado 740/740; contratos do Codex 7/7, 3/3, 11/11; navegador 37/37 e smoke nos três.
+- Mutações: inventário do PR-A 3.202 IDs (3.201 + `autoria:learningLog.defaults`); campanha dirigida 307 → 284 detectadas, 23 equivalentes, 0 sobreviventes.
+- Condições: G1 integral (credenciais restauradas) e G3 (resíduos e volume cifrado).
+- Interrupção operacional: as quatro frentes pararam uma vez por limite de uso da API e foram retomadas sem perda.
+- **Próximo:** CI integral nos SHAs finais; reauditoria dirigida; merge só por decisão do proprietário (#14, #16, #17 com a resolução do combinado).
