@@ -123,3 +123,16 @@ test('regra · AgentRun: agente dono não reatribui a sessão de identidade a ou
   only(WRITERS, 'agentRuns', run, {...run, agent: 3}, 'trocar a identidade por índice do catálogo')
   only([...WRITERS, 'agent'], 'agentRuns', {...RUN, state: 'started', agent: 3}, {...RUN, state: 'started', agent: 4}, 'sessão com índice do catálogo (B1)')
 })
+
+// Base das equivalências do B2 na campanha de mutações: as travas relacionais só alcançam o papel agent.
+// Para todo papel humano, a condição é falsa em qualquer registro; assim, tirar ou dar um papel humano à trava não muda nada.
+import {CONDITIONS} from '../server/auth/permissions.mjs'
+test('equivalências · travas relacionais do B2 nunca valem para papel humano', () => {
+  const records = [null, {}, {targetAgent: SUPERVISED}, {targetAgent: OTHER, account: OTHER}, {run: 'r-alheia'}, {run: undefined}, {agent: 'usr-x'}]
+  for (const name of ['notSupervisorOfTarget', 'recordOfAnotherAccount', 'learningOfAnotherAgent', 'runOfIdentity']) {
+    for (const role of ['owner', 'admin', 'collaborator', 'observer']) for (const current of records) for (const next of records) {
+      for (const context of [CONTEXT, {}]) assert.equal(CONDITIONS[name](current, next || {}, {actor: {userId: ME}, role, project: 'p', ...context}), false, name + ' · ' + role)
+    }
+    assert.equal(CONDITIONS[name]({targetAgent: OTHER, account: OTHER, run: 'r-alheia', agent: 'usr-x'}, {targetAgent: OTHER, run: 'r-alheia'}, {actor: {userId: ME}, role: 'agent', project: 'p', ...CONTEXT}), true, name + ' vale para o agente')
+  }
+})

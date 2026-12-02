@@ -1,0 +1,185 @@
+{
+ "total": 978,
+ "byStatus": {
+  "MORTA": 874,
+  "SOBREVIVEU": 9,
+  "EQUIVALENTE": 95
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 69
+  },
+  "transicao-indevida": {
+   "MORTA": 25
+  },
+  "servidor-para-cliente": {
+   "MORTA": 17
+  },
+  "autoria": {
+   "MORTA": 22
+  },
+  "remocao-selo": {
+   "MORTA": 3,
+   "SOBREVIVEU": 2
+  },
+  "ampliacao-observador": {
+   "MORTA": 4
+  },
+  "ampliacao-agente": {
+   "MORTA": 2
+  },
+  "papel-minimo": {
+   "MORTA": 1
+  },
+  "campo-papel": {
+   "MORTA": 695,
+   "EQUIVALENTE": 93,
+   "SOBREVIVEU": 7
+  },
+  "origem": {
+   "MORTA": 3
+  },
+  "historico": {
+   "MORTA": 3
+  },
+  "completude": {
+   "MORTA": 5
+  },
+  "transicao": {
+   "MORTA": 1
+  },
+  "papel": {
+   "EQUIVALENTE": 1,
+   "MORTA": 3
+  },
+  "selo": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "MORTA": 3,
+   "EQUIVALENTE": 1
+  },
+  "condicao": {
+   "MORTA": 16
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 83,
+  "E1Matriz": 251,
+  "ambos": 12,
+  "outros": 528
+ },
+ "survivors": [
+  "abre-trava:supervision:notSupervisorOfTarget:create+update",
+  "abre-trava:supervision:recordOfAnotherAccount:update",
+  "fp-trava:supervision:notSupervisorOfTarget:create+update:owner",
+  "fp-trava:supervision:notSupervisorOfTarget:create+update:admin",
+  "fp-trava:supervision:recordOfAnotherAccount:update:owner",
+  "fp-trava:supervision:recordOfAnotherAccount:update:admin",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:owner",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:admin",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:collaborator"
+ ],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp-trava:milestones:githubMilestone:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:milestones:githubMilestone:update:agent": "base-domina: agent: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:milestones:githubMilestone:create+delete:collaborator": "base-domina: collaborator: criação de githubMilestone exige campo só do servidor; exclusão: o papel não consta de delete",
+  "fp-trava:milestones:githubMilestone:create+delete:observer": "base-domina: observer: criação: o papel não consta de create; exclusão: o papel não consta de delete",
+  "fp-trava:milestones:githubMilestone:create+delete:agent": "base-domina: agent: criação: o papel não consta de create; exclusão: o papel não consta de delete",
+  "fp:agentRuns.state:finished>started:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>started:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>started:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_approval:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>awaiting_supervision:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>paused:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp-trava:agentRuns:runClosed:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:agentRuns:runOfAnotherAgent:update:owner": "condicao-nao-vale: a condição runOfAnotherAgent só vale para o papel agent",
+  "fp-trava:agentRuns:runOfAnotherAgent:update:admin": "condicao-nao-vale: a condição runOfAnotherAgent só vale para o papel agent",
+  "fp-trava:agentRuns:runOfAnotherAgent:update:collaborator": "condicao-nao-vale: a condição runOfAnotherAgent só vale para o papel agent",
+  "fp-trava:agentRuns:runOfAnotherAgent:update:observer": "condicao-nao-vale: a condição runOfAnotherAgent só vale para o papel agent",
+  "fp:snapshots.label:collaborator": "trava-domina: a trava always cobre snapshots.label e exige owner+admin: collaborator é negado antes e depois",
+  "fp:snapshots.label:observer": "trava-domina: a trava always cobre snapshots.label e exige owner+admin: observer é negado antes e depois",
+  "fp:snapshots.label:agent": "trava-domina: a trava always cobre snapshots.label e exige owner+admin: agent é negado antes e depois",
+  "fp:snapshots.date:collaborator": "trava-domina: a trava always cobre snapshots.date e exige owner+admin: collaborator é negado antes e depois",
+  "fp:snapshots.date:observer": "trava-domina: a trava always cobre snapshots.date e exige owner+admin: observer é negado antes e depois",
+  "fp:snapshots.date:agent": "trava-domina: a trava always cobre snapshots.date e exige owner+admin: agent é negado antes e depois",
+  "fp:snapshots.kind:collaborator": "trava-domina: a trava always cobre snapshots.kind e exige owner+admin: collaborator é negado antes e depois",
+  "fp:snapshots.kind:observer": "trava-domina: a trava always cobre snapshots.kind e exige owner+admin: observer é negado antes e depois",
+  "fp:snapshots.kind:agent": "trava-domina: a trava always cobre snapshots.kind e exige owner+admin: agent é negado antes e depois",
+  "fp:snapshots.metrics:collaborator": "trava-domina: a trava always cobre snapshots.metrics e exige owner+admin: collaborator é negado antes e depois",
+  "fp:snapshots.metrics:observer": "trava-domina: a trava always cobre snapshots.metrics e exige owner+admin: observer é negado antes e depois",
+  "fp:snapshots.metrics:agent": "trava-domina: a trava always cobre snapshots.metrics e exige owner+admin: agent é negado antes e depois",
+  "fp:snapshots.nodes:collaborator": "trava-domina: a trava always cobre snapshots.nodes e exige owner+admin: collaborator é negado antes e depois",
+  "fp:snapshots.nodes:observer": "trava-domina: a trava always cobre snapshots.nodes e exige owner+admin: observer é negado antes e depois",
+  "fp:snapshots.nodes:agent": "trava-domina: a trava always cobre snapshots.nodes e exige owner+admin: agent é negado antes e depois",
+  "fp-trava:snapshots:always:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:snapshots:always:update:agent": "base-domina: agent: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp:syncRuns.at:collaborator": "trava-domina: a trava always cobre syncRuns.at e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.at:observer": "trava-domina: a trava always cobre syncRuns.at e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.at:agent": "trava-domina: a trava always cobre syncRuns.at e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.complete:collaborator": "trava-domina: a trava always cobre syncRuns.complete e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.complete:observer": "trava-domina: a trava always cobre syncRuns.complete e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.complete:agent": "trava-domina: a trava always cobre syncRuns.complete e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.added:collaborator": "trava-domina: a trava always cobre syncRuns.added e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.added:observer": "trava-domina: a trava always cobre syncRuns.added e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.added:agent": "trava-domina: a trava always cobre syncRuns.added e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.updated:collaborator": "trava-domina: a trava always cobre syncRuns.updated e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.updated:observer": "trava-domina: a trava always cobre syncRuns.updated e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.updated:agent": "trava-domina: a trava always cobre syncRuns.updated e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.redacted:collaborator": "trava-domina: a trava always cobre syncRuns.redacted e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.redacted:observer": "trava-domina: a trava always cobre syncRuns.redacted e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.redacted:agent": "trava-domina: a trava always cobre syncRuns.redacted e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.errors:collaborator": "trava-domina: a trava always cobre syncRuns.errors e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.errors:observer": "trava-domina: a trava always cobre syncRuns.errors e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.errors:agent": "trava-domina: a trava always cobre syncRuns.errors e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.changes:collaborator": "trava-domina: a trava always cobre syncRuns.changes e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.changes:observer": "trava-domina: a trava always cobre syncRuns.changes e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.changes:agent": "trava-domina: a trava always cobre syncRuns.changes e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.changed:collaborator": "trava-domina: a trava always cobre syncRuns.changed e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.changed:observer": "trava-domina: a trava always cobre syncRuns.changed e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.changed:agent": "trava-domina: a trava always cobre syncRuns.changed e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.summary:collaborator": "trava-domina: a trava always cobre syncRuns.summary e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.summary:observer": "trava-domina: a trava always cobre syncRuns.summary e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.summary:agent": "trava-domina: a trava always cobre syncRuns.summary e exige owner+admin: agent é negado antes e depois",
+  "fp-trava:syncRuns:always:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:syncRuns:always:update:agent": "base-domina: agent: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:dependencies:githubDependency:create+update+delete:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "fp-trava:dependencies:githubDependency:create+update+delete:agent": "base-domina: agent: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "fp:connections.create:owner": "trava-domina: a trava always (create) exige ninguém e nega owner antes da lista",
+  "fp:connections.create:admin": "trava-domina: a trava always (create) exige ninguém e nega admin antes da lista",
+  "fp:connections.create:collaborator": "trava-domina: a trava always (create) exige ninguém e nega collaborator antes da lista",
+  "fp:connections.create:observer": "trava-domina: a trava always (create) exige ninguém e nega observer antes da lista",
+  "fp:connections.create:agent": "trava-domina: a trava always (create) exige ninguém e nega agent antes da lista",
+  "fp:connections.delete:owner": "trava-domina: a trava always (delete) exige ninguém e nega owner antes da lista",
+  "fp:connections.delete:admin": "trava-domina: a trava always (delete) exige ninguém e nega admin antes da lista",
+  "fp:connections.delete:collaborator": "trava-domina: a trava always (delete) exige ninguém e nega collaborator antes da lista",
+  "fp:connections.delete:observer": "trava-domina: a trava always (delete) exige ninguém e nega observer antes da lista",
+  "fp:connections.delete:agent": "trava-domina: a trava always (delete) exige ninguém e nega agent antes da lista",
+  "fp-trava:connections:always:create+update+delete:owner": "base-domina: owner: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "fp-trava:connections:always:create+update+delete:admin": "base-domina: admin: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "fp-trava:connections:always:create+update+delete:collaborator": "base-domina: collaborator: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "fp-trava:connections:always:create+update+delete:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "fp-trava:connections:always:create+update+delete:agent": "base-domina: agent: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "fp-trava:supervision:notSupervisorOfTarget:create+update:collaborator": "base-domina: collaborator: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:supervision:notSupervisorOfTarget:create+update:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:supervision:recordOfAnotherAccount:update:collaborator": "base-domina: collaborator: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:supervision:recordOfAnotherAccount:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "codigo:15:papel": "A tabela já restringe a criação de projetos ao proprietário (projects.create).",
+  "codigo:23:servidor": "Sem o desvio, identificador e campo fixo caem em \"Campo sem regra\" e continuam negados."
+ }
+}
