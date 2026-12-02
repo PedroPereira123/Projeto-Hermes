@@ -1,0 +1,18 @@
+Base B1: 2788
+Head A: 3201
+Novos ids no head: 413
+Ids B1 ausentes no head: 0
+Ids do lote autoral presentes no B1: 574
+Ids do lote autoral ausentes no head:
+codigo:41:autoria
+Ids novos do head ausentes do lote autoral de 978:
+codigo:41:condicao
+codigo:43:autoria
+codigo:44:condicao
+fp-trava-campo:agentRuns:runOfIdentity:update:agent
+fp-trava:agentRuns:runOfIdentity:update:admin
+fp-trava:agentRuns:runOfIdentity:update:agent
+fp-trava:agentRuns:runOfIdentity:update:collaborator
+fp-trava:agentRuns:runOfIdentity:update:observer
+fp-trava:agentRuns:runOfIdentity:update:owner
+rm-trava:agentRuns:runOfIdentity:update

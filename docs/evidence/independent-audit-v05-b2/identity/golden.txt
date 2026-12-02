@@ -1,0 +1,8 @@
+Candidato: 7fc63dc6b839796ace86924884967398ba01efaa
+Node: v24.22.3
+Base original, SHA-256: db64f8223eb29868d762ff2fc034fcc90334d3c56c26b5d3db16e41114132689  -
+Fixture B1 no candidato, SHA-256: db64f8223eb29868d762ff2fc034fcc90334d3c56c26b5d3db16e41114132689
+Golden B2 publicada, SHA-256: 4c74f56d8cd83cc19bb1e272355fe22bf4678adaf4d40c21f2a8238ddc07218b  -
+casos: 1745 decisões: 8725 permitidas: 2453
+Golden B2 regenerada, SHA-256: 4c74f56d8cd83cc19bb1e272355fe22bf4678adaf4d40c21f2a8238ddc07218b
+base/pós: 1336 1745 casos; 6680 decisões preservadas.

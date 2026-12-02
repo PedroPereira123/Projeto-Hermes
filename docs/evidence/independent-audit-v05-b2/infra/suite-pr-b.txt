@@ -1,0 +1,48 @@
+✔ AC-26: ida e volta preserva o conteúdo; cabeçalho declara versão, scrypt N=2^17 r=8 p=1, salt 16 B e nonce 12 B (1449.901152ms)
+✔ AC-27: adulteração de cabeçalho, corpo, tag e truncamento são detectados (2699.571461ms)
+✔ AC-26: parâmetros do cabeçalho fora do padrão são recusados antes de gastar memória (374.867525ms)
+✔ AC-27: frase errada é recusada sem revelar a frase; frase curta é recusada ao cifrar e ao decifrar (1152.996752ms)
+✔ AC-26: o limite de tamanho é documentado (constante) e imposto ao cifrar e ao decifrar (779.544519ms)
+✔ AC-28: backup cifrado de repo.backup() restaura em outro banco com integrity_check ok e conteúdo igual (1229.90374ms)
+✔ AC-28: restauração com frase errada ou arquivo adulterado não altera o destino nem deixa temporários (2126.978598ms)
+✔ AC-29: CLI ponta a ponta com a frase por variável de ambiente; nada da frase em argv, saída, nome ou conteúdo do arquivo (9243.193446ms)
+✔ AC-29: a frase pode vir da entrada padrão; frase curta no ambiente é recusada; a frase não é aceita como argumento (5927.307181ms)
+✔ AC-21: a trava é criada com host, PID, início e tipo, e removida ao liberar (8.948211ms)
+✔ AC-21: segunda instância escritora é recusada com host, PID e início (4.177394ms)
+✔ AC-21: dois processos reais disputando a trava: exatamente um vence (1672.548073ms)
+✔ AC-21: trava obsoleta (mesmo host, PID inexistente) exige confirmação explícita para ser recuperada (48.947877ms)
+✔ AC-21: PID vivo no mesmo host nunca é recuperado, mesmo com confirmação (4.446649ms)
+✔ AC-21: trava de outro host é recusada, inclusive com confirmação; conteúdo inválido também (36.527797ms)
+✔ AC-21: liberar não apaga a trava de outro dono (2.717333ms)
+✔ AC-22: com servidor real ativo, backup, verify, restore e backup cifrado do CLI recusam; verify de outra cópia segue livre (787.094885ms)
+✔ AC-22: sem servidor, o CLI funciona e libera a trava; trava de CLI ativa impede o servidor de subir (506.718777ms)
+✔ AC-22: trava obsoleta de servidor: CLI e servidor pedem --recuperar-trava; com ele, seguem (450.901107ms)
+✔ AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (334.709303ms)
+✔ AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (371.18346ms)
+✔ AC-24: gracefulStop (multiplataforma) para de aceitar, faz checkpoint TRUNCATE, fecha o banco e remove a trava (72.374875ms)
+✔ AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho (10.644236ms)
+✔ AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo (1.975248ms)
+✔ AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância (241.248845ms)
+✔ AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo (2.507519ms)
+✔ AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado (3.854201ms)
+✔ AC-20: machines.json malformado dá diagnóstico claro (3.617606ms)
+✔ AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova (10.980342ms)
+✔ AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa (0.676808ms)
+✔ A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas (1995.322756ms)
+✔ A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço (340.243794ms)
+✔ A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado (120.219442ms)
+✔ A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada (0.625299ms)
+✔ A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite (0.467207ms)
+✔ AC-25: hardlink para arquivo de fora da raiz é recusado e o conteúdo não aparece (19.23203ms)
+✔ AC-25: arquivo comum com um único nome continua lido (7.956022ms)
+✔ AC-25: troca do arquivo por hardlink entre a verificação e a leitura não vaza conteúdo (7.233742ms)
+✔ AC-25: troca por link simbólico entre a verificação e a leitura não vaza conteúdo (7.265844ms)
+✔ AC-25: o modo estrito (somente objetos Git) não abre arquivos do worktree (4.864732ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25176.952919

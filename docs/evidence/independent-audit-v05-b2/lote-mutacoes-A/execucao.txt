@@ -1,0 +1,36 @@
+controle: tabela reescrita passa em todos os grupos (22s)
+MORTA          rm:agentRuns.predecessor
+MORTA          rm:supervision.account
+MORTA          rm:learningLog.run
+MORTA          fp:agentRuns.state:started>awaiting_supervision:collaborator
+EQUIVALENTE    fp-trava:agentRuns:runOfIdentity:update:admin
+EQUIVALENTE    fp-trava:supervision:notSupervisorOfTarget:create+update:owner
+{
+ "total": 6,
+ "byStatus": {
+  "MORTA": 4,
+  "EQUIVALENTE": 2
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 3
+  },
+  "campo-papel": {
+   "MORTA": 1,
+   "EQUIVALENTE": 2
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 3,
+  "E1Matriz": 0,
+  "ambos": 0,
+  "outros": 1
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp-trava:agentRuns:runOfIdentity:update:admin": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:supervision:notSupervisorOfTarget:create+update:owner": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão."
+ }
+}
