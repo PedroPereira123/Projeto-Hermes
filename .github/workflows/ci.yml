@@ -80,3 +80,29 @@ jobs:
       - run: node scripts/meta-audit/table-mutations.mjs "$RUNNER_TEMP/mutations"
       - if: always()
         run: cat "$RUNNER_TEMP/mutations/table-mutations-summary.json" || true
+
+  # B2R-01a: mutações do contrato de abertura/encerramento do SQLite e da liberação da trava. Roda nas três versões porque
+  # o comportamento nativo difere (o Node 22.13.0 retém o handle depois de uma abertura que falha). Falha se alguma
+  # mutação sobreviver aos testes novos, esgotar o tempo ou for inválida.
+  lifecycle-mutations:
+    name: Mutações do ciclo de vida SQLite (B2R-01a) · Node ${{ matrix.node }}
+    if: github.event_name == 'pull_request'
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.13.0', '24', '26']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/meta-audit/b2r01a-mutations.mjs "$RUNNER_TEMP/b2r01a"
+      - if: always()
+        run: cat "$RUNNER_TEMP/b2r01a/b2r01a-mutations.tsv" || true
