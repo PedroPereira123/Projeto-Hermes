@@ -64,3 +64,7 @@ Tratamentos implementados no núcleo. **Nenhum risco é declarado resolvido ante
 | R-03 | Autoria, conta e hora dos atos definidas pelo servidor; naturezas de servidor recusadas a clientes | E1 (matriz e HTTP) | Revisão do Codex |
 | R-13 | `ownerAccount` gravado pelo servidor; agente só altera a própria sessão; selo na sessão encerrada | E1 | Revisão do Codex; credencial real de agente (B2/B3) |
 | R-12 | Não tratado no B1 | — | B2 |
+
+## Nota do B2 (2026-12-02, sem alterar as linhas acima)
+
+R-02, R-11 e R-12 receberam tratamento com teste no B2 (R-02 no PR-B; R-11 e R-12 no PR-A), ainda **não auditado** de forma independente e **sem merge**. A resolução formal fica para depois da auditoria do Codex. Ver `docs/evidence/v05-b2/RELATORIO_B2.md`.

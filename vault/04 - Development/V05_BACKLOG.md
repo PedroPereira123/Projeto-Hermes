@@ -29,7 +29,7 @@ related_documents: [PLAN-V05, ACCEPT-V05, HOMOLOG-V05, PLAN-V05-B1]
 - **Depende de:** G0.
 
 ## B2 · Agent Core e modo portátil
-- **Situação:** não autorizado. Plano executivo proposto em [[PLAN-V05-B2]].
+- **Situação:** autorizado e implementado em 2026-12-02 (Issue #15; PR-A e PR-B sem merge), aguardando auditoria independente. Plano: [[PLAN-V05-B2]].
 - **Objetivo:**
   - identidade e várias credenciais por agente (DA-04);
   - associação e supervisão;

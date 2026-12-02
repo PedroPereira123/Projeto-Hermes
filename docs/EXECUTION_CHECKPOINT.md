@@ -1,4 +1,11 @@
-# Checkpoint de execução · v0.5 (B1 encerrado, B2 em planejamento)
+# Checkpoint de execução · v0.5 (B2 implementado, aguardando auditoria independente)
+
+## Estado atual (2026-12-02): B2 implementado em dois PRs, sem merge
+
+- **PR-A** `feature/v0.5-b2-agent-core` (código `08f579f`) e **PR-B** `feature/v0.5-b2-portability` (código `93c8a8d`); Issue #15; PR documental #14.
+- Retomada: `vault/10 - Checkpoints/CHECKPOINT_V05_B2.md`. Relatório: `docs/evidence/v05-b2/RELATORIO_B2.md`. Auditoria: `vault/09 - Handoffs/HANDOFF_AUDIT_V05_B2.md`.
+- **G1 integral não aprovado; credenciais reais não habilitadas.** Próximo: CI dos PRs, auditoria do Codex, decisão de merge do proprietário, B3.
+
 
 ## Estado atual (2026-12-02): B1 encerrado · G1 parcial: núcleo aprovado
 
