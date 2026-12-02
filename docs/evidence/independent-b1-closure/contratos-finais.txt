@@ -1,0 +1,36 @@
+✔ fonte e destino dependentes de -wal são recusados sem efeitos nos arquivos (321.690901ms)
+✔ fonte e destino dependentes de -journal são recusados sem efeitos nos arquivos (234.136574ms)
+✔ restauração válida preserva anterior, auxiliares vazios e SHM preexistente (91.526387ms)
+✔ falha de instalação preserva arquivos e auxiliares de um destino existente (76.814266ms)
+✖ falha de instalação em destino inexistente preserva também a ausência do diretório (75.541101ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 904.737075
+
+✖ failing tests:
+
+test at docs/evidence/independent-b1-closure/contratos-finais.test.mjs:92:1
+✖ falha de instalação em destino inexistente preserva também a ausência do diretório (75.541101ms)
+  AssertionError [ERR_ASSERTION]: restou diretório vazio:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///workspace/Projeto-Hermes/docs/evidence/independent-b1-closure/contratos-finais.test.mjs:96:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

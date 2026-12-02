@@ -21,7 +21,7 @@ related_documents: [PLAN-V05, ACCEPT-V05, HOMOLOG-V05, PLAN-V05-B1]
 - **Gate:** G0.
 
 ## B1 · Default Deny e remediação local
-- **Situação:** não autorizado. Plano em [[PLAN-V05-B1]].
+- **Situação:** **encerrado em 2026-12-02** (PR #13, `5bfad90`); G1 parcial: núcleo aprovado ([[CLOSE-V05-B1]]). Plano em [[PLAN-V05-B1]].
 - **Objetivo:** cumprir o ADR-V05-001 com a nota de aplicação. Inclui esquema declarado, tabela única, lista fechada de origens, autoria do servidor (R-03), propriedade de AgentRun (R-13), mutações e revisão independente.
 - **Fora:** credenciais reais, rotas de agentes, identidade persistida.
 - **Saída:** gate G1 itens 1 a 9; R-01, R-03 e R-13 fechados.
@@ -29,7 +29,7 @@ related_documents: [PLAN-V05, ACCEPT-V05, HOMOLOG-V05, PLAN-V05-B1]
 - **Depende de:** G0.
 
 ## B2 · Agent Core e modo portátil
-- **Situação:** não autorizado.
+- **Situação:** não autorizado. Plano executivo proposto em [[PLAN-V05-B2]].
 - **Objetivo:**
   - identidade e várias credenciais por agente (DA-04);
   - associação e supervisão;
