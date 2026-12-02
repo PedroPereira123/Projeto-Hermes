@@ -1,0 +1,86 @@
+TAP version 13
+# (node:28939) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verify padrão respeita a trava escritora e a conserva byte a byte
+ok 1 - verify padrão respeita a trava escritora e a conserva byte a byte
+  ---
+  duration_ms: 87.219344
+  type: 'test'
+  ...
+# Subtest: backup cifrado recusa destino existente e preserva artefato anterior
+ok 2 - backup cifrado recusa destino existente e preserva artefato anterior
+  ---
+  duration_ms: 28.865918
+  type: 'test'
+  ...
+# Subtest: restauração cifrada válida entrega SQLite íntegro e guarda o original
+ok 3 - restauração cifrada válida entrega SQLite íntegro e guarda o original
+  ---
+  duration_ms: 919.71821
+  type: 'test'
+  ...
+# (node:28940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R1: serviço mantém a mesma trava ao esperar a conclusão do trabalho
+ok 4 - R1: serviço mantém a mesma trava ao esperar a conclusão do trabalho
+  ---
+  duration_ms: 8.410424
+  type: 'test'
+  ...
+# Subtest: R4: backup normal preserva todos os bytes quando a escrita aceita apenas partes
+ok 5 - R4: backup normal preserva todos os bytes quando a escrita aceita apenas partes
+  ---
+  duration_ms: 858.329456
+  type: 'test'
+  ...
+# Subtest: R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+ok 6 - R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+  ---
+  duration_ms: 156.374973
+  type: 'test'
+  ...
+# Subtest: falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+ok 7 - falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+  ---
+  duration_ms: 132.277744
+  type: 'test'
+  ...
+# Subtest: falha síncrona de escuta encerra SQLite antes de liberar a trava
+ok 8 - falha síncrona de escuta encerra SQLite antes de liberar a trava
+  ---
+  duration_ms: 128.173675
+  type: 'test'
+  ...
+# Subtest: falha na inicialização preserva erro original se o fechamento tem sucesso
+ok 9 - falha na inicialização preserva erro original se o fechamento tem sucesso
+  ---
+  duration_ms: 134.006484
+  type: 'test'
+  ...
+# Subtest: falha na inicialização preserva erro original e retém trava se fechar também falhar
+ok 10 - falha na inicialização preserva erro original e retém trava se fechar também falhar
+  ---
+  duration_ms: 126.429689
+  type: 'test'
+  ...
+# Subtest: SIGTERM normal fecha SQLite antes de soltar a trava
+ok 11 - SIGTERM normal fecha SQLite antes de soltar a trava
+  ---
+  duration_ms: 177.68022
+  type: 'test'
+  ...
+# Subtest: SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+ok 12 - SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+  ---
+  duration_ms: 170.418074
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1158.539803
