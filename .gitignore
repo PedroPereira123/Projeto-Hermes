@@ -11,3 +11,5 @@ playwright-report/
 *.db
 *.db-wal
 *.db-shm
+# Fixtures binárias de banco (B2 · T1): versionadas de propósito, só dados sintéticos.
+!tests/fixtures/*.db
