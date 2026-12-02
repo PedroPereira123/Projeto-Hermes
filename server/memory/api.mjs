@@ -10,12 +10,14 @@ const validList = list => Array.isArray(list) && list.length <= 32 && list.every
 const categories = ['00 - Overview', '01 - Requirements', '02 - Architecture', '03 - Decisions', '04 - Development', '05 - Tests', '06 - Audits', '07 - Experiments', '08 - Evidence', '09 - Handoffs', '10 - Checkpoints', '11 - Releases', '12 - External References', 'assets']
 const cleanDocument = ({body, content, metadata, ...note}) => note
 
-export function parseMemoryBindings(raw) {
+// `root`: raiz da instância, usada só para perfis de máquina (raízes relativas). ATLAS_MEMORY_BINDINGS continua exigindo absoluto.
+export function parseMemoryBindings(raw, {root} = {}) {
   if (!raw) return null
   let value
   try { value = JSON.parse(raw) } catch { throw Error('ATLAS_MEMORY_BINDINGS precisa conter JSON válido.') }
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).length > 20) throw Error('ATLAS_MEMORY_BINDINGS deve mapear até 20 identificadores para repositórios.')
   return new Map(Object.entries(value).map(([source, binding]) => {
+    if (root && binding && typeof binding.directory === 'string' && binding.directory && !path.isAbsolute(binding.directory)) binding = {...binding, directory: path.resolve(root, binding.directory)}
     if (!id.test(source) || !binding || typeof binding.directory !== 'string' || !path.isAbsolute(binding.directory) ||
       !validList(binding.roots) || !binding.roots.length || !validList(binding.exclude || []) || !Array.isArray(binding.projects) ||
       !binding.projects.length || !binding.projects.every(project => typeof project === 'string' && id.test(project)) ||
