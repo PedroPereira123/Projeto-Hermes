@@ -10,7 +10,7 @@ created: 2026-12-02
 
 # Plano executivo do B2 · Agent Core e modo portátil
 
-**Estado: autorizado em 2026-12-02.** O proprietário autorizou o B2 e aprovou as decisões D-B2-1 a D-B2-8 (seção 8). Contratos da execução: [[CONTRACTS-V05-B2]].
+**Estado: autorizado em 2026-12-02.** O proprietário autorizou o B2 e aprovou as decisões D-B2-1 a D-B2-8 (seção 8). Os contratos da execução (T0) ficam em `vault/04 - Development/V05_B2_CONTRACTS.md`, nas branches de implementação.
 
 **Base:** `main` = `5bfad90` (árvore idêntica a `e8ace83`), B1 encerrado e G1 parcial: núcleo aprovado em 2026-12-02 ([[CLOSE-V05-B1]]). **G1 integral não aprovado; credenciais reais seguem proibidas.** No B2 só existem identidades e credenciais de **sandbox** (`ATLAS_DATA_DIR` isolado, dados sintéticos, tokens descartáveis).
 
