@@ -1,0 +1,33 @@
+# VERMELHO: testes do Codex (F-01/F-02) e novos testes, executados contra o código do head auditado aef7ca4 (cópia isolada, sem correção)
+not ok 1 - verify preserva o banco WAL fechado e a listagem original
+    + actual - expected
+    +   'hermes.db-shm',
+    +   'hermes.db-wal'
+not ok 2 - verify apresenta diagnóstico legível para um esquema incompleto
+not ok 3 - banco WAL fechado, só com o principal: nada é criado no diretório e o principal é preservado
+    + actual - expected
+    +   'hermes.db-shm': 'fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb',
+    +   'hermes.db-wal': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+not ok 4 - banco com WAL e SHM preexistentes (imagem de queda): auxiliares preservados byte a byte e transações do WAL visíveis
+    + actual - expected
+    +   'hermes.db-shm': '8665b12660778796a81497c54e6e32513e27a75d4ae28e1fe12d16d402d701f5',
+    -   'hermes.db-shm': '9ac12056742da1d616f2307d08fc0de17c159156ae3af529f8c0ba3929c56a9b',
+not ok 5 - banco ATIVO (conexão aberta, WAL em uso): lê o que foi confirmado, preserva principal, WAL e SHM, e o banco continua gravável
+    + actual - expected
+    +   'hermes.db-shm': 'e1ec7b82854e79ca6e6010e5d772021c34129cd367552e9456d95a7b15762947',
+    -   'hermes.db-shm': '6ab0f749efc744e136e08fa87a49fc5b2da2536a240f364774d1c0cb0703429d',
+not ok 6 - banco que muda durante a cópia: recusa com diagnóstico explícito (nunca um instantâneo inconsistente) e nada é alterado
+not ok 7 - F-02 esquema incompleto: relatório estruturado com o banco e a estrutura ausente, sem alterar o arquivo
+not ok 8 - F-02 coluna obrigatória ausente e qualquer outra falha de leitura do SQLite viram diagnóstico, não exceção
+not ok 9 - arquivo inválido, vazio, inexistente e de versão futura: diagnóstico com a identificação do banco, arquivos intactos
+    + actual - expected
+    + undefined
+    - 'corrompido'
+not ok 10 - CLI verify (caso do Codex): banco WAL fechado preserva conteúdo e listagem; esquema incompleto sai 1 com relatório legível
+    + actual - expected
+    +   'hermes.db-shm': 'fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb',
+    +   'hermes.db-wal': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+ok 11 - CLI restore: esquema incompleto na cópia é recusado com o diagnóstico e o banco de destino não muda; cópia íntegra restaura
+# tests 11
+# pass 1
+# fail 10

@@ -1,0 +1,20 @@
+# VERDE: os mesmos testes contra o código corrigido
+ok 1 - verify preserva o banco WAL fechado e a listagem original
+ok 2 - verify apresenta diagnóstico legível para um esquema incompleto
+ok 3 - banco WAL fechado, só com o principal: nada é criado no diretório e o principal é preservado
+ok 4 - banco com WAL e SHM preexistentes (imagem de queda): auxiliares preservados byte a byte e transações do WAL visíveis
+ok 5 - banco ATIVO (conexão aberta, WAL em uso): lê o que foi confirmado, preserva principal, WAL e SHM, e o banco continua gravável
+ok 6 - banco que muda durante a cópia: recusa com diagnóstico explícito (nunca um instantâneo inconsistente) e nada é alterado
+ok 7 - F-02 esquema incompleto: relatório estruturado com o banco e a estrutura ausente, sem alterar o arquivo
+ok 8 - F-02 coluna obrigatória ausente e qualquer outra falha de leitura do SQLite viram diagnóstico, não exceção
+ok 9 - arquivo inválido, vazio, inexistente e de versão futura: diagnóstico com a identificação do banco, arquivos intactos
+ok 10 - CLI verify (caso do Codex): banco WAL fechado preserva conteúdo e listagem; esquema incompleto sai 1 com relatório legível
+ok 11 - CLI restore: esquema incompleto na cópia é recusado com o diagnóstico e o banco de destino não muda; cópia íntegra restaura
+ok 12 - banco íntegro: sem achados, e nada é escrito
+ok 13 - registro fora do esquema, identidade e projeto incoerentes são relatados sem correção
+ok 14 - banco de versão futura, vazio de esquema ou corrompido: relatório fatal, sem exceção e sem escrita
+ok 15 - banco de versão anterior do esquema (migrações pendentes) é lido sem migrar
+ok 16 - CLI: verify relata e sai com 1 se houver achados, 0 se íntegro, e não altera o arquivo
+# tests 16
+# pass 16
+# fail 0

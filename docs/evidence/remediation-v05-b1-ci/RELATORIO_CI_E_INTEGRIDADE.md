@@ -16,7 +16,9 @@ Depois: o detector não acusa nada nos dois testes **nem em nenhum dos demais ar
 
 **Fato medido:** `restoreDatabase`/`verifyFile` só checam `integrity_check` e `user_version`; migrações de esquema são só DDL; portanto, **o conteúdo dos registros de bancos criados antes da remediação anterior não é examinado**. Demonstração: um banco criado pelo código de `727e36f` (que aceitava dado inválido) com `execution = 'Bogus'` e um campo desconhecido é aberto normalmente pelo Hermes (`verify-banco-criado-pelo-codigo-antigo.txt`).
 
-**Verificação proposta e implementada (somente leitura, sem correção):** `server/persistence/inspect.mjs` + comando `npm run hermes -- verify [arquivo.db]`.
+> **CORREÇÃO (F-01/F-02, homologação independente final):** a afirmação de que `verify` abre o banco `readOnly` sem criar arquivos auxiliares **estava errada**: em banco WAL isso cria `-wal`/`-shm` (e altera o `-shm` preexistente). Desde `a6206a2` a inspeção usa uma **cópia isolada e consistente** e nunca abre o original; `restore` recusa a cópia inutilizável. Ver `docs/evidence/remediation-v05-b1-f01/RELATORIO_F01_F02.md`.
+
+**Verificação proposta e implementada (sem correção; texto original, corrigido acima):** `server/persistence/inspect.mjs` + comando `npm run hermes -- verify [arquivo.db]`.
 - Abre em modo somente leitura (`readOnly`), **não migra**, não cria arquivos auxiliares e não escreve (testes comparam SHA-256 do arquivo e a listagem da pasta antes e depois).
 - Relata: versão do esquema (futura/zero = falha; anterior = nota de migrações pendentes); `integrity_check` e `foreign_key_check` do SQLite; por registro, campo desconhecido, aninhado não declarado, enum fora do domínio, tipo (`schemaIssues`); chave × identidade do registro; projeto declarado × projeto gravado; e inconsistências fatais de domínio (id duplicado, ciclo de hierarquia, pai de outro projeto). Cada achado localiza `coleção/chave/caminho`. Limite de 200 achados com contagem do restante.
 - Saída com código 1 se houver achados; nunca “conserta”. A nota final orienta a corrigir **na origem** (restaurar uma cópia anterior ou reimportar) e verificar de novo.

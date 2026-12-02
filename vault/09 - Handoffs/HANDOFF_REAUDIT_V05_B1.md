@@ -81,3 +81,6 @@ Código final candidato: **`9e8bc18`** (`server/` e `dist/` idênticos aos de `e
 
 ### 4. Evidência desta rodada
 `npm test`, navegador, smoke e campanha: ver `remediation-v05-b1-policy/RELATORIO.md`. CI Windows: causas e correções em `remediation-v05-b1-ci/`.
+
+
+> **Atualização (F-01/F-02):** as descrições de `verify` acima ("somente leitura", `readOnly`) foram **corrigidas** pela homologação final: a abertura `readOnly` criava `-wal`/`-shm`. A inspeção agora usa cópia isolada e consistente; ver `vault/09 - Handoffs/HANDOFF_REAUDIT_F01_F02_V05_B1.md`.

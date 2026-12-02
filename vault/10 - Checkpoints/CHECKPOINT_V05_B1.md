@@ -111,3 +111,13 @@ Relatório: `docs/evidence/remediation-v05-b1-policy/RELATORIO.md`. Handoff: `va
 - **Seis estados sintéticos da reauditoria (`golden-estrutura.json`, `e85573d`):** eram registros gerados com estrutura aninhada inválida (`nodes.external`, `snapshots.nodes`); `fill` agora respeita o tipo declarado; teste de validade estrutural de toda a golden; 0 expectativas de autorização mudaram. A investigação das transições do agente a partir de estado ausente foi mantida **à parte** (não resolve a ressalva).
 - **Mutações:** completa em `e15b7a0` (2.788: 2.619 mortas, 169 equivalentes, 0 sobreviventes) e 605 afetadas revalidadas em `9e8bc18` (idênticas). Sempre em cópias isoladas.
 - **Pendências:** revisão do Codex (política, inspeção de bancos, golden estrutural); `verify` não repara nada; REM-004 aberto. Sem merge, sem B2, sem credenciais reais.
+
+
+## Remediação final F-01/F-02 (2026-12-02) — homologação independente final (`ed64b00`, head auditado `aef7ca4`)
+Relatório: `docs/evidence/remediation-v05-b1-f01/RELATORIO_F01_F02.md`. Handoff restrito: `vault/09 - Handoffs/HANDOFF_REAUDIT_F01_F02_V05_B1.md`.
+
+- **Código final candidato: `a6206a2`.** A homologação confirmou política, golden e mutações; restavam F-01 (bloqueante) e F-02.
+- **F-01:** `verify` criava `-wal`/`-shm` e alterava o `-shm` preexistente (abertura `readOnly` de banco WAL). Agora inspeciona **cópia isolada e consistente** (principal + WAL + journal, sem `-shm`, estabilidade conferida, recusa explícita se o banco mudar); o original nunca é aberto; sem `immutable=1`. A afirmação anterior de "somente leitura/sem auxiliares" estava errada e foi corrigida nos documentos.
+- **F-02:** esquema incompleto vira relatório estruturado; `restore` recusa a cópia inutilizável com o diagnóstico, sem alterar o destino.
+- Testes do Codex (`verificar-sqlite`, `contratos-finais`) incorporados sem edição e executados no `npm test` (547/547). Navegador 37/37; smoke aprovado.
+- Nada mais mudou: autorização, golden e repositório idênticos a `aef7ca4`. Sem merge, sem B2, sem credenciais reais.
