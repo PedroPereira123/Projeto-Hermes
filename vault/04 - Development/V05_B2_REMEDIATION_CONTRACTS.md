@@ -3,7 +3,7 @@ id: CONTRACTS-V05-B2-REM
 title: "Contratos da remediação do B2 (após a auditoria independente 9e5bb33)"
 type: plan
 status: active
-related_documents: [CONTRACTS-V05-B2, PLAN-V05-B2, CP-V05-B2]
+related_documents: [CONTRACTS-V05-B2, PLAN-V05-B2]
 authors: [claude]
 created: 2026-12-02
 ---
