@@ -69,9 +69,12 @@ export function restoreDatabase(backupFile, databaseFile, options = {}) {
 }
 
 export function openRepository(file, {now = Date.now} = {}) {
-  // B2R-01a: o estado da persistência é conhecido desde antes da abertura. Falha aqui = nenhuma conexão aberta.
+  // B2R-01a: o construtor NÃO abre ({open: false} não chama sqlite3_open_v2 em nenhuma versão suportada); falha até aqui =
+  // nenhuma tentativa nativa de abertura (not-opened). A abertura é explícita, dentro do bloco abaixo, com o objeto já em
+  // mãos: uma abertura que FALHA não prova ausência de handle (no Node 22.13.0 sqlite3_open_v2 deixa o handle atribuído e o
+  // node:sqlite não o libera). Por isso o estado parte de `open` e só é rebaixado pela confirmação de fechamento.
   let db
-  try { mkdirSync(path.dirname(file), {recursive: true}); db = new DatabaseSync(file) } catch (error) { error.storage = STORAGE.NOT_OPENED; throw error }
+  try { mkdirSync(path.dirname(file), {recursive: true}); db = new DatabaseSync(file, {open: false}) } catch (error) { error.storage = STORAGE.NOT_OPENED; throw error }
   let storage = STORAGE.OPEN, closeError = null
   const closeNow = () => {
     if (storage === STORAGE.CLOSED) return storage
@@ -107,6 +110,7 @@ export function openRepository(file, {now = Date.now} = {}) {
   }
 
   try {
+    db.open()
     db.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000; PRAGMA synchronous = FULL')
     const current = one('PRAGMA user_version').user_version
     if (current > SCHEMA_VERSION) throw Error('Banco criado por uma versão mais nova do Hermes.')

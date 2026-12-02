@@ -42,11 +42,16 @@ const closedBeforeRelease = r => r.events.indexOf('sqlite-fechado') >= 0 && r.ev
 
 const SIGNALS = process.platform !== 'win32'   // no Windows, SIGTERM de fora encerra o processo à força (C8)
 
-test('matriz · antes da abertura: sem conexão SQLite, libera a trava e preserva o diagnóstico', {timeout: 20000}, async t => {
-  const data = scratch(t); mkdirSync(path.join(data, 'hermes.db'), {recursive: true})   // o "banco" é uma pasta: o construtor falha
+// B2R-01a (reauditoria 3): a abertura que falha NÃO é "sem conexão SQLite". No Node 22.13.0 o handle fica retido e o
+// fechamento explícito o libera ('sqlite-fechado' antes da liberação); no 24+ o próprio node:sqlite já o liberou e close()
+// devolve "database is not open" (não registrado por este observador). A prova nativa detalhada está em
+// tests/v05-b2-rem4-abertura-sqlite.test.mjs.
+test('matriz · abertura que falha: fechamento confirmado antes de liberar a trava; diagnóstico preservado', {timeout: 20000}, async t => {
+  const data = scratch(t); mkdirSync(path.join(data, 'hermes.db'), {recursive: true})   // o "banco" é uma pasta: open() falha
   const r = await run(t, {data})
   assert.equal(r.status, 1); assert.match(r.stderr, /unable to open database file/i)
-  assert.deepEqual(r.events, ['trava-liberada']); assert.equal(r.lock, false)
+  assert.deepEqual(r.events.filter(event => event !== 'sqlite-fechado'), ['trava-liberada'], JSON.stringify(r.events))
+  assert.equal(r.events.at(-1), 'trava-liberada'); assert.equal(r.lock, false)
 })
 
 test('matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava', {timeout: 20000}, async t => {
