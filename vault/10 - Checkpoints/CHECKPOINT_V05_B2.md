@@ -91,3 +91,4 @@ Só o integrador mescla nas branches de PR, em ordem de dependência: PR-A ← D
 - Homologação local: PR-B 652/652 e combinado 752/752 no Node 22.13.0, 24.23.0, 26.14.0 e no sistema (`CI=1`, concorrência 2); contratos independentes 12/12 (PR-B) e 25/25 (combinado); navegador 37/37 e smoke nos dois.
 - CI do PR-A: sem run do Actions para `813dac7` (incidente do GitHub de 2026-12-02); depende do processamento pendente do GitHub ou de ação do proprietário no PR.
 - **Próximo:** CI do PR-B no SHA `7c00a14`; reauditoria dirigida; merge só por decisão do proprietário (#14, #16, #17 com a resolução do combinado).
+- **Atualização:** PR-B final `b0907c5`, CI 46950463560 **7/7** (inclui Windows e mutações 2.788/0 sobreviventes). Combinado atualizado com ele. PR-A `813dac7` ainda sem run do Actions (evento perdido no incidente do GitHub).
