@@ -60,6 +60,7 @@ type: index
 - [[ADRS-V05|Decisões da v0.5]]: [[ADR-V05-002]] · [[ADR-V05-003]] · [[ADR-V05-004]] · [[ADR-V05-005]]
 - [[PLAN-V05|Plano definitivo]] · [[BACKLOG-V05|Backlog por bloco]] · [[PLAN-V05-B1|Plano de execução do B1]]
 - [[DOC-AUDIT-V05|Parecer da auditoria documental]] · [[SPIKES-V05|Testes de viabilidade]] · [[HOMOLOG-V05|Situação de homologação]]
+- [[CLOSE-V05-B1|Encerramento do B1 e G1 parcial: núcleo]] · [[PLAN-V05-B2|Plano executivo do B2]]
 - [[HANDOFF-IMPL-V05|Handoff de implementação]] · [[CP-V05-B0|Checkpoint do B0]]
 
 A Frente A foi executada pelo Claude em substituição ao Codex; os nomes `CODEX_*` e `COD-*` identificam a frente, não a autoria.
