@@ -1,0 +1,13 @@
+✔ AC-01: rotas de credencial só para o proprietário; o segredo só aparece na emissão (378.401938ms)
+✔ AC-02: emissão pela rota não grava o segredo em nenhum arquivo da pasta de dados (281.186113ms)
+✔ AC-06: conta de agente criada pela rota não tem senha nem entra por cookie (249.446598ms)
+✔ AC-08: /members aceita perfil e supervisor de agente, com as mesmas recusas do serviço, e limpa o supervisor removido (219.628957ms)
+✔ A-02: o verificador da rota de alterações carrega lookup e supervises (supervisão e Learning Log do agente) (490.026432ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2681.738686

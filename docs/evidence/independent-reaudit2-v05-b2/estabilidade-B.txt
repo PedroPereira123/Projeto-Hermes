@@ -1,0 +1,80 @@
+
+PR-B e61f5d4, rodada 1
+✔ AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (1228.010344ms)
+✔ AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (670.904204ms)
+✔ B2R-02: com a linha do código atrasada, a prontidão específica espera por ela (1195.108998ms)
+✔ B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM (314.370696ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2341.503604
+status=0
+processos_residuais=nenhum
+
+PR-B e61f5d4, rodada 2
+✔ AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (507.716948ms)
+✔ AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (443.455422ms)
+✔ B2R-02: com a linha do código atrasada, a prontidão específica espera por ela (707.411931ms)
+✔ B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM (271.31698ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1160.009122
+status=0
+processos_residuais=nenhum
+
+PR-B e61f5d4, rodada 3
+✔ AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (640.357541ms)
+✔ AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (569.549038ms)
+✔ B2R-02: com a linha do código atrasada, a prontidão específica espera por ela (760.135878ms)
+✔ B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM (343.043747ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1503.861235
+status=0
+processos_residuais=nenhum
+
+PR-B e61f5d4, rodada 4
+✔ AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (750.846226ms)
+✔ AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (633.024528ms)
+✔ B2R-02: com a linha do código atrasada, a prontidão específica espera por ela (696.558711ms)
+✔ B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM (326.610787ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1565.690252
+status=0
+processos_residuais=nenhum
+
+PR-B e61f5d4, rodada 5
+✔ AC-24: SIGTERM desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (1138.30277ms)
+✔ AC-24: SIGINT desliga com segurança: banco sem -wal e com conteúdo, sem trava, saída 0 (736.736099ms)
+✔ B2R-02: com a linha do código atrasada, a prontidão específica espera por ela (938.854056ms)
+✔ B2R-02 (caracterização): a prontidão antiga, pela primeira linha, abre a janela que derrubava o teste de SIGTERM (311.814832ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2294.175961
+status=0
+processos_residuais=nenhum
