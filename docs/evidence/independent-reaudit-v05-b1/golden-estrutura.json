@@ -1,0 +1,102 @@
+{
+  "casos": 1336,
+  "decisoes": 6680,
+  "foraDoEsquema": [
+    {
+      "id": "nodes.campo:external@base",
+      "side": "next",
+      "issues": [
+        {
+          "path": "external.ownedFields",
+          "code": "type",
+          "message": "Esperada uma lista (nodes.external.ownedFields)"
+        },
+        {
+          "path": "external.previousIdentities",
+          "code": "type",
+          "message": "Esperada uma lista (nodes.external.previousIdentities)"
+        }
+      ]
+    },
+    {
+      "id": "nodes.limpar:external@base",
+      "side": "current",
+      "issues": [
+        {
+          "path": "external.ownedFields",
+          "code": "type",
+          "message": "Esperada uma lista (nodes.external.ownedFields)"
+        },
+        {
+          "path": "external.previousIdentities",
+          "code": "type",
+          "message": "Esperada uma lista (nodes.external.previousIdentities)"
+        }
+      ]
+    },
+    {
+      "id": "nodes.campo:external@github",
+      "side": "next",
+      "issues": [
+        {
+          "path": "external.ownedFields",
+          "code": "type",
+          "message": "Esperada uma lista (nodes.external.ownedFields)"
+        },
+        {
+          "path": "external.previousIdentities",
+          "code": "type",
+          "message": "Esperada uma lista (nodes.external.previousIdentities)"
+        }
+      ]
+    },
+    {
+      "id": "nodes.limpar:external@github",
+      "side": "current",
+      "issues": [
+        {
+          "path": "external.ownedFields",
+          "code": "type",
+          "message": "Esperada uma lista (nodes.external.ownedFields)"
+        },
+        {
+          "path": "external.previousIdentities",
+          "code": "type",
+          "message": "Esperada uma lista (nodes.external.previousIdentities)"
+        }
+      ]
+    },
+    {
+      "id": "snapshots.campo:nodes@base",
+      "side": "next",
+      "issues": [
+        {
+          "path": "nodes[].blocked",
+          "code": "type",
+          "message": "Esperado um objeto (snapshots.nodes[].blocked)"
+        },
+        {
+          "path": "nodes[].criteria",
+          "code": "type",
+          "message": "Esperada uma lista (snapshots.nodes[].criteria)"
+        }
+      ]
+    },
+    {
+      "id": "snapshots.limpar:nodes@base",
+      "side": "current",
+      "issues": [
+        {
+          "path": "nodes[].blocked",
+          "code": "type",
+          "message": "Esperado um objeto (snapshots.nodes[].blocked)"
+        },
+        {
+          "path": "nodes[].criteria",
+          "code": "type",
+          "message": "Esperada uma lista (snapshots.nodes[].criteria)"
+        }
+      ]
+    }
+  ]
+}

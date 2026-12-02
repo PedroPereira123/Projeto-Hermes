@@ -1,0 +1,3256 @@
+
+> project-atlas@0.4.0 test
+> node scripts/test.mjs
+
+TAP version 13
+# (node:31185) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A-02: a escrita interna rejeita vínculo incoerente e mantém a revisão
+ok 1 - A-02: a escrita interna rejeita vínculo incoerente e mantém a revisão
+  ---
+  duration_ms: 69.749122
+  type: 'test'
+  ...
+# Subtest: A-03: o papel não se transfere entre projetos
+ok 2 - A-03: o papel não se transfere entre projetos
+  ---
+  duration_ms: 1.083118
+  type: 'test'
+  ...
+# Subtest: A-03: propriedade autenticada, sessão interrompida e selo de encerramento
+ok 3 - A-03: propriedade autenticada, sessão interrompida e selo de encerramento
+  ---
+  duration_ms: 0.880139
+  type: 'test'
+  ...
+# Subtest: A-03: observador não altera cada campo de documento testado
+ok 4 - A-03: observador não altera cada campo de documento testado
+  ---
+  duration_ms: 0.470166
+  type: 'test'
+  ...
+# Subtest: A-03: gravação com autoria e recarga preservam edição independente
+ok 5 - A-03: gravação com autoria e recarga preservam edição independente
+  ---
+  duration_ms: 99.400562
+  type: 'test'
+  ...
+# Subtest: Risco 1: carimbo adiado durante edição pendente permanece local até leitura explícita
+ok 6 - Risco 1: carimbo adiado durante edição pendente permanece local até leitura explícita
+  ---
+  duration_ms: 0.937225
+  type: 'test'
+  ...
+# Subtest: Risco 5: exclusão interna direta de projeto exige o fluxo de substituição
+ok 7 - Risco 5: exclusão interna direta de projeto exige o fluxo de substituição
+  ---
+  duration_ms: 56.818805
+  type: 'test'
+  ...
+# Subtest: controle sem alteração da política
+ok 8 - controle sem alteração da política
+  ---
+  duration_ms: 1.812306
+  type: 'test'
+  ...
+# Subtest: oráculo detecta ampliação individual de docs.title
+ok 9 - oráculo detecta ampliação individual de docs.title
+  ---
+  duration_ms: 0.871338
+  type: 'test'
+  ...
+# Subtest: oráculo detecta ampliação individual de docs.summary
+ok 10 - oráculo detecta ampliação individual de docs.summary
+  ---
+  duration_ms: 1.244617
+  type: 'test'
+  ...
+# Subtest: oráculo detecta ampliação individual de docs.version
+ok 11 - oráculo detecta ampliação individual de docs.version
+  ---
+  duration_ms: 0.412392
+  type: 'test'
+  ...
+# Subtest: árvores conectadas, cinco níveis e identificadores únicos
+ok 12 - árvores conectadas, cinco níveis e identificadores únicos
+  ---
+  duration_ms: 12.560477
+  type: 'test'
+  ...
+# Subtest: peso, cancelamento, bloqueio e conclusão operacional
+ok 13 - peso, cancelamento, bloqueio e conclusão operacional
+  ---
+  duration_ms: 0.784443
+  type: 'test'
+  ...
+# Subtest: propagação profunda e preservação dos demais projetos
+ok 14 - propagação profunda e preservação dos demais projetos
+  ---
+  duration_ms: 4.951005
+  type: 'test'
+  ...
+# Subtest: ciclos detectados
+ok 15 - ciclos detectados
+  ---
+  duration_ms: 7.593842
+  type: 'test'
+  ...
+# Subtest: referências das aprovações, documentos e evidências
+ok 16 - referências das aprovações, documentos e evidências
+  ---
+  duration_ms: 4.093959
+  type: 'test'
+  ...
+# Subtest: adaptadores isolados e estado serializável
+ok 17 - adaptadores isolados e estado serializável
+  ---
+  duration_ms: 10.902593
+  type: 'test'
+  ...
+# Subtest: workflows não usam segredos nem eventos com privilégio
+ok 18 - workflows não usam segredos nem eventos com privilégio
+  ---
+  duration_ms: 1.005308
+  type: 'test'
+  ...
+# Subtest: toda ação externa é fixada por SHA e o checkout não guarda credencial
+ok 19 - toda ação externa é fixada por SHA e o checkout não guarda credencial
+  ---
+  duration_ms: 0.284939
+  type: 'test'
+  ...
+# Subtest: a matriz inclui o Node mínimo declarado no Linux e no Windows
+ok 20 - a matriz inclui o Node mínimo declarado no Linux e no Windows
+  ---
+  duration_ms: 0.275248
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-001: log.showSignature do repositório não executa o verificador de assinatura
+ok 21 - CLA-AUD-001: log.showSignature do repositório não executa o verificador de assinatura
+  ---
+  duration_ms: 78.655062
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-002: filtro declarado depois da criação do provedor não roda no status
+ok 22 - CLA-AUD-002: filtro declarado depois da criação do provedor não roda no status
+  ---
+  duration_ms: 61.03783
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-003: diff de chave privada ou arquivo .env fora do vault não é exposto nem exportável
+ok 23 - CLA-AUD-003: diff de chave privada ou arquivo .env fora do vault não é exposto nem exportável
+  ---
+  duration_ms: 166.643937
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-004: exclusões valem sem distinção de caixa em leitura atual, histórica e diffs
+ok 24 - CLA-AUD-004: exclusões valem sem distinção de caixa em leitura atual, histórica e diffs
+  ---
+  duration_ms: 202.002807
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-005: visão Git funciona sem depender de worktree list -z
+ok 25 - CLA-AUD-005: visão Git funciona sem depender de worktree list -z
+  ---
+  duration_ms: 66.883557
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-006: snapshot commitado inclui nota removida só no worktree e ignora nota local
+ok 26 - CLA-AUD-006: snapshot commitado inclui nota removida só no worktree e ignora nota local
+  ---
+  duration_ms: 93.654876
+  type: 'test'
+  ...
+# Subtest: COD-AUD-008: só PR mesclado aparece como o que encerra a Issue
+ok 27 - COD-AUD-008: só PR mesclado aparece como o que encerra a Issue
+  ---
+  duration_ms: 16.953511
+  type: 'test'
+  ...
+# Subtest: COD-AUD-002: pai oculto pelo escopo aparece como aviso sem dados do pai
+ok 28 - COD-AUD-002: pai oculto pelo escopo aparece como aviso sem dados do pai
+  ---
+  duration_ms: 0.206623
+  type: 'test'
+  ...
+# (node:31234) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: COD-AUD-001: PR fechado sem merge é cancelado, PR mesclado é executado e PR aberto segue o Status
+ok 29 - COD-AUD-001: PR fechado sem merge é cancelado, PR mesclado é executado e PR aberto segue o Status
+  ---
+  duration_ms: 15.676767
+  type: 'test'
+  ...
+# Subtest: COD-AUD-002: pai fora dos repositórios autorizados fica sinalizado, sem expor título nem referência
+ok 30 - COD-AUD-002: pai fora dos repositórios autorizados fica sinalizado, sem expor título nem referência
+  ---
+  duration_ms: 7.828651
+  type: 'test'
+  ...
+# Subtest: COD-AUD-003: falha em um Project não interrompe a atualização dos demais
+ok 31 - COD-AUD-003: falha em um Project não interrompe a atualização dos demais
+  ---
+  duration_ms: 0.656858
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-011: sessão pode ser encerrada e o cookie é apagado
+ok 32 - CLA-AUD-011: sessão pode ser encerrada e o cookie é apagado
+  ---
+  duration_ms: 38.532447
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-011: sessões expiradas são descartadas e o total de sessões é limitado
+ok 33 - CLA-AUD-011: sessões expiradas são descartadas e o total de sessões é limitado
+  ---
+  duration_ms: 98.740066
+  type: 'test'
+  ...
+# Subtest: coexistência: GitHub readonly e Atlas Memory no mesmo servidor e na mesma sessão local
+ok 34 - coexistência: GitHub readonly e Atlas Memory no mesmo servidor e na mesma sessão local
+  ---
+  duration_ms: 112.606826
+  type: 'test'
+  ...
+# Subtest: árvore vazia não é concluída
+ok 35 - árvore vazia não é concluída
+  ---
+  duration_ms: 1.175126
+  type: 'test'
+  ...
+# Subtest: subárvore toda cancelada não é concluída
+ok 36 - subárvore toda cancelada não é concluída
+  ---
+  duration_ms: 0.243074
+  type: 'test'
+  ...
+# Subtest: execução e conclusão efetiva são separadas
+ok 37 - execução e conclusão efetiva são separadas
+  ---
+  duration_ms: 0.161771
+  type: 'test'
+  ...
+# Subtest: pesos inválidos valem 1 e são contados
+ok 38 - pesos inválidos valem 1 e são contados
+  ---
+  duration_ms: 0.200177
+  type: 'test'
+  ...
+# Subtest: progresso desconhecido é contado e não inventado
+ok 39 - progresso desconhecido é contado e não inventado
+  ---
+  duration_ms: 1.337108
+  type: 'test'
+  ...
+# Subtest: conclusão exige revisão, aprovação, critérios e ausência de bloqueio
+ok 40 - conclusão exige revisão, aprovação, critérios e ausência de bloqueio
+  ---
+  duration_ms: 0.146139
+  type: 'test'
+  ...
+# Subtest: reabertura zera revisão e exige nova aprovação
+ok 41 - reabertura zera revisão e exige nova aprovação
+  ---
+  duration_ms: 0.672035
+  type: 'test'
+  ...
+# Subtest: motor: bloqueada e dependente não são executáveis; paralelas aparecem com motivo
+ok 42 - motor: bloqueada e dependente não são executáveis; paralelas aparecem com motivo
+  ---
+  duration_ms: 0.851511
+  type: 'test'
+  ...
+# Subtest: motor: dependência de grupo e dependência externa
+ok 43 - motor: dependência de grupo e dependência externa
+  ---
+  duration_ms: 0.468779
+  type: 'test'
+  ...
+# Subtest: validação aponta problemas de integridade
+ok 44 - validação aponta problemas de integridade
+  ---
+  duration_ms: 0.664351
+  type: 'test'
+  ...
+# Subtest: semente íntegra, com quatro projetos e ao menos 54 nós e 56 documentos
+ok 45 - semente íntegra, com quatro projetos e ao menos 54 nós e 56 documentos
+  ---
+  duration_ms: 9.873926
+  type: 'test'
+  ...
+# Subtest: decisão de supervisão preserva histórico e separa eixos
+ok 46 - decisão de supervisão preserva histórico e separa eixos
+  ---
+  duration_ms: 6.22569
+  type: 'test'
+  ...
+# Subtest: evidência declarada não nasce verificada
+ok 47 - evidência declarada não nasce verificada
+  ---
+  duration_ms: 8.58763
+  type: 'test'
+  ...
+# Subtest: checkpoint registra o estado daquele momento
+ok 48 - checkpoint registra o estado daquele momento
+  ---
+  duration_ms: 3.534086
+  type: 'test'
+  ...
+# Subtest: agente só aparece em execução com AgentRun aberto
+ok 49 - agente só aparece em execução com AgentRun aberto
+  ---
+  duration_ms: 0.312832
+  type: 'test'
+  ...
+# Subtest: migração v1 preserva edições e separa os estados
+ok 50 - migração v1 preserva edições e separa os estados
+  ---
+  duration_ms: 0.305235
+  type: 'test'
+  ...
+# Subtest: armazenamento migra a chave antiga sem apagá-la
+ok 51 - armazenamento migra a chave antiga sem apagá-la
+  ---
+  duration_ms: 7.328273
+  type: 'test'
+  ...
+# Subtest: estado corrompido é guardado e a demonstração é recuperada
+ok 52 - estado corrompido é guardado e a demonstração é recuperada
+  ---
+  duration_ms: 3.803219
+  type: 'test'
+  ...
+# Subtest: backup exporta, importa e recusa conteúdo inválido
+ok 53 - backup exporta, importa e recusa conteúdo inválido
+  ---
+  duration_ms: 17.137913
+  type: 'test'
+  ...
+# Subtest: IDs e títulos da v0.1 permanecem estáveis
+ok 54 - IDs e títulos da v0.1 permanecem estáveis
+  ---
+  duration_ms: 9.402984
+  type: 'test'
+  ...
+# Subtest: backup com identificador capaz de quebrar o HTML é recusado
+ok 55 - backup com identificador capaz de quebrar o HTML é recusado
+  ---
+  duration_ms: 13.818639
+  type: 'test'
+  ...
+# Subtest: estado com decisão, edição e importação recarrega sem ser tratado como corrompido
+ok 56 - estado com decisão, edição e importação recarrega sem ser tratado como corrompido
+  ---
+  duration_ms: 14.146893
+  type: 'test'
+  ...
+# Subtest: em item do GitHub só os metadados do Atlas são editáveis
+ok 57 - em item do GitHub só os metadados do Atlas são editáveis
+  ---
+  duration_ms: 0.24016
+  type: 'test'
+  ...
+# Subtest: REST pagina pelo cabeçalho Link e envia a versão da API
+ok 58 - REST pagina pelo cabeçalho Link e envia a versão da API
+  ---
+  duration_ms: 19.444258
+  type: 'test'
+  ...
+# Subtest: paginação não segue outro host
+ok 59 - paginação não segue outro host
+  ---
+  duration_ms: 0.479668
+  type: 'test'
+  ...
+# Subtest: 401, 403, 404 e limite viram códigos distintos sem vazar o token
+ok 60 - 401, 403, 404 e limite viram códigos distintos sem vazar o token
+  ---
+  duration_ms: 1.340587
+  type: 'test'
+  ...
+# Subtest: retry com backoff em 502 e desistência controlada
+ok 61 - retry com backoff em 502 e desistência controlada
+  ---
+  duration_ms: 1.338695
+  type: 'test'
+  ...
+# Subtest: timeout e cancelamento
+ok 62 - timeout e cancelamento
+  ---
+  duration_ms: 8.124521
+  type: 'test'
+  ...
+# Subtest: GraphQL: limite com status 200 e resposta parcial
+ok 63 - GraphQL: limite com status 200 e resposta parcial
+  ---
+  duration_ms: 0.874242
+  type: 'test'
+  ...
+# Subtest: cliente recusa mutações e endereços fora da API
+ok 64 - cliente recusa mutações e endereços fora da API
+  ---
+  duration_ms: 0.268064
+  type: 'test'
+  ...
+# Subtest: provedores compartilham o contrato e recusam escrita
+ok 65 - provedores compartilham o contrato e recusam escrita
+  ---
+  duration_ms: 0.71666
+  type: 'test'
+  ...
+# Subtest: sincronização percorre todas as páginas e normaliza vários repositórios
+ok 66 - sincronização percorre todas as páginas e normaliza vários repositórios
+  ---
+  duration_ms: 2.678265
+  type: 'test'
+  ...
+# Subtest: falha em uma relação marca a sincronização como parcial
+ok 67 - falha em uma relação marca a sincronização como parcial
+  ---
+  duration_ms: 1.775296
+  type: 'test'
+  ...
+# Subtest: mapeamento: fechada não é aprovada e marco não vira pai
+ok 68 - mapeamento: fechada não é aprovada e marco não vira pai
+  ---
+  duration_ms: 14.596542
+  type: 'test'
+  ...
+# Subtest: importação idempotente preserva IDs e metadados do Atlas
+ok 69 - importação idempotente preserva IDs e metadados do Atlas
+  ---
+  duration_ms: 11.933068
+  type: 'test'
+  ...
+# Subtest: ausência só vira remoção quando a sincronização é completa
+ok 70 - ausência só vira remoção quando a sincronização é completa
+  ---
+  duration_ms: 16.097306
+  type: 'test'
+  ...
+# Subtest: acesso revogado mantém os dados e marca como desatualizados
+ok 71 - acesso revogado mantém os dados e marca como desatualizados
+  ---
+  duration_ms: 6.491986
+  type: 'test'
+  ...
+# Subtest: item redigido fica fora do escopo e a prévia não altera o estado
+ok 72 - item redigido fica fora do escopo e a prévia não altera o estado
+  ---
+  duration_ms: 12.20475
+  type: 'test'
+  ...
+# Subtest: dados importados não alteram os demonstrativos
+ok 73 - dados importados não alteram os demonstrativos
+  ---
+  duration_ms: 6.405888
+  type: 'test'
+  ...
+# Subtest: HOM-031-006: bloqueio manual sobrevive ao ciclo Blocked → Todo no GitHub
+ok 74 - HOM-031-006: bloqueio manual sobrevive ao ciclo Blocked → Todo no GitHub
+  ---
+  duration_ms: 23.921607
+  type: 'test'
+  ...
+# Subtest: HOM-031-006: bloqueio vindo do GitHub continua seguindo a origem
+ok 75 - HOM-031-006: bloqueio vindo do GitHub continua seguindo a origem
+  ---
+  duration_ms: 13.337639
+  type: 'test'
+  ...
+# Subtest: HOM-031-010: cada restauração cria um estado com identidade nova, preservada na recarga
+ok 76 - HOM-031-010: cada restauração cria um estado com identidade nova, preservada na recarga
+  ---
+  duration_ms: 14.551104
+  type: 'test'
+  ...
+# Subtest: HOM-031-010: importar o mesmo backup nunca repete a identidade de um estado em uso
+ok 77 - HOM-031-010: importar o mesmo backup nunca repete a identidade de um estado em uso
+  ---
+  duration_ms: 15.167168
+  type: 'test'
+  ...
+# Subtest: HOM-031-003: lista truncada de labels torna a consulta parcial
+ok 78 - HOM-031-003: lista truncada de labels torna a consulta parcial
+  ---
+  duration_ms: 39.312739
+  type: 'test'
+  ...
+# Subtest: HOM-031-003: lista truncada de assignees torna a consulta parcial
+ok 79 - HOM-031-003: lista truncada de assignees torna a consulta parcial
+  ---
+  duration_ms: 10.042706
+  type: 'test'
+  ...
+# Subtest: HOM-031-003: lista truncada de closedByPullRequestsReferences torna a consulta parcial
+ok 80 - HOM-031-003: lista truncada de closedByPullRequestsReferences torna a consulta parcial
+  ---
+  duration_ms: 8.857695
+  type: 'test'
+  ...
+# Subtest: HOM-031-003: lista truncada de timelineItems torna a consulta parcial
+ok 81 - HOM-031-003: lista truncada de timelineItems torna a consulta parcial
+  ---
+  duration_ms: 7.014206
+  type: 'test'
+  ...
+# Subtest: HOM-031-003: lista truncada de fieldValues torna a consulta parcial
+ok 82 - HOM-031-003: lista truncada de fieldValues torna a consulta parcial
+  ---
+  duration_ms: 7.187527
+  type: 'test'
+  ...
+# Subtest: HOM-031-003: bloqueadores paginados com sucesso continuam completos
+ok 83 - HOM-031-003: bloqueadores paginados com sucesso continuam completos
+  ---
+  duration_ms: 1.638003
+  type: 'test'
+  ...
+# Subtest: HOM-031-003: Status cortado da resposta não rebaixa o estado conhecido
+ok 84 - HOM-031-003: Status cortado da resposta não rebaixa o estado conhecido
+  ---
+  duration_ms: 7.725173
+  type: 'test'
+  ...
+# Subtest: HOM-031-003: fechamento da Issue vale mesmo com os campos cortados
+ok 85 - HOM-031-003: fechamento da Issue vale mesmo com os campos cortados
+  ---
+  duration_ms: 7.066435
+  type: 'test'
+  ...
+# Subtest: HOM-031-004: marco nulo em resposta parcial preserva membro e identidade
+ok 86 - HOM-031-004: marco nulo em resposta parcial preserva membro e identidade
+  ---
+  duration_ms: 10.138258
+  type: 'test'
+  ...
+# Subtest: HOM-031-005: status sem mapeamento é desconhecido, não 0% confirmado
+ok 87 - HOM-031-005: status sem mapeamento é desconhecido, não 0% confirmado
+  ---
+  duration_ms: 8.135928
+  type: 'test'
+  ...
+# Subtest: HOM-031-005: alternar Triagem e Todo atualiza o conhecimento
+ok 88 - HOM-031-005: alternar Triagem e Todo atualiza o conhecimento
+  ---
+  duration_ms: 8.403368
+  type: 'test'
+  ...
+# Subtest: HOM-031-005: item sem status ou desatualizado aguarda dados e não é recomendado
+ok 89 - HOM-031-005: item sem status ou desatualizado aguarda dados e não é recomendado
+  ---
+  duration_ms: 6.739958
+  type: 'test'
+  ...
+# Subtest: HOM-031-005: bloqueio continua tendo precedência sobre a falta de dados
+ok 90 - HOM-031-005: bloqueio continua tendo precedência sobre a falta de dados
+  ---
+  duration_ms: 5.076882
+  type: 'test'
+  ...
+# Subtest: HOM-031-005: tarefas locais não iniciadas continuam conhecidas e acionáveis
+ok 91 - HOM-031-005: tarefas locais não iniciadas continuam conhecidas e acionáveis
+  ---
+  duration_ms: 3.114861
+  type: 'test'
+  ...
+# Subtest: HOM-031-005: dependência não atendida continua visível em item sem status
+ok 92 - HOM-031-005: dependência não atendida continua visível em item sem status
+  ---
+  duration_ms: 4.648294
+  type: 'test'
+  ...
+# Subtest: HOM-031-007: percentual removido ou fora da escala não conserva o valor antigo
+ok 93 - HOM-031-007: percentual removido ou fora da escala não conserva o valor antigo
+  ---
+  duration_ms: 10.287702
+  type: 'test'
+  ...
+# Subtest: HOM-031-007: desfazer o mapeamento do percentual também limpa o valor
+ok 94 - HOM-031-007: desfazer o mapeamento do percentual também limpa o valor
+  ---
+  duration_ms: 7.176204
+  type: 'test'
+  ...
+# Subtest: HOM-031-007: resposta parcial ou com campos cortados preserva o percentual
+ok 95 - HOM-031-007: resposta parcial ou com campos cortados preserva o percentual
+  ---
+  duration_ms: 8.557664
+  type: 'test'
+  ...
+# Subtest: HOM-031-008: dependência local sobrevive à inclusão e remoção da mesma dependência do GitHub
+ok 96 - HOM-031-008: dependência local sobrevive à inclusão e remoção da mesma dependência do GitHub
+  ---
+  duration_ms: 10.457753
+  type: 'test'
+  ...
+# Subtest: HOM-031-009: sem espaço para o backup, a recuperação abre e o original não é sobrescrito
+ok 97 - HOM-031-009: sem espaço para o backup, a recuperação abre e o original não é sobrescrito
+  ---
+  duration_ms: 9.265705
+  type: 'test'
+  ...
+# Subtest: HOM-031-009: uma substituição explícita libera a gravação
+ok 98 - HOM-031-009: uma substituição explícita libera a gravação
+  ---
+  duration_ms: 18.426683
+  type: 'test'
+  ...
+# Subtest: HOM-031-009: com o backup gravado, nada é suspenso
+ok 99 - HOM-031-009: com o backup gravado, nada é suspenso
+  ---
+  duration_ms: 3.2558
+  type: 'test'
+  ...
+# Subtest: HOM-031-009: carregar um estado válido depois encerra a suspensão
+ok 100 - HOM-031-009: carregar um estado válido depois encerra a suspensão
+  ---
+  duration_ms: 9.757883
+  type: 'test'
+  ...
+# Subtest: HOM-031-004/008: o estado reconciliado recarrega sem perder vínculos
+ok 101 - HOM-031-004/008: o estado reconciliado recarrega sem perder vínculos
+  ---
+  duration_ms: 14.405161
+  type: 'test'
+  ...
+# Subtest: HOM-031-001: manifesto e avisos exportados não levam segredo do título de documento
+ok 102 - HOM-031-001: manifesto e avisos exportados não levam segredo do título de documento
+  ---
+  duration_ms: 24.38137
+  type: 'test'
+  ...
+# Subtest: HOM-031-001: título de Issue omitida por limite também é sanitizado
+ok 103 - HOM-031-001: título de Issue omitida por limite também é sanitizado
+  ---
+  duration_ms: 17.563549
+  type: 'test'
+  ...
+# Subtest: HOM-031-002: diagnósticos não citam repositório excluído pelo filtro
+ok 104 - HOM-031-002: diagnósticos não citam repositório excluído pelo filtro
+  ---
+  duration_ms: 19.584437
+  type: 'test'
+  ...
+# Subtest: HOM-031-002: sem falha na consulta, o filtro não inventa aviso
+ok 105 - HOM-031-002: sem falha na consulta, o filtro não inventa aviso
+  ---
+  duration_ms: 1.48602
+  type: 'test'
+  ...
+# Subtest: documentos contextuais são separados por relação e não repetem
+ok 106 - documentos contextuais são separados por relação e não repetem
+  ---
+  duration_ms: 11.93623
+  type: 'test'
+  ...
+# Subtest: busca documental filtra por texto, categoria e fonte
+ok 107 - busca documental filtra por texto, categoria e fonte
+  ---
+  duration_ms: 11.972672
+  type: 'test'
+  ...
+# Subtest: linhagem e impacto preservam a decisão antiga sem alterar atividades
+ok 108 - linhagem e impacto preservam a decisão antiga sem alterar atividades
+  ---
+  duration_ms: 8.47874
+  type: 'test'
+  ...
+# Subtest: contexto leva conteúdo efetivo, origem e revisão
+ok 109 - contexto leva conteúdo efetivo, origem e revisão
+  ---
+  duration_ms: 7.693758
+  type: 'test'
+  ...
+# Subtest: limite de tamanho é respeitado e omissões são declaradas
+ok 110 - limite de tamanho é respeitado e omissões são declaradas
+  ---
+  duration_ms: 7.503649
+  type: 'test'
+  ...
+# Subtest: escopo de autorização, indisponibilidade e exclusão manual
+ok 111 - escopo de autorização, indisponibilidade e exclusão manual
+  ---
+  duration_ms: 6.958135
+  type: 'test'
+  ...
+# Subtest: perfis diferem e documento externo é marcado como dado
+ok 112 - perfis diferem e documento externo é marcado como dado
+  ---
+  duration_ms: 7.407273
+  type: 'test'
+  ...
+# Subtest: markdown escapa HTML e recusa links perigosos
+ok 113 - markdown escapa HTML e recusa links perigosos
+  ---
+  duration_ms: 0.935484
+  type: 'test'
+  ...
+# Subtest: zip gerado tem assinaturas e nomes dos arquivos
+ok 114 - zip gerado tem assinaturas e nomes dos arquivos
+  ---
+  duration_ms: 1.047123
+  type: 'test'
+  ...
+# Subtest: provedores do Notion compartilham o contrato
+ok 115 - provedores do Notion compartilham o contrato
+  ---
+  duration_ms: 11.529867
+  type: 'test'
+  ...
+# Subtest: o provedor real declara que não está implementado
+ok 116 - o provedor real declara que não está implementado
+  ---
+  duration_ms: 0.885756
+  type: 'test'
+  ...
+# Subtest: simulação pagina blocos, normaliza documentos e respeita o acesso
+ok 117 - simulação pagina blocos, normaliza documentos e respeita o acesso
+  ---
+  duration_ms: 5.25046
+  type: 'test'
+  ...
+# Subtest: D03: progresso sem nenhuma informação não é exibido como 0%
+ok 118 - D03: progresso sem nenhuma informação não é exibido como 0%
+  ---
+  duration_ms: 1.089616
+  type: 'test'
+  ...
+# Subtest: solicitação de aprovação passa a exigir aprovação sem tocar na execução
+ok 119 - solicitação de aprovação passa a exigir aprovação sem tocar na execução
+  ---
+  duration_ms: 15.944846
+  type: 'test'
+  ...
+# Subtest: aprovar uma entrega não executada não a conclui
+ok 120 - aprovar uma entrega não executada não a conclui
+  ---
+  duration_ms: 5.509735
+  type: 'test'
+  ...
+# Subtest: decisão nova relaciona a anterior e só a substitui quando aprovada
+ok 121 - decisão nova relaciona a anterior e só a substitui quando aprovada
+  ---
+  duration_ms: 4.920847
+  type: 'test'
+  ...
+# Subtest: vínculos explícitos: validação, persistência e remoção com histórico
+ok 122 - vínculos explícitos: validação, persistência e remoção com histórico
+  ---
+  duration_ms: 11.849381
+  type: 'test'
+  ...
+# Subtest: revisar de novo limpa o aviso de aceite desatualizado e registra o evento
+ok 123 - revisar de novo limpa o aviso de aceite desatualizado e registra o evento
+  ---
+  duration_ms: 9.862854
+  type: 'test'
+  ...
+# Subtest: atividade de projeto encerrado ou dependente de item inativo não é recomendada por engano
+ok 124 - atividade de projeto encerrado ou dependente de item inativo não é recomendada por engano
+  ---
+  duration_ms: 10.519071
+  type: 'test'
+  ...
+# Subtest: contexto inclui a descrição real, estados externos, dependências e vínculos
+ok 125 - contexto inclui a descrição real, estados externos, dependências e vínculos
+  ---
+  duration_ms: 16.001023
+  type: 'test'
+  ...
+# Subtest: contexto marca conteúdo desatualizado, sem descrição e omitido
+ok 126 - contexto marca conteúdo desatualizado, sem descrição e omitido
+  ---
+  duration_ms: 7.227384
+  type: 'test'
+  ...
+# Subtest: conteúdo externo não altera a estrutura do pacote e segredos são removidos
+ok 127 - conteúdo externo não altera a estrutura do pacote e segredos são removidos
+  ---
+  duration_ms: 6.719068
+  type: 'test'
+  ...
+# Subtest: trechos repetidos com diferenças de caixa e espaço entram uma vez
+ok 128 - trechos repetidos com diferenças de caixa e espaço entram uma vez
+  ---
+  duration_ms: 5.867558
+  type: 'test'
+  ...
+# Subtest: evidência declarada continua declarada no contexto
+ok 129 - evidência declarada continua declarada no contexto
+  ---
+  duration_ms: 5.966674
+  type: 'test'
+  ...
+# (node:31534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: servidor local
+    # Subtest: modo real recusa host fora do loopback e falta de token
+    ok 1 - modo real recusa host fora do loopback e falta de token
+      ---
+      duration_ms: 0.786722
+      type: 'test'
+      ...
+    # Subtest: status é público e não contém segredos
+    ok 2 - status é público e não contém segredos
+      ---
+      duration_ms: 9.4916
+      type: 'test'
+      ...
+    # Subtest: rotas privadas exigem sessão, cabeçalho, origem e host locais
+    ok 3 - rotas privadas exigem sessão, cabeçalho, origem e host locais
+      ---
+      duration_ms: 6.976436
+      type: 'test'
+      ...
+    # Subtest: sessão válida usa cookie HttpOnly e permite leitura
+    ok 4 - sessão válida usa cookie HttpOnly e permite leitura
+      ---
+      duration_ms: 7.014208
+      type: 'test'
+      ...
+    # Subtest: lista, consulta e sincroniza; proprietário fora da lista é negado
+    ok 5 - lista, consulta e sincroniza; proprietário fora da lista é negado
+      ---
+      duration_ms: 7.546109
+      type: 'test'
+      ...
+    # Subtest: não há rota de escrita e entradas inválidas são recusadas
+    ok 6 - não há rota de escrita e entradas inválidas são recusadas
+      ---
+      duration_ms: 2.046153
+      type: 'test'
+      ...
+    # Subtest: arquivos estáticos sem escapar da pasta pública
+    ok 7 - arquivos estáticos sem escapar da pasta pública
+      ---
+      duration_ms: 6.695116
+      type: 'test'
+      ...
+    # Subtest: tentativas repetidas de sessão são limitadas
+    ok 8 - tentativas repetidas de sessão são limitadas
+      ---
+      duration_ms: 4.961947
+      type: 'test'
+      ...
+    1..8
+ok 130 - servidor local
+  ---
+  duration_ms: 54.374844
+  type: 'suite'
+  ...
+# Subtest: uma consulta consolidada dispensa chamadas REST por Issue
+ok 131 - uma consulta consolidada dispensa chamadas REST por Issue
+  ---
+  duration_ms: 23.018613
+  type: 'test'
+  ...
+# Subtest: G01: corpo, datas, labels, responsáveis e rascunho com conteúdo
+ok 132 - G01: corpo, datas, labels, responsáveis e rascunho com conteúdo
+  ---
+  duration_ms: 19.536124
+  type: 'test'
+  ...
+# Subtest: corpo gigante é limitado e sinalizado
+ok 133 - corpo gigante é limitado e sinalizado
+  ---
+  duration_ms: 15.833878
+  type: 'test'
+  ...
+# Subtest: G02: todos os tipos de campo são preservados e número não vira percentual
+ok 134 - G02: todos os tipos de campo são preservados e número não vira percentual
+  ---
+  duration_ms: 7.688794
+  type: 'test'
+  ...
+# Subtest: G02: mapeamento configurável de progresso, prioridade, prazo e estimativa
+ok 135 - G02: mapeamento configurável de progresso, prioridade, prazo e estimativa
+  ---
+  duration_ms: 10.105903
+  type: 'test'
+  ...
+# Subtest: sugestão de mapeamento respeita o tipo e não escolhe progresso sozinha
+ok 136 - sugestão de mapeamento respeita o tipo e não escolhe progresso sozinha
+  ---
+  duration_ms: 0.890365
+  type: 'test'
+  ...
+# Subtest: S01: nomes de campos externos não corrompem o estado salvo
+ok 137 - S01: nomes de campos externos não corrompem o estado salvo
+  ---
+  duration_ms: 13.345407
+  type: 'test'
+  ...
+# Subtest: G03: troca, remoção, atualização e encerramento de marcos
+ok 138 - G03: troca, remoção, atualização e encerramento de marcos
+  ---
+  duration_ms: 15.514026
+  type: 'test'
+  ...
+# Subtest: consulta parcial não remove associações de itens não consultados
+ok 139 - consulta parcial não remove associações de itens não consultados
+  ---
+  duration_ms: 8.360948
+  type: 'test'
+  ...
+# Subtest: G04: dependência externa resolvida, pendente e desconhecida
+ok 140 - G04: dependência externa resolvida, pendente e desconhecida
+  ---
+  duration_ms: 18.308116
+  type: 'test'
+  ...
+# Subtest: bloqueadores ocultos viram dependência desconhecida
+ok 141 - bloqueadores ocultos viram dependência desconhecida
+  ---
+  duration_ms: 5.51526
+  type: 'test'
+  ...
+# Subtest: mais bloqueadores que uma página usam REST e falha marca parcial sem apagar relações
+ok 142 - mais bloqueadores que uma página usam REST e falha marca parcial sem apagar relações
+  ---
+  duration_ms: 10.34267
+  type: 'test'
+  ...
+# Subtest: consulta completa por item remove vínculo antigo mesmo quando outro item é parcial
+ok 143 - consulta completa por item remove vínculo antigo mesmo quando outro item é parcial
+  ---
+  duration_ms: 10.029545
+  type: 'test'
+  ...
+# Subtest: G05: pai e sub-issues fora do Project ficam como referência, sem criar tarefas
+ok 144 - G05: pai e sub-issues fora do Project ficam como referência, sem criar tarefas
+  ---
+  duration_ms: 11.791687
+  type: 'test'
+  ...
+# Subtest: hierarquia em vários níveis, mudança de pai e consulta parcial
+ok 145 - hierarquia em vários níveis, mudança de pai e consulta parcial
+  ---
+  duration_ms: 13.643067
+  type: 'test'
+  ...
+# Subtest: G06: PRs em três estados, commits com vínculo e nada vira verificado
+ok 146 - G06: PRs em três estados, commits com vínculo e nada vira verificado
+  ---
+  duration_ms: 10.492183
+  type: 'test'
+  ...
+# Subtest: PR colocado no Project é referência e não conta como tarefa
+ok 147 - PR colocado no Project é referência e não conta como tarefa
+  ---
+  duration_ms: 5.98318
+  type: 'test'
+  ...
+# Subtest: C03 e D01: removidos e arquivados saem do progresso ativo e das ações
+ok 148 - C03 e D01: removidos e arquivados saem do progresso ativo e das ações
+  ---
+  duration_ms: 14.877977
+  type: 'test'
+  ...
+# Subtest: C05: falhas viram estados distintos sem excluir nada
+ok 149 - C05: falhas viram estados distintos sem excluir nada
+  ---
+  duration_ms: 9.938885
+  type: 'test'
+  ...
+# Subtest: em consulta parcial, o que não veio fica desatualizado
+ok 150 - em consulta parcial, o que não veio fica desatualizado
+  ---
+  duration_ms: 6.764455
+  type: 'test'
+  ...
+# Subtest: C01: mudança relevante invalida o aceite e preserva o histórico
+ok 151 - C01: mudança relevante invalida o aceite e preserva o histórico
+  ---
+  duration_ms: 26.342266
+  type: 'test'
+  ...
+# Subtest: mudança irrelevante não invalida; evidência nova apenas sinaliza
+ok 152 - mudança irrelevante não invalida; evidência nova apenas sinaliza
+  ---
+  duration_ms: 8.904967
+  type: 'test'
+  ...
+# Subtest: repetição idêntica não gera mudanças nem duplicidades e preserva metadados do Atlas
+ok 153 - repetição idêntica não gera mudanças nem duplicidades e preserva metadados do Atlas
+  ---
+  duration_ms: 9.047388
+  type: 'test'
+  ...
+# Subtest: SEC01: lista de repositórios oculta itens e referências fora do escopo
+ok 154 - SEC01: lista de repositórios oculta itens e referências fora do escopo
+  ---
+  duration_ms: 1.286887
+  type: 'test'
+  ...
+# Subtest: sincronização automática: desligada por padrão, sem sobreposição, offline e recuo
+ok 155 - sincronização automática: desligada por padrão, sem sobreposição, offline e recuo
+  ---
+  duration_ms: 0.542061
+  type: 'test'
+  ...
+# Subtest: SEC01: PRs e commits de repositório não autorizado não saem do servidor
+ok 156 - SEC01: PRs e commits de repositório não autorizado não saem do servidor
+  ---
+  duration_ms: 0.716005
+  type: 'test'
+  ...
+# Subtest: todas as telas de todos os projetos renderizam sem lacunas
+ok 157 - todas as telas de todos os projetos renderizam sem lacunas
+  ---
+  duration_ms: 156.393121
+  type: 'test'
+  ...
+# Subtest: roadmap: cada nó, modo e aba
+ok 158 - roadmap: cada nó, modo e aba
+  ---
+  duration_ms: 106.348205
+  type: 'test'
+  ...
+# Subtest: minimapa mostra cinco níveis e diferencia posição de execução de agente
+ok 159 - minimapa mostra cinco níveis e diferencia posição de execução de agente
+  ---
+  duration_ms: 0.957276
+  type: 'test'
+  ...
+# Subtest: texto editável é escapado nas telas
+ok 160 - texto editável é escapado nas telas
+  ---
+  duration_ms: 4.95051
+  type: 'test'
+  ...
+# Subtest: integração simulada não recebe indicador verde
+ok 161 - integração simulada não recebe indicador verde
+  ---
+  duration_ms: 0.371984
+  type: 'test'
+  ...
+# Subtest: rótulo de grupo é derivado dos filhos
+ok 162 - rótulo de grupo é derivado dos filhos
+  ---
+  duration_ms: 1.584062
+  type: 'test'
+  ...
+# Subtest: valores vindos de backup são escapados
+ok 163 - valores vindos de backup são escapados
+  ---
+  duration_ms: 0.982592
+  type: 'test'
+  ...
+# Subtest: vínculos entre fontes aparecem na etapa, marcados como fictícios
+ok 164 - vínculos entre fontes aparecem na etapa, marcados como fictícios
+  ---
+  duration_ms: 0.807969
+  type: 'test'
+  ...
+# Subtest: item importado mostra espera por dependência, rascunho e status do GitHub
+ok 165 - item importado mostra espera por dependência, rascunho e status do GitHub
+  ---
+  duration_ms: 9.8076
+  type: 'test'
+  ...
+# Subtest: descrição importada aparece uma vez, renderizada
+ok 166 - descrição importada aparece uma vez, renderizada
+  ---
+  duration_ms: 0.95847
+  type: 'test'
+  ...
+# Subtest: cópias em dist/manual acompanham a documentação da raiz
+ok 167 - cópias em dist/manual acompanham a documentação da raiz
+  ---
+  duration_ms: 22.741614
+  type: 'test'
+  ...
+# (node:31559) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Atlas Memory recusa host externo e exige a sessão local mesmo no modo GitHub demo
+ok 168 - Atlas Memory recusa host externo e exige a sessão local mesmo no modo GitHub demo
+  ---
+  duration_ms: 42.251444
+  type: 'test'
+  ...
+# Subtest: mudanças documentais expõem metadados e seções com dados das versões
+ok 169 - mudanças documentais expõem metadados e seções com dados das versões
+  ---
+  duration_ms: 1.647386
+  type: 'test'
+  ...
+# Subtest: handoff exporta somente documentos selecionados da revisão confirmada
+ok 170 - handoff exporta somente documentos selecionados da revisão confirmada
+  ---
+  duration_ms: 1.307142
+  type: 'test'
+  ...
+# Subtest: relatório inclui somente o diff da comparação selecionada e declara a proveniência
+ok 171 - relatório inclui somente o diff da comparação selecionada e declara a proveniência
+  ---
+  duration_ms: 0.709224
+  type: 'test'
+  ...
+# Subtest: vault incremental, metadados, pesquisa, backlinks e exclusões
+ok 172 - vault incremental, metadados, pesquisa, backlinks e exclusões
+  ---
+  duration_ms: 26.035857
+  type: 'test'
+  ...
+# Switched to branch 'feature'
+# Switched to branch 'main'
+# Subtest: Git resolve referências e compara contribuições sem checkout
+ok 173 - Git resolve referências e compara contribuições sem checkout
+  ---
+  duration_ms: 368.450931
+  type: 'test'
+  ...
+# (node:31581) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: persistência exige endereço local
+ok 174 - persistência exige endereço local
+  ---
+  duration_ms: 1.414064
+  type: 'test'
+  ...
+# Subtest: primeiro acesso exige o código, uma única vez, com senha longa
+ok 175 - primeiro acesso exige o código, uma única vez, com senha longa
+  ---
+  duration_ms: 55.837238
+  type: 'test'
+  ...
+# Subtest: sem o código correto ou com senha curta o proprietário não é criado
+ok 176 - sem o código correto ou com senha curta o proprietário não é criado
+  ---
+  duration_ms: 15.748943
+  type: 'test'
+  ...
+# Subtest: login usa cookie HttpOnly e nada expõe senha, hash ou token
+ok 177 - login usa cookie HttpOnly e nada expõe senha, hash ou token
+  ---
+  duration_ms: 92.029242
+  type: 'test'
+  ...
+# Subtest: sem sessão, as rotas privadas respondem 401 e a chave local antiga não vale
+ok 178 - sem sessão, as rotas privadas respondem 401 e a chave local antiga não vale
+  ---
+  duration_ms: 51.691288
+  type: 'test'
+  ...
+# Subtest: sessões expiram por inatividade e por prazo absoluto
+ok 179 - sessões expiram por inatividade e por prazo absoluto
+  ---
+  duration_ms: 111.80635
+  type: 'test'
+  ...
+# Subtest: logout, revogação individual e troca de senha encerram sessões
+ok 180 - logout, revogação individual e troca de senha encerram sessões
+  ---
+  duration_ms: 106.508655
+  type: 'test'
+  ...
+# Subtest: tentativas repetidas são limitadas, mesmo com a senha certa
+ok 181 - tentativas repetidas são limitadas, mesmo com a senha certa
+  ---
+  duration_ms: 201.793199
+  type: 'test'
+  ...
+# Subtest: CSRF: cabeçalho, origem e site são exigidos
+ok 182 - CSRF: cabeçalho, origem e site são exigidos
+  ---
+  duration_ms: 70.27431
+  type: 'test'
+  ...
+# Subtest: um usuário não enxerga nem altera projetos sem associação
+ok 183 - um usuário não enxerga nem altera projetos sem associação
+  ---
+  duration_ms: 163.131979
+  type: 'test'
+  ...
+# Subtest: papéis: observador lê, colaborador opera, só administrador aprova e verifica
+ok 184 - papéis: observador lê, colaborador opera, só administrador aprova e verifica
+  ---
+  duration_ms: 233.350335
+  type: 'test'
+  ...
+# Subtest: identidade de agente só declara e não exporta
+ok 185 - identidade de agente só declara e não exporta
+  ---
+  duration_ms: 92.999799
+  type: 'test'
+  ...
+# Subtest: desativar um usuário encerra o acesso na hora
+ok 186 - desativar um usuário encerra o acesso na hora
+  ---
+  duration_ms: 89.822383
+  type: 'test'
+  ...
+# Subtest: a autoridade do GitHub é preservada mesmo para o proprietário
+ok 187 - a autoridade do GitHub é preservada mesmo para o proprietário
+  ---
+  duration_ms: 242.907319
+  type: 'test'
+  ...
+# Subtest: identificadores inseguros são recusados e o corpo tem limite
+ok 188 - identificadores inseguros são recusados e o corpo tem limite
+  ---
+  duration_ms: 73.653163
+  type: 'test'
+  ...
+# Subtest: com a contribuição indisponível, toda aba temática avisa em vez de dizer que não há alterações
+ok 189 - com a contribuição indisponível, toda aba temática avisa em vez de dizer que não há alterações
+  ---
+  duration_ms: 1.661676
+  type: 'test'
+  ...
+# Subtest: a aba de commits mostra os exclusivos por ancestralidade e declara o que falta
+ok 190 - a aba de commits mostra os exclusivos por ancestralidade e declara o que falta
+  ---
+  duration_ms: 0.180345
+  type: 'test'
+  ...
+# Subtest: o grafo é paginado e a proveniência das referências aparece
+ok 191 - o grafo é paginado e a proveniência das referências aparece
+  ---
+  duration_ms: 0.391268
+  type: 'test'
+  ...
+# Subtest: a fonte informa por onde é lida, a confiança e a conexão
+ok 192 - a fonte informa por onde é lida, a confiança e a conexão
+  ---
+  duration_ms: 0.282268
+  type: 'test'
+  ...
+# (node:31623) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a ponte só aceita endereço local ou HTTPS
+ok 193 - a ponte só aceita endereço local ou HTTPS
+  ---
+  duration_ms: 1.366931
+  type: 'test'
+  ...
+# Subtest: pareia, consulta o repositório pelo núcleo e não revela caminhos da máquina
+ok 194 - pareia, consulta o repositório pelo núcleo e não revela caminhos da máquina
+  ---
+  duration_ms: 436.241342
+  type: 'test'
+  ...
+# Subtest: a ponte não amplia o acesso: raízes, projetos, escrita e identidade
+ok 195 - a ponte não amplia o acesso: raízes, projetos, escrita e identidade
+  ---
+  duration_ms: 338.097527
+  type: 'test'
+  ...
+# Subtest: o executor recusa pedidos fora do protocolo, mesmo assinados
+ok 196 - o executor recusa pedidos fora do protocolo, mesmo assinados
+  ---
+  duration_ms: 187.854266
+  type: 'test'
+  ...
+# Subtest: respostas acima do limite são recusadas pela ponte
+ok 197 - respostas acima do limite são recusadas pela ponte
+  ---
+  duration_ms: 155.69665
+  type: 'test'
+  ...
+# Subtest: o núcleo recusa requisições sem assinatura válida, antigas ou repetidas
+ok 198 - o núcleo recusa requisições sem assinatura válida, antigas ou repetidas
+  ---
+  duration_ms: 223.620364
+  type: 'test'
+  ...
+# Subtest: código de pareamento expira
+ok 199 - código de pareamento expira
+  ---
+  duration_ms: 72.628248
+  type: 'test'
+  ...
+# Subtest: revogar o dispositivo encerra a ponte e retira as fontes; a atividade fica registrada
+ok 200 - revogar o dispositivo encerra a ponte e retira as fontes; a atividade fica registrada
+  ---
+  duration_ms: 256.181571
+  type: 'test'
+  ...
+# Subtest: ponte desconectada responde com indisponibilidade, sem travar
+ok 201 - ponte desconectada responde com indisponibilidade, sem travar
+  ---
+  duration_ms: 215.908225
+  type: 'test'
+  ...
+# Subtest: REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação
+ok 202 - REM-011/M05 e M07: método trocado é recusado e o dispositivo revogado cai já na autenticação
+  ---
+  duration_ms: 184.942142
+  type: 'test'
+  ...
+# (node:31708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a diferença leva só os campos alterados e a versão lida
+ok 203 - a diferença leva só os campos alterados e a versão lida
+  ---
+  duration_ms: 26.817081
+  type: 'test'
+  ...
+# Subtest: mesclagem: campos independentes convivem e o mesmo campo conflita
+ok 204 - mesclagem: campos independentes convivem e o mesmo campo conflita
+  ---
+  duration_ms: 0.464051
+  type: 'test'
+  ...
+# Subtest: alterações independentes de duas sessões são preservadas
+ok 205 - alterações independentes de duas sessões são preservadas
+  ---
+  duration_ms: 105.918014
+  type: 'test'
+  ...
+# Subtest: o mesmo campo gera conflito explícito e nada do envio é aplicado
+ok 206 - o mesmo campo gera conflito explícito e nada do envio é aplicado
+  ---
+  duration_ms: 118.462701
+  type: 'test'
+  ...
+# Subtest: um conflito pode ser descartado ou reaplicado sobre a versão atual
+ok 207 - um conflito pode ser descartado ou reaplicado sobre a versão atual
+  ---
+  duration_ms: 81.419204
+  type: 'test'
+  ...
+# Subtest: aceite não se aplica a um trabalho que mudou em paralelo (campos acoplados)
+ok 208 - aceite não se aplica a um trabalho que mudou em paralelo (campos acoplados)
+  ---
+  duration_ms: 83.995474
+  type: 'test'
+  ...
+# Subtest: duas decisões simultâneas sobre a mesma solicitação: só a primeira vale
+ok 209 - duas decisões simultâneas sobre a mesma solicitação: só a primeira vale
+  ---
+  duration_ms: 105.022626
+  type: 'test'
+  ...
+# Subtest: alterar um registro excluído é conflito, sem recriá-lo
+ok 210 - alterar um registro excluído é conflito, sem recriá-lo
+  ---
+  duration_ms: 114.302864
+  type: 'test'
+  ...
+# Subtest: excluir um registro alterado em paralelo é conflito
+ok 211 - excluir um registro alterado em paralelo é conflito
+  ---
+  duration_ms: 81.234622
+  type: 'test'
+  ...
+# Subtest: resposta pedida a um estado substituído é recusada e não recria nada
+ok 212 - resposta pedida a um estado substituído é recusada e não recria nada
+  ---
+  duration_ms: 95.207773
+  type: 'test'
+  ...
+# Subtest: muitas sessões simultâneas não perdem alterações independentes
+ok 213 - muitas sessões simultâneas não perdem alterações independentes
+  ---
+  duration_ms: 239.150494
+  type: 'test'
+  ...
+# Subtest: toda consulta enviada ao GitHub é equilibrada e declara as variáveis que usa
+ok 214 - toda consulta enviada ao GitHub é equilibrada e declara as variáveis que usa
+  ---
+  duration_ms: 25.01884
+  type: 'test'
+  ...
+# Subtest: REM-012: resposta com a forma real do GitHub é normalizada sem continuações nem truncamento falso
+ok 215 - REM-012: resposta com a forma real do GitHub é normalizada sem continuações nem truncamento falso
+  ---
+  duration_ms: 1.118293
+  type: 'test'
+  ...
+# (node:31870) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: as listas truncadas são paginadas até o fim e a consulta fica completa
+ok 216 - as listas truncadas são paginadas até o fim e a consulta fica completa
+  ---
+  duration_ms: 5.898646
+  type: 'test'
+  ...
+# Subtest: falha ao paginar uma lista fica isolada nela
+ok 217 - falha ao paginar uma lista fica isolada nela
+  ---
+  duration_ms: 2.22165
+  type: 'test'
+  ...
+# Subtest: a paginação tem teto: uma lista sem fim continua marcada como truncada
+ok 218 - a paginação tem teto: uma lista sem fim continua marcada como truncada
+  ---
+  duration_ms: 6.796337
+  type: 'test'
+  ...
+# Subtest: Issue transferida entre repositórios mantém o nó e os registros locais
+ok 219 - Issue transferida entre repositórios mantém o nó e os registros locais
+  ---
+  duration_ms: 19.308196
+  type: 'test'
+  ...
+# Subtest: o bloqueio sem origem no GitHub pode ser removido, com justificativa e histórico
+ok 220 - o bloqueio sem origem no GitHub pode ser removido, com justificativa e histórico
+  ---
+  duration_ms: 9.690034
+  type: 'test'
+  ...
+# Subtest: resultado de CI entra como evidência importada, sem verificar nem aprovar
+ok 221 - resultado de CI entra como evidência importada, sem verificar nem aprovar
+  ---
+  duration_ms: 12.404593
+  type: 'test'
+  ...
+# Subtest: a sincronização do servidor persiste o resultado, registra sucesso e falha e não se sobrepõe
+ok 222 - a sincronização do servidor persiste o resultado, registra sucesso e falha e não se sobrepõe
+  ---
+  duration_ms: 2420.077171
+  type: 'test'
+  ...
+# Subtest: resposta de sincronização pedida antes de uma restauração é descartada
+ok 223 - resposta de sincronização pedida antes de uma restauração é descartada
+  ---
+  duration_ms: 167.667071
+  type: 'test'
+  ...
+# Subtest: o CI só é consultado para commits e PRs já vinculados ao item
+ok 224 - o CI só é consultado para commits e PRs já vinculados ao item
+  ---
+  duration_ms: 132.566588
+  type: 'test'
+  ...
+# (node:31877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: IND-V04-001: colaborador não apaga uma rejeição tornando a aprovação dispensada
+ok 225 - IND-V04-001: colaborador não apaga uma rejeição tornando a aprovação dispensada
+  ---
+  duration_ms: 204.02442
+  type: 'test'
+  ...
+# Subtest: IND-V04-002: colaborador não acrescenta nem cria entradas de histórico de decisão ou de aceite
+ok 226 - IND-V04-002: colaborador não acrescenta nem cria entradas de histórico de decisão ou de aceite
+  ---
+  duration_ms: 127.802865
+  type: 'test'
+  ...
+# Subtest: IND-V04-003: registro de execuções de sincronização só recebe acréscimos de quem não aprova
+ok 227 - IND-V04-003: registro de execuções de sincronização só recebe acréscimos de quem não aprova
+  ---
+  duration_ms: 118.561259
+  type: 'test'
+  ...
+# Subtest: IND-V04-004: banco do esquema 3 com dados migra para o 4 com cópia prévia e sem perda
+ok 228 - IND-V04-004: banco do esquema 3 com dados migra para o 4 com cópia prévia e sem perda
+  ---
+  duration_ms: 81.814518
+  type: 'test'
+  ...
+# Subtest: IND-V04-012: a leitura em lote só termina depois que o processo Git saiu
+ok 229 - IND-V04-012: a leitura em lote só termina depois que o processo Git saiu
+  ---
+  duration_ms: 77.419335
+  type: 'test'
+  ...
+# (node:31961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: I14/I15: só o proprietário cria usuários e gera código de pareamento
+ok 230 - I14/I15: só o proprietário cria usuários e gera código de pareamento
+  ---
+  duration_ms: 102.220298
+  type: 'test'
+  ...
+# Subtest: I11: observador não dispara a sincronização de um projeto conectado
+ok 231 - I11: observador não dispara a sincronização de um projeto conectado
+  ---
+  duration_ms: 120.170772
+  type: 'test'
+  ...
+# Subtest: I01/I02: o registro do projeto muda só com administração, e o importado só pela sincronização
+ok 232 - I01/I02: o registro do projeto muda só com administração, e o importado só pela sincronização
+  ---
+  duration_ms: 150.052489
+  type: 'test'
+  ...
+# Subtest: I06/I07: colaborador não define aprovador nem retira a exigência de revisão
+ok 233 - I06/I07: colaborador não define aprovador nem retira a exigência de revisão
+  ---
+  duration_ms: 107.904609
+  type: 'test'
+  ...
+# Subtest: I17: a edição não troca o identificador do registro
+ok 234 - I17: a edição não troca o identificador do registro
+  ---
+  duration_ms: 90.87423
+  type: 'test'
+  ...
+# Subtest: I03: sessão de agente encerrada é selada mesmo sem horário de fim
+ok 235 - I03: sessão de agente encerrada é selada mesmo sem horário de fim
+  ---
+  duration_ms: 1.323682
+  type: 'test'
+  ...
+# Subtest: I25: a memória não serve fonte vinculada a outro projeto
+ok 236 - I25: a memória não serve fonte vinculada a outro projeto
+  ---
+  duration_ms: 1.650635
+  type: 'test'
+  ...
+# Subtest: I26: fonte anunciada pela ponte só aparece no projeto declarado
+ok 237 - I26: fonte anunciada pela ponte só aparece no projeto declarado
+  ---
+  duration_ms: 16.534585
+  type: 'test'
+  ...
+# Subtest: I21: a fila da ponte recusa pedidos acima do limite por dispositivo
+ok 238 - I21: a fila da ponte recusa pedidos acima do limite por dispositivo
+  ---
+  duration_ms: 15.716194
+  type: 'test'
+  ...
+# Subtest: I30: rotas da ponte recusam Origin e Host forjados
+ok 239 - I30: rotas da ponte recusam Origin e Host forjados
+  ---
+  duration_ms: 79.987924
+  type: 'test'
+  ...
+# Subtest: I31: inicializar o vault exige administração do projeto
+ok 240 - I31: inicializar o vault exige administração do projeto
+  ---
+  duration_ms: 136.378771
+  type: 'test'
+  ...
+# Subtest: a leitura em lote devolve o mesmo conteúdo, isola falhas e usa um só processo
+ok 241 - a leitura em lote devolve o mesmo conteúdo, isola falhas e usa um só processo
+  ---
+  duration_ms: 245.610014
+  type: 'test'
+  ...
+# Subtest: o índice não cria um processo por documento
+ok 242 - o índice não cria um processo por documento
+  ---
+  duration_ms: 218.967827
+  type: 'test'
+  ...
+# Subtest: há orçamento total de tempo e cancelamento
+ok 243 - há orçamento total de tempo e cancelamento
+  ---
+  duration_ms: 134.457268
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-012: reindexação forçada não reaproveita a varredura comum em andamento
+ok 244 - CLA-AUD-012: reindexação forçada não reaproveita a varredura comum em andamento
+  ---
+  duration_ms: 157.379849
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-013: origem do documento e estado do worktree são separados, com datas da revisão
+ok 245 - CLA-AUD-013: origem do documento e estado do worktree são separados, com datas da revisão
+  ---
+  duration_ms: 145.097947
+  type: 'test'
+  ...
+# Subtest: modo estrito: só objetos Git; nada do worktree é lido e nenhum filtro roda
+ok 246 - modo estrito: só objetos Git; nada do worktree é lido e nenhum filtro roda
+  ---
+  duration_ms: 150.694694
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-009: commits exclusivos saem da ancestralidade, mesmo além de 50 commits
+ok 247 - CLA-AUD-009: commits exclusivos saem da ancestralidade, mesmo além de 50 commits
+  ---
+  duration_ms: 9404.363393
+  type: 'test'
+  ...
+# Subtest: a proveniência distingue referências locais, remotas conhecidas e a última busca
+ok 248 - a proveniência distingue referências locais, remotas conhecidas e a última busca
+  ---
+  duration_ms: 131.086227
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-010: pasta-pai inexistente na inicialização é 409 com explicação
+ok 249 - CLA-AUD-010: pasta-pai inexistente na inicialização é 409 com explicação
+  ---
+  duration_ms: 106.960353
+  type: 'test'
+  ...
+# Subtest: a comparação pela API traz até 200 commits exclusivos de uma vez
+ok 250 - a comparação pela API traz até 200 commits exclusivos de uma vez
+  ---
+  duration_ms: 4766.958785
+  type: 'test'
+  ...
+# Subtest: o catálogo é paginado e informa o total
+ok 251 - o catálogo é paginado e informa o total
+  ---
+  duration_ms: 135.870387
+  type: 'test'
+  ...
+# Subtest: CLA-AUD-003: padrões conhecidos de segredo são ocultados e o texto comum é preservado
+ok 252 - CLA-AUD-003: padrões conhecidos de segredo são ocultados e o texto comum é preservado
+  ---
+  duration_ms: 0.483614
+  type: 'test'
+  ...
+# Subtest: a exportação da revisão oculta segredos em todos os formatos e informa a contagem
+ok 253 - a exportação da revisão oculta segredos em todos os formatos e informa a contagem
+  ---
+  duration_ms: 0.852567
+  type: 'test'
+  ...
+# (node:32146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a prévia não grava nada e descreve o que entraria
+ok 254 - a prévia não grava nada e descreve o que entraria
+  ---
+  duration_ms: 65.805425
+  type: 'test'
+  ...
+# Subtest: migra preservando IDs, relações, histórico e referências externas
+ok 255 - migra preservando IDs, relações, histórico e referências externas
+  ---
+  duration_ms: 92.105314
+  type: 'test'
+  ...
+# Subtest: é idempotente: repetir o mesmo conteúdo não duplica
+ok 256 - é idempotente: repetir o mesmo conteúdo não duplica
+  ---
+  duration_ms: 96.98454
+  type: 'test'
+  ...
+# Subtest: exige o hash da prévia
+ok 257 - exige o hash da prévia
+  ---
+  duration_ms: 19.206587
+  type: 'test'
+  ...
+# Subtest: projeto existente é mantido por padrão; substituir é explícito e gera backup
+ok 258 - projeto existente é mantido por padrão; substituir é explícito e gera backup
+  ---
+  duration_ms: 110.705485
+  type: 'test'
+  ...
+# Subtest: registros incompatíveis vão para a quarentena, com o conteúdo original
+ok 259 - registros incompatíveis vão para a quarentena, com o conteúdo original
+  ---
+  duration_ms: 55.885137
+  type: 'test'
+  ...
+# Subtest: estado corrompido ou desconhecido é recusado sem alterar o banco
+ok 260 - estado corrompido ou desconhecido é recusado sem alterar o banco
+  ---
+  duration_ms: 90.167084
+  type: 'test'
+  ...
+# Subtest: migra um estado da v0.1 lido direto do navegador
+ok 261 - migra um estado da v0.1 lido direto do navegador
+  ---
+  duration_ms: 80.274567
+  type: 'test'
+  ...
+# (node:32280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: o estado volta do banco com os mesmos registros, IDs e ordem
+ok 262 - o estado volta do banco com os mesmos registros, IDs e ordem
+  ---
+  duration_ms: 97.673208
+  type: 'test'
+  ...
+# Subtest: o banco recusa relações quebradas e entre projetos
+ok 263 - o banco recusa relações quebradas e entre projetos
+  ---
+  duration_ms: 119.928157
+  type: 'test'
+  ...
+# Subtest: um conjunto de alterações é atômico: uma falha desfaz tudo
+ok 264 - um conjunto de alterações é atômico: uma falha desfaz tudo
+  ---
+  duration_ms: 66.253495
+  type: 'test'
+  ...
+# Subtest: repetir o mesmo envio não duplica (opId)
+ok 265 - repetir o mesmo envio não duplica (opId)
+  ---
+  duration_ms: 51.829447
+  type: 'test'
+  ...
+# Subtest: cada alteração registra autor, origem, versões e campos
+ok 266 - cada alteração registra autor, origem, versões e campos
+  ---
+  duration_ms: 59.369864
+  type: 'test'
+  ...
+# Subtest: o histórico de eventos é só de acréscimo
+ok 267 - o histórico de eventos é só de acréscimo
+  ---
+  duration_ms: 101.517372
+  type: 'test'
+  ...
+# Subtest: esquema é versionado e um banco mais novo é recusado
+ok 268 - esquema é versionado e um banco mais novo é recusado
+  ---
+  duration_ms: 48.289786
+  type: 'test'
+  ...
+# Subtest: backup é íntegro e a restauração preserva o banco substituído
+ok 269 - backup é íntegro e a restauração preserva o banco substituído
+  ---
+  duration_ms: 135.266238
+  type: 'test'
+  ...
+# Subtest: substituir o estado muda a identidade e gera backup antes
+ok 270 - substituir o estado muda a identidade e gera backup antes
+  ---
+  duration_ms: 105.067859
+  type: 'test'
+  ...
+# (node:32375) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: REM-014: sincronização idêntica não altera nós, não cria eventos e só avança as horas da conexão
+ok 271 - REM-014: sincronização idêntica não altera nós, não cria eventos e só avança as horas da conexão
+  ---
+  duration_ms: 33.68565
+  type: 'test'
+  ...
+# Subtest: REM-014: alteração efetiva muda só o item alterado e registra o evento
+ok 272 - REM-014: alteração efetiva muda só o item alterado e registra o evento
+  ---
+  duration_ms: 20.110788
+  type: 'test'
+  ...
+# Subtest: REM-014: aprovação não é invalidada por consulta sem mudança
+ok 273 - REM-014: aprovação não é invalidada por consulta sem mudança
+  ---
+  duration_ms: 13.259298
+  type: 'test'
+  ...
+# Subtest: REM-014: resposta parcial não atribui observação recente ao item que não veio
+ok 274 - REM-014: resposta parcial não atribui observação recente ao item que não veio
+  ---
+  duration_ms: 18.482971
+  type: 'test'
+  ...
+# Subtest: REM-014: item ausente de consulta completa vira removido com a última observação real
+ok 275 - REM-014: item ausente de consulta completa vira removido com a última observação real
+  ---
+  duration_ms: 17.256395
+  type: 'test'
+  ...
+# Subtest: REM-014: falha repetida não regrava os itens
+ok 276 - REM-014: falha repetida não regrava os itens
+  ---
+  duration_ms: 17.436323
+  type: 'test'
+  ...
+# Subtest: REM-014: dados antigos com lastSeen em item atualizado não são regravados
+ok 277 - REM-014: dados antigos com lastSeen em item atualizado não são regravados
+  ---
+  duration_ms: 17.483325
+  type: 'test'
+  ...
+# Subtest: REM-014 (servidor): sincronização idêntica não grava versão, histórico nem revisão
+ok 278 - REM-014 (servidor): sincronização idêntica não grava versão, histórico nem revisão
+  ---
+  duration_ms: 91.596592
+  type: 'test'
+  ...
+# Subtest: REM-014 (servidor): a observação congelada de um item usa a última leitura real, mesmo sem gravação
+ok 279 - REM-014 (servidor): a observação congelada de um item usa a última leitura real, mesmo sem gravação
+  ---
+  duration_ms: 75.920353
+  type: 'test'
+  ...
+# Subtest: REM-014 (servidor): alteração efetiva grava só o item alterado
+ok 280 - REM-014 (servidor): alteração efetiva grava só o item alterado
+  ---
+  duration_ms: 74.020922
+  type: 'test'
+  ...
+# Subtest: REM-014 (servidor): falha repetida não grava de novo
+ok 281 - REM-014 (servidor): falha repetida não grava de novo
+  ---
+  duration_ms: 90.155953
+  type: 'test'
+  ...
+# Subtest: REM-014 (servidor): sessões concorrentes não recarregam nem conflitam por causa de consulta sem mudança
+ok 282 - REM-014 (servidor): sessões concorrentes não recarregam nem conflitam por causa de consulta sem mudança
+  ---
+  duration_ms: 86.788564
+  type: 'test'
+  ...
+# Subtest: REM-014 (HTTP): a sessão vê as horas da conexão sem que a consulta sem mudança grave nada
+ok 283 - REM-014 (HTTP): a sessão vê as horas da conexão sem que a consulta sem mudança grave nada
+  ---
+  duration_ms: 148.432666
+  type: 'test'
+  ...
+# (node:32425) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: REM-002: identidade do arquivo aberto aceita dev 0 do stat por caminho só no Windows
+ok 284 - REM-002: identidade do arquivo aberto aceita dev 0 do stat por caminho só no Windows
+  ---
+  duration_ms: 0.812443
+  type: 'test'
+  ...
+# Subtest: REM-002: a troca do arquivo entre a verificação e a abertura continua rejeitada
+ok 285 - REM-002: a troca do arquivo entre a verificação e a abertura continua rejeitada
+  ---
+  duration_ms: 1.114607
+  type: 'test'
+  ...
+# Subtest: REM-009: administrador não reaplica com a própria autoridade o conflito enviado por um colaborador
+ok 286 - REM-009: administrador não reaplica com a própria autoridade o conflito enviado por um colaborador
+  ---
+  duration_ms: 252.551006
+  type: 'test'
+  ...
+# Subtest: REM-009: a interface só oferece reaplicar ao autor do conflito
+ok 287 - REM-009: a interface só oferece reaplicar ao autor do conflito
+  ---
+  duration_ms: 19.191554
+  type: 'test'
+  ...
+# Subtest: REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova
+ok 288 - REM-010: checkpoint e sessão de agente encerrada não são reescritos por quem não aprova
+  ---
+  duration_ms: 164.645042
+  type: 'test'
+  ...
+# Subtest: REM-010: sessão de agente em andamento continua editável até ser encerrada
+ok 289 - REM-010: sessão de agente em andamento continua editável até ser encerrada
+  ---
+  duration_ms: 94.833457
+  type: 'test'
+  ...
+# Subtest: REM-011/M22: conflito com envio em vários projetos não aparece a quem escreve em só um deles
+ok 290 - REM-011/M22: conflito com envio em vários projetos não aparece a quem escreve em só um deles
+  ---
+  duration_ms: 120.418937
+  type: 'test'
+  ...
+# Subtest: REM-011/M23: cada padrão conhecido de segredo é ocultado
+ok 291 - REM-011/M23: cada padrão conhecido de segredo é ocultado
+  ---
+  duration_ms: 1.325481
+  type: 'test'
+  ...
+# Subtest: REM-011/M26: documento do worktree que não pode ser lido aparece como indisponível, não some
+ok 292 - REM-011/M26: documento do worktree que não pode ser lido aparece como indisponível, não some
+  ---
+  duration_ms: 23.436811
+  type: 'test'
+  ...
+# Subtest: REM-011/M29: o identificador de envio de outra conta não faz a alteração sumir como duplicada
+ok 293 - REM-011/M29: o identificador de envio de outra conta não faz a alteração sumir como duplicada
+  ---
+  duration_ms: 92.869734
+  type: 'test'
+  ...
+# Subtest: REM-014: ressincronização sem mudanças na origem não altera nenhum nó
+ok 294 - REM-014: ressincronização sem mudanças na origem não altera nenhum nó
+  ---
+  duration_ms: 15.751627
+  type: 'test'
+  ...
+# (node:32516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: grava só a diferença e acumula o que muda durante um envio
+ok 295 - grava só a diferença e acumula o que muda durante um envio
+  ---
+  duration_ms: 187.092605
+  type: 'test'
+  ...
+# Subtest: duas sessões não se sobrescrevem; o mesmo campo vira conflito e a tela volta ao servidor
+ok 296 - duas sessões não se sobrescrevem; o mesmo campo vira conflito e a tela volta ao servidor
+  ---
+  duration_ms: 165.499235
+  type: 'test'
+  ...
+# Subtest: sem conexão, a alteração fica pendente e é enviada quando a rede volta
+ok 297 - sem conexão, a alteração fica pendente e é enviada quando a rede volta
+  ---
+  duration_ms: 140.702212
+  type: 'test'
+  ...
+# Subtest: resposta perdida: o reenvio usa o mesmo identificador e não duplica
+ok 298 - resposta perdida: o reenvio usa o mesmo identificador e não duplica
+  ---
+  duration_ms: 99.777987
+  type: 'test'
+  ...
+# Subtest: alteração negada ou inválida volta ao estado do servidor com explicação
+ok 299 - alteração negada ou inválida volta ao estado do servidor com explicação
+  ---
+  duration_ms: 74.839394
+  type: 'test'
+  ...
+# Subtest: a atualização traz mudanças alheias; um estado substituído não é recriado
+ok 300 - a atualização traz mudanças alheias; um estado substituído não é recriado
+  ---
+  duration_ms: 180.243246
+  type: 'test'
+  ...
+# Subtest: sessão encerrada interrompe os envios e pede nova entrada
+ok 301 - sessão encerrada interrompe os envios e pede nova entrada
+  ---
+  duration_ms: 60.071833
+  type: 'test'
+  ...
+# (node:32581) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: nenhum registro fica sem projeto ou com o projeto retirado
+ok 302 - nenhum registro fica sem projeto ou com o projeto retirado
+  ---
+  duration_ms: 138.441855
+  type: 'test'
+  ...
+# Subtest: colaborador não exclui o que registra decisão, aceite ou verificação
+ok 303 - colaborador não exclui o que registra decisão, aceite ou verificação
+  ---
+  duration_ms: 129.541422
+  type: 'test'
+  ...
+# Subtest: o conteúdo aceito, decidido ou verificado não é trocado por quem não aprova
+ok 304 - o conteúdo aceito, decidido ou verificado não é trocado por quem não aprova
+  ---
+  duration_ms: 138.975789
+  type: 'test'
+  ...
+# Subtest: o histórico de uma solicitação só cresce, para qualquer papel
+ok 305 - o histórico de uma solicitação só cresce, para qualquer papel
+  ---
+  duration_ms: 114.570022
+  type: 'test'
+  ...
+# Subtest: nomes de campo especiais são recusados
+ok 306 - nomes de campo especiais são recusados
+  ---
+  duration_ms: 90.632732
+  type: 'test'
+  ...
+# Subtest: o fluxo normal do colaborador continua funcionando
+ok 307 - o fluxo normal do colaborador continua funcionando
+  ---
+  duration_ms: 135.386028
+  type: 'test'
+  ...
+# (node:32700) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a matriz tem exatamente seis decisões `A` do agente a partir de estado ausente
+ok 308 - a matriz tem exatamente seis decisões `A` do agente a partir de estado ausente
+  ---
+  duration_ms: 1.171519
+  type: 'test'
+  ...
+# Subtest: alcançabilidade: eventos não (só acréscimos); evidência e sessão sem estado, sim — sem escalada nem inconsistência de domínio
+ok 309 - alcançabilidade: eventos não (só acréscimos); evidência e sessão sem estado, sim — sem escalada nem inconsistência de domínio
+  ---
+  duration_ms: 84.087177
+  type: 'test'
+  ...
+# (node:32735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: E1 · observador nunca escreve
+ok 310 - E1 · observador nunca escreve
+  ---
+  duration_ms: 159.138409
+  type: 'test'
+  ...
+# Subtest: E1 · colaborador opera, mas não aprova, não decide, não verifica e não dispensa aceite
+ok 311 - E1 · colaborador opera, mas não aprova, não decide, não verifica e não dispensa aceite
+  ---
+  duration_ms: 300.524891
+  type: 'test'
+  ...
+# Subtest: E1 · ninguém reescreve históricos; só quem aprova acrescenta; nada nasce com histórico pronto
+ok 312 - E1 · ninguém reescreve históricos; só quem aprova acrescenta; nada nasce com histórico pronto
+  ---
+  duration_ms: 220.483535
+  type: 'test'
+  ...
+# Subtest: E1 · autoria e hora dos atos são do servidor (R-03), e o cliente é avisado para recarregar
+ok 313 - E1 · autoria e hora dos atos são do servidor (R-03), e o cliente é avisado para recarregar
+  ---
+  duration_ms: 115.226019
+  type: 'test'
+  ...
+# Subtest: E1 · natureza de evento do servidor não é criada por cliente algum (R-03)
+ok 314 - E1 · natureza de evento do servidor não é criada por cliente algum (R-03)
+  ---
+  duration_ms: 1.222964
+  type: 'test'
+  ...
+# Subtest: E1 · agente só declara e só altera as próprias sessões (R-13)
+ok 315 - E1 · agente só declara e só altera as próprias sessões (R-13)
+  ---
+  duration_ms: 1.041692
+  type: 'test'
+  ...
+# Subtest: E1 · sessão encerrada é selada (I03); interrompida segue editável por quem escreve
+ok 316 - E1 · sessão encerrada é selada (I03); interrompida segue editável por quem escreve
+  ---
+  duration_ms: 0.352932
+  type: 'test'
+  ...
+# Subtest: E1 · registro aprovado, decidido ou verificado só muda por quem aprova
+ok 317 - E1 · registro aprovado, decidido ou verificado só muda por quem aprova
+  ---
+  duration_ms: 0.34233
+  type: 'test'
+  ...
+# Subtest: E1 · dado do GitHub não muda pela interface, nem para o proprietário
+ok 318 - E1 · dado do GitHub não muda pela interface, nem para o proprietário
+  ---
+  duration_ms: 0.496533
+  type: 'test'
+  ...
+# Subtest: E1 · projeto não autorizado responde como inexistente
+ok 319 - E1 · projeto não autorizado responde como inexistente
+  ---
+  duration_ms: 0.471516
+  type: 'test'
+  ...
+# Subtest: regra · observador não cria, não altera e não exclui nada
+ok 320 - regra · observador não cria, não altera e não exclui nada
+  ---
+  duration_ms: 5.175145
+  type: 'test'
+  ...
+# Subtest: regra · aceite de item: aprovar ou rejeitar só por quem aprova; pedir aceite por quem escreve
+ok 321 - regra · aceite de item: aprovar ou rejeitar só por quem aprova; pedir aceite por quem escreve
+  ---
+  duration_ms: 10.34344
+  type: 'test'
+  ...
+# Subtest: regra · revisão: só quem aprova marca como aprovada; o resto é de quem escreve
+ok 322 - regra · revisão: só quem aprova marca como aprovada; o resto é de quem escreve
+  ---
+  duration_ms: 8.829745
+  type: 'test'
+  ...
+# Subtest: regra · execução é de quem escreve, em qualquer direção
+ok 323 - regra · execução é de quem escreve, em qualquer direção
+  ---
+  duration_ms: 2.949566
+  type: 'test'
+  ...
+# Subtest: regra · exigência de revisão: colocar é de quem escreve; retirar é de quem aprova (I07)
+ok 324 - regra · exigência de revisão: colocar é de quem escreve; retirar é de quem aprova (I07)
+  ---
+  duration_ms: 0.654503
+  type: 'test'
+  ...
+# Subtest: regra · solicitação: nasce aguardando por quem escreve; qualquer decisão é de quem aprova
+ok 325 - regra · solicitação: nasce aguardando por quem escreve; qualquer decisão é de quem aprova
+  ---
+  duration_ms: 1.755049
+  type: 'test'
+  ...
+# Subtest: regra · decisão: decidir (aprovar, rejeitar, substituir) e definir aprovador são de quem aprova
+ok 326 - regra · decisão: decidir (aprovar, rejeitar, substituir) e definir aprovador são de quem aprova
+  ---
+  duration_ms: 3.13864
+  type: 'test'
+  ...
+# Subtest: regra · evidência: declarar é de quem escreve e do agente; verificar é de quem aprova; importar é do servidor
+ok 327 - regra · evidência: declarar é de quem escreve e do agente; verificar é de quem aprova; importar é do servidor
+  ---
+  duration_ms: 1.315503
+  type: 'test'
+  ...
+# Subtest: regra · eventos só recebem acréscimos; natureza do servidor nunca vem de cliente; decisão humana é de quem aprova
+ok 328 - regra · eventos só recebem acréscimos; natureza do servidor nunca vem de cliente; decisão humana é de quem aprova
+  ---
+  duration_ms: 7.563328
+  type: 'test'
+  ...
+# Subtest: regra · marco: aprovar ou rejeitar é de quem aprova; marco do GitHub só muda o aceite
+ok 329 - regra · marco: aprovar ou rejeitar é de quem aprova; marco do GitHub só muda o aceite
+  ---
+  duration_ms: 3.518149
+  type: 'test'
+  ...
+# Subtest: regra · históricos: só acréscimo coerente por quem aprova; ninguém cria com histórico; aceite é do servidor
+ok 330 - regra · históricos: só acréscimo coerente por quem aprova; ninguém cria com histórico; aceite é do servidor
+  ---
+  duration_ms: 1.724964
+  type: 'test'
+  ...
+# Subtest: regra · selos: aprovado, decidido, verificado, encerrado e históricos só mudam por quem aprova
+ok 331 - regra · selos: aprovado, decidido, verificado, encerrado e históricos só mudam por quem aprova
+  ---
+  duration_ms: 9.507866
+  type: 'test'
+  ...
+# Subtest: regra · sessão de agente: encerrada é selada; só o dono agente altera; exclusão é de quem aprova
+ok 332 - regra · sessão de agente: encerrada é selada; só o dono agente altera; exclusão é de quem aprova
+  ---
+  duration_ms: 2.191012
+  type: 'test'
+  ...
+# Subtest: regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+ok 333 - regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+  ---
+  duration_ms: 14.42208
+  type: 'test'
+  ...
+# Subtest: regra · projeto: só o proprietário cria; alterar é da administração; projeto do GitHub só pela sincronização
+ok 334 - regra · projeto: só o proprietário cria; alterar é da administração; projeto do GitHub só pela sincronização
+  ---
+  duration_ms: 2.36188
+  type: 'test'
+  ...
+# Subtest: regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+ok 335 - regra · registros comuns são de quem escreve; "presets" não tem escritor e fica negado
+  ---
+  duration_ms: 2.395442
+  type: 'test'
+  ...
+# Subtest: regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+ok 336 - regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+  ---
+  duration_ms: 7.938148
+  type: 'test'
+  ...
+# Subtest: regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+ok 337 - regra · autoria é do servidor: o valor do cliente é trocado pela conta autenticada
+  ---
+  duration_ms: 3.008049
+  type: 'test'
+  ...
+# Subtest: regra · observador e agente não criam registros comuns, mesmo sem campo de estado
+ok 338 - regra · observador e agente não criam registros comuns, mesmo sem campo de estado
+  ---
+  duration_ms: 0.789643
+  type: 'test'
+  ...
+# Subtest: regra · agente não altera marco, checkpoint, registro de sincronização nem marca sessão como demonstração
+ok 339 - regra · agente não altera marco, checkpoint, registro de sincronização nem marca sessão como demonstração
+  ---
+  duration_ms: 0.702395
+  type: 'test'
+  ...
+# Subtest: regra · eventos não mudam: nenhum campo de um evento é alterável por cliente algum
+ok 340 - regra · eventos não mudam: nenhum campo de um evento é alterável por cliente algum
+  ---
+  duration_ms: 2.028767
+  type: 'test'
+  ...
+# Subtest: regra · campos de autoria alterados isoladamente não são gravados (o valor anterior fica)
+ok 341 - regra · campos de autoria alterados isoladamente não são gravados (o valor anterior fica)
+  ---
+  duration_ms: 0.63974
+  type: 'test'
+  ...
+# Subtest: regra · campo aninhado desconhecido e valor de estado desconhecido são negados também na criação
+ok 342 - regra · campo aninhado desconhecido e valor de estado desconhecido são negados também na criação
+  ---
+  duration_ms: 2.405612
+  type: 'test'
+  ...
+# Subtest: regra · entrada de histórico sem mudança de situação é negada, mesmo a quem aprova
+ok 343 - regra · entrada de histórico sem mudança de situação é negada, mesmo a quem aprova
+  ---
+  duration_ms: 0.376112
+  type: 'test'
+  ...
+# Subtest: golden: o conjunto de casos acompanha o esquema declarado (campo novo exige nova linha revisada)
+ok 344 - golden: o conjunto de casos acompanha o esquema declarado (campo novo exige nova linha revisada)
+  ---
+  duration_ms: 257.764325
+  type: 'test'
+  ...
+# Subtest: golden: cada decisão, por papel, é a fotografia revisada
+ok 345 - golden: cada decisão, por papel, é a fotografia revisada
+  ---
+  duration_ms: 156.540683
+  type: 'test'
+  ...
+# Subtest: invariante ADR: observador nunca escreve, em nenhum campo, transição ou contexto
+ok 346 - invariante ADR: observador nunca escreve, em nenhum campo, transição ou contexto
+  ---
+  duration_ms: 0.220445
+  type: 'test'
+  ...
+# Subtest: invariante ADR: agente só declara eventos e evidências, e só age nas próprias sessões ativas
+ok 347 - invariante ADR: agente só declara eventos e evidências, e só age nas próprias sessões ativas
+  ---
+  duration_ms: 1.177954
+  type: 'test'
+  ...
+# Subtest: invariante ADR: o que já foi aceito (aprovado, decidido, verificado, encerrado) só muda por quem aprova
+ok 348 - invariante ADR: o que já foi aceito (aprovado, decidido, verificado, encerrado) só muda por quem aprova
+  ---
+  duration_ms: 0.933714
+  type: 'test'
+  ...
+# Subtest: invariante ADR: identificador, projeto e campos do servidor não mudam pelo cliente, nem para o proprietário
+ok 349 - invariante ADR: identificador, projeto e campos do servidor não mudam pelo cliente, nem para o proprietário
+  ---
+  duration_ms: 0.758496
+  type: 'test'
+  ...
+# Subtest: invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo cliente nunca tem efeito
+ok 350 - invariante ADR: autoria é do servidor — o valor de carimbo enviado pelo cliente nunca tem efeito
+  ---
+  duration_ms: 1.100726
+  type: 'test'
+  ...
+# Subtest: invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz
+ok 351 - invariante: os papéis são monotônicos — o que um papel menor faz, o maior também faz
+  ---
+  duration_ms: 0.972365
+  type: 'test'
+  ...
+# Subtest: isolamento: sem papel no projeto, todo caso da matriz é 404 (nada vaza) (papéis sem vínculo ao projeto)
+ok 352 - isolamento: sem papel no projeto, todo caso da matriz é 404 (nada vaza) (papéis sem vínculo ao projeto)
+  ---
+  duration_ms: 37.461075
+  type: 'test'
+  ...
+# Subtest: validade estrutural: todo registro sintético da golden (atual e resultante) obedece ao esquema declarado
+ok 353 - validade estrutural: todo registro sintético da golden (atual e resultante) obedece ao esquema declarado
+  ---
+  duration_ms: 141.30109
+  type: 'test'
+  ...
+# Subtest: validade estrutural: o gerador de valores respeita cada tipo declarado (lista, objeto, mapa, valor, enum)
+ok 354 - validade estrutural: o gerador de valores respeita cada tipo declarado (lista, objeto, mapa, valor, enum)
+  ---
+  duration_ms: 0.846697
+  type: 'test'
+  ...
+# (node:413) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: banco íntegro: sem achados, e nada é escrito
+ok 355 - banco íntegro: sem achados, e nada é escrito
+  ---
+  duration_ms: 84.612234
+  type: 'test'
+  ...
+# Subtest: registro fora do esquema, identidade e projeto incoerentes são relatados sem correção
+ok 356 - registro fora do esquema, identidade e projeto incoerentes são relatados sem correção
+  ---
+  duration_ms: 63.814848
+  type: 'test'
+  ...
+# Subtest: banco de versão futura, vazio de esquema ou corrompido: relatório fatal, sem exceção e sem escrita
+ok 357 - banco de versão futura, vazio de esquema ou corrompido: relatório fatal, sem exceção e sem escrita
+  ---
+  duration_ms: 60.293132
+  type: 'test'
+  ...
+# Subtest: banco de versão anterior do esquema (migrações pendentes) é lido sem migrar
+ok 358 - banco de versão anterior do esquema (migrações pendentes) é lido sem migrar
+  ---
+  duration_ms: 111.788285
+  type: 'test'
+  ...
+# Subtest: CLI: verify relata e sai com 1 se houver achados, 0 se íntegro, e não altera o arquivo
+ok 359 - CLI: verify relata e sai com 1 se houver achados, 0 se íntegro, e não altera o arquivo
+  ---
+  duration_ms: 236.216252
+  type: 'test'
+  ...
+# (node:419) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+ok 360 - completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+  ---
+  duration_ms: 1.637342
+  type: 'test'
+  ...
+# Subtest: completude: cada campo de estado lista todas as transições possíveis, uma única vez, inclusive a partir de ausente
+ok 361 - completude: cada campo de estado lista todas as transições possíveis, uma única vez, inclusive a partir de ausente
+  ---
+  duration_ms: 0.917142
+  type: 'test'
+  ...
+# Subtest: completude: a semente e uma importação do GitHub só usam campos e campos aninhados declarados
+ok 362 - completude: a semente e uma importação do GitHub só usam campos e campos aninhados declarados
+  ---
+  duration_ms: 136.162535
+  type: 'test'
+  ...
+# Subtest: Default Deny: coleção, campo e campo aninhado desconhecidos são negados a todos, inclusive ao proprietário
+ok 363 - Default Deny: coleção, campo e campo aninhado desconhecidos são negados a todos, inclusive ao proprietário
+  ---
+  duration_ms: 1.75026
+  type: 'test'
+  ...
+# Subtest: Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração
+ok 364 - Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração
+  ---
+  duration_ms: 52.911138
+  type: 'test'
+  ...
+# Subtest: pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+ok 365 - pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+  ---
+  duration_ms: 13.552261
+  type: 'test'
+  ...
+# Subtest: pares gerados: identificador, campo fixo e campo do servidor nunca mudam pelo cliente
+ok 366 - pares gerados: identificador, campo fixo e campo do servidor nunca mudam pelo cliente
+  ---
+  duration_ms: 13.055386
+  type: 'test'
+  ...
+# Subtest: pares gerados: autoria do servidor descarta o valor enviado pelo cliente
+ok 367 - pares gerados: autoria do servidor descarta o valor enviado pelo cliente
+  ---
+  duration_ms: 0.688758
+  type: 'test'
+  ...
+# Subtest: pares gerados: cada transição de estado, por papel, inclusive na criação
+ok 368 - pares gerados: cada transição de estado, por papel, inclusive na criação
+  ---
+  duration_ms: 27.815923
+  type: 'test'
+  ...
+# Subtest: pares gerados: criação e exclusão por papel
+ok 369 - pares gerados: criação e exclusão por papel
+  ---
+  duration_ms: 1.701196
+  type: 'test'
+  ...
+# Subtest: equivalências: cada mutação aceita como equivalente cumpre a precondição estrutural na tabela vigente
+ok 370 - equivalências: cada mutação aceita como equivalente cumpre a precondição estrutural na tabela vigente
+  ---
+  duration_ms: 5.918065
+  type: 'test'
+  ...
+# Subtest: equivalências: mutações com efeito real nunca recebem justificativa (controles negativos)
+ok 371 - equivalências: mutações com efeito real nunca recebem justificativa (controles negativos)
+  ---
+  duration_ms: 0.238184
+  type: 'test'
+  ...
+# (node:520) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controle: a semente íntegra continua aceita em todas as entradas
+ok 372 - controle: a semente íntegra continua aceita em todas as entradas
+  ---
+  duration_ms: 94.364574
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: enum execution
+ok 373 - I1 restauração por arquivo recusa por inteiro — nodes: enum execution
+  ---
+  duration_ms: 24.134737
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum execution
+ok 374 - I2 migração (prévia e aplicação) recusa e não grava — nodes: enum execution
+  ---
+  duration_ms: 41.194671
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: enum execution
+ok 375 - I3 gravação interna direta é atômica — nodes: enum execution
+  ---
+  duration_ms: 74.243206
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum execution
+ok 376 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum execution
+  ---
+  duration_ms: 59.979792
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: enum review
+ok 377 - I1 restauração por arquivo recusa por inteiro — nodes: enum review
+  ---
+  duration_ms: 11.909271
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum review
+ok 378 - I2 migração (prévia e aplicação) recusa e não grava — nodes: enum review
+  ---
+  duration_ms: 24.494298
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: enum review
+ok 379 - I3 gravação interna direta é atômica — nodes: enum review
+  ---
+  duration_ms: 79.823034
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum review
+ok 380 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum review
+  ---
+  duration_ms: 80.585501
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: enum approval
+ok 381 - I1 restauração por arquivo recusa por inteiro — nodes: enum approval
+  ---
+  duration_ms: 21.302852
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum approval
+ok 382 - I2 migração (prévia e aplicação) recusa e não grava — nodes: enum approval
+  ---
+  duration_ms: 31.708753
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: enum approval
+ok 383 - I3 gravação interna direta é atômica — nodes: enum approval
+  ---
+  duration_ms: 95.248496
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum approval
+ok 384 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum approval
+  ---
+  duration_ms: 54.797281
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: enum requiresReview
+ok 385 - I1 restauração por arquivo recusa por inteiro — nodes: enum requiresReview
+  ---
+  duration_ms: 11.638501
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: enum requiresReview
+ok 386 - I2 migração (prévia e aplicação) recusa e não grava — nodes: enum requiresReview
+  ---
+  duration_ms: 20.159018
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: enum requiresReview
+ok 387 - I3 gravação interna direta é atômica — nodes: enum requiresReview
+  ---
+  duration_ms: 93.408009
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum requiresReview
+ok 388 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: enum requiresReview
+  ---
+  duration_ms: 59.570102
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — decisions: enum status
+ok 389 - I1 restauração por arquivo recusa por inteiro — decisions: enum status
+  ---
+  duration_ms: 10.409818
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — decisions: enum status
+ok 390 - I2 migração (prévia e aplicação) recusa e não grava — decisions: enum status
+  ---
+  duration_ms: 31.471472
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — decisions: enum status
+ok 391 - I3 gravação interna direta é atômica — decisions: enum status
+  ---
+  duration_ms: 93.208699
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: enum status
+ok 392 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: enum status
+  ---
+  duration_ms: 57.150785
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — approvals: enum status
+ok 393 - I1 restauração por arquivo recusa por inteiro — approvals: enum status
+  ---
+  duration_ms: 17.008321
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — approvals: enum status
+ok 394 - I2 migração (prévia e aplicação) recusa e não grava — approvals: enum status
+  ---
+  duration_ms: 26.340179
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — approvals: enum status
+ok 395 - I3 gravação interna direta é atômica — approvals: enum status
+  ---
+  duration_ms: 76.18361
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: enum status
+ok 396 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: enum status
+  ---
+  duration_ms: 68.382062
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — evidence: enum verification
+ok 397 - I1 restauração por arquivo recusa por inteiro — evidence: enum verification
+  ---
+  duration_ms: 15.7447
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — evidence: enum verification
+ok 398 - I2 migração (prévia e aplicação) recusa e não grava — evidence: enum verification
+  ---
+  duration_ms: 29.559969
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — evidence: enum verification
+ok 399 - I3 gravação interna direta é atômica — evidence: enum verification
+  ---
+  duration_ms: 93.077404
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: enum verification
+ok 400 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: enum verification
+  ---
+  duration_ms: 70.511359
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — events: enum nature
+ok 401 - I1 restauração por arquivo recusa por inteiro — events: enum nature
+  ---
+  duration_ms: 16.12113
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — events: enum nature
+ok 402 - I2 migração (prévia e aplicação) recusa e não grava — events: enum nature
+  ---
+  duration_ms: 35.057117
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — events: enum nature
+ok 403 - I3 gravação interna direta é atômica — events: enum nature
+  ---
+  duration_ms: 96.05984
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: enum nature
+ok 404 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: enum nature
+  ---
+  duration_ms: 55.053516
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — milestones: enum approval
+ok 405 - I1 restauração por arquivo recusa por inteiro — milestones: enum approval
+  ---
+  duration_ms: 11.824393
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — milestones: enum approval
+ok 406 - I2 migração (prévia e aplicação) recusa e não grava — milestones: enum approval
+  ---
+  duration_ms: 20.092528
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — milestones: enum approval
+ok 407 - I3 gravação interna direta é atômica — milestones: enum approval
+  ---
+  duration_ms: 67.084742
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: enum approval
+ok 408 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: enum approval
+  ---
+  duration_ms: 48.11862
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — agentRuns: enum state
+ok 409 - I1 restauração por arquivo recusa por inteiro — agentRuns: enum state
+  ---
+  duration_ms: 10.305605
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — agentRuns: enum state
+ok 410 - I2 migração (prévia e aplicação) recusa e não grava — agentRuns: enum state
+  ---
+  duration_ms: 21.220858
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — agentRuns: enum state
+ok 411 - I3 gravação interna direta é atômica — agentRuns: enum state
+  ---
+  duration_ms: 96.601211
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: enum state
+ok 412 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: enum state
+  ---
+  duration_ms: 49.394475
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: campo desconhecido
+ok 413 - I1 restauração por arquivo recusa por inteiro — nodes: campo desconhecido
+  ---
+  duration_ms: 9.433809
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: campo desconhecido
+ok 414 - I2 migração (prévia e aplicação) recusa e não grava — nodes: campo desconhecido
+  ---
+  duration_ms: 18.840411
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: campo desconhecido
+ok 415 - I3 gravação interna direta é atômica — nodes: campo desconhecido
+  ---
+  duration_ms: 78.434792
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: campo desconhecido
+ok 416 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: campo desconhecido
+  ---
+  duration_ms: 52.108062
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: campo desconhecido
+ok 417 - I1 restauração por arquivo recusa por inteiro — docs: campo desconhecido
+  ---
+  duration_ms: 9.650659
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: campo desconhecido
+ok 418 - I2 migração (prévia e aplicação) recusa e não grava — docs: campo desconhecido
+  ---
+  duration_ms: 25.301187
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: campo desconhecido
+ok 419 - I3 gravação interna direta é atômica — docs: campo desconhecido
+  ---
+  duration_ms: 70.431096
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: campo desconhecido
+ok 420 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: campo desconhecido
+  ---
+  duration_ms: 53.504163
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — decisions: campo desconhecido
+ok 421 - I1 restauração por arquivo recusa por inteiro — decisions: campo desconhecido
+  ---
+  duration_ms: 12.125691
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — decisions: campo desconhecido
+ok 422 - I2 migração (prévia e aplicação) recusa e não grava — decisions: campo desconhecido
+  ---
+  duration_ms: 23.832206
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — decisions: campo desconhecido
+ok 423 - I3 gravação interna direta é atômica — decisions: campo desconhecido
+  ---
+  duration_ms: 71.879421
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: campo desconhecido
+ok 424 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — decisions: campo desconhecido
+  ---
+  duration_ms: 49.609848
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — events: campo desconhecido
+ok 425 - I1 restauração por arquivo recusa por inteiro — events: campo desconhecido
+  ---
+  duration_ms: 9.881217
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — events: campo desconhecido
+ok 426 - I2 migração (prévia e aplicação) recusa e não grava — events: campo desconhecido
+  ---
+  duration_ms: 22.009415
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — events: campo desconhecido
+ok 427 - I3 gravação interna direta é atômica — events: campo desconhecido
+  ---
+  duration_ms: 67.982703
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: campo desconhecido
+ok 428 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: campo desconhecido
+  ---
+  duration_ms: 48.116979
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — approvals: campo desconhecido
+ok 429 - I1 restauração por arquivo recusa por inteiro — approvals: campo desconhecido
+  ---
+  duration_ms: 17.11644
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — approvals: campo desconhecido
+ok 430 - I2 migração (prévia e aplicação) recusa e não grava — approvals: campo desconhecido
+  ---
+  duration_ms: 19.259221
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — approvals: campo desconhecido
+ok 431 - I3 gravação interna direta é atômica — approvals: campo desconhecido
+  ---
+  duration_ms: 72.088634
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: campo desconhecido
+ok 432 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: campo desconhecido
+  ---
+  duration_ms: 72.77259
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — evidence: campo desconhecido
+ok 433 - I1 restauração por arquivo recusa por inteiro — evidence: campo desconhecido
+  ---
+  duration_ms: 15.716701
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — evidence: campo desconhecido
+ok 434 - I2 migração (prévia e aplicação) recusa e não grava — evidence: campo desconhecido
+  ---
+  duration_ms: 28.156733
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — evidence: campo desconhecido
+ok 435 - I3 gravação interna direta é atômica — evidence: campo desconhecido
+  ---
+  duration_ms: 77.783058
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: campo desconhecido
+ok 436 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — evidence: campo desconhecido
+  ---
+  duration_ms: 54.710478
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — milestones: campo desconhecido
+ok 437 - I1 restauração por arquivo recusa por inteiro — milestones: campo desconhecido
+  ---
+  duration_ms: 12.719585
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — milestones: campo desconhecido
+ok 438 - I2 migração (prévia e aplicação) recusa e não grava — milestones: campo desconhecido
+  ---
+  duration_ms: 23.575281
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — milestones: campo desconhecido
+ok 439 - I3 gravação interna direta é atômica — milestones: campo desconhecido
+  ---
+  duration_ms: 70.352503
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: campo desconhecido
+ok 440 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — milestones: campo desconhecido
+  ---
+  duration_ms: 68.702091
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — agentRuns: campo desconhecido
+ok 441 - I1 restauração por arquivo recusa por inteiro — agentRuns: campo desconhecido
+  ---
+  duration_ms: 10.045501
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — agentRuns: campo desconhecido
+ok 442 - I2 migração (prévia e aplicação) recusa e não grava — agentRuns: campo desconhecido
+  ---
+  duration_ms: 36.778101
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — agentRuns: campo desconhecido
+ok 443 - I3 gravação interna direta é atômica — agentRuns: campo desconhecido
+  ---
+  duration_ms: 79.259242
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: campo desconhecido
+ok 444 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — agentRuns: campo desconhecido
+  ---
+  duration_ms: 72.714347
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — snapshots: campo desconhecido
+ok 445 - I1 restauração por arquivo recusa por inteiro — snapshots: campo desconhecido
+  ---
+  duration_ms: 11.174043
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — snapshots: campo desconhecido
+ok 446 - I2 migração (prévia e aplicação) recusa e não grava — snapshots: campo desconhecido
+  ---
+  duration_ms: 22.061031
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — snapshots: campo desconhecido
+ok 447 - I3 gravação interna direta é atômica — snapshots: campo desconhecido
+  ---
+  duration_ms: 75.304655
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — links: campo desconhecido
+ok 448 - I1 restauração por arquivo recusa por inteiro — links: campo desconhecido
+  ---
+  duration_ms: 17.232828
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — links: campo desconhecido
+ok 449 - I2 migração (prévia e aplicação) recusa e não grava — links: campo desconhecido
+  ---
+  duration_ms: 44.14149
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — links: campo desconhecido
+ok 450 - I3 gravação interna direta é atômica — links: campo desconhecido
+  ---
+  duration_ms: 82.494479
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — syncRuns: campo desconhecido
+ok 451 - I1 restauração por arquivo recusa por inteiro — syncRuns: campo desconhecido
+  ---
+  duration_ms: 18.752148
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — syncRuns: campo desconhecido
+ok 452 - I2 migração (prévia e aplicação) recusa e não grava — syncRuns: campo desconhecido
+  ---
+  duration_ms: 22.580206
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — syncRuns: campo desconhecido
+ok 453 - I3 gravação interna direta é atômica — syncRuns: campo desconhecido
+  ---
+  duration_ms: 82.280217
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — connections: campo desconhecido
+ok 454 - I1 restauração por arquivo recusa por inteiro — connections: campo desconhecido
+  ---
+  duration_ms: 15.42018
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — connections: campo desconhecido
+ok 455 - I2 migração (prévia e aplicação) recusa e não grava — connections: campo desconhecido
+  ---
+  duration_ms: 30.576068
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — connections: campo desconhecido
+ok 456 - I3 gravação interna direta é atômica — connections: campo desconhecido
+  ---
+  duration_ms: 93.566124
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: chave __proto__ própria
+ok 457 - I1 restauração por arquivo recusa por inteiro — nodes: chave __proto__ própria
+  ---
+  duration_ms: 14.315251
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: chave __proto__ própria
+ok 458 - I2 migração (prévia e aplicação) recusa e não grava — nodes: chave __proto__ própria
+  ---
+  duration_ms: 29.954992
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: chave __proto__ própria
+ok 459 - I3 gravação interna direta é atômica — nodes: chave __proto__ própria
+  ---
+  duration_ms: 78.950579
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: chave __proto__ própria
+ok 460 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: chave __proto__ própria
+  ---
+  duration_ms: 47.183131
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: chave __proto__ própria
+ok 461 - I1 restauração por arquivo recusa por inteiro — docs: chave __proto__ própria
+  ---
+  duration_ms: 9.199748
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: chave __proto__ própria
+ok 462 - I2 migração (prévia e aplicação) recusa e não grava — docs: chave __proto__ própria
+  ---
+  duration_ms: 20.217574
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: chave __proto__ própria
+ok 463 - I3 gravação interna direta é atômica — docs: chave __proto__ própria
+  ---
+  duration_ms: 64.6238
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: chave __proto__ própria
+ok 464 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: chave __proto__ própria
+  ---
+  duration_ms: 46.94256
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: aninhado criteria[].oculto
+ok 465 - I1 restauração por arquivo recusa por inteiro — nodes: aninhado criteria[].oculto
+  ---
+  duration_ms: 14.630456
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado criteria[].oculto
+ok 466 - I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado criteria[].oculto
+  ---
+  duration_ms: 26.921388
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: aninhado criteria[].oculto
+ok 467 - I3 gravação interna direta é atômica — nodes: aninhado criteria[].oculto
+  ---
+  duration_ms: 74.384632
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado criteria[].oculto
+ok 468 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado criteria[].oculto
+  ---
+  duration_ms: 48.382772
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: aninhado blocked.zzz
+ok 469 - I1 restauração por arquivo recusa por inteiro — nodes: aninhado blocked.zzz
+  ---
+  duration_ms: 10.865697
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado blocked.zzz
+ok 470 - I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado blocked.zzz
+  ---
+  duration_ms: 25.950227
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: aninhado blocked.zzz
+ok 471 - I3 gravação interna direta é atômica — nodes: aninhado blocked.zzz
+  ---
+  duration_ms: 93.115957
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado blocked.zzz
+ok 472 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado blocked.zzz
+  ---
+  duration_ms: 64.778938
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: aninhado external.zzz
+ok 473 - I1 restauração por arquivo recusa por inteiro — nodes: aninhado external.zzz
+  ---
+  duration_ms: 14.74652
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado external.zzz
+ok 474 - I2 migração (prévia e aplicação) recusa e não grava — nodes: aninhado external.zzz
+  ---
+  duration_ms: 26.868995
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: aninhado external.zzz
+ok 475 - I3 gravação interna direta é atômica — nodes: aninhado external.zzz
+  ---
+  duration_ms: 79.36553
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado external.zzz
+ok 476 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: aninhado external.zzz
+  ---
+  duration_ms: 46.804548
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — approvals: aninhado history[].x
+ok 477 - I1 restauração por arquivo recusa por inteiro — approvals: aninhado history[].x
+  ---
+  duration_ms: 9.747674
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — approvals: aninhado history[].x
+ok 478 - I2 migração (prévia e aplicação) recusa e não grava — approvals: aninhado history[].x
+  ---
+  duration_ms: 20.02257
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — approvals: aninhado history[].x
+ok 479 - I3 gravação interna direta é atômica — approvals: aninhado history[].x
+  ---
+  duration_ms: 67.011378
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: aninhado history[].x
+ok 480 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — approvals: aninhado history[].x
+  ---
+  duration_ms: 56.364673
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: aninhado revisions[].x
+ok 481 - I1 restauração por arquivo recusa por inteiro — docs: aninhado revisions[].x
+  ---
+  duration_ms: 9.808508
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: aninhado revisions[].x
+ok 482 - I2 migração (prévia e aplicação) recusa e não grava — docs: aninhado revisions[].x
+  ---
+  duration_ms: 21.136667
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: aninhado revisions[].x
+ok 483 - I3 gravação interna direta é atômica — docs: aninhado revisions[].x
+  ---
+  duration_ms: 84.018552
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: aninhado revisions[].x
+ok 484 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: aninhado revisions[].x
+  ---
+  duration_ms: 50.824007
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: tipo título lista
+ok 485 - I1 restauração por arquivo recusa por inteiro — docs: tipo título lista
+  ---
+  duration_ms: 11.772548
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: tipo título lista
+ok 486 - I2 migração (prévia e aplicação) recusa e não grava — docs: tipo título lista
+  ---
+  duration_ms: 23.276555
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: tipo título lista
+ok 487 - I3 gravação interna direta é atômica — docs: tipo título lista
+  ---
+  duration_ms: 61.867394
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo título lista
+ok 488 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo título lista
+  ---
+  duration_ms: 54.142596
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: tipo criteria texto
+ok 489 - I1 restauração por arquivo recusa por inteiro — nodes: tipo criteria texto
+  ---
+  duration_ms: 9.089868
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo criteria texto
+ok 490 - I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo criteria texto
+  ---
+  duration_ms: 20.921425
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: tipo criteria texto
+ok 491 - I3 gravação interna direta é atômica — nodes: tipo criteria texto
+  ---
+  duration_ms: 61.898067
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo criteria texto
+ok 492 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo criteria texto
+  ---
+  duration_ms: 46.573263
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: tipo blocked escalar
+ok 493 - I1 restauração por arquivo recusa por inteiro — nodes: tipo blocked escalar
+  ---
+  duration_ms: 9.331457
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo blocked escalar
+ok 494 - I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo blocked escalar
+  ---
+  duration_ms: 19.27557
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: tipo blocked escalar
+ok 495 - I3 gravação interna direta é atômica — nodes: tipo blocked escalar
+  ---
+  duration_ms: 74.947778
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo blocked escalar
+ok 496 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo blocked escalar
+  ---
+  duration_ms: 58.961031
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — nodes: tipo labels mapa
+ok 497 - I1 restauração por arquivo recusa por inteiro — nodes: tipo labels mapa
+  ---
+  duration_ms: 13.482842
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo labels mapa
+ok 498 - I2 migração (prévia e aplicação) recusa e não grava — nodes: tipo labels mapa
+  ---
+  duration_ms: 23.96744
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — nodes: tipo labels mapa
+ok 499 - I3 gravação interna direta é atômica — nodes: tipo labels mapa
+  ---
+  duration_ms: 68.331399
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo labels mapa
+ok 500 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — nodes: tipo labels mapa
+  ---
+  duration_ms: 67.311762
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — docs: tipo nodes escalar
+ok 501 - I1 restauração por arquivo recusa por inteiro — docs: tipo nodes escalar
+  ---
+  duration_ms: 13.771426
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — docs: tipo nodes escalar
+ok 502 - I2 migração (prévia e aplicação) recusa e não grava — docs: tipo nodes escalar
+  ---
+  duration_ms: 20.87678
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — docs: tipo nodes escalar
+ok 503 - I3 gravação interna direta é atômica — docs: tipo nodes escalar
+  ---
+  duration_ms: 64.704626
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo nodes escalar
+ok 504 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — docs: tipo nodes escalar
+  ---
+  duration_ms: 46.680023
+  type: 'test'
+  ...
+# Subtest: I1 restauração por arquivo recusa por inteiro — events: tipo escalar com objeto
+ok 505 - I1 restauração por arquivo recusa por inteiro — events: tipo escalar com objeto
+  ---
+  duration_ms: 9.94551
+  type: 'test'
+  ...
+# Subtest: I2 migração (prévia e aplicação) recusa e não grava — events: tipo escalar com objeto
+ok 506 - I2 migração (prévia e aplicação) recusa e não grava — events: tipo escalar com objeto
+  ---
+  duration_ms: 19.534631
+  type: 'test'
+  ...
+# Subtest: I3 gravação interna direta é atômica — events: tipo escalar com objeto
+ok 507 - I3 gravação interna direta é atômica — events: tipo escalar com objeto
+  ---
+  duration_ms: 67.98567
+  type: 'test'
+  ...
+# Subtest: I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: tipo escalar com objeto
+ok 508 - I4 sincronização com autoridade do servidor recusa e mantém a revisão — events: tipo escalar com objeto
+  ---
+  duration_ms: 74.733105
+  type: 'test'
+  ...
+# Subtest: I4 atualização com autoridade do servidor também respeita enum e campos declarados
+ok 509 - I4 atualização com autoridade do servidor também respeita enum e campos declarados
+  ---
+  duration_ms: 55.698737
+  type: 'test'
+  ...
+# Subtest: isolamento: registro de outro projeto, referência pendente e projeto ausente do arquivo
+ok 510 - isolamento: registro de outro projeto, referência pendente e projeto ausente do arquivo
+  ---
+  duration_ms: 60.096439
+  type: 'test'
+  ...
+# Subtest: HTTP: POST /replace e /migration/apply com arquivo malformado recusam com 4xx e preservam o estado
+ok 511 - HTTP: POST /replace e /migration/apply com arquivo malformado recusam com 4xx e preservam o estado
+  ---
+  duration_ms: 100.22893
+  type: 'test'
+  ...
+# Subtest: I5 arquivo de banco corrompido ou de esquema mais novo é recusado e o banco atual fica intacto
+ok 512 - I5 arquivo de banco corrompido ou de esquema mais novo é recusado e o banco atual fica intacto
+  ---
+  duration_ms: 48.018121
+  type: 'test'
+  ...
+# Subtest: I6 migrações de esquema do banco não reescrevem registros
+ok 513 - I6 migrações de esquema do banco não reescrevem registros
+  ---
+  duration_ms: 56.719742
+  type: 'test'
+  ...
+# (node:563) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: política nova: o COLABORADOR é proibido de rebaixar importada → declarada (e observador e agente também)
+ok 514 - política nova: o COLABORADOR é proibido de rebaixar importada → declarada (e observador e agente também)
+  ---
+  duration_ms: 2.30156
+  type: 'test'
+  ...
+# Subtest: política nova: proprietário e administração (papéis com autoridade de aprovação) PODEM rebaixar importada → declarada, preservando a proveniência
+ok 515 - política nova: proprietário e administração (papéis com autoridade de aprovação) PODEM rebaixar importada → declarada, preservando a proveniência
+  ---
+  duration_ms: 0.79845
+  type: 'test'
+  ...
+# Subtest: política nova: declarada → importada continua sendo só do servidor, e o restante da regra não muda
+ok 516 - política nova: declarada → importada continua sendo só do servidor, e o restante da regra não muda
+  ---
+  duration_ms: 0.437921
+  type: 'test'
+  ...
+# Subtest: proveniência e histórico preservados: origem fixa, selo de origem mantido e mudança registrada com a conta
+ok 517 - proveniência e histórico preservados: origem fixa, selo de origem mantido e mudança registrada com a conta
+  ---
+  duration_ms: 78.378799
+  type: 'test'
+  ...
+# Subtest: evidência da política anterior: o teste original do Codex continua verdadeiro sob a política v0.4 e o arquivo está inalterado
+ok 518 - evidência da política anterior: o teste original do Codex continua verdadeiro sob a política v0.4 e o arquivo está inalterado
+  ---
+  duration_ms: 221.286763
+  type: 'test'
+  ...
+# (node:659) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: E3 · o repositório recusa escrita sem verificador e sem autoridade do servidor
+ok 519 - E3 · o repositório recusa escrita sem verificador e sem autoridade do servidor
+  ---
+  duration_ms: 75.345423
+  type: 'test'
+  ...
+# Subtest: E3 · o verificador ignora a origem informada: nenhuma origem dispensa a tabela
+ok 520 - E3 · o verificador ignora a origem informada: nenhuma origem dispensa a tabela
+  ---
+  duration_ms: 2.399309
+  type: 'test'
+  ...
+# Subtest: E3 · origem e autoridade enviadas no corpo da requisição são ignoradas
+ok 521 - E3 · origem e autoridade enviadas no corpo da requisição são ignoradas
+  ---
+  duration_ms: 95.220502
+  type: 'test'
+  ...
+# Subtest: E3 · a reaplicação de um conflito usa a autorização atual de quem pediu
+ok 522 - E3 · a reaplicação de um conflito usa a autorização atual de quem pediu
+  ---
+  duration_ms: 145.998886
+  type: 'test'
+  ...
+# Subtest: E3 · operações internas do servidor seguem funcionando e ficam registradas com a origem interna
+ok 523 - E3 · operações internas do servidor seguem funcionando e ficam registradas com a origem interna
+  ---
+  duration_ms: 95.811125
+  type: 'test'
+  ...
+# Subtest: E3 · inventário: só código interno usa a autoridade do servidor
+ok 524 - E3 · inventário: só código interno usa a autoridade do servidor
+  ---
+  duration_ms: 12.514619
+  type: 'test'
+  ...
+1..524
+# tests 531
+# suites 1
+# pass 531
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19468.242184
+exit=0

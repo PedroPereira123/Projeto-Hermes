@@ -2,6 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {temporaryRepository, client, node} from './helpers/v04.mjs'
+import {SERVER_AUTHORITY} from '../server/persistence/repository.mjs'
 import {diffStates, mergeRecord} from '../dist/domain/changes.mjs'
 import {decideApproval} from '../dist/domain/ops.mjs'
 import {seed} from '../dist/model.mjs'
@@ -52,10 +53,10 @@ test('um conflito pode ser descartado ou reaplicado sobre a versão atual', asyn
   a.send(s => { node(s, 'atlas-6').priority = 4 })
   b.send(s => { node(s, 'atlas-6').priority = 2 })
   const [conflict] = repo.listConflicts({projects: ['atlas']})
-  assert.equal(repo.resolveConflict(conflict.id, 'reapply', {userId: null}).status, 'applied')
+  assert.equal(repo.resolveConflict(conflict.id, 'reapply', {userId: null, authority: SERVER_AUTHORITY}).status, 'applied')
   assert.equal(node(repo.loadState().state, 'atlas-6').priority, 2)
   assert.deepEqual(repo.listConflicts({projects: ['atlas']}), [])
-  assert.throws(() => repo.resolveConflict(conflict.id, 'discard', {userId: null}))
+  assert.throws(() => repo.resolveConflict(conflict.id, 'discard', {userId: null, authority: SERVER_AUTHORITY}))
 })
 
 test('aceite não se aplica a um trabalho que mudou em paralelo (campos acoplados)', async t => {

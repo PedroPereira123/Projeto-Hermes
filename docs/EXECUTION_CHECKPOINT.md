@@ -1,5 +1,17 @@
 # Checkpoint de execução · v0.5 em preparação (B0 documental)
 
+## Estado do B1 da v0.5 (atualizado em 2026-12-01, após a auditoria independente)
+
+- **Branch/PR:** `feature/v0.5-agent-integration`, PR #13 (aberto, sem merge). Auditoria independente do Codex em `audit/v0.5-g1-core` (`78c3238`), parecer **NÃO APTO para G1 parcial: núcleo** (lacunas de evidência A-02, A-03, A-04; nenhuma vulnerabilidade confirmada).
+- **Remediação dirigida concluída:** versão final candidata do código `2f329bf`; relatório com rastreabilidade A-01 a A-04 em `docs/evidence/remediation-v05-b1/RELATORIO_REMEDIACAO.md`. Resultados: `npm test` 518/518; navegador 37/37; smoke aprovado; testes do Codex 12/12; campanha de 2.787 mutações sem sobreviventes (169 equivalentes, 2 equivalências da auditoria refutadas).
+- **Segunda remediação (CI Windows, verificação de bancos):** código `9d92271`; `docs/evidence/remediation-v05-b1-ci/RELATORIO_CI_E_INTEGRIDADE.md`. `npm test` 523/523; Windows do CI verde. Decisão pendente: `imported → declared` (`IMPACTO_imported-declared.md`).
+- **Terceira rodada:** código final `9e8bc18`; `docs/evidence/remediation-v05-b1-policy/RELATORIO.md`. `npm test` 531/531; campanha 2.788 sem sobreviventes. Política `imported → declared` (DA-V05-B1-01) aplicada e **condicionada à revisão do Codex**; golden corrigida (seis casos estruturais da reauditoria).
+- **Remediação final F-01/F-02:** código `a6206a2`; `verify` agora inspeciona cópia isolada (o original nunca é aberto), esquema incompleto vira relatório, `restore` recusa cópia inutilizável. `npm test` 547/547. Handoff: `vault/09 - Handoffs/HANDOFF_REAUDIT_F01_F02_V05_B1.md`.
+- **Próximo passo:** reauditoria dirigida do Codex (`vault/09 - Handoffs/HANDOFF_REAUDIT_V05_B1.md`). Checkpoint detalhado: `vault/10 - Checkpoints/CHECKPOINT_V05_B1.md`.
+- **Não feito, de propósito:** merge, B2, credenciais reais, declaração de G1 integral. REM-004 segue aberto.
+- **Atenção ao retomar:** mutações só em cópia isolada (`docs/evidence/remediation-v05-b1/executar-lote.sh`); o executor reescreve a tabela de permissões.
+- Os trechos abaixo sobre "B1 não iniciado" são do B0 (branch de especificação) e ficam como histórico.
+
 ## Situação da v0.5
 
 - **Branch:** `docs/v0.5-especificacao` (a partir de `9d497f2`). B0 executado em 2026-12-01: especificação auditada, ADRs, parecer, testes de viabilidade e notas de substituição.
@@ -33,3 +45,6 @@
 O histórico da v0.2.1 está em V021_RELEASE_REPORT.md e V021_BACKLOG.md. O da v0.3 está no vault: relatório, testes, plano de integração e checkpoint.
 
 Credenciais ficam só no `.env` (ignorado). Nunca ler, imprimir ou versionar. Para testes reais: `node --env-file=.env <script>`, somente com autorização.
+
+- **Encerramento SQLite (F-01a/F-01b/F-02a):** política DA-V05-B1-02 (só banco parado/backup autocontido); `verify`/`restore` recusam fonte com WAL/journal; restauração instala a cópia validada (SHA-256); `npm test` 558/558, navegador 37/37, smoke. 3 testes do Codex substituídos por decisão (variantes no teste novo). Handoff: `vault/09 - Handoffs/HANDOFF_FINAL_F01A_F01B_F02A_V05_B1.md`. Relatório: `docs/evidence/remediation-v05-b1-sqlite-escopo/RELATORIO_ESCOPO_SQLITE.md`.
+- **Correção do CI 46796138330 (Windows):** `restoreDatabase` não manipula mais auxiliares do destino; destino dependente de WAL/journal é recusado; falha de instalação preserva o destino. `npm test` 560/560.

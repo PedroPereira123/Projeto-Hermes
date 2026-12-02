@@ -2,7 +2,10 @@
 id: ADR-V05-002
 title: "Integração de agentes: gestor local, API interna e adaptador MCP stdio"
 type: architectural-decision
-status: proposed
+status: accepted
+previous_status: proposed
+accepted_at: 2026-12-01
+accepted_by: proprietário (merge do PR #12, gate G0, commit 7d3bc86)
 related_documents: [ADR-V05-001, PRD-V05, AGENT-INT-ARCH, SPIKES-V05, HANDOFF-V05]
 authors: [claude]
 created: 2026-12-01
@@ -56,3 +59,10 @@ created: 2026-12-01
 - Claude Code 2.1.308 reconheceu a configuração stdio; a conexão real ficou pendente de aprovação interativa e de autenticação do CLI pelo proprietário.
 
 **Substitui:** a "conversa de desenho pausada sobre MCP" do `docs/HANDOFF_V03.md` e o item "Servidor MCP somente leitura primeiro" do HANDOFF_V05, que passa a ser a fase de leitura do B3.
+
+## Histórico de estado
+
+| Data | Estado | Registro |
+|---|---|---|
+| 2026-12-01 | proposed | Registrado pelo B0 (PR #12) |
+| 2026-12-01 | accepted | Aceito pelo proprietário com o merge do PR #12 (G0, `7d3bc86`); CI pós-merge 6/6. Texto da decisão inalterado. A consolidação do transporte stdio continua condicionada à homologação real do Claude Code no B3, como diz a própria decisão. |

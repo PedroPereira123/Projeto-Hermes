@@ -1,0 +1,90 @@
+{
+  "policy": {
+    "changed": [
+      {
+        "id": "evidence.estado:verification:imported>declared@base",
+        "role": "collaborator",
+        "before": "A",
+        "after": "N"
+      }
+    ],
+    "shapes": {}
+  },
+  "rewrite": {
+    "changed": [],
+    "shapes": {
+      "nodes": 32,
+      "docs": 4,
+      "decisions": 4,
+      "approvals": 4,
+      "snapshots": 4,
+      "connections": 2
+    }
+  },
+  "expectations": 6680,
+  "structuralIssuesBefore": [
+    [
+      "nodes.campo:external@base",
+      "next",
+      "external.ownedFields"
+    ],
+    [
+      "nodes.campo:external@base",
+      "next",
+      "external.previousIdentities"
+    ],
+    [
+      "nodes.limpar:external@base",
+      "current",
+      "external.ownedFields"
+    ],
+    [
+      "nodes.limpar:external@base",
+      "current",
+      "external.previousIdentities"
+    ],
+    [
+      "nodes.campo:external@github",
+      "next",
+      "external.ownedFields"
+    ],
+    [
+      "nodes.campo:external@github",
+      "next",
+      "external.previousIdentities"
+    ],
+    [
+      "nodes.limpar:external@github",
+      "current",
+      "external.ownedFields"
+    ],
+    [
+      "nodes.limpar:external@github",
+      "current",
+      "external.previousIdentities"
+    ],
+    [
+      "snapshots.campo:nodes@base",
+      "next",
+      "nodes[].blocked"
+    ],
+    [
+      "snapshots.campo:nodes@base",
+      "next",
+      "nodes[].criteria"
+    ],
+    [
+      "snapshots.limpar:nodes@base",
+      "current",
+      "nodes[].blocked"
+    ],
+    [
+      "snapshots.limpar:nodes@base",
+      "current",
+      "nodes[].criteria"
+    ]
+  ],
+  "structuralIssuesAfter": [],
+  "full": 2788,
+  "partial": 605
+}

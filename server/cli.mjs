@@ -5,10 +5,11 @@ import {existsSync} from 'node:fs'
 import {openRepository, restoreDatabase} from './persistence/repository.mjs'
 import {createAuth} from './auth/auth.mjs'
 import {dataDirectory} from './data-dir.mjs'
+import {inspectDatabase, formatReport} from './persistence/inspect.mjs'
 
 const [command, argument] = process.argv.slice(2)
 const database = path.join(dataDirectory(process.env), 'hermes.db')
-const usage = 'Uso: npm run hermes -- backup | restore <cópia.db> | reset-password <usuário>\nPare o servidor antes de restaurar.'
+const usage = 'Uso: npm run hermes -- backup | verify [arquivo.db] | restore <cópia.db> | reset-password <usuário>\nverify e restore só aceitam banco parado ou cópia autocontida (sem WAL/journal); verify não migra nem corrige.\nPare o servidor antes de verificar o banco em uso ou de restaurar.'
 
 try {
   if (command === 'backup') {
@@ -16,9 +17,23 @@ try {
     const repo = openRepository(database)
     console.log('Cópia verificada em ' + repo.backup('manual'))
     repo.close()
+  } else if (command === 'verify') {
+    // Somente leitura, com o servidor PARADO: sem argumento, o banco de dados; recusa fonte com WAL/journal com conteúdo.
+    const report = inspectDatabase(argument ? path.resolve(argument) : database)
+    console.log(formatReport(report))
+    if (!report.ok) process.exitCode = 1
   } else if (command === 'restore' && argument) {
-    const {previous} = restoreDatabase(path.resolve(argument), database)
-    console.log('Banco restaurado.' + (previous ? ' O anterior foi guardado em ' + previous : ''))
+    // A cópia inspecionada é a instalada (ver restoreDatabase). Falha de estrutura, versão, integridade, isolamento ou
+    // dependência de WAL RECUSA a restauração com o diagnóstico; achados de conteúdo são só um aviso (nada é corrigido).
+    let result
+    try { result = restoreDatabase(path.resolve(argument), database) } catch (error) {
+      if (!error.report) throw error
+      console.log('Restauração recusada; o banco atual não foi alterado.\n' + formatReport(error.report))
+      process.exitCode = 1
+      throw Object.assign(error, {reported: true})
+    }
+    if (!result.report.ok) console.log('Atenção: a cópia tem achados de verificação (nada foi corrigido):\n' + formatReport(result.report))
+    console.log('Banco restaurado.' + (result.previous ? ' O anterior foi guardado em ' + result.previous : ''))
   } else if (command === 'reset-password' && argument) {
     // A senha vem do ambiente ou da entrada padrão, nunca de um argumento que fique no histórico.
     let password = process.env.HERMES_NEW_PASSWORD
@@ -36,6 +51,6 @@ try {
     process.exitCode = 1
   }
 } catch (error) {
-  console.error('Falha: ' + error.message)
+  if (!error.reported) console.error('Falha: ' + error.message)
   process.exitCode = 1
 }

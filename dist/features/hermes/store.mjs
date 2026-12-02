@@ -71,8 +71,8 @@ export function createRemoteStore({request, getState, setState, notify = () => {
       for (const [id, version] of changed) if (version === null) delete versions[id]; else versions[id] = version
       base = sending.snapshot
       const pendingNow = diffStates(base, getState(), versions).length > 0
-      // Houve gravação alheia, ou a resposta anterior se perdeu: o estado completo é relido.
-      if (json.status === 'duplicate' || json.revision > revision + 1) {
+      // Houve gravação alheia, a resposta anterior se perdeu ou o servidor carimbou a autoria: o estado completo é relido.
+      if (json.status === 'duplicate' || json.reload || json.revision > revision + 1) {
         revision = json.revision
         if (!pendingNow) await load()
       } else revision = json.revision

@@ -1,0 +1,4 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+min:evidence.verification:imported>declared	transicao-indevida	MORTA	E1-matriz+golden-campo-papel	1	evidence.verification imported → declared passa a quem escreve	regra · evidência: declarar é de quem escreve e do agente; verificar é de quem aprova; importar é do servidor | golden: cada decisão, por papel, é a fotografia revisada
+fp-trava-campo:nodes:githubItem:update:@ownedFields	campo-papel	MORTA	E1-matriz	1	trava nodes:githubItem:update deixa de proteger @ownedFields	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+fp:snapshots.nodes:collaborator	campo-papel	EQUIVALENTE		12	collaborator perde snapshots.nodes	

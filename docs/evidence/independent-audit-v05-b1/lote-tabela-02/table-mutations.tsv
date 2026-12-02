@@ -1,0 +1,41 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+rm:dependencies.updatedAt	remocao-linha	MORTA	gerados	2	remove a linha de dependencies.updatedAt	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:dependencies.checkedAt	remocao-linha	MORTA	gerados	1	remove a linha de dependencies.checkedAt	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm-trava:dependencies:githubDependency:create+update+delete	remocao-selo	MORTA	E1-matriz	2	remove a trava githubDependency (create, update, delete) de dependencies	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+agente:dependencies.create	ampliacao-agente	MORTA	E1-matriz	3	agente ganha create em dependencies	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário | regra · observador e agente não criam registros comuns, mesmo sem campo de estado
+obs:dependencies.create	ampliacao-observador	MORTA	E1-matriz	2	observador ganha create em dependencies	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário | regra · observador e agente não criam registros comuns, mesmo sem campo de estado
+agente:dependencies.delete	ampliacao-agente	MORTA	E1-matriz	2	agente ganha delete em dependencies	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+obs:dependencies.delete	ampliacao-observador	MORTA	E1-matriz	3	observador ganha delete em dependencies	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.from	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.from (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+abre:dependencies.to	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.to (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+abre:dependencies.source	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.source (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+abre:dependencies.p	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.p (key) passa a quem escreve	regra · identificadores e origem não mudam; campos e coleções desconhecidos são negados
+abre:dependencies.external	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.external (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.resolution	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.resolution (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.resolved	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.resolved (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.title	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.title (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.url	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.url (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.state	servidor-para-cliente	MORTA	E1-matriz	5	dependencies.state (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.stateReason	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.stateReason (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.updatedAt	servidor-para-cliente	MORTA	E1-matriz	2	dependencies.updatedAt (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre:dependencies.checkedAt	servidor-para-cliente	MORTA	E1-matriz	4	dependencies.checkedAt (server) passa a quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+abre-trava:dependencies:githubDependency:create+update+delete	remocao-selo	MORTA	E1-matriz	3	trava githubDependency de dependencies passa a aceitar quem escreve	regra · GitHub é a autoridade dos seus dados, inclusive para o proprietário
+rm:connections.id	remocao-linha	MORTA	gerados	2	remove a linha de connections.id	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.p	remocao-linha	MORTA	gerados	2	remove a linha de connections.p	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.provider	remocao-linha	MORTA	gerados	3	remove a linha de connections.provider	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.mode	remocao-linha	MORTA	gerados	3	remove a linha de connections.mode	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.status	remocao-linha	MORTA	gerados	2	remove a linha de connections.status	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.externalProjectId	remocao-linha	MORTA	gerados	2	remove a linha de connections.externalProjectId	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.scope	remocao-linha	MORTA	gerados	2	remove a linha de connections.scope	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.mapping	remocao-linha	MORTA	gerados	2	remove a linha de connections.mapping	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.available	remocao-linha	MORTA	gerados	2	remove a linha de connections.available	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.counts	remocao-linha	MORTA	gerados	2	remove a linha de connections.counts	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.errors	remocao-linha	MORTA	gerados	2	remove a linha de connections.errors	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.failure	remocao-linha	MORTA	gerados	2	remove a linha de connections.failure	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.lastAttempt	remocao-linha	MORTA	gerados	2	remove a linha de connections.lastAttempt	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.lastObservedAt	remocao-linha	MORTA	gerados	1	remove a linha de connections.lastObservedAt	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.lastSuccess	remocao-linha	MORTA	gerados	2	remove a linha de connections.lastSuccess	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+rm:connections.projectClosed	remocao-linha	MORTA	gerados	1	remove a linha de connections.projectClosed	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+abre:connections.id	servidor-para-cliente	MORTA	gerados	1	connections.id (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.p	servidor-para-cliente	MORTA	gerados	0	connections.p (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista
+abre:connections.provider	servidor-para-cliente	MORTA	gerados	0	connections.provider (server) passa a quem escreve	pares gerados: cada campo comum, por papel, permitido só a quem a tabela lista

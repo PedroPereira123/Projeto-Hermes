@@ -1,0 +1,116 @@
+{
+ "total": 697,
+ "byStatus": {
+  "MORTA": 654,
+  "EQUIVALENTE": 43
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 111
+  },
+  "remocao-selo": {
+   "MORTA": 8,
+   "EQUIVALENTE": 1
+  },
+  "ampliacao-observador": {
+   "MORTA": 7
+  },
+  "servidor-para-cliente": {
+   "MORTA": 28,
+   "EQUIVALENTE": 1
+  },
+  "papel-minimo": {
+   "MORTA": 2
+  },
+  "ampliacao-agente": {
+   "MORTA": 9,
+   "EQUIVALENTE": 1
+  },
+  "transicao-indevida": {
+   "MORTA": 30,
+   "EQUIVALENTE": 1
+  },
+  "autoria": {
+   "MORTA": 6
+  },
+  "campo-papel": {
+   "MORTA": 446,
+   "EQUIVALENTE": 37
+  },
+  "origem": {
+   "MORTA": 1
+  },
+  "historico": {
+   "MORTA": 1
+  },
+  "completude": {
+   "MORTA": 1
+  },
+  "papel": {
+   "EQUIVALENTE": 1
+  },
+  "selo": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "EQUIVALENTE": 1
+  },
+  "condicao": {
+   "MORTA": 3
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 58,
+  "E1Matriz": 402,
+  "ambos": 70,
+  "outros": 124
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "min:decisions.status:Rejeitada>Substituída": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "agente:syncRuns.campos": "A trava always de syncRuns exige quem aprova para qualquer alteração.",
+  "abre:connections.create": "A trava always e os campos do servidor continuam negando a criação.",
+  "abre-trava:connections:always:create+update+delete": "Idem: criação e exclusão sem papéis e campos do servidor continuam negando.",
+  "fp-trava:projects:githubProject:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava-campo:projects:githubProject:update:origin": "campo-ja-negado: projects.origin é 'fixed': nenhum papel o altera pelo cliente",
+  "fp-trava:projects:githubProject:create+delete:collaborator": "base-domina: collaborator: criação: o papel não consta de create; exclusão: o papel não consta de delete",
+  "fp-trava:nodes:githubItem:create+delete:agent": "base-domina: agent: criação: o papel não consta de create; exclusão: o papel não consta de delete",
+  "fp:decisions.status:Aprovada>Proposta:observer": "trava-domina: a trava decisionDecided vale quando status = Aprovada e exige owner+admin: observer é negado antes e depois",
+  "fp:decisions.status:Aprovada>Em análise:collaborator": "trava-domina: a trava decisionDecided vale quando status = Aprovada e exige owner+admin: collaborator é negado antes e depois",
+  "fp:decisions.status:Aprovada>Substituída:agent": "trava-domina: a trava decisionDecided vale quando status = Aprovada e exige owner+admin: agent é negado antes e depois",
+  "fp:decisions.status:Rejeitada>Proposta:observer": "trava-domina: a trava decisionDecided vale quando status = Rejeitada e exige owner+admin: observer é negado antes e depois",
+  "fp:decisions.status:Rejeitada>Em análise:collaborator": "trava-domina: a trava decisionDecided vale quando status = Rejeitada e exige owner+admin: collaborator é negado antes e depois",
+  "fp:decisions.status:Rejeitada>Substituída:agent": "trava-domina: a trava decisionDecided vale quando status = Rejeitada e exige owner+admin: agent é negado antes e depois",
+  "fp:decisions.status:Substituída>Proposta:observer": "trava-domina: a trava decisionDecided vale quando status = Substituída e exige owner+admin: observer é negado antes e depois",
+  "fp:decisions.status:Substituída>Em análise:collaborator": "trava-domina: a trava decisionDecided vale quando status = Substituída e exige owner+admin: collaborator é negado antes e depois",
+  "fp:decisions.status:Substituída>Rejeitada:agent": "trava-domina: a trava decisionDecided vale quando status = Substituída e exige owner+admin: agent é negado antes e depois",
+  "fp:evidence.verification:verified>imported:agent": "trava-domina: a trava evidenceVerified vale quando verification = verified e exige owner+admin: agent é negado antes e depois",
+  "fp-trava:evidence:evidenceVerified:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava-campo:evidence:evidenceVerified:update:verification": "transicao-ja-restrita: as transições de evidence.verification a partir de verified só admitem papéis que a trava também admite (owner+admin)",
+  "fp-trava:evidence:evidenceVerified:delete:observer": "base-domina: observer: exclusão: o papel não consta de delete",
+  "fp-trava:milestones:githubMilestone:update:agent": "base-domina: agent: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:milestones:githubMilestone:create+delete:collaborator": "base-domina: collaborator: criação de githubMilestone exige campo só do servidor; exclusão: o papel não consta de delete",
+  "fp:agentRuns.state:finished>started:agent": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: agent é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp-trava:agentRuns:runOfAnotherAgent:update:admin": "condicao-nao-vale: a condição runOfAnotherAgent só vale para o papel agent",
+  "fp:snapshots.label:collaborator": "trava-domina: a trava always cobre snapshots.label e exige owner+admin: collaborator é negado antes e depois",
+  "fp:snapshots.kind:agent": "trava-domina: a trava always cobre snapshots.kind e exige owner+admin: agent é negado antes e depois",
+  "fp:snapshots.metrics:observer": "trava-domina: a trava always cobre snapshots.metrics e exige owner+admin: observer é negado antes e depois",
+  "fp:snapshots.nodes:collaborator": "trava-domina: a trava always cobre snapshots.nodes e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.at:collaborator": "trava-domina: a trava always cobre syncRuns.at e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.added:agent": "trava-domina: a trava always cobre syncRuns.added e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.updated:observer": "trava-domina: a trava always cobre syncRuns.updated e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.redacted:collaborator": "trava-domina: a trava always cobre syncRuns.redacted e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.changes:agent": "trava-domina: a trava always cobre syncRuns.changes e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.changed:observer": "trava-domina: a trava always cobre syncRuns.changed e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.summary:collaborator": "trava-domina: a trava always cobre syncRuns.summary e exige owner+admin: collaborator é negado antes e depois",
+  "fp:connections.create:owner": "trava-domina: a trava always (create) exige ninguém e nega owner antes da lista",
+  "fp:connections.create:agent": "trava-domina: a trava always (create) exige ninguém e nega agent antes da lista",
+  "fp:connections.delete:observer": "trava-domina: a trava always (delete) exige ninguém e nega observer antes da lista",
+  "fp-trava:connections:always:create+update+delete:collaborator": "base-domina: collaborator: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "codigo:15:papel": "A tabela já restringe a criação de projetos ao proprietário (projects.create).",
+  "codigo:23:servidor": "Sem o desvio, identificador e campo fixo caem em \"Campo sem regra\" e continuam negados."
+ }
+}

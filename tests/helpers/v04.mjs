@@ -2,7 +2,7 @@
 import {mkdtemp, rm} from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import {openRepository} from '../../server/persistence/repository.mjs'
+import {openRepository, SERVER_AUTHORITY} from '../../server/persistence/repository.mjs'
 import {diffStates} from '../../dist/domain/changes.mjs'
 import {seed} from '../../dist/model.mjs'
 
@@ -15,7 +15,8 @@ export async function temporaryRepository(t, {seeded = true, now} = {}) {
   return {repo, file, directory}
 }
 
-// Um cliente lê o estado, altera uma cópia e envia a diferença, como a interface faz.
+// Um cliente lê o estado, altera uma cópia e envia a diferença, como a interface faz. Testa a mecânica do
+// repositório (concorrência, conflitos), não a autorização: grava com a autoridade do servidor, salvo "authorize".
 export function client(repo, {userId = null, origin = 'ui'} = {}) {
   let loaded = repo.loadState()
   let count = 0
@@ -26,7 +27,7 @@ export function client(repo, {userId = null, origin = 'ui'} = {}) {
     send(change, extra = {}) {
       const next = structuredClone(loaded.state)
       change(next)
-      return repo.applyChanges({opId: 'op-' + userId + '-' + (++count) + '-' + Math.random(), epoch: loaded.epoch, ops: diffStates(loaded.state, next, loaded.versions), userId, origin, ...extra})
+      return repo.applyChanges({opId: 'op-' + userId + '-' + (++count) + '-' + Math.random(), epoch: loaded.epoch, ops: diffStates(loaded.state, next, loaded.versions), userId, origin, ...(extra.authorize ? {} : {authority: SERVER_AUTHORITY}), ...extra})
     }
   }
   return self

@@ -24,8 +24,9 @@ export function createHermes(config, {provider, now = Date.now}) {
   const bridge = createHub(repo, {now})
 
   const identify = req => auth.authenticate(sessionToken(req))
-  const principal = user => ({userId: user.id, kind: user.kind, isOwner: user.isOwner})
-  const authorizer = user => authorizeChange(principal(user), project => auth.roleOf(user, project), 'ui')
+  // A identidade e o nome vêm da conta autenticada; o servidor os usa como autoria dos atos (R-03).
+  const principal = user => ({userId: user.id, kind: user.kind, isOwner: user.isOwner, name: user.displayName || user.username})
+  const authorizer = user => authorizeChange(principal(user), project => auth.roleOf(user, project), {now})
   const role = (user, project) => {
     const found = auth.roleOf(user, project)
     if (!found) throw fail(404, 'not_found', 'Projeto inexistente.')

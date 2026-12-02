@@ -1,0 +1,20 @@
+✔ equivalências: cada mutação aceita como equivalente cumpre a precondição estrutural na tabela vigente (6.964408ms)
+✔ equivalências: mutações com efeito real nunca recebem justificativa (controles negativos) (0.354142ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.780454
+✔ I5 arquivo de banco corrompido ou de esquema mais novo é recusado e o banco atual fica intacto (88.646384ms)
+✔ I6 migrações de esquema do banco não reescrevem registros (196.148029ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 430.221478

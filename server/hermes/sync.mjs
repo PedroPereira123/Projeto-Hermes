@@ -5,6 +5,7 @@ import {importCiResults} from '../../dist/domain/ops.mjs'
 import {diffStates} from '../../dist/domain/changes.mjs'
 import {demoSnapshot} from '../../dist/data/github-demo.mjs'
 import {restrictRepositories} from '../github/provider.mjs'
+import {SERVER_AUTHORITY} from '../persistence/repository.mjs'
 
 const fail = (status, code, message) => Object.assign(Error(message), {status, code})
 
@@ -37,7 +38,7 @@ export function createSyncService({repo, provider, config, now = Date.now}) {
     const next = withSyncTimes(structuredClone(loaded.state), projects[0]), result = mutate(next)
     const ops = diffStates(loaded.state, next, loaded.versions)
     if (ops.every(isSyncBookkeeping)) return {...result, revision: loaded.revision, written: false}
-    const applied = repo.applyChanges({opId: 'sync-' + randomUUID(), epoch, ops, userId, origin: 'github-sync'})
+    const applied = repo.applyChanges({opId: 'sync-' + randomUUID(), epoch, ops, userId, origin: 'github-sync', authority: SERVER_AUTHORITY})
     if (applied.status !== 'applied') throw fail(409, 'sync_rejected', applied.message || 'A sincronização conflitou com o estado atual.')
     return {...result, revision: applied.revision, written: true}
   }

@@ -1,0 +1,2 @@
+exit=0
+server e dist da cópia idênticos ao commit e15b7a0

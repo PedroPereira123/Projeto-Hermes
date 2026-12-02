@@ -1,0 +1,4 @@
+(node:6404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Navegador: associação, links, histórico, exportação, diffs, aprovação, recarga, troca de projeto, tema e menu móvel verificados.
+exit=0

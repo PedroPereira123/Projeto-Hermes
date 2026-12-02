@@ -1,0 +1,114 @@
+{
+ "total": 697,
+ "byStatus": {
+  "MORTA": 659,
+  "EQUIVALENTE": 38
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 111
+  },
+  "ampliacao-agente": {
+   "MORTA": 11,
+   "EQUIVALENTE": 1
+  },
+  "ampliacao-observador": {
+   "MORTA": 11,
+   "EQUIVALENTE": 1
+  },
+  "papel-minimo": {
+   "MORTA": 3
+  },
+  "servidor-para-cliente": {
+   "MORTA": 25
+  },
+  "remocao-selo": {
+   "MORTA": 8,
+   "EQUIVALENTE": 1
+  },
+  "transicao-indevida": {
+   "MORTA": 29,
+   "EQUIVALENTE": 1
+  },
+  "autoria": {
+   "MORTA": 3
+  },
+  "campo-papel": {
+   "MORTA": 449,
+   "EQUIVALENTE": 34
+  },
+  "origem": {
+   "MORTA": 1
+  },
+  "historico": {
+   "MORTA": 1
+  },
+  "completude": {
+   "MORTA": 1
+  },
+  "transicao": {
+   "MORTA": 1
+  },
+  "papel": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "MORTA": 1
+  },
+  "condicao": {
+   "MORTA": 2
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 56,
+  "E1Matriz": 405,
+  "ambos": 68,
+  "outros": 130
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "min:decisions.status:Rejeitada>Aprovada": "A trava decisionDecided sela o campo status de decisão decidida para quem aprova.",
+  "obs:syncRuns.campos": "A trava always de syncRuns exige quem aprova para qualquer alteração.",
+  "rm-trava:connections:always:create+update+delete": "Conexões têm criação e exclusão sem papéis e todos os campos do servidor: a trava é redundante.",
+  "agente:connections.delete": "A trava always (exclusão) continua negando.",
+  "fp-trava:projects:githubProject:update:collaborator": "base-domina: collaborator: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:nodes:githubItem:create+delete:observer": "base-domina: observer: criação: o papel não consta de create; exclusão: o papel não consta de delete",
+  "fp-trava:approvals:approvalClosed:update:agent": "base-domina: agent: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp:decisions.status:Aprovada>Proposta:collaborator": "trava-domina: a trava decisionDecided vale quando status = Aprovada e exige owner+admin: collaborator é negado antes e depois",
+  "fp:decisions.status:Aprovada>Rejeitada:agent": "trava-domina: a trava decisionDecided vale quando status = Aprovada e exige owner+admin: agent é negado antes e depois",
+  "fp:decisions.status:Aprovada>Substituída:observer": "trava-domina: a trava decisionDecided vale quando status = Aprovada e exige owner+admin: observer é negado antes e depois",
+  "fp:decisions.status:Rejeitada>Proposta:collaborator": "trava-domina: a trava decisionDecided vale quando status = Rejeitada e exige owner+admin: collaborator é negado antes e depois",
+  "fp:decisions.status:Rejeitada>Aprovada:agent": "trava-domina: a trava decisionDecided vale quando status = Rejeitada e exige owner+admin: agent é negado antes e depois",
+  "fp:decisions.status:Rejeitada>Substituída:observer": "trava-domina: a trava decisionDecided vale quando status = Rejeitada e exige owner+admin: observer é negado antes e depois",
+  "fp:decisions.status:Substituída>Proposta:collaborator": "trava-domina: a trava decisionDecided vale quando status = Substituída e exige owner+admin: collaborator é negado antes e depois",
+  "fp:decisions.status:Substituída>Aprovada:agent": "trava-domina: a trava decisionDecided vale quando status = Substituída e exige owner+admin: agent é negado antes e depois",
+  "fp:decisions.status:Substituída>Rejeitada:observer": "trava-domina: a trava decisionDecided vale quando status = Substituída e exige owner+admin: observer é negado antes e depois",
+  "fp-trava:decisions:decisionDecided:update:agent": "base-domina: agent: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp:evidence.verification:verified>declared:agent": "trava-domina: a trava evidenceVerified vale quando verification = verified e exige owner+admin: agent é negado antes e depois",
+  "fp:evidence.verification:verified>imported:observer": "trava-domina: a trava evidenceVerified vale quando verification = verified e exige owner+admin: observer é negado antes e depois",
+  "fp-trava:milestones:githubMilestone:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp:agentRuns.state:finished>started:observer": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: observer é negado antes e depois",
+  "fp:agentRuns.state:finished>interrupted:collaborator": "trava-domina: a trava runClosed vale quando state = finished e exige owner+admin: collaborator é negado antes e depois",
+  "fp-trava:agentRuns:runOfAnotherAgent:update:owner": "condicao-nao-vale: a condição runOfAnotherAgent só vale para o papel agent",
+  "fp:snapshots.date:agent": "trava-domina: a trava always cobre snapshots.date e exige owner+admin: agent é negado antes e depois",
+  "fp:snapshots.kind:observer": "trava-domina: a trava always cobre snapshots.kind e exige owner+admin: observer é negado antes e depois",
+  "fp:snapshots.metrics:collaborator": "trava-domina: a trava always cobre snapshots.metrics e exige owner+admin: collaborator é negado antes e depois",
+  "fp-trava:snapshots:always:update:agent": "base-domina: agent: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp:syncRuns.complete:agent": "trava-domina: a trava always cobre syncRuns.complete e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.added:observer": "trava-domina: a trava always cobre syncRuns.added e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.updated:collaborator": "trava-domina: a trava always cobre syncRuns.updated e exige owner+admin: collaborator é negado antes e depois",
+  "fp:syncRuns.errors:agent": "trava-domina: a trava always cobre syncRuns.errors e exige owner+admin: agent é negado antes e depois",
+  "fp:syncRuns.changes:observer": "trava-domina: a trava always cobre syncRuns.changes e exige owner+admin: observer é negado antes e depois",
+  "fp:syncRuns.changed:collaborator": "trava-domina: a trava always cobre syncRuns.changed e exige owner+admin: collaborator é negado antes e depois",
+  "fp-trava:syncRuns:always:update:agent": "base-domina: agent: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:dependencies:githubDependency:create+update+delete:agent": "base-domina: agent: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete",
+  "fp:connections.create:observer": "trava-domina: a trava always (create) exige ninguém e nega observer antes da lista",
+  "fp:connections.delete:collaborator": "trava-domina: a trava always (delete) exige ninguém e nega collaborator antes da lista",
+  "fp-trava:connections:always:create+update+delete:admin": "base-domina: admin: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete"
+ }
+}

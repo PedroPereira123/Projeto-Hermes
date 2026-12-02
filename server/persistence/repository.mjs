@@ -1,10 +1,12 @@
 // Repositório do estado operacional. É o único módulo que conhece o SQL das coleções.
 import {DatabaseSync} from 'node:sqlite'
-import {mkdirSync, copyFileSync, existsSync, rmSync} from 'node:fs'
+import {mkdirSync, copyFileSync, existsSync, readFileSync, renameSync, rmSync, statSync} from 'node:fs'
 import path from 'node:path'
-import {randomUUID, randomBytes} from 'node:crypto'
+import {randomUUID, randomBytes, createHash} from 'node:crypto'
+import {examineDatabase} from './inspect.mjs'
 import {COLLECTIONS, APPEND_ONLY, PREPENDED, keyOf, recordId, flatten, mergeRecord, same} from '../../dist/domain/changes.mjs'
 import {validate} from '../../dist/domain/validate.mjs'
+import {schemaIssues} from '../../dist/domain/schema.mjs'
 import {assertRecord, VERSION} from '../../dist/domain/store.mjs'
 import {MIGRATIONS, SCHEMA_VERSION, RECORD_COLLECTIONS, REFERENCES, table} from './schema.mjs'
 
@@ -16,6 +18,10 @@ const stamp = () => new Date().toISOString().replace(/[:.]/g, '-') + '-' + rando
 const newEpoch = () => Date.now().toString(36) + '-' + randomBytes(6).toString('hex')
 class Rejected extends Error {}
 
+// Autoridade interna do servidor (sincronização, importação, restauração). Um símbolo só alcançável por
+// código que importa este módulo: nenhum corpo de requisição, rota ou texto o reproduz (E3, DA-03).
+export const SERVER_AUTHORITY = Symbol('hermes-server-authority')
+
 function verifyFile(file) {
   const db = new DatabaseSync(file, {readOnly: true})
   try {
@@ -25,17 +31,40 @@ function verifyFile(file) {
   } finally { db.close() }
 }
 
-// Uso com o servidor parado. O banco substituído é guardado antes.
-export function restoreDatabase(backupFile, databaseFile) {
-  verifyFile(backupFile)
-  let previous = null
-  if (existsSync(databaseFile)) {
-    previous = databaseFile + '.antes-da-restauracao-' + stamp()
-    copyFileSync(databaseFile, previous)
+// Uso com o servidor parado (DA-V05-B1-02). Aceita só cópia autocontida (sem WAL/journal com conteúdo) e só substitui um
+// destino também autocontido: se o destino depende de `-wal`/`-journal` com conteúdo, a restauração é RECUSADA (nada é
+// removido nem reescrito). A ausência de auxiliares NÃO prova que o servidor está parado: a precondição é do operador.
+// A cópia que foi INSPECIONADA é a instalada (SHA-256 conferido); o arquivo é preparado ao lado do destino e renomeado.
+// Qualquer falha antes ou durante a renomeação deixa o destino como estava (e remove o que foi criado aqui).
+export function restoreDatabase(backupFile, databaseFile, options = {}) {
+  const {report, snapshot} = examineDatabase(backupFile, options)
+  if (!snapshot) throw Object.assign(Error('Cópia não utilizável (' + report.kind + '): ' + report.fatal), {report})
+  let staged = null, previous = null, installed = false
+  try {
+    const digest = file => createHash('sha256').update(readFileSync(file)).digest('hex')
+    for (const suffix of ['-wal', '-journal']) {
+      let size = 0
+      try { size = statSync(databaseFile + suffix).size } catch (error) { if (error.code !== 'ENOENT') size = -1 }
+      if (size !== 0) throw Object.assign(Error(`O banco de destino depende de ${path.basename(databaseFile) + suffix}${size > 0 ? ` (${size} bytes)` : ''}: restauração recusada, nada foi alterado. Pare o servidor e feche o banco antes de restaurar.`), {destinationDependent: true})
+    }
+    if (digest(snapshot.copy) !== snapshot.sha256) throw Error('A cópia inspecionada mudou antes da instalação; restauração recusada.')
+    mkdirSync(path.dirname(databaseFile), {recursive: true})
+    staged = databaseFile + '.restaurando-' + randomBytes(4).toString('hex')
+    copyFileSync(snapshot.copy, staged)
+    if (digest(staged) !== snapshot.sha256) throw Error('O arquivo preparado difere da cópia validada; restauração recusada.')
+    if (existsSync(databaseFile)) {
+      previous = databaseFile + '.antes-da-restauracao-' + stamp()
+      copyFileSync(databaseFile, previous)
+    }
+    renameSync(staged, databaseFile)
+    installed = true
+    staged = null
+    return {previous, report}
+  } finally {
+    if (staged) try { rmSync(staged, {force: true}) } catch {}
+    if (!installed && previous) try { rmSync(previous, {force: true}) } catch {}
+    snapshot.discard()
   }
-  for (const suffix of ['-wal', '-shm']) rmSync(databaseFile + suffix, {force: true})
-  copyFileSync(backupFile, databaseFile)
-  return {previous}
 }
 
 export function openRepository(file, {now = Date.now} = {}) {
@@ -145,8 +174,12 @@ export function openRepository(file, {now = Date.now} = {}) {
     const names = Object.keys((op.type === 'create' ? op.record : op.fields) || {})
     if (names.some(name => ['__proto__', 'constructor', 'prototype'].includes(name))) bad('Nome de campo não permitido.')
   }
-  function checkRecord(op, record) {
+  // "fields" restringe a conferência estrutural aos campos que a operação toca (um registro antigo e já gravado
+  // não impede uma alteração em outro campo); na criação confere o registro inteiro.
+  function checkRecord(op, record, fields) {
     try { assertRecord(record) } catch (error) { throw new Rejected(error.message) }
+    const [issue] = schemaIssues(op.collection, fields ? Object.fromEntries(fields.filter(f => f in record).map(f => [f, record[f]])) : record)
+    if (issue) throw new Rejected('Registro inválido: ' + issue.message)
     const base = keyOf(op.collection, record)
     if (op.key !== base && !(op.key.startsWith(base + '#') && /^\d+$/.test(op.key.slice(base.length + 1)))) throw new Rejected('O identificador de um registro não muda.')
     const owner = op.collection === 'projects' ? record.id : record.p
@@ -160,10 +193,19 @@ export function openRepository(file, {now = Date.now} = {}) {
     return [...new Set(rows.flatMap(row => JSON.parse(row.fields)))]
   }
 
-  // authorize(op, registroAtual, registroResultante) lança para negar. Roda dentro da transação.
-  function applyChanges({opId, epoch, ops, userId = null, origin = 'ui', authorize, after}) {
+  // authorize(op, registroAtual, registroResultante) lança para negar e devolve o registro a gravar (com a autoria
+  // definida pelo servidor). Roda dentro da transação. Sem verificador, só a autoridade interna do servidor grava.
+  function applyChanges({opId, epoch, ops, userId = null, origin = 'ui', authorize, authority, after}) {
+    if (typeof authorize !== 'function' && authority !== SERVER_AUTHORITY) throw Error('Alteração sem autorização: informe o verificador ou a autoridade do servidor.')
     if (typeof opId !== 'string' || !opId || opId.length > 200 || !Array.isArray(ops) || ops.length > MAX_OPS) return {status: 'invalid', message: 'Envio malformado.'}
-    let conflicts = []
+    let conflicts = [], stamped = false
+    // O registro gravado é o que o verificador devolve; diferente do enviado = o servidor carimbou a autoria.
+    const decide = (op, current, record) => {
+      const decided = authorize?.(op, current, record)
+      if (!decided || !record) return record
+      if (!same(decided, record)) stamped = true
+      return decided
+    }
     try {
       return transaction(() => {
         const seen = one('SELECT revision, user_id FROM operations WHERE op_id = ?', opId)
@@ -184,25 +226,29 @@ export function openRepository(file, {now = Date.now} = {}) {
           const entry = {userId, origin, opId, project: op.project, collection: op.collection, key: op.key}
           if (op.type === 'create') {
             checkRecord(op, op.record)
-            authorize?.(op, current, op.record)
+            const record = decide(op, current, op.record)
             if (current) {
-              if (same(current, op.record)) continue
+              if (same(current, record)) continue
               conflicts.push({op, reason: 'já existe', fields: Object.keys(op.record).filter(f => !same(current[f], op.record[f])), details: name => ({base: undefined, theirs: current[name], mine: op.record[name]})})
               continue
             }
             const version = lastVersion(op.collection, op.project, op.key) + 1
-            write(op.collection, op.project, op.key, op.record, version, userId, false)
-            log({...entry, prev: 0, next: version, kind: 'create', fields: Object.keys(op.record)})
+            write(op.collection, op.project, op.key, record, version, userId, false)
+            log({...entry, prev: 0, next: version, kind: 'create', fields: Object.keys(record)})
             versions[id] = version
           } else if (op.type === 'update') {
             if (!current) {
-              authorize?.(op, null, null)
+              decide(op, null, null)
               conflicts.push({op, reason: 'excluído', fields: Object.keys(op.fields), details: name => ({base: op.fields[name].before, theirs: undefined, mine: op.fields[name].after})})
               continue
             }
             const merged = mergeRecord(op.collection, current, op.fields, row.version === op.base ? [] : concurrentFields(op, current))
-            checkRecord(op, merged.record)
-            authorize?.(op, current, merged.record)
+            checkRecord(op, merged.record, Object.keys(op.fields))
+            const record = decide(op, current, merged.record)
+            if (record !== merged.record) {
+              merged.record = record
+              merged.changed = [...new Set([...Object.keys(current), ...Object.keys(record)])].filter(f => !same(current[f], record[f]))
+            }
             if (merged.conflicts.length) {
               conflicts.push({op, reason: 'campo alterado em paralelo', fields: merged.conflicts, details: name => ({base: op.fields[name].before, theirs: current[name], mine: op.fields[name].after})})
               continue
@@ -213,7 +259,7 @@ export function openRepository(file, {now = Date.now} = {}) {
             log({...entry, prev: row.version, next: version, kind: 'update', fields: merged.changed})
             versions[id] = version
           } else {
-            authorize?.(op, current, null)
+            decide(op, current, null)
             if (!current) continue
             if (row.version !== op.base) {
               conflicts.push({op, reason: 'alterado antes da exclusão', fields: ['*'], details: () => ({base: op.record, theirs: current, mine: undefined})})
@@ -230,7 +276,7 @@ export function openRepository(file, {now = Date.now} = {}) {
         const revision = bumpRevision()
         run('INSERT INTO operations (op_id, user_id, at, revision) VALUES (?, ?, ?, ?)', opId, userId, at(), revision)
         after?.()
-        return {status: 'applied', revision, versions}
+        return {status: 'applied', revision, versions, ...(stamped ? {reload: true} : {})}
       })
     } catch (error) {
       if (conflicts.length && error instanceof Rejected) return recordConflicts({opId, epoch, ops, userId, origin}, conflicts)
@@ -259,7 +305,7 @@ export function openRepository(file, {now = Date.now} = {}) {
   }
 
   // "discard" mantém o que está no servidor; "reapply" refaz o envio inteiro sobre as versões atuais.
-  function resolveConflict(id, choice, {userId = null, authorize} = {}) {
+  function resolveConflict(id, choice, {userId = null, authorize, authority} = {}) {
     const found = conflictRequest(id)
     if (!found || found.status !== 'open') throw Object.assign(Error('Conflito inexistente ou já resolvido.'), {status: 404})
     if (!['discard', 'reapply'].includes(choice)) throw Object.assign(Error('Resolução inválida.'), {status: 400})
@@ -278,10 +324,16 @@ export function openRepository(file, {now = Date.now} = {}) {
         ops.push({...op, base: row.version, fields: Object.fromEntries(Object.entries(op.fields).map(([name, change]) => [name, {before: current[name], after: change.after}]))})
       }
     }
-    return applyChanges({opId: 'resolve-' + randomUUID(), epoch, ops, userId, origin: 'conflict-resolution', authorize, after: () => close('reapplied')})
+    return applyChanges({opId: 'resolve-' + randomUUID(), epoch, ops, userId, origin: 'conflict-resolution', authorize, authority, after: () => close('reapplied')})
   }
 
+  // Última barreira de toda gravação em bloco (restauração, importação, semente): o esquema declarado vale
+  // mesmo para quem chega com a autoridade do servidor. Lança dentro da transação, que desfaz tudo (A-02).
   function insertRecords(items, {userId, origin, opId}) {
+    for (const {collection, record} of items) {
+      const [issue] = schemaIssues(collection, record)
+      if (issue) throw Object.assign(Error('Registro inválido em ' + collection + ': ' + issue.message), {status: 422, code: 'invalid_state'})
+    }
     for (const {collection, project, key, record} of items) {
       const version = lastVersion(collection, project, key) + 1
       write(collection, project, key, record, version, userId, false)

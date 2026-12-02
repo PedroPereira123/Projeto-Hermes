@@ -2,7 +2,10 @@
 id: ADR-V05-004
 title: "Fontes de verdade: documentação formal, memória operacional e núcleo"
 type: architectural-decision
-status: proposed
+status: accepted
+previous_status: proposed
+accepted_at: 2026-12-01
+accepted_by: proprietário (merge do PR #12, gate G0, commit 7d3bc86)
 supersedes_in_part: [ADR-LOCAL-FIRST-001]
 related_documents: [ADR-LOCAL-FIRST-001, STRATEGIC-POLICY, PRD-V05, AGENT-INT-ARCH]
 authors: [claude]
@@ -49,3 +52,10 @@ created: 2026-12-01
 | `docs/HANDOFF_V03.md`, seções "Contrato do provedor Notion" e "Estratégia sugerida" | superadas; preservadas como histórico |
 | `server/notion/provider.mjs` (`RealNotionProvider`, `syncDocument`) | contrato obsoleto; o mock fica como demonstração até a remoção, no B4 |
 | DATA_MODEL ("Notion (memória estratégica)") e ROADMAP (linhas 6, 9 e 21) | redação atualizada no B0 |
+
+## Histórico de estado
+
+| Data | Estado | Registro |
+|---|---|---|
+| 2026-12-01 | proposed | Registrado pelo B0 (PR #12) |
+| 2026-12-01 | accepted | Aceito pelo proprietário com o merge do PR #12 (G0, `7d3bc86`); CI pós-merge 6/6. Texto da decisão inalterado. |

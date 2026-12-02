@@ -1,0 +1,26 @@
+{
+ "total": 4,
+ "byStatus": {
+  "EQUIVALENTE": 2,
+  "MORTA": 2
+ },
+ "byKind": {
+  "campo-papel": {
+   "EQUIVALENTE": 2,
+   "MORTA": 2
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 0,
+  "E1Matriz": 0,
+  "ambos": 0,
+  "outros": 2
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp:approvals.history:historico:observer": "historico-exige-transicao: observer não consta de nenhuma transição de approvals.status; sem mudar status não há entrada de histórico válida",
+  "fp-trava:connections:always:create+update+delete:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale); exclusão: o papel não consta de delete"
+ }
+}

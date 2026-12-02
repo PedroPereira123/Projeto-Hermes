@@ -3,11 +3,22 @@ import {createHash} from 'node:crypto'
 import {createStore, VERSION} from '../../dist/domain/store.mjs'
 import {COLLECTIONS, flatten, recordId} from '../../dist/domain/changes.mjs'
 import {validate} from '../../dist/domain/validate.mjs'
+import {schemaIssues} from '../../dist/domain/schema.mjs'
 import {seed} from '../../dist/model.mjs'
 import {REFERENCES, RECORD_COLLECTIONS} from './schema.mjs'
 
 const LIMIT = 20 * 1024 * 1024
 const digest = text => createHash('sha256').update(String(text)).digest('hex')
+const invalid = message => Object.assign(Error(message), {status: 422, code: 'invalid_backup'})
+
+// Validade estrutural (A-02): enum, campo, aninhado e tipo conforme o esquema declarado. É integridade, não
+// permissão: vale para qualquer arquivo importado, inclusive o do proprietário. Um registro inválido recusa o arquivo.
+export function assertStructure(state) {
+  for (const collection of COLLECTIONS) for (const record of state[collection]) {
+    const [issue] = schemaIssues(collection, record)
+    if (issue) throw invalid('Registro inválido em ' + collection + (record?.id ? ' "' + record.id + '"' : '') + ': ' + issue.message)
+  }
+}
 
 // A leitura reaproveita a da interface: migra versões antigas, recusa o que é inseguro ou inconsistente.
 function parse(text) {
@@ -16,9 +27,13 @@ function parse(text) {
   try { data = JSON.parse(text) } catch { throw Error('O conteúdo não é um JSON válido.') }
   const isBackup = data?.format === 'atlas-backup'
   if (!isBackup && (data?.format || !Array.isArray(data?.nodes))) throw Error('O conteúdo não é um backup nem um estado do Atlas.')
-  const state = createStore({getItem: () => null, setItem() {}, removeItem() {}}, seed).importBackup(isBackup ? text : JSON.stringify({format: 'atlas-backup', state: data}))
+  let state
+  try { state = createStore({getItem: () => null, setItem() {}, removeItem() {}}, seed).importBackup(isBackup ? text : JSON.stringify({format: 'atlas-backup', state: data})) }
+  // Forma fora do esperado (por exemplo uma lista onde o modelo espera texto) derruba o leitor com TypeError: vira recusa, nunca erro interno.
+  catch (error) { throw error.status ? error : invalid(error.message) }
   for (const collection of COLLECTIONS) state[collection] ??= []
   if (!state.projects.length) throw Error('O estado não contém projetos.')
+  assertStructure(state)
   return {state, source: isBackup ? 'backup' : 'estado'}
 }
 

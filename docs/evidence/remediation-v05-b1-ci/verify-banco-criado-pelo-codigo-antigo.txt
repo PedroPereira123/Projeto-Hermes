@@ -1,0 +1,7 @@
+Banco: /tmp/ci/velho.db
+Esquema: 4 (atual 4)
+Registros: projects 4, nodes 56, docs 96, decisions 14, events 52, approvals 6, dependencies 7, evidence 19, integrations 8, milestones 4, agentRuns 8, snapshots 4, links 4
+- [enum] nodes/atlas-1 execution: Valor fora do domínio (nodes.execution)
+- [unknown] docs/atlas-doc0 campoLegado: Campo não declarado (docs.campoLegado)
+Nota: Nada foi corrigido. Corrija na origem (restaure uma cópia anterior ou importe de novo) e verifique outra vez.
+Resultado: com achados (somente leitura; nada foi alterado).

@@ -1,5 +1,10 @@
-// Autorização por projeto e preservação da autoridade externa. Decidido no servidor, registro a registro.
+// Autorização Default Deny (ADR-V05-001): interpreta a tabela única de server/auth/permission-table.mjs.
+// Decidido no servidor, registro a registro, dentro da transação. O que a tabela não lista é negado.
+// A origem informada pelo chamador não dispensa nada: a autoridade interna do servidor não passa por aqui
+// (ver repository.SERVER_AUTHORITY). Devolve o registro a gravar, com a autoria definida pelo servidor.
 import {same} from '../../dist/domain/changes.mjs'
+import {SCHEMA, undeclaredPaths} from '../../dist/domain/schema.mjs'
+import {PERMISSIONS, AUTHORSHIP} from './permission-table.mjs'
 
 const denied = message => Object.assign(Error(message), {status: 403, code: 'forbidden'})
 const hidden = () => Object.assign(Error('Projeto inexistente.'), {status: 404, code: 'not_found'})
@@ -9,109 +14,146 @@ export const canApprove = role => ['owner', 'admin'].includes(role)
 export const canManage = canApprove
 export const canExport = role => ['owner', 'admin', 'collaborator', 'observer'].includes(role)
 
-const moved = (current, next, field) => !same(current?.[field], next?.[field])
-const becomes = (current, next, field, values) => values.includes(next?.[field]) && moved(current, next, field)
-
+const APPROVER_MESSAGE = 'Aprovar, decidir, verificar ou alterar o que já foi aceito exige papel de administrador ou proprietário.'
 const OPEN = ['Aguardando aprovação', 'Revisão solicitada']
 const DECIDED = ['Aprovada', 'Rejeitada', 'Substituída']
-// Conteúdo sobre o qual o aceite, a decisão ou a verificação foram dados.
-const SEALED = {
-  approvals: {when: current => !OPEN.includes(current.status), fields: ['title', 'proposal', 'justification', 'alternatives', 'consequences', 'kind', 'node', 'decision', 'reason', 'history', 'evidenceIds', 'docs']},
-  decisions: {when: current => DECIDED.includes(current.status), fields: ['title', 'status', 'why', 'context', 'problem', 'alternatives', 'rejected', 'risks', 'consequence', 'node', 'doc', 'approver', 'effective', 'replaces']},
-  evidence: {when: current => current.verification === 'verified', fields: ['title', 'ref', 'type', 'node', 'criterion', 'doc', 'verification', 'verifiedBy', 'verifiedAt']},
-  // REM-010: registros históricos. "fields: null" sela todos os campos; excluir já exigia aprovação.
-  snapshots: {when: () => true, fields: null},
-  agentRuns: {when: current => current.state !== 'started' || !!current.end, fields: null},
-  // IND-V04-003: registro das execuções de sincronização; a interface só acrescenta (verificação simulada).
-  syncRuns: {when: () => true, fields: null}
-}
-// IND-V04-002: entradas de histórico registram decisões e aceites. Só a decisão de quem aprova (ou a
-// sincronização do servidor, que não passa por aqui) as acrescenta; ninguém cria um registro com elas prontas.
-const HISTORY_OF_ACTS = {approvals: 'history', nodes: 'acceptanceHistory'}
-const writesHistory = (collection, current, next) => {
-  const field = HISTORY_OF_ACTS[collection]
-  return !!field && (current ? moved(current, next, field) : !!next[field]?.length)
-}
-const sealedChange = (sealed, current, next) => (sealed.fields || Object.keys({...current, ...next})).some(field => moved(current, next, field))
-const startsWith = (list, prefix) => prefix.every((entry, i) => same(entry, list?.[i]))
-
-// Vale para qualquer papel: registros de decisão não somem e os históricos só crescem.
-function guardHistory(op, current, next) {
-  if (!current) return
-  if (!next && ['approvals', 'decisions'].includes(op.collection)) throw denied('Solicitações e decisões não são excluídas: registre uma nova.')
-  for (const field of ['history', 'acceptanceHistory']) if (next && current[field]?.length && !startsWith(next[field], current[field])) throw denied('O histórico de um registro só aceita acréscimos.')
-}
-
-// Atos de aceite, decisão e verificação.
-function requiresApproval(collection, current, next) {
-  // Excluir o que sustenta aceite, planejamento ou histórico também é um ato de quem aprova.
-  if (!next) return ['nodes', 'snapshots', 'milestones', 'agentRuns', 'syncRuns'].includes(collection) || (collection === 'evidence' && current?.verification === 'verified')
-  const sealed = SEALED[collection]
-  if (current && sealed?.when(current) && sealedChange(sealed, current, next)) return true
-  if (writesHistory(collection, current, next)) return true
-  if (collection === 'approvals') return current ? moved(current, next, 'status') : !['Aguardando aprovação'].includes(next.status)
-  if (collection === 'decisions') return becomes(current, next, 'status', ['Aprovada', 'Rejeitada', 'Substituída']) || (!!next.approver && moved(current, next, 'approver'))
-  if (collection === 'nodes') return becomes(current, next, 'approval', ['approved', 'rejected']) || becomes(current, next, 'review', ['approved']) ||
-    // Retirar uma exigência de aceite conclui o trabalho sem aceite. IND-V04-001: vale também para o item
-    // rejeitado ou aprovado; dispensar a aprovação apagaria a rejeição.
-    (!!current?.requiresReview && !next.requiresReview) || (!!current?.approval && current.approval !== 'not_required' && next.approval === 'not_required')
-  if (collection === 'milestones') return becomes(current, next, 'approval', ['approved', 'rejected'])
-  if (collection === 'evidence') return becomes(current, next, 'verification', ['verified'])
-  if (collection === 'events') return next.nature === 'human_decision'
-  return false
-}
-
-const GITHUB_NODE_FIELDS = ['title', 'description', 'descriptionTruncated', 'kind', 'preliminary', 'execution', 'progress', 'parent', 'parentOutside', 'childrenOutside', 'external', 'fields', 'labels', 'assignees', 'pullRequests', 'commits', 'sync', 'estimate']
 const IMPORTED_ORIGINS = ['GitHub', 'GitHub Actions']
-const externalNode = record => !!record?.external?.connectionId
+const moved = (current, next, field) => !same(current?.[field], next?.[field])
+const empty = value => value === undefined || value === null || value === '' || value === false ||
+  (Array.isArray(value) && !value.length) || (typeof value === 'object' && !Array.isArray(value) && !Object.keys(value).length)
+const SPECIAL = ['key', 'fixed', 'server', 'stamp']
 
-// Dados do GitHub só mudam pela sincronização feita pelo próprio servidor.
-function guardExternal(op, current, next) {
-  const protect = message => { throw denied(message || 'Este dado vem do GitHub. Altere na origem e sincronize.') }
-  const record = current || next
-  if (op.collection === 'connections') protect('A conexão é mantida pela sincronização.')
-  if (op.collection === 'dependencies' && (current?.source === 'github' || next?.source === 'github')) protect()
-  if (op.collection === 'projects' && String(record?.origin || '').startsWith('github') && (!current || !next || moved(current, next, 'name') || moved(current, next, 'description') || moved(current, next, 'origin') || moved(current, next, 'url'))) protect()
-  if (op.collection === 'nodes') {
-    if (!current) { if (externalNode(next)) protect() }
-    else if (externalNode(current)) {
-      if (!next) protect()
-      if (GITHUB_NODE_FIELDS.some(field => moved(current, next, field))) protect()
-      for (const field of current.external.ownedFields || []) if (moved(current, next, field)) protect()
-      // Só um bloqueio sem origem no GitHub pode ser removido aqui (bloqueio legado).
-      if (moved(current, next, 'blocked') && (next.blocked || current.blocked?.source === 'github')) protect()
-    } else if (next && externalNode(next)) protect()
-  }
-  if (op.collection === 'milestones' && (current?.externalId || next?.externalId) && (!current || !next || Object.keys({...current, ...next}).some(field => field !== 'approval' && moved(current, next, field)))) protect()
-  if (op.collection === 'evidence') {
-    if (!current && next && (next.verification === 'imported' || IMPORTED_ORIGINS.includes(next.origin))) protect('Evidência importada só é criada pela importação do servidor.')
-    if (current && IMPORTED_ORIGINS.includes(current.origin) && (!next || ['origin', 'ref', 'title', 'node', 'externalState', 'linked', 'commit'].some(field => moved(current, next, field)))) protect()
-    if (current && next && next.verification === 'imported' && current.verification !== 'imported') protect()
-  }
+// Condições das travas da tabela. Recebem (atual, resultante, {actor, role}); na criação, "atual" é null.
+export const CONDITIONS = {
+  always: () => true,
+  githubProject: (current, next) => String((current || next)?.origin || '').startsWith('github'),
+  githubItem: (current, next) => !!(current || next)?.external?.connectionId,
+  // Só um bloqueio sem origem no GitHub pode ser removido pela interface (bloqueio legado).
+  githubBlockChange: (current, next) => !!current?.external?.connectionId && moved(current, next, 'blocked') && (!!next?.blocked || current.blocked?.source === 'github'),
+  approvalClosed: current => !!current && !OPEN.includes(current.status),
+  decisionDecided: current => !!current && DECIDED.includes(current.status),
+  evidenceVerified: current => current?.verification === 'verified',
+  evidenceImported: (current, next) => IMPORTED_ORIGINS.includes((current || next)?.origin),
+  githubMilestone: (current, next) => !!(current || next)?.externalId,
+  githubDependency: (current, next) => (current || next)?.source === 'github' || next?.source === 'github',
+  runClosed: current => !!current && (current.state === 'finished' || !!current.end),
+  runOfAnotherAgent: (current, next, {actor, role}) => role === 'agent' && (current || next)?.ownerAccount !== actor.userId
 }
 
-function guardAgent(op, current, next) {
-  const create = op.type === 'create' && next
-  if (create && op.collection === 'evidence' && next.verification === 'declared' && !IMPORTED_ORIGINS.includes(next.origin)) return
-  if (create && op.collection === 'events' && ['agent_claim', 'operation'].includes(next.nature)) return
-  if (op.collection === 'agentRuns' && next) return
-  throw denied('Identidades de agente apenas declaram evidências, eventos e sessões.')
-}
+// Papéis que fazem alguma escrita na coleção (para o caso de alterar registro que sumiu: vira conflito).
+const writers = rules => new Set([...rules.create, ...Object.values(rules.fields).flatMap(spec =>
+  Array.isArray(spec) ? spec : spec?.transitions ? spec.transitions.flatMap(t => t[2]) : spec?.set ? [...spec.set, ...spec.clear] : spec?.history || [])])
 
-// Devolve o verificador usado dentro da transação. roleOf responde o papel no projeto, ou null.
-export function authorizeChange(user, roleOf, origin = 'ui') {
+function refuse(role, roles, message) {
+  if (role === 'observer') return denied('Seu papel neste projeto é somente leitura.')
+  if (role === 'agent') return denied(message && roles.length ? message : 'Identidades de agente apenas declaram evidências, eventos e as próprias sessões.')
+  if (!roles.length) return denied(message || 'Esta alteração é reservada ao servidor.')
+  if (roles.every(r => canApprove(r))) return denied(message || APPROVER_MESSAGE)
+  return denied(message || 'Alteração não autorizada pela tabela de permissões.')
+}
+const need = (roles, role, message) => { if (!roles.includes(role)) throw refuse(role, roles, message) }
+
+export function authorizeChange(actor, roleOf, options = {}) {
+  // O terceiro argumento já foi a origem; hoje só aceita {now}. Nenhuma origem dispensa a tabela (DA-03).
+  const now = typeof options === 'object' && typeof options?.now === 'function' ? options.now : Date.now
+  const stampValue = kind => kind === 'name' ? actor.name || actor.userId : kind === 'id' ? actor.userId : new Date(now()).toISOString()
+  const stamps = map => Object.fromEntries(Object.entries(map).map(([field, kind]) => [field, stampValue(kind)]))
+
   return (op, current, next) => {
-    // Só o proprietário da instância cria projetos.
-    const creating = op.collection === 'projects' && op.type === 'create' && !current
-    const role = user.isOwner ? 'owner' : roleOf(op.project)
+    const role = actor.isOwner ? 'owner' : roleOf(op.project)
     if (!role) throw hidden()
-    if (creating && !user.isOwner) throw denied('Só o proprietário cria projetos.')
-    if (origin !== 'ui') return
-    if (role === 'agent') guardAgent(op, current, next)
-    else if (!canWrite(role)) throw denied('Seu papel neste projeto é somente leitura.')
-    if (op.collection === 'projects' && current && !canManage(role)) throw denied('Alterar o projeto exige administração.')
-    guardHistory(op, current, next)
-    if (requiresApproval(op.collection, current, next) && !canApprove(role)) throw denied('Aprovar, decidir, verificar ou alterar o que já foi aceito exige papel de administrador ou proprietário.')
-    guardExternal(op, current, next)
+    if (op.collection === 'projects' && op.type === 'create' && !current && !actor.isOwner) throw denied('Só o proprietário cria projetos.')
+    const rules = PERMISSIONS[op.collection]
+    if (!rules || !SCHEMA[op.collection]) throw denied('Coleção não autorizada.')
+    const ctx = {actor, role}
+    const locks = act => (rules.locks || []).filter(lock => lock.acts.includes(act) && CONDITIONS[lock.when](current, next, ctx))
+
+    // Alteração de um registro que já não existe: só confere se o papel escreve na coleção (o repositório trata o conflito).
+    if (!current && !next) { need([...writers(rules)], role); return }
+
+    if (current && !next) {
+      need(rules.delete, role, 'Excluir este registro não é permitido ao seu papel.')
+      for (const lock of locks('delete')) need(lock.roles, role, lock.message)
+      return
+    }
+
+    const added = {}   // entradas novas de históricos, carimbadas no fim
+    if (!current) {
+      need(rules.create, role, 'Criar este registro não é permitido ao seu papel.')
+      for (const lock of locks('create')) need(lock.roles, role, lock.message)
+      for (const field of Object.keys(next)) if (!rules.fields[field] || !SCHEMA[op.collection][field]) throw denied('Campo não autorizado: ' + op.collection + '.' + field + '.')
+      const extra = undeclaredPaths(op.collection, next)
+      if (extra.length) throw denied('Campo não declarado: ' + op.collection + '.' + extra[0] + '.')
+      for (const [field, value] of Object.entries(next)) {
+        const spec = rules.fields[field]
+        if (spec === 'stamp' || value === undefined) continue
+        if (spec === 'server' && !empty(value)) throw denied('O campo ' + field + ' é gravado só pelo servidor.')
+        if (spec.history && !empty(value)) throw denied('O histórico é escrito pelo servidor a partir dos atos; um registro não nasce com histórico.')
+        if (spec.transitions && value !== null) transition(spec, field, null, value)
+        if (spec.set && !empty(value)) need(spec.set, role)
+      }
+    } else {
+      const changed = [...new Set([...Object.keys(current), ...Object.keys(next)])].filter(field => moved(current, next, field))
+      for (const field of changed) {
+        const spec = rules.fields[field]
+        if (!spec || !SCHEMA[op.collection][field]) throw denied('Campo não autorizado: ' + op.collection + '.' + field + '.')
+        if (spec === 'stamp') continue
+        if (spec === 'key' || spec === 'fixed') throw denied('O campo ' + field + ' não muda depois de criado.')
+        if (spec === 'server') throw (role === 'observer' || role === 'agent' ? refuse(role, []) : denied('Este dado é mantido pelo servidor (' + field + '). Altere na origem e sincronize.'))
+        const extra = undeclaredPaths(op.collection, {[field]: next[field]})
+        if (extra.length) throw denied('Campo não declarado: ' + op.collection + '.' + extra[0] + '.')
+        if (Array.isArray(spec)) need(spec, role)
+        else if (spec.set) need(empty(next[field]) ? spec.clear : spec.set, role)
+        else if (spec.transitions) transition(spec, field, current[field] ?? null, next[field] ?? null)
+        else if (spec.history) added[field] = appended(spec, field)
+        else throw denied('Campo sem regra: ' + op.collection + '.' + field + '.')
+      }
+      const acted = changed.filter(field => rules.fields[field] !== 'stamp')
+      for (const lock of locks('update')) {
+        const fields = lock.fields === '*' ? acted : lock.fields.flatMap(f => f === '@ownedFields' ? current.external?.ownedFields || [] : [f])
+        if (acted.some(field => fields.includes(field))) need(lock.roles, role, lock.message)
+      }
+    }
+    return stamped()
+
+    function transition(spec, field, from, to) {
+      const rule = spec.transitions.find(([a, b]) => a === from && b === to)
+      if (!rule) throw denied('Transição não autorizada: ' + op.collection + '.' + field + ' ' + from + ' → ' + to + '.')
+      need(rule[2], role)
+    }
+
+    // Lista só de acréscimos. As chaves de autoria (quem, quando, conta) são do servidor e não contam na comparação.
+    function appended(spec, field) {
+      const own = Object.keys(AUTHORSHIP[op.collection]?.historyEntry || {})
+      const strip = entry => Object.fromEntries(Object.entries(entry || {}).filter(([k]) => !own.includes(k)))
+      const before = current[field] || [], after = Array.isArray(next[field]) ? next[field] : []
+      if (after.length < before.length || before.some((entry, i) => !same(strip(entry), strip(after[i])))) throw denied('O histórico de um registro só aceita acréscimos.')
+      const fresh = after.slice(before.length)
+      if (!fresh.length) return []
+      need(spec.history, role)
+      if (fresh.length > 1) throw denied('Cada ato acrescenta uma única entrada ao histórico.')
+      const entry = fresh[0]
+      // A entrada registra uma mudança real do campo ligado: de onde estava para onde foi.
+      if (spec.link && (entry.from === entry.to || entry.from !== (current[spec.link] ?? null) || entry.to !== (next[spec.link] ?? null))) throw denied('A entrada do histórico não corresponde à mudança registrada.')
+      return fresh
+    }
+
+    // Registro final: valores de autoria do cliente descartados e os do servidor aplicados.
+    function stamped() {
+      const final = structuredClone(next)
+      const authorship = AUTHORSHIP[op.collection] || {}
+      for (const [field, spec] of Object.entries(rules.fields)) {
+        if (spec !== 'stamp') continue
+        if (current && field in current) final[field] = current[field]
+        else delete final[field]
+      }
+      if (!current && authorship.create) Object.assign(final, stamps(authorship.create))
+      for (const [field, map] of Object.entries(authorship.set || {})) if (!empty(next[field]) && (!current || moved(current, next, field))) Object.assign(final, stamps(map))
+      for (const [field, byValue] of Object.entries(authorship.become || {})) for (const [value, map] of Object.entries(byValue)) if (final[field] === value && current?.[field] !== value) Object.assign(final, stamps(map))
+      for (const [field, entries] of Object.entries(added)) final[field] = [...(current[field] || []), ...entries.map(entry => ({...entry, ...stamps(authorship.historyEntry || {})}))]
+      return final
+    }
   }
 }
+
+export const isSpecialField = spec => SPECIAL.includes(spec)

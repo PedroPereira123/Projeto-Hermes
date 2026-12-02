@@ -3,7 +3,7 @@ import {mkdtempSync, rmSync, statSync} from 'node:fs'
 import {performance} from 'node:perf_hooks'
 import os from 'node:os'
 import path from 'node:path'
-import {openRepository} from '../server/persistence/repository.mjs'
+import {openRepository, SERVER_AUTHORITY} from '../server/persistence/repository.mjs'
 import {diffStates} from '../dist/domain/changes.mjs'
 import {applyImport} from '../dist/domain/sync.mjs'
 import {seed} from '../dist/model.mjs'
@@ -26,7 +26,7 @@ for (const size of sizes.length ? sizes : [100, 500, 1000]) {
     const write = median(i => {
       const next = structuredClone(loaded.state)
       next.nodes.find(n => n.p === projectId).weight = i + 2
-      const result = repo.applyChanges({opId: 'bench-' + i, epoch: loaded.epoch, ops: diffStates(loaded.state, next, loaded.versions)})
+      const result = repo.applyChanges({opId: 'bench-' + i, epoch: loaded.epoch, ops: diffStates(loaded.state, next, loaded.versions), authority: SERVER_AUTHORITY})
       if (result.status !== 'applied') throw Error(JSON.stringify(result))
       loaded = repo.loadState()
     })

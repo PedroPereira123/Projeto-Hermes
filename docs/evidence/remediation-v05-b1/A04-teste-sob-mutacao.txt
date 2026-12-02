@@ -1,0 +1,3 @@
+not ok 5 - Default Deny: campo declarado no esquema mas sem linha na tabela é recusado com 403, na criação e na alteração
+# pass 9
+# fail 1

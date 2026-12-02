@@ -148,10 +148,11 @@ test('REM-011/M29: o identificador de envio de outra conta não faz a alteraçã
   const {temporaryRepository, client} = await import('./helpers/v04.mjs')
   const {repo} = await temporaryRepository(t)
   const {diffStates} = await import('../dist/domain/changes.mjs')
+  const {SERVER_AUTHORITY} = await import('../server/persistence/repository.mjs')
   const send = (userId, priority) => {
     const loaded = repo.loadState(), next = structuredClone(loaded.state)
     next.nodes.find(n => n.id === 'atlas-6').priority = priority
-    return repo.applyChanges({opId: 'mesmo-id', epoch: loaded.epoch, ops: diffStates(loaded.state, next, loaded.versions), userId})
+    return repo.applyChanges({opId: 'mesmo-id', epoch: loaded.epoch, ops: diffStates(loaded.state, next, loaded.versions), userId, authority: SERVER_AUTHORITY})
   }
   assert.equal(send('usr-a', 4).status, 'applied')
   assert.equal(send('usr-a', 4).status, 'duplicate')

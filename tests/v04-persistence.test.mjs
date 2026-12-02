@@ -5,7 +5,7 @@ import {DatabaseSync} from 'node:sqlite'
 import path from 'node:path'
 import {readdir, writeFile} from 'node:fs/promises'
 import {temporaryRepository, client, node} from './helpers/v04.mjs'
-import {openRepository, SCHEMA_VERSION, restoreDatabase} from '../server/persistence/repository.mjs'
+import {openRepository, SCHEMA_VERSION, restoreDatabase, SERVER_AUTHORITY} from '../server/persistence/repository.mjs'
 import {seed} from '../dist/model.mjs'
 
 const byKey = list => [...list].map(x => JSON.stringify(x)).sort()
@@ -49,7 +49,7 @@ test('um conjunto de alterações é atômico: uma falha desfaz tudo', async t =
 test('repetir o mesmo envio não duplica (opId)', async t => {
   const {repo} = await temporaryRepository(t)
   const loaded = repo.loadState()
-  const request = {opId: 'op-fixo', epoch: loaded.epoch, userId: null, origin: 'ui', ops: [{type: 'create', collection: 'links', project: 'atlas', key: 'link-x', record: {id: 'link-x', p: 'atlas', node: 'atlas-6', url: 'https://exemplo.test/a'}}]}
+  const request = {opId: 'op-fixo', epoch: loaded.epoch, userId: null, origin: 'ui', authority: SERVER_AUTHORITY, ops: [{type: 'create', collection: 'links', project: 'atlas', key: 'link-x', record: {id: 'link-x', p: 'atlas', node: 'atlas-6', url: 'https://exemplo.test/a'}}]}
   assert.equal(repo.applyChanges(request).status, 'applied')
   assert.equal(repo.applyChanges(request).status, 'duplicate')
   assert.equal(repo.loadState().state.links.filter(l => l.id === 'link-x').length, 1)

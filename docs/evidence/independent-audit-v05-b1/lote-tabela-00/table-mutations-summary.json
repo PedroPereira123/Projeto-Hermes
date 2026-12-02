@@ -1,0 +1,36 @@
+{
+ "total": 40,
+ "byStatus": {
+  "MORTA": 40
+ },
+ "byKind": {
+  "ampliacao-observador": {
+   "MORTA": 4
+  },
+  "servidor-para-cliente": {
+   "MORTA": 4
+  },
+  "remocao-selo": {
+   "MORTA": 1
+  },
+  "remocao-linha": {
+   "MORTA": 26
+  },
+  "ampliacao-agente": {
+   "MORTA": 3
+  },
+  "autoria": {
+   "MORTA": 2
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 18,
+  "E1Matriz": 14,
+  "ambos": 8,
+  "outros": 0
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {}
+}

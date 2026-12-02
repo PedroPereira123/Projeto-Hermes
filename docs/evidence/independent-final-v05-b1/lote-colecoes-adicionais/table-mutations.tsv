@@ -1,0 +1,5 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+fp:approvals.history:historico:observer	campo-papel	EQUIVALENTE		12	observer ganha acrescentar a approvals.history	
+fp:decisions.relations:observer	campo-papel	MORTA	golden-campo-papel	1	observer ganha decisions.relations	golden: cada decisão, por papel, é a fotografia revisada
+fp:docs.ref:observer	campo-papel	MORTA	golden-campo-papel	1	observer ganha docs.ref	golden: cada decisão, por papel, é a fotografia revisada
+fp-trava:connections:always:create+update+delete:observer	campo-papel	EQUIVALENTE		12	observer ganha a trava connections:always:create+update+delete	

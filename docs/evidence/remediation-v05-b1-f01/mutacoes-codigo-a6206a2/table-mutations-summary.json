@@ -1,0 +1,54 @@
+{
+ "total": 35,
+ "byStatus": {
+  "MORTA": 33,
+  "EQUIVALENTE": 2
+ },
+ "byKind": {
+  "origem": {
+   "MORTA": 3
+  },
+  "autoria": {
+   "MORTA": 2
+  },
+  "historico": {
+   "MORTA": 3
+  },
+  "completude": {
+   "MORTA": 5
+  },
+  "transicao": {
+   "MORTA": 1
+  },
+  "papel": {
+   "EQUIVALENTE": 1,
+   "MORTA": 3
+  },
+  "selo": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "MORTA": 3,
+   "EQUIVALENTE": 1
+  },
+  "condicao": {
+   "MORTA": 11
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 1,
+  "E1Matriz": 21,
+  "ambos": 6,
+  "outros": 5
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "codigo:15:papel": "A tabela já restringe a criação de projetos ao proprietário (projects.create).",
+  "codigo:23:servidor": "Sem o desvio, identificador e campo fixo caem em \"Campo sem regra\" e continuam negados."
+ }
+}

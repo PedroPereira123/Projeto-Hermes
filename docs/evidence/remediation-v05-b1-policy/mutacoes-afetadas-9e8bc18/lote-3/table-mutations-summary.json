@@ -1,0 +1,50 @@
+{
+ "total": 151,
+ "byStatus": {
+  "MORTA": 144,
+  "EQUIVALENTE": 7
+ },
+ "byKind": {
+  "remocao-linha": {
+   "MORTA": 25
+  },
+  "remocao-selo": {
+   "MORTA": 2
+  },
+  "ampliacao-agente": {
+   "MORTA": 2,
+   "EQUIVALENTE": 1
+  },
+  "transicao-indevida": {
+   "MORTA": 5
+  },
+  "servidor-para-cliente": {
+   "MORTA": 3
+  },
+  "ampliacao-observador": {
+   "MORTA": 1
+  },
+  "campo-papel": {
+   "MORTA": 106,
+   "EQUIVALENTE": 6
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 7,
+  "E1Matriz": 96,
+  "ambos": 18,
+  "outros": 23
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "agente:snapshots.campos": "A trava always de snapshots exige quem aprova para qualquer alteração.",
+  "fp-trava:nodes:githubItem:create+delete:agent": "base-domina: agent: criação: o papel não consta de create; exclusão: o papel não consta de delete",
+  "fp:snapshots.label:agent": "trava-domina: a trava always cobre snapshots.label e exige owner+admin: agent é negado antes e depois",
+  "fp:snapshots.date:observer": "trava-domina: a trava always cobre snapshots.date e exige owner+admin: observer é negado antes e depois",
+  "fp:snapshots.kind:collaborator": "trava-domina: a trava always cobre snapshots.kind e exige owner+admin: collaborator é negado antes e depois",
+  "fp:snapshots.nodes:agent": "trava-domina: a trava always cobre snapshots.nodes e exige owner+admin: agent é negado antes e depois",
+  "fp-trava:snapshots:always:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)"
+ }
+}
