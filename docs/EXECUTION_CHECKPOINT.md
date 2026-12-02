@@ -13,6 +13,14 @@
 - **G1 integral não aprovado; credenciais reais não habilitadas.** Próximo: CI dos PRs, auditoria do Codex, decisão de merge do proprietário, B3.
 
 
+## B2R-01a (terceira reauditoria, 2026-12-02): remediado, pendente de reauditoria independente
+
+- **Origem:** `audit/v0.5-b2-reaudit3` (`3de36a5`): PR #17 (`b0907c5`) e combinado (`630aa95`) NÃO APTOS só por B2R-01a — no Node 22.13.0 a abertura SQLite que falha retém o handle nativo e o servidor liberava a trava como `not-opened`.
+- **Correção (PR-B):** `openRepository` constrói com `{open: false}` e abre explicitamente dentro do bloco que confirma o fechamento. Código: `2d41a07`; mutações e job de CI: `543e544`. Relatório: `docs/evidence/v05-b2/rem4/RELATORIO_B2R01A.md`. Handoff: `vault/09 - Handoffs/HANDOFF_REAUDIT4_V05_B2.md`.
+- **Local (Linux):** PR-B `npm test` 662/662 e combinado 762/762 em 22.13.0, 24.23.0 e 26.14.0; 12/12 mutações mortas nas três versões e nos dois candidatos; navegador 37/37 e smoke nos dois. Dois testes independentes antigos falham por desenho (premissa superada); decisão pedida ao auditor.
+- **SHAs finais e CI:** um commit não registra o próprio SHA; ficam no comentário de evidências do PR #17 e no handoff da reauditoria.
+- **Gates:** B2R-01a pendente de reauditoria; B2R-02 resolvido (preservar); **G1 integral e G3 pendentes**. Nada integrado à `main`; PR-A intocado em `813dac7`.
+
 ## Estado atual (2026-12-02): B1 encerrado · G1 parcial: núcleo aprovado
 
 - **`main` = `5bfad90`** (merge do PR #13 pelo proprietário; árvore idêntica ao candidato auditado `e8ace83`). CI pós-merge [46861503252](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46861503252) verde; CI do PR 7/7 ([46798201309](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46798201309)). Homologação local: `npm test` 560/560, navegador 37/37, smoke aprovado.
