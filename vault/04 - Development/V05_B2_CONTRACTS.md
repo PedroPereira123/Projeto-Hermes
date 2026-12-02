@@ -164,7 +164,7 @@ Estado do navegador: `VERSION` 2 → 3 em `dist/domain/store.mjs` (acrescenta `s
 - **A-02 (corrigido):** `createHermes().authorizer` é o verificador da rota de alterações; teste de contrato prova o contexto C6 e a campanha muta a linha da rota.
 - **A-04 (corrigido):** sessão já retomada (predecessora de outra do mesmo projeto) não conta como aberta na agregação nem na sobreposição; o estado registrado dela não muda.
 - **A-05 (corrigido no PR-B):** `restore` e `restore-cifrado` avisam que revogações e desativações posteriores à cópia são revertidas.
-- **A-06 (decisão):** `agent …` e `reset-password` não usam a trava de instância (escritas transacionais pontuais do SQLite).
+- **A-06 (decisão):** `agent …` e `reset-password` não usam a trava de instância (escritas transacionais pontuais do SQLite). **Substituída pelo R1 da remediação** ([[CONTRACTS-V05-B2-REM]]): `agent` e `reset-password` usam a trava única e exigem o servidor parado.
 - **A-07 (decisão):** caminhos relativos de `ATLAS_DATA_DIR` e `machines.json` podem sair da raiz da instância; são configuração confiável do proprietário.
 - **A-08, A-09, A-10 (corrigidos no PR-B):** trava publicada atomicamente (`linkSync`, com fallback `wx` documentado); teste de sinal com escrita prévia e aviso de checkpoint falho; CLI verifica o ambiente antes de carregar `node:sqlite`.
 - **A-13 (limitação registrada):** "Preparar handoff" de agente identidade usa o perfil padrão (os perfis pré-definidos são do catálogo demonstrativo). Ajuste fica para o B5 (Agent Center).
