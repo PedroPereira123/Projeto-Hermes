@@ -1,0 +1,4 @@
+fp:docs.ref:observer
+fp:decisions.relations:observer
+fp:approvals.history:historico:observer
+fp-trava:connections:always:create+update+delete:observer

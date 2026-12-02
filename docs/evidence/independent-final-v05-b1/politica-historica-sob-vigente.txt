@@ -1,0 +1,28 @@
+✖ Risco 4: reclassificação mantém proveniência da evidência (2.875271ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.332096
+
+✖ failing tests:
+
+test at docs/evidence/independent-audit-v05-b1/contratos.test.mjs:109:1
+✖ Risco 4: reclassificação mantém proveniência da evidência (2.875271ms)
+  Error: Aprovar, decidir, verificar ou alterar o que já foi aceito exige papel de administrador ou proprietário.
+      at denied (file:///workspace/Projeto-Hermes/server/auth/permissions.mjs:9:41)
+      at refuse (file:///workspace/Projeto-Hermes/server/auth/permissions.mjs:51:47)
+      at need (file:///workspace/Projeto-Hermes/server/auth/permissions.mjs:54:75)
+      at transition (file:///workspace/Projeto-Hermes/server/auth/permissions.mjs:122:7)
+      at file:///workspace/Projeto-Hermes/server/auth/permissions.mjs:107:36
+      at TestContext.<anonymous> (file:///workspace/Projeto-Hermes/docs/evidence/independent-audit-v05-b1/contratos.test.mjs:112:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    status: 403,
+    code: 'forbidden'
+  }

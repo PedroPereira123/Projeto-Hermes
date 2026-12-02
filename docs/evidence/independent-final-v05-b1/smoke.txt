@@ -1,0 +1,1 @@
+Navegador: associação, links, histórico, exportação, diffs, aprovação, recarga, troca de projeto, tema e menu móvel verificados.
