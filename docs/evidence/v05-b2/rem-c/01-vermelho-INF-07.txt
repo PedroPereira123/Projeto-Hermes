@@ -1,0 +1,49 @@
+TAP version 13
+# Subtest: INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho
+not ok 1 - INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho
+  ---
+  duration_ms: 6.788779
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-raiz.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '/tmp/hermes-c-raiz-JX8Hde/ssd/hermes'
+    - '/home/user/wt/r-c/ssd/hermes'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '/home/user/wt/r-c/ssd/hermes'
+  actual: '/tmp/hermes-c-raiz-JX8Hde/ssd/hermes'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-raiz.test.mjs:16:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho
+not ok 2 - INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho
+  ---
+  duration_ms: 146.423059
+  type: 'test'
+  location: '/home/user/wt/r-c/tests/v05-b2-c-raiz.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, stat '/tmp/hermes-c-raiz-alvo-HlxL9H/dados/hermes.db'"
+  code: 'ENOENT'
+  stack: |-
+    async stat (node:internal/fs/promises:1037:18)
+    async TestContext.<anonymous> (file:///home/user/wt/r-c/tests/v05-b2-c-raiz.test.mjs:40:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 212.391635
