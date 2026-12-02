@@ -1,0 +1,2 @@
+retorno real do checkpoint (conexão de desligamento): {"busy":1,"log":106,"checkpointed":105}
+aviso emitido pelo desligamento antigo: false

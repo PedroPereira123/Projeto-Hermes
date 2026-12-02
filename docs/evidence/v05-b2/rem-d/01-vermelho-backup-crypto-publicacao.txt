@@ -1,0 +1,163 @@
+TAP version 13
+# (node:4879) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INF-04: duas operações para o mesmo destino; a que chega depois da checagem NÃO substitui o resultado da primeira
+not ok 1 - INF-04: duas operações para o mesmo destino; a que chega depois da checagem NÃO substitui o resultado da primeira
+  ---
+  duration_ms: 405.884653
+  type: 'test'
+  location: '/home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:22:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: INF-04: arquivo com o nome antigo ".parcial" de outra operação não é usado nem apagado
+not ok 2 - INF-04: arquivo com o nome antigo ".parcial" de outra operação não é usado nem apagado
+  ---
+  duration_ms: 398.481703
+  type: 'test'
+  location: '/home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: "EEXIST: file already exists, open '/tmp/hermes-d-enc-Gsl92n/saida.enc.parcial'"
+  code: 'EEXIST'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    writeFileSync (node:fs:2444:35)
+    encryptFile (file:///home/user/wt/r-d/server/persistence/backup-crypto.mjs:66:9)
+    TestContext.<anonymous> (file:///home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:31:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: INF-04: falha na criação do temporário (nome não é nosso) não remove nada
+not ok 3 - INF-04: falha na criação do temporário (nome não é nosso) não remove nada
+  ---
+  duration_ms: 412.577038
+  type: 'test'
+  location: '/home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:40:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-04: falha na escrita remove só o temporário da própria operação e não cria destino
+not ok 4 - INF-04: falha na escrita remove só o temporário da própria operação e não cria destino
+  ---
+  duration_ms: 366.589866
+  type: 'test'
+  location: '/home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:49:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-04: falha na publicação (link) remove o temporário próprio e não cria destino
+not ok 5 - INF-04: falha na publicação (link) remove o temporário próprio e não cria destino
+  ---
+  duration_ms: 389.565941
+  type: 'test'
+  location: '/home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:57:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-04: sem hard link (EPERM) usa criação exclusiva do destino e funciona
+ok 6 - INF-04: sem hard link (EPERM) usa criação exclusiva do destino e funciona
+  ---
+  duration_ms: 775.387187
+  type: 'test'
+  ...
+# Subtest: INF-04: fallback sem hard link também não sobrescreve destino que apareceu depois, nem o apaga
+not ok 7 - INF-04: fallback sem hard link também não sobrescreve destino que apareceu depois, nem o apaga
+  ---
+  duration_ms: 385.89044
+  type: 'test'
+  location: '/home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:72:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: INF-04: falha de escrita no fallback remove só o destino criado por esta operação
+not ok 8 - INF-04: falha de escrita no fallback remove só o destino criado por esta operação
+  ---
+  duration_ms: 494.928702
+  type: 'test'
+  location: '/home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-d/tests/v05-b2-d-backup-crypto-publicacao.test.mjs:84:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3712.006484

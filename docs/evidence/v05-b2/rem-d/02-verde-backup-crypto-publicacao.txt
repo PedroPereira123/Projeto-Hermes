@@ -1,0 +1,60 @@
+TAP version 13
+# (node:5119) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: INF-04: duas operações para o mesmo destino; a que chega depois da checagem NÃO substitui o resultado da primeira
+ok 1 - INF-04: duas operações para o mesmo destino; a que chega depois da checagem NÃO substitui o resultado da primeira
+  ---
+  duration_ms: 1159.320796
+  type: 'test'
+  ...
+# Subtest: INF-04: arquivo com o nome antigo ".parcial" de outra operação não é usado nem apagado
+ok 2 - INF-04: arquivo com o nome antigo ".parcial" de outra operação não é usado nem apagado
+  ---
+  duration_ms: 750.373594
+  type: 'test'
+  ...
+# Subtest: INF-04: falha na criação do temporário (nome não é nosso) não remove nada
+ok 3 - INF-04: falha na criação do temporário (nome não é nosso) não remove nada
+  ---
+  duration_ms: 379.879193
+  type: 'test'
+  ...
+# Subtest: INF-04: falha na escrita remove só o temporário da própria operação e não cria destino
+ok 4 - INF-04: falha na escrita remove só o temporário da própria operação e não cria destino
+  ---
+  duration_ms: 401.994663
+  type: 'test'
+  ...
+# Subtest: INF-04: falha na publicação (link) remove o temporário próprio e não cria destino
+ok 5 - INF-04: falha na publicação (link) remove o temporário próprio e não cria destino
+  ---
+  duration_ms: 417.977085
+  type: 'test'
+  ...
+# Subtest: INF-04: sem hard link (EPERM) usa criação exclusiva do destino e funciona
+ok 6 - INF-04: sem hard link (EPERM) usa criação exclusiva do destino e funciona
+  ---
+  duration_ms: 752.303377
+  type: 'test'
+  ...
+# Subtest: INF-04: fallback sem hard link também não sobrescreve destino que apareceu depois, nem o apaga
+ok 7 - INF-04: fallback sem hard link também não sobrescreve destino que apareceu depois, nem o apaga
+  ---
+  duration_ms: 384.650492
+  type: 'test'
+  ...
+# Subtest: INF-04: falha de escrita no fallback remove só o destino criado por esta operação
+ok 8 - INF-04: falha de escrita no fallback remove só o destino criado por esta operação
+  ---
+  duration_ms: 368.244353
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4685.527631
