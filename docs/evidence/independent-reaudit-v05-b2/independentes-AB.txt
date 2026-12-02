@@ -1,0 +1,21 @@
+✔ combinação: backup cifrado e restauração preservam metadados de agente no caminho sob trava (13462.584273ms)
+✔ C4/C6: remover associação de supervisão retira a autoridade de registro próprio (1518.975347ms)
+✔ C3/DA-04: autenticação do núcleo identifica a mesma conta com credenciais distintas, sem conceder papel no outro projeto (1092.840455ms)
+✔ verify padrão respeita a trava escritora e a conserva byte a byte (617.301936ms)
+✔ backup cifrado recusa destino existente e preserva artefato anterior (182.287561ms)
+✔ restauração cifrada válida entrega SQLite íntegro e guarda o original (7696.828012ms)
+✔ migração e reabertura preservam todas as linhas e colunas publicadas: db-v0.4.0.db (196.763461ms)
+✔ migração e reabertura preservam todas as linhas e colunas publicadas: db-b1-5bfad90.db (121.300486ms)
+✔ cadeia acíclica de retomada preserva a sessão mais recente em aberto (1.458555ms)
+✔ validação de integridade rejeita ciclos indiretos na cadeia de retomada (4.526499ms)
+✔ Learning Log nasce candidato ou é recusado antes de persistir (C5) (354.055425ms)
+✔ R1 no combinado: emissão e redefinição recusadas sob a mesma trava, sem tocar no SQLite (3948.119517ms)
+✔ E2-05 e E2-06: prioridade do diagnóstico e alias de banco fechado (2140.998222ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15062.732489

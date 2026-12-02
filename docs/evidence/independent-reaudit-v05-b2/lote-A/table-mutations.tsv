@@ -1,0 +1,4 @@
+id	tipo	resultado	detectada_por	segundos	descricao	testes
+rm:agentRuns.predecessor	remocao-linha	MORTA	gerados	3	remove a linha de agentRuns.predecessor	completude: toda coleção tem esquema e tabela, e nada sobra em nenhum dos dois
+fp-trava:agentRuns:runOfIdentity:update:admin	campo-papel	EQUIVALENTE		28	admin perde a trava agentRuns:runOfIdentity:update	
+autoria:learningLog.defaults	autoria	MORTA	E1-B2	4	remove a autoria do servidor learningLog (defaults)	S03: criação sem curadoria recebe candidate, para quem pode criar

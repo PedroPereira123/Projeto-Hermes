@@ -1,0 +1,11 @@
+✔ R2: uma cadeia longa com o mesmo proprietário admite rótulos distintos e mantém a projeção por projeto (347.676591ms)
+✔ R7: sessão legada sem dono permanece válida; retomada por dono não adota o legado (4.697102ms)
+✔ R7: a configuração altera a projeção de presença e preserva estado e proprietário (0.810705ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 888.583325
