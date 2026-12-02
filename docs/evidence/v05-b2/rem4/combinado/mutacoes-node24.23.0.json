@@ -1,0 +1,285 @@
+{
+ "node": "v24.23.0",
+ "platform": "linux",
+ "control": {
+  "rem4-abertura": {
+   "ok": true,
+   "failed": []
+  },
+  "rem2-ciclo-vida": {
+   "ok": true,
+   "failed": []
+  }
+ },
+ "mutations": [
+  {
+   "id": "B2R01A-M01",
+   "classe": "liberação prematura da trava",
+   "what": "o servidor libera a trava na falha de inicialização qualquer que seja o estado da persistência",
+   "file": "server/index.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura",
+    "rem2-ciclo-vida"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois"
+    ],
+    "rem2-ciclo-vida": [
+     "matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1",
+     "matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava",
+     "matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém"
+    ]
+   }
+  },
+  {
+   "id": "B2R01A-M02",
+   "classe": "liberação prematura da trava",
+   "what": "close-failed e estados desconhecidos passam a autorizar a liberação",
+   "file": "server/persistence/closing.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura",
+    "rem2-ciclo-vida"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois"
+    ],
+    "rem2-ciclo-vida": [
+     "matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1",
+     "matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava",
+     "matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém",
+     "matriz · confirmação inconclusiva: só close() bem-sucedido ou \"database is not open\" confirmam; isOpen=true reprova"
+    ]
+   }
+  },
+  {
+   "id": "B2R01A-M03",
+   "classe": "estado indeterminado classificado como not-opened",
+   "what": "volta ao construtor com abertura automática (candidatos auditados): exceção da abertura vira not-opened e o handle fica inalcançável",
+   "file": "server/persistence/repository.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado",
+     "B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle)",
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula",
+     "B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois",
+     "B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle"
+    ],
+    "rem2-ciclo-vida": []
+   }
+  },
+  {
+   "id": "B2R01A-M04",
+   "classe": "estado indeterminado classificado como not-opened",
+   "what": "abertura explícita, mas dentro do bloco que anota not-opened: a falha da abertura é tratada como ausência de recurso",
+   "file": "server/persistence/repository.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle)",
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula",
+     "B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois",
+     "B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle"
+    ],
+    "rem2-ciclo-vida": []
+   }
+  },
+  {
+   "id": "B2R01A-M05",
+   "classe": "supressão da verificação de encerramento",
+   "what": "falha de abertura marcada como closed sem chamar close() nem confirmar",
+   "file": "server/persistence/repository.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois",
+     "B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle"
+    ],
+    "rem2-ciclo-vida": []
+   }
+  },
+  {
+   "id": "B2R01A-M06",
+   "classe": "supressão da verificação de encerramento",
+   "what": "qualquer exceção de close() é aceita como fechamento confirmado",
+   "file": "server/persistence/closing.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura",
+    "rem2-ciclo-vida"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois"
+    ],
+    "rem2-ciclo-vida": [
+     "matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1",
+     "matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava",
+     "matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém",
+     "matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1",
+     "matriz · confirmação inconclusiva: só close() bem-sucedido ou \"database is not open\" confirmam; isOpen=true reprova"
+    ]
+   }
+  },
+  {
+   "id": "B2R01A-M07",
+   "classe": "supressão da verificação de encerramento",
+   "what": "o repositório declara closed sem fechar",
+   "file": "server/persistence/repository.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura",
+    "rem2-ciclo-vida"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado",
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois",
+     "B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle"
+    ],
+    "rem2-ciclo-vida": [
+     "matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava",
+     "matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1",
+     "matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava",
+     "matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém",
+     "matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1"
+    ]
+   }
+  },
+  {
+   "id": "B2R01A-M08",
+   "classe": "desativação da contenção conservadora",
+   "what": "falha de fechamento é rebaixada a closed (a trava deixa de ser contida)",
+   "file": "server/persistence/repository.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura",
+    "rem2-ciclo-vida"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois"
+    ],
+    "rem2-ciclo-vida": [
+     "matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1",
+     "matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava",
+     "matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém",
+     "matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1"
+    ]
+   }
+  },
+  {
+   "id": "B2R01A-M09",
+   "classe": "desativação da contenção conservadora",
+   "what": "o ramo de contenção registra o diagnóstico mas segue para a liberação",
+   "file": "server/index.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura",
+    "rem2-ciclo-vida"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois"
+    ],
+    "rem2-ciclo-vida": [
+     "matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1",
+     "matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava",
+     "matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém"
+    ]
+   }
+  },
+  {
+   "id": "B2R01A-M10",
+   "classe": "incapacidade de escrita tratada como prova de encerramento",
+   "what": "depois da abertura que falha, uma escrita que também falha é aceita como prova de que não há handle",
+   "file": "server/persistence/repository.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois",
+     "B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle"
+    ],
+    "rem2-ciclo-vida": []
+   }
+  },
+  {
+   "id": "B2R01A-M11",
+   "classe": "incapacidade de escrita tratada como prova de encerramento",
+   "what": "com close() falhando, uma escrita impossível passa a confirmar o fechamento",
+   "file": "server/persistence/closing.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura",
+    "rem2-ciclo-vida"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois"
+    ],
+    "rem2-ciclo-vida": [
+     "matriz · confirmação inconclusiva: só close() bem-sucedido ou \"database is not open\" confirmam; isOpen=true reprova"
+    ]
+   }
+  },
+  {
+   "id": "B2R01A-M12",
+   "classe": "supressão do diagnóstico",
+   "what": "a falha secundária de fechamento é descartada (só o estado sobrevive)",
+   "file": "server/persistence/repository.mjs",
+   "status": "MORTA",
+   "killers": [
+    "rem4-abertura",
+    "rem2-ciclo-vida"
+   ],
+   "killedBy": {
+    "rem4-abertura": [
+     "B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos",
+     "B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois"
+    ],
+    "rem2-ciclo-vida": [
+     "matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1"
+    ]
+   }
+  }
+ ]
+}

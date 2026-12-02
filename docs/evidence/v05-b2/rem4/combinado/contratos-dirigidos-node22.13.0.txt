@@ -1,0 +1,108 @@
+✔ R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava (186.273394ms)
+✖ falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava (128.844626ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'sqlite-fechado',
+      'trava-liberada'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:49:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'sqlite-fechado', 'trava-liberada' ],
+    expected: [ 'trava-liberada' ],
+    operator: 'deepStrictEqual'
+  }
+
+✔ falha síncrona de escuta encerra SQLite antes de liberar a trava (149.918784ms)
+✔ falha na inicialização preserva erro original se o fechamento tem sucesso (133.567663ms)
+✔ falha na inicialização preserva erro original e retém trava se fechar também falhar (113.665026ms)
+✔ SIGTERM normal fecha SQLite antes de soltar a trava (148.619561ms)
+✔ SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos (152.862495ms)
+(node:31970) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho (10.832343ms)
+✔ AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo (2.635346ms)
+✔ AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância (207.354519ms)
+✔ AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo (3.86197ms)
+✔ AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado (4.265829ms)
+✔ AC-20: machines.json malformado dá diagnóstico claro (2.398147ms)
+✔ AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova (8.268555ms)
+✔ AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa (0.618315ms)
+✔ INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho (5.489379ms)
+✔ INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho (229.152767ms)
+(node:32071) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas (1182.326243ms)
+✔ A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço (133.876611ms)
+ℹ leituras=1496 vazias=0 parciais=0 transitórias={} inesperadas={}
+✔ A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado (117.776902ms)
+✔ A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada (0.439722ms)
+✔ A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite (0.324502ms)
+(node:32082) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ INF-06: leitor concorrente real gera busy; há novas tentativas limitadas, aviso explícito, banco fechado e nada apagado/perdido (34.265149ms)
+✔ INF-06: busy que se resolve numa nova tentativa não gera aviso (7.104794ms)
+✔ INF-06: sem conflito, uma tentativa e WAL truncado (3.861303ms)
+(node:32093) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ matriz · abertura que falha: fechamento confirmado antes de liberar a trava; diagnóstico preservado (116.243803ms)
+✔ matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava (137.741761ms)
+✔ matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1 (121.566882ms)
+✔ matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava (288.591644ms)
+✔ matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém (473.853513ms)
+✔ matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1 (286.719278ms)
+✔ matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera (1.057443ms)
+✔ matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova (0.43488ms)
+✔ detector: caminho absoluto via fileURLToPath é reprovado; URL file: e relativo são aceitos (1.012184ms)
+✔ nenhum teste passa caminho de arquivo absoluto a --import (Windows: ERR_UNSUPPORTED_ESM_URL_SCHEME) (7.184208ms)
+(node:32270) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ B2R-01a · runtime: caracterização nativa do handle após abertura que falha (3.311649ms)
+ℹ {"node":"v22.13.0","handleRetidoAposFalha":true}
+✔ B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado (15.789321ms)
+✔ B2R-01a · falha sem alocação: nenhuma tentativa nativa de abertura → not-opened (1.09121ms)
+✔ B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle) (1.491345ms)
+✔ B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos (1.260283ms)
+✔ B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo (2.69498ms)
+✔ B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula (12.515133ms)
+✔ B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação) (125.712115ms)
+ℹ {"node":"v22.13.0","confirmacao":"sqlite-fechado"}
+✔ B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois (420.254563ms)
+✔ B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle (359.182524ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 44
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3530.387139
+
+✖ failing tests:
+
+test at docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:45:1
+✖ falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava (128.844626ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'sqlite-fechado',
+      'trava-liberada'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/user/Projeto-Hermes/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:49:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'sqlite-fechado', 'trava-liberada' ],
+    expected: [ 'trava-liberada' ],
+    operator: 'deepStrictEqual'
+  }
