@@ -95,8 +95,9 @@ test('AC-08: perfil e supervisor validados; ciclos próprios, diretos e indireto
   code({project: 'atlas', agentId: pessoa.id, profile: 'x'}, 'not_associated')
   code({project: 'atlas', agentId: a.id, profile: 'x'.repeat(81)}, 'invalid_profile')
   code({project: 'atlas', agentId: a.id, profile: 12}, 'invalid_profile')
-  auth.disable(w.id)
-  code({project: 'atlas', agentId: s.id, supervisorId: w.id}, 'invalid_supervisor')                // conta desativada
+  const inativo = await agent('inativo')
+  auth.disable(inativo.id)
+  code({project: 'atlas', agentId: a.id, supervisorId: inativo.id}, 'invalid_supervisor')          // conta desativada
 
   // Nada mudou com as recusas; perfil no limite é aceito; campo omitido é preservado; nulo limpa.
   agents.setAgentAssociation({project: 'atlas', agentId: a.id, profile: 'p'.repeat(80)})
@@ -203,9 +204,12 @@ test('AC-10: autoria do servidor nos registros de supervisão; valores do client
   const current = repo.record('supervision', 'atlas', 'sv-1')
   apply(s, {type: 'update', collection: 'supervision', project: 'atlas', key: 'sv-1', base: current.version, fields: {account: {before: s.id, after: 'usr-forjado'}, at: {before: stored.at, after: '2000-01-01T00:00:00.000Z'}}})
   assert.deepEqual(repo.record('supervision', 'atlas', 'sv-1').record, stored)
-  // Campos de autoria que não existem na coleção ("by", "author") são recusados, nunca gravados.
-  for (const field of ['by', 'author']) forbidden(() => apply(s, create('supervision', supervisionRecord('sv-' + field, a.id, {[field]: 'Outra pessoa'}))))
-  assert.equal(repo.record('supervision', 'atlas', 'sv-by'), null)
+  // Campos de autoria que não existem na coleção ("by", "author") são recusados pelo esquema, nunca gravados.
+  for (const field of ['by', 'author']) {
+    const refused = apply(s, create('supervision', supervisionRecord('sv-' + field, a.id, {[field]: 'Outra pessoa'})))
+    assert.equal(refused.status, 'invalid')
+    assert.equal(repo.record('supervision', 'atlas', 'sv-' + field), null)
+  }
 })
 
 test('restauração e troca de projeto preservam perfil e supervisor das associações', async t => {
