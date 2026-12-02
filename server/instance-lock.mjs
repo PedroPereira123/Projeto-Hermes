@@ -24,7 +24,9 @@ export const RECOVERY_LOCK_NAME = 'hermes.lock.recuperacao'
 export const RECOVER_FLAG = '--recuperar-trava'
 const KINDS = ['server', 'cli']
 // Erros de link() que indicam sistema de arquivos sem hard link: usa o fallback 'wx'.
-const NO_HARD_LINK = ['EPERM', 'ENOSYS', 'ENOTSUP', 'EOPNOTSUPP', 'EXDEV', 'EACCES']
+// EISDIR/EINVAL (revisão interna E2-01): no Windows, CreateHardLink em FAT/exFAT pode chegar mapeado assim pelo libuv.
+// Só valem aqui, depois de o temporário ter sido criado com sucesso no mesmo diretório.
+const NO_HARD_LINK = ['EPERM', 'ENOSYS', 'ENOTSUP', 'EOPNOTSUPP', 'EXDEV', 'EACCES', 'EISDIR', 'EINVAL']
 const MANUAL = 'Procedimento manual (README, "Trava travada"): confirme que nenhum servidor nem operação da CLI do Hermes usa esta pasta'
 
 const lockPath = dir => path.join(dir, LOCK_NAME)
