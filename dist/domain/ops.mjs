@@ -187,6 +187,10 @@ export const RUN_STATES = {started: 'Em execução', awaiting_approval: 'Aguarda
 export const runLabel = state => Object.hasOwn(RUN_STATES, state ?? '') ? RUN_STATES[state] : 'Estado desconhecido'
 // Aberta = estado conhecido diferente de encerrada e sem fim registrado (a sessão com fim já é selada no servidor).
 export const isOpenRun = run => !!run && Object.hasOwn(RUN_STATES, run.state ?? '') && run.state !== 'finished' && !run.end
+// Revisão interna A-04: sessão já retomada (predecessora de outra sessão do mesmo projeto) não conta como aberta
+// na agregação nem na sobreposição; a retomada é a sessão nova. O estado registrado dela não muda.
+export const isResumed = (run, runs) => !!run && (runs || []).some(other => other !== run && other.p === run.p && other.predecessor === run.id)
+export const openRuns = runs => (runs || []).filter(run => isOpenRun(run) && !isResumed(run, runs))
 
 // Presença é derivada, nunca gravada: vem do último sinal carimbado pelo servidor (lastSignal). Sem sinal dentro do
 // limite, a presença é desconhecida; o estado da sessão não muda por isso (C1).
@@ -218,7 +222,7 @@ export function agentState(s, agent, p) {
   const leaves = childIndex(s.nodes)
   const mine = s.nodes.filter(n => n.p === p && n.agent === agent && !leaves.has(n.id)).map(normalizeNode)
   const runs = (s.agentRuns || []).filter(r => r.agent === agent && r.p === p).sort((a, b) => String(b.start || '').localeCompare(String(a.start || '')))
-  const open = runs.filter(isOpenRun)
+  const open = openRuns(runs)
   const result = (key, run) => ({key, label: AGENT_STATES[key], run: run || null, demo: !!run?.demo, runs: open, overlap: open.length > 1})
   if (open.length) {
     const key = OPEN_ORDER.find(k => open.some(r => r.state === k))

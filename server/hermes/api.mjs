@@ -199,5 +199,6 @@ export function createHermes(config, {provider, now = Date.now}) {
     throw fail(404, 'not_found', 'Rota inexistente.')
   }
 
-  return {repo, auth, credentials, agents, sync, bridge, handle, identify, role, close() { bridge.close(); repo.close() }}
+  // authorizer é o mesmo verificador da rota de alterações; exposto para o teste de contrato C6 (revisão interna A-02).
+  return {repo, auth, credentials, agents, sync, bridge, handle, identify, role, authorizer, close() { bridge.close(); repo.close() }}
 }

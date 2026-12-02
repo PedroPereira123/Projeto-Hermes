@@ -1,0 +1,18 @@
+TAP version 13
+# (node:14872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A-02: o verificador da rota de alterações carrega lookup e supervises (supervisão e Learning Log do agente)
+ok 1 - A-02: o verificador da rota de alterações carrega lookup e supervises (supervisão e Learning Log do agente)
+  ---
+  duration_ms: 87.750505
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 155.562953

@@ -157,3 +157,15 @@ Estado do navegador: `VERSION` 2 → 3 em `dist/domain/store.mjs` (acrescenta `s
 - **D-T1-3 · Chave de armazenamento do navegador.** O estado passa à v3, mas a chave `atlas-v2` é mantida (migração no lugar, reversível; evita órfão no `localStorage`).
 - **D-T1-4 · Fixtures reais.** `tests/fixtures/db-v0.4.0.db` (tag v0.4.0) e `tests/fixtures/db-b1-5bfad90.db` (main do B1), gerados por `scripts/fixtures/make-db-fixture.mjs` com o código daquelas revisões; só dados sintéticos. A fotografia do B1 fica em `tests/fixtures/v05-authorization-golden-b1.json` e os digests das migrações 1–4 em `tests/fixtures/migrations-1-4.digests.json`.
 - **D-T1-5 · Supervisão.** Acrescentada a trava `recordOfAnotherAccount`: o agente só altera o resultado do **próprio** registro (C4 atualizado).
+
+## C12 · Decisões da revisão técnica interna (Agente E, onda 3)
+
+- **A-01 (corrigido):** trava `runOfIdentity`: a conta de agente não reatribui a sessão cuja referência de agente é identidade (`usr-…`). Índices do catálogo seguem a regra do B1 (C0 preservado).
+- **A-02 (corrigido):** `createHermes().authorizer` é o verificador da rota de alterações; teste de contrato prova o contexto C6 e a campanha muta a linha da rota.
+- **A-04 (corrigido):** sessão já retomada (predecessora de outra do mesmo projeto) não conta como aberta na agregação nem na sobreposição; o estado registrado dela não muda.
+- **A-05 (corrigido no PR-B):** `restore` e `restore-cifrado` avisam que revogações e desativações posteriores à cópia são revertidas.
+- **A-06 (decisão):** `agent …` e `reset-password` não usam a trava de instância (escritas transacionais pontuais do SQLite).
+- **A-07 (decisão):** caminhos relativos de `ATLAS_DATA_DIR` e `machines.json` podem sair da raiz da instância; são configuração confiável do proprietário.
+- **A-08, A-09, A-10 (corrigidos no PR-B):** trava publicada atomicamente (`linkSync`, com fallback `wx` documentado); teste de sinal com escrita prévia e aviso de checkpoint falho; CLI verifica o ambiente antes de carregar `node:sqlite`.
+- **A-13 (limitação registrada):** "Preparar handoff" de agente identidade usa o perfil padrão (os perfis pré-definidos são do catálogo demonstrativo). Ajuste fica para o B5 (Agent Center).
+- **A-14 (decisão):** como a validação do predecessor considera o estado atual, uma sessão que já tem sucessora não volta a `started` nem aos estados de espera; só vai a `interrupted` ou `finished`. Coerente com "retomada = sessão nova".

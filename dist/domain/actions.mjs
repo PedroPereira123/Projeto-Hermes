@@ -1,6 +1,6 @@
 import {normalizeNode, isComplete, isActive} from './states.mjs'
 import {childIndex, progressOf, ancestors, descendants} from './progress.mjs'
-import {agentRef, isOpenRun} from './ops.mjs'
+import {agentRef, openRuns} from './ops.mjs'
 
 export const GROUPS = {ready: 'Prontas para execução', in_progress: 'Em andamento', waiting_deps: 'Aguardando dependências', waiting_human: 'Aguardando decisão humana', waiting_review: 'Aguardando revisão', needs_data: 'Aguardando dados da origem', blocked: 'Bloqueadas'}
 const DAY = 864e5
@@ -78,7 +78,7 @@ export function nextActions(s, p, now = new Date()) {
     if (unblocks) reasons.push('Libera ' + unblocks + (unblocks === 1 ? ' atividade' : ' atividades'))
     // N sessões por agente são permitidas (C1): outra sessão aberta vira alerta de sobreposição, sem rebaixar a ação.
     const alerts = []
-    const others = agentRef(node.agent).kind === 'none' ? [] : (s.agentRuns || []).filter(r => r.p === p && r.agent === node.agent && r.node !== node.id && isOpenRun(r))
+    const others = agentRef(node.agent).kind === 'none' ? [] : openRuns((s.agentRuns || []).filter(r => r.p === p)).filter(r => r.agent === node.agent && r.node !== node.id)
     if (others.length) alerts.push('Alerta de sobreposição: o agente tem ' + (others.length === 1 ? '1 sessão aberta' : others.length + ' sessões abertas') + ' em outra atividade')
     reasons.push(...alerts)
     groups[group].push({node: raw, group, score, reasons, unblocks, alerts})

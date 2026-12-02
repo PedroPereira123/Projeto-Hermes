@@ -35,7 +35,7 @@ const GROUPS = [
   {name: 'gerados', args: ['--test-name-pattern=^(completude: toda|completude: cada|Default Deny|pares gerados)', 'tests/v05-default-deny.test.mjs']},
   {name: 'E1-matriz', args: ['tests/v05-authorization-expectations.test.mjs']},
   // B2: enunciados à mão das estruturas novas (matriz do AgentRun, supervisão, Learning Log), sem ler a tabela.
-  {name: 'E1-B2', args: ['tests/v05-b2-authorization-expectations.test.mjs']},
+  {name: 'E1-B2', args: ['tests/v05-b2-authorization-expectations.test.mjs', 'tests/v05-b2-integrador-rota-contexto.test.mjs']},
   {name: 'golden-campo-papel', args: ['tests/v05-authorization-golden.test.mjs']},
   {name: 'ingestao', args: ['tests/v05-ingestion-integrity.test.mjs'], onlyIfSurvived: true},
   {name: 'independentes-codex', args: ['--test-skip-pattern=^Risco 4: reclassificação mantém proveniência da evidência$', 'docs/evidence/independent-audit-v05-b1/contratos.test.mjs', 'docs/evidence/independent-audit-v05-b1/sensibilidade.test.mjs'], onlyIfSurvived: true},
@@ -163,7 +163,9 @@ const CODE = [
   ['condicao', 'server/auth/permissions.mjs', "const supervises = typeof options?.supervises === 'function' ? options.supervises : null", "const supervises = () => true", 'supervisão aceita sem conferir a relação'],
   ['condicao', 'server/auth/permissions.mjs', "const lookup = typeof options?.lookup === 'function' ? options.lookup : null", "const lookup = () => ({ownerAccount: actor.userId})", 'aprendizado aceito sem conferir o dono da sessão'],
   ['autoria', 'server/auth/permissions.mjs', "if (!current && authorship.agentCreate) Object.assign", "if (false) Object.assign", 'sessão criada por agente guarda o agente enviado pelo cliente'],
-  ['autoria', 'server/auth/permissions.mjs', "if (authorship.agentSignal && effective) Object.assign", "if (false) Object.assign", 'sinal do dono deixa de ser carimbado pelo servidor']
+  ['autoria', 'server/auth/permissions.mjs', "if (authorship.agentSignal && effective) Object.assign", "if (false) Object.assign", 'sinal do dono deixa de ser carimbado pelo servidor'],
+  // Revisão interna A-02: a rota de alterações monta o verificador sem o contexto relacional (C6).
+  ['condicao', 'server/hermes/api.mjs', "{now, lookup: agents.context.lookup, supervises: agents.context.supervises}", "{now}", 'rota de alterações sem o contexto relacional']
 ]
 CODE.forEach(([kind, file, from, to, what], i) => add(kind === 'condicao' && what.includes('propriedade') ? 'propriedade' : kind, `codigo:${String(i + 1).padStart(2, '0')}:${kind}`, what, {file, from, to}))
 

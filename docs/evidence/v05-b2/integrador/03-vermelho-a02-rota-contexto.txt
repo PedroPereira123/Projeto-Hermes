@@ -1,0 +1,28 @@
+TAP version 13
+# (node:12745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A-02: o verificador da rota de alterações carrega lookup e supervises (supervisão e Learning Log do agente)
+not ok 1 - A-02: o verificador da rota de alterações carrega lookup e supervises (supervisão e Learning Log do agente)
+  ---
+  duration_ms: 80.960419
+  type: 'test'
+  location: '/home/user/Projeto-Hermes/tests/v05-b2-integrador-rota-contexto.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: 'hermes.authorizer is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    apply (file:///home/user/Projeto-Hermes/tests/v05-b2-integrador-rota-contexto.test.mjs:24:140)
+    TestContext.<anonymous> (file:///home/user/Projeto-Hermes/tests/v05-b2-integrador-rota-contexto.test.mjs:26:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 159.530915
