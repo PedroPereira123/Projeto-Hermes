@@ -1,6 +1,5 @@
 import {EXECUTION, REVIEW, APPROVAL, normalizeNode} from './states.mjs'
 import {supervisionIssues} from './supervision.mjs'
-import {agentRef} from './ops.mjs'
 
 export function cyclic(edges) {
   const next = new Map()
@@ -17,24 +16,47 @@ export function cyclic(edges) {
   return [...next.keys()].some(dfs)
 }
 
-// AgentRun e Learning Log (B2, contratos C1 e C5). A retomada é uma sessão nova com predecessor: existe, é do mesmo
-// projeto, não é a própria sessão, é da mesma conta quando o dono é agente e está pausada, interrompida ou encerrada.
-// Dono agente = a sessão foi criada por uma conta de agente (o servidor grava agent = ownerAccount, C2).
+// AgentRun e Learning Log (B2, contratos C1 e C5; remediação R2). A retomada é uma sessão nova com predecessor: existe,
+// é do mesmo projeto, não é a própria sessão, tem o mesmo dono e está pausada, interrompida ou encerrada.
+// Dono = ownerAccount, carimbo imutável do servidor (R2, B2-S04); o campo de apresentação `agent` não conta, porque
+// papéis humanos o editam. Sessão sem ownerAccount (registro legado ou demonstrativo) não tem dono a comparar.
+// A cadeia de retomada é linear (R2, B2-S01): sem ciclos de qualquer comprimento e no máximo uma sucessora direta.
 const RESUMABLE = ['paused', 'interrupted', 'finished']
-const agentOwned = run => agentRef(run.agent).kind === 'identity' && run.agent === run.ownerAccount
+const present = value => value !== undefined && value !== null && value !== ''
 function runIssues(s, add) {
-  const runs = s.agentRuns || [], here = new Map(runs.map(r => [r.p + '\u0000' + r.id, r])), anywhere = new Set(runs.map(r => r.id))
+  const runs = s.agentRuns || [], key = (p, id) => p + '\u0000' + id
+  const here = new Map(runs.map(r => [key(r.p, r.id), r])), anywhere = new Set(runs.map(r => r.id))
+  const successors = new Map()
   for (const run of runs) {
-    if (run.predecessor === undefined || run.predecessor === null || run.predecessor === '') continue
-    const prev = here.get(run.p + '\u0000' + run.predecessor)
+    if (!present(run.predecessor)) continue
+    const prev = here.get(key(run.p, run.predecessor))
     if (run.predecessor === run.id) add('invalid-predecessor', run.id, 'A sessão não pode ser predecessora de si mesma')
     else if (!prev) add(anywhere.has(run.predecessor) ? 'invalid-predecessor' : 'missing-ref', run.id, anywhere.has(run.predecessor) ? 'Sessão predecessora de outro projeto' : 'Sessão predecessora inexistente: ' + run.predecessor)
-    else if (agentOwned(run) && prev.ownerAccount !== run.ownerAccount) add('invalid-predecessor', run.id, 'Sessão predecessora de outra conta de agente')
+    else if (present(run.ownerAccount) && prev.ownerAccount !== run.ownerAccount) add('invalid-predecessor', run.id, 'Sessão predecessora de outra conta: a retomada exige o mesmo dono')
     else if (!RESUMABLE.includes(prev.state)) add('invalid-predecessor', run.id, 'Sessão predecessora ainda aberta: precisa estar pausada, interrompida ou encerrada')
+    if (prev && prev !== run) (successors.get(prev) || successors.set(prev, []).get(prev)).push(run)
+  }
+  for (const [prev, list] of successors) {
+    if (list.length > 1) for (const run of list) add('invalid-predecessor', run.id, 'Sessão predecessora já tem outra sucessora: ' + prev.id + ' (a retomada é linear)')
+  }
+  // Cada sessão tem no máximo um predecessor no mesmo projeto: seguir a cadeia basta para achar ciclos.
+  const done = new Set()
+  for (const start of runs) {
+    const path = [], onPath = new Set()
+    let current = start
+    while (current && !done.has(current) && !onPath.has(current)) {
+      path.push(current); onPath.add(current)
+      current = present(current.predecessor) && current.predecessor !== current.id ? here.get(key(current.p, current.predecessor)) : null
+    }
+    if (current && onPath.has(current)) {
+      for (const run of path.slice(path.indexOf(current))) add('predecessor-cycle', run.id, 'Ciclo na cadeia de retomada: a sessão volta a ser predecessora de si mesma por outras sessões')
+    }
+    for (const run of path) done.add(run)
   }
   for (const entry of s.learningLog || []) {
+    if (!present(entry.curation)) add('invalid-state', entry.id, 'Learning Log sem estado de curadoria')
     if (!entry.run) { add('missing-ref', entry.id, 'Learning Log sem sessão'); continue }
-    if (here.has(entry.p + '\u0000' + entry.run)) continue
+    if (here.has(key(entry.p, entry.run))) continue
     add(anywhere.has(entry.run) ? 'invalid-learning-run' : 'missing-ref', entry.id, anywhere.has(entry.run) ? 'Learning Log cita sessão de outro projeto' : 'Learning Log cita sessão inexistente: ' + entry.run)
   }
 }

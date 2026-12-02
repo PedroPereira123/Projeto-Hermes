@@ -1,7 +1,7 @@
 // Portfólio, visão geral, agentes, aprovações e central de integrações.
 import {store, app, esc, url, link, button, data, tag, panel, head, empty, row, fields, bullets, options, date, dateTime, modal, team, nodeOf, nodeTitle, nodeLink, own, kids, metric, pct, label, agentName, agents, isShownAgent, segments, docRows, decisionRows, projectOf, I, connectionTimes} from './core.mjs'
 import {art, terrain} from '../art.mjs'
-import {OPEN_APPROVAL, agentState, agentRef, runLabel, runPresence, PRESENCE} from '../domain/ops.mjs'
+import {OPEN_APPROVAL, agentState, agentRef, runLabel, runPresence, PRESENCE, PRESENCE_LIMIT_MS} from '../domain/ops.mjs'
 import {nextActions} from '../domain/actions.mjs'
 import {descendants} from '../domain/progress.mjs'
 import {TARGETS, DEFAULT_MAPPING} from '../domain/sync.mjs'
@@ -67,7 +67,7 @@ export function agentsPage() {
   const now = Date.now()
   // Presença derivada do último sinal recebido pelo servidor; sem sinal, desconhecida, e a sessão continua no estado registrado.
   const presence = r => {
-    const value = runPresence(r, now)
+    const value = runPresence(r, now, app.presenceLimitMs || PRESENCE_LIMIT_MS)
     if (value === 'closed') return ''
     if (value === 'active') return ' · Presença: ' + PRESENCE.active
     return ' · Presença: ' + PRESENCE.unknown + ' (' + (r.lastSignal ? 'sem sinal desde ' + esc(dateTime(r.lastSignal)) : 'nenhum sinal registrado') + '; a sessão não foi encerrada)'

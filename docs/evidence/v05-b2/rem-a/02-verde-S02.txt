@@ -1,0 +1,37 @@
+# git 7de9ceb · node v22.23.5
+TAP version 13
+# (node:11424) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S02: presenceLimitMs lê minutos válidos e recusa valores inválidos
+ok 1 - S02: presenceLimitMs lê minutos válidos e recusa valores inválidos
+  ---
+  duration_ms: 1.504353
+  type: 'test'
+  ...
+# Subtest: S02: o servidor entrega o limite de presença no status; padrão de 5 minutos
+ok 2 - S02: o servidor entrega o limite de presença no status; padrão de 5 minutos
+  ---
+  duration_ms: 109.092552
+  type: 'test'
+  ...
+# Subtest: S02: o limite recebido muda a presença derivada sem mudar o estado da sessão
+ok 3 - S02: o limite recebido muda a presença derivada sem mudar o estado da sessão
+  ---
+  duration_ms: 0.388085
+  type: 'test'
+  ...
+# Subtest: S02: limite configurado no servidor muda a presença mostrada; sem ele, vale o padrão
+ok 4 - S02: limite configurado no servidor muda a presença mostrada; sem ele, vale o padrão
+  ---
+  duration_ms: 50.210855
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 208.989243

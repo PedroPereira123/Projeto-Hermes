@@ -1,0 +1,74 @@
+# git c405310 (antes da correção) · node v22.23.5
+TAP version 13
+# (node:10238) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S02: presenceLimitMs lê minutos válidos e recusa valores inválidos
+not ok 1 - S02: presenceLimitMs lê minutos válidos e recusa valores inválidos
+  ---
+  duration_ms: 1.455148
+  type: 'test'
+  location: '/home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:169:1'
+  failureType: 'testCodeFailure'
+  error: 'ops.presenceLimitMs is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    presenceLimitMs (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:23:42)
+    TestContext.<anonymous> (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:170:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: S02: o servidor entrega o limite de presença no status; padrão de 5 minutos
+not ok 2 - S02: o servidor entrega o limite de presença no status; padrão de 5 minutos
+  ---
+  duration_ms: 38.06199
+  type: 'test'
+  location: '/home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:188:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 300000
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 300000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:192:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S02: o limite recebido muda a presença derivada sem mudar o estado da sessão
+not ok 3 - S02: o limite recebido muda a presença derivada sem mudar o estado da sessão
+  ---
+  duration_ms: 0.239755
+  type: 'test'
+  location: '/home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:200:1'
+  failureType: 'testCodeFailure'
+  error: 'ops.presenceLimitMs is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    presenceLimitMs (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:23:42)
+    TestContext.<anonymous> (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:203:36)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 140.630113

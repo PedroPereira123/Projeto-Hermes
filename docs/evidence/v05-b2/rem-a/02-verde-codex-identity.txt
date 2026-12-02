@@ -1,0 +1,25 @@
+# git 7de9ceb
+TAP version 13
+# (node:11466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: C4/C6: remover associação de supervisão retira a autoridade de registro próprio
+ok 1 - C4/C6: remover associação de supervisão retira a autoridade de registro próprio
+  ---
+  duration_ms: 225.974638
+  type: 'test'
+  ...
+# Subtest: C3/DA-04: autenticação do núcleo identifica a mesma conta com credenciais distintas, sem conceder papel no outro projeto
+ok 2 - C3/DA-04: autenticação do núcleo identifica a mesma conta com credenciais distintas, sem conceder papel no outro projeto
+  ---
+  duration_ms: 214.37012
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 522.870904

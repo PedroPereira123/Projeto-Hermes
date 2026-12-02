@@ -1,0 +1,36 @@
+# operations.mjs sem a correção (git stash), resto da árvore com S02
+TAP version 13
+# Subtest: S02: limite configurado no servidor muda a presença mostrada; sem ele, vale o padrão
+not ok 1 - S02: limite configurado no servidor muda a presença mostrada; sem ele, vale o padrão
+  ---
+  duration_ms: 39.809192
+  type: 'test'
+  location: '/home/user/wt/r-a/tests/v05-b2-rem-a-presenca-ui.test.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    limite de 15 minutos recebido do servidor
+    + actual - expected
+    
+    + 'Desconhecida'
+    - 'Ativa'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Ativa'
+  actual: 'Desconhecida'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-a/tests/v05-b2-rem-a-presenca-ui.test.mjs:26:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.988275

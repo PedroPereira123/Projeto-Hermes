@@ -1,0 +1,25 @@
+# git 7de9ceb · node v22.23.5
+TAP version 13
+# (node:11392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S04: o predecessor precisa ter o mesmo ownerAccount, qualquer que seja o campo agent
+ok 1 - S04: o predecessor precisa ter o mesmo ownerAccount, qualquer que seja o campo agent
+  ---
+  duration_ms: 2.956719
+  type: 'test'
+  ...
+# Subtest: S04 (repositório): editar agent (papel humano autorizado) não desliga a verificação
+ok 2 - S04 (repositório): editar agent (papel humano autorizado) não desliga a verificação
+  ---
+  duration_ms: 135.494248
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 233.887422

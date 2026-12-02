@@ -1,0 +1,61 @@
+# git c405310 (antes da correção) · node v22.23.5
+TAP version 13
+# (node:10267) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S03: o domínio recusa Learning Log sem curation
+not ok 1 - S03: o domínio recusa Learning Log sem curation
+  ---
+  duration_ms: 2.641088
+  type: 'test'
+  location: '/home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    undefined
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:152:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: S03 (repositório): criação com autoridade do servidor sem curation é recusada; pela rota, recebe candidate
+not ok 2 - S03 (repositório): criação com autoridade do servidor sem curation é recusada; pela rota, recebe candidate
+  ---
+  duration_ms: 72.018498
+  type: 'test'
+  location: '/home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:157:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"status":"applied","revision":2,"versions":{"learningLog\natlas\nll-sem":1}}
+    + actual - expected
+    
+    + 'applied'
+    - 'invalid'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'invalid'
+  actual: 'applied'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wt/r-a/tests/v05-b2-rem-a-integridade.test.mjs:162:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 148.05948

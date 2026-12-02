@@ -196,6 +196,14 @@ export const openRuns = runs => (runs || []).filter(run => isOpenRun(run) && !is
 // limite, a presença é desconhecida; o estado da sessão não muda por isso (C1).
 export const PRESENCE = {active: 'Ativa', unknown: 'Desconhecida', closed: 'Encerrada'}
 export const PRESENCE_LIMIT_MS = 5 * 60 * 1000
+// Limite configurado pelo operador em minutos inteiros (ATLAS_PRESENCE_MINUTES, de 1 a 1440). Ausente → 5 min;
+// valor inválido é recusado (falha na inicialização do servidor), nunca trocado em silêncio pelo padrão.
+export function presenceLimitMs(minutes) {
+  if (minutes === undefined || minutes === null || minutes === '') return PRESENCE_LIMIT_MS
+  const text = String(minutes).trim()
+  if (!/^\d{1,4}$/.test(text) || Number(text) < 1 || Number(text) > 1440) throw Error('ATLAS_PRESENCE_MINUTES aceita minutos inteiros de 1 a 1440.')
+  return Number(text) * 60 * 1000
+}
 export function runPresence(run, now = Date.now(), limitMs = PRESENCE_LIMIT_MS) {
   if (run?.state === 'finished') return 'closed'
   const signal = Date.parse(run?.lastSignal ?? ''), at = now instanceof Date ? now.getTime() : Number(now)

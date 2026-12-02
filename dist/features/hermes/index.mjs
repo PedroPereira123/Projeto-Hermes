@@ -153,6 +153,8 @@ export async function bootHermes({onData}) {
   app.gate = false
   app.remote = store
   app.user = status.user
+  // AC-13 (B2-S02): limite de presença configurado no servidor (ATLAS_PRESENCE_MINUTES); sem ele, o padrão do domínio.
+  app.presenceLimitMs = status.presenceLimitMs
   window.addEventListener('online', () => { store.retry(); store.refresh().catch(() => {}) })
   window.addEventListener('beforeunload', event => { if (store.status().pending) { event.preventDefault(); event.returnValue = '' } })
   setInterval(() => { if (document.visibilityState === 'visible' && !document.querySelector('#dialog').open && !document.activeElement?.matches?.('input, textarea, select')) store.refresh().catch(() => {}).finally(updateChip) }, REVISION_MS)

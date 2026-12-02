@@ -126,9 +126,13 @@ test('AC-14: predecessor válido é aceito pelo domínio', () => {
     const s = S([N('a', 'x')], [run('r1', {state}), run('r2', {predecessor: 'r1'})])
     assert.deepEqual(issuesOf(s), [], state)
   }
-  // Sessão criada por humano (dono humano): o predecessor pode ser de outra conta.
-  const human = S([N('a', 'x')], [run('r1', {state: 'paused'}), run('r2', {predecessor: 'r1', agent: 0, ownerAccount: 'usr-humano'})])
+  // Contrato R2 (remediação B2-S04): a retomada exige o mesmo ownerAccount também para dono humano.
+  // Caso positivo equivalente: sessão de dono humano retoma outra do mesmo dono humano.
+  const human = S([N('a', 'x')], [run('r1', {state: 'paused', agent: 0, ownerAccount: 'usr-humano'}), run('r2', {predecessor: 'r1', agent: 0, ownerAccount: 'usr-humano'})])
   assert.deepEqual(issuesOf(human), [])
+  // Antes (C1 original) aceito; pelo R2, dono humano retomando sessão de outra conta é recusado.
+  const otherOwner = S([N('a', 'x')], [run('r1', {state: 'paused'}), run('r2', {predecessor: 'r1', agent: 0, ownerAccount: 'usr-humano'})])
+  assert.match(issuesOf(otherOwner).find(i => i.id === 'r2')?.message || '', /outra conta/)
 })
 
 test('AC-14: predecessor inválido é recusado pelo domínio', () => {
