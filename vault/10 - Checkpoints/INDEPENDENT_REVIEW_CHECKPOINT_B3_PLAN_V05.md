@@ -11,3 +11,7 @@
 ## Revisão dirigida de `4ed62c4`
 
 A sequência incremental M1–M4 preserva os gates. O recorte de M1 é adequado sob seus controles e a autorização do proprietário. Restam R1-01 a R1-04 para congelar os contratos de G1 e M2. Retomar pelo parecer dirigido, aplicar a correção somente nesses contratos e devolver uma matriz curta de provas. Manter a fila fora de M1/M2 e D10 no G2. [Reauditoria R1](../06%20-%20Audits/INDEPENDENT_REAUDIT_B3_PLAN_V05_R1.md)
+
+## Revisão dirigida de `062771d`
+
+R1-01 encerrado documentalmente. R1-02 a R1-04 estão parcialmente atendidos. Restam R2-A (teto após concessão), R2-B (prova do restore e âncora ilegível), R2-C (reautenticação do proprietário) e R2-D (linhagem e autoridade na decisão transacional). Parecer **NÃO APTO para congelar G1/M2**. M1 pode ser preparado em paralelo. O CI da base #19 terminou aprovado e a integração continua uma decisão explícita do proprietário. [Reauditoria R2](../06%20-%20Audits/INDEPENDENT_REAUDIT_B3_PLAN_V05_R2.md)
