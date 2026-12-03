@@ -53,3 +53,13 @@ Papéis da fixture em ordem: proprietário, administrador, colaborador, observad
 | `agentRuns.estado:state:finished>started@base` | AANNN |
 
 Reuso viável: o modelo de handoff acrescenta relação de domínio sem duplicar AgentRun, e o adaptador mantém o núcleo como única autoridade. O spike S1 distingue `protocolVersion` negociado de `serverInfo.version` no próprio `initialize`. Usar essa separação para evitar que o identificador Hermes substitua a versão do protocolo MCP. O spike usa núcleo fictício, conforme seus arquivos de evidência, e não substitui os cenários dos dois clientes. [Adaptador de referência do S1](https://github.com/PedroPereira123/Projeto-Hermes/blob/96e80ec/docs/evidence/v05-spikes/s1/adapter.mjs#L96-L104)
+
+## Atualização pela diretriz executiva
+
+O candidato complementar `ca92aea04d231777b42ca40ce7139df03b1f4820` acrescenta a EOM-1, ajusta o backlog e atualiza índice e checkpoint. `git diff e65a82e ca92aea -- server dist tests scripts .github package.json package-lock.json` não mostra alterações. O delta foi examinado contra o parecer `16ab912`, com foco nos marcos e nos compromissos de segurança que o novo recorte deixava para depois.
+
+- **DE-01 / PG-05:** invalidação total no restore oficial evita comparar hora de emissão, mas não sustenta proteção contra rollback só do banco na mesma geração. A EOM-1 condiciona a redução a decisão do proprietário. A revisão conserva P0 de G1.
+- **DE-03 / PG-01 e PG-04:** falha honesta sem fila é utilizável em marco intermediário. G2 ainda exige D10 e G3 pressupõe G1 e G2, D08/D09/D12/D13 e os demais controles. A revisão mantém uso real depois desses gates.
+- **PG-02 e PG-03:** preparar cifragem e infraestrutura cedo é compatível. A tecnologia definitiva continua condicionada à homologação DA-05/08. Revisão dirigida é compatível com as provas e obrigações de independência vigentes.
+
+Consulta do PR #19 e run `47150318965` realizada no SHA `96e80ec`. O workflow ainda estava em andamento na consulta. Este documento registra somente revisão documental e conferência de base. [EOM-1](https://github.com/PedroPereira123/Projeto-Hermes/blob/ca92aea04d231777b42ca40ce7139df03b1f4820/vault/04%20-%20Development/V05_ENTREGA_OPERACIONAL_MINIMA.md) · [Workflow](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/47150318965)

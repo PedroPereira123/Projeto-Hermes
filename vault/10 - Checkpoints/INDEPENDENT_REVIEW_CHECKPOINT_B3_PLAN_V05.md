@@ -1,9 +1,9 @@
-# Checkpoint da revisão independente do plano B3
+# Checkpoint · parecer incremental do plano B3
 
-- Candidato `e65a82eb45c80a320c38f8bac752f479169c4597`, ramo `ccr-33c1a2a4-e32j7t`. Base `96e80ecb86815a5e7e5d1e8bc90f1905b6b24f76`, head do PR #19 na consulta.
-- Branch independente `audit/v0.5-b3-plan`. Parecer **NÃO APTO para autorizar implementação**. Revisão documental com conferência de código da base, comparação de contratos e verificação de IDs.
-- P01–P06 exigem remediação antes da aprovação do plano. P07–P11 têm condições de esclarecimento e prova nos contratos/aceite. As ressalvas de G3 e a quarta reauditoria do B2 permanecem vigentes.
-- Retomar pelo parecer, matriz e handoff. Confirmar a base autorizada do PR #19, revisar o delta documental remediado e obter decisão explícita do proprietário depois da nova revisão.
-- B3-A aguarda autorização. G1 integral, G2 e G3 seguem pendentes.
+- Auditoria inicial `16ab912` sobre `e65a82eb45c80a320c38f8bac752f479169c4597`. Atualização de prioridade confronta a EOM-1 em `ca92aea04d231777b42ca40ce7139df03b1f4820`.
+- A revisão continua em `audit/v0.5-b3-plan`. Parecer vigente **NÃO APTO para escrita operacional ou piloto real**. Treino humano em B2 descartável é viável. Leitura B3 em sandbox requer os P0 do caminho exposto e autorização.
+- Prioridade de entrega: leitura em 4–7 dias úteis, ciclo operacional em sandbox em 8–13 e candidato a G2 em 10–17, sob as premissas do parecer. Capacidade atual, sem contratação adicional como hipótese.
+- A fila continua condição do G2. Dados reais continuam condicionados a G3 vigente. P2 permanece aberto no backlog de estabilização. Nenhum contrato B2 nem requisito obrigatório foi considerado resolvido por reclassificação.
+- Próximo delta documental: restore/autoridade, gate de escrita, fronteira e egress, idempotência e prova do SHA. Reconciliar base autorizada do PR #19. Manter P06 para G2 e não expor fila quando indefinida.
 
 [Parecer](../06%20-%20Audits/INDEPENDENT_REVIEW_B3_PLAN_V05.md) · [Matriz](../../docs/evidence/independent-b3-plan/MATRIZ.md) · [Handoff](../09%20-%20Handoffs/INDEPENDENT_REVIEW_HANDOFF_B3_PLAN_V05.md)

@@ -176,3 +176,26 @@ O requisito e o bloco de referência vêm do anexo A do PRD. O cotejo do B3 dist
 | RF-17 | C07. Negação integral e confiança na categoria P04. |
 
 A matriz Q58 continua obrigatória. Estender negativos de origem, leitura restrita, dois clientes, SO, restauração e dados migrados. O gate e as provas do B3 precisam ser reportados separadamente da aceitação global.
+
+
+## Prioridade de entrega e backlog de estabilização
+
+Esta disposição conserva os achados abertos. Os registros da EOM-1 e do B2 permanecem a fonte dos detalhes, reproduções e SHAs. A classificação pode variar com o marco.
+
+| Identificador de origem | Prioridade e retomada |
+| --- | --- |
+| B3 P01/P02, RB2-R08 e EOM-1 DE-01 | P0 de G1/escrita. Invalidação oficial é opção técnica. Retrocesso só do banco dentro do modelo de ameaça permanece no contrato. |
+| B3 P03/P04/P05 | P0 na primeira superfície alcançável, de leitura ou de escrita conforme o caso. |
+| B3 P06 e P2-01 EOM-1 | P0 no G2 ou antes de expor fila. Disponibilidade incompleta no primeiro marco em sandbox fica explícita. |
+| B3 P07, P09, P10 | P1 para fluxo mínimo e compatibilidade. Guardas, migração e isolamento são P0. Refinamentos de presença, ergonomia e medição não exigida mantêm P2. |
+| B3 P08/P11 e RB2-R01/R02 | Prova do SHA, bloqueio e integridade são P0 no marco que depende deles. Otimizar campanha e ferramentas é P1/P2 conforme impacto. Abertos para uso não descartável/G3. |
+| P2-02 a P2-06 EOM-1 | Continuar heartbeat, resolução Git, supervisão, capacidades/referências e pedidos avançados nas fases autorizadas. Se exigido no B3/G2, intercalar antes do gate. |
+| P2-07/P2-08 EOM-1 | Curadoria completa, Context Builder e UI em B4/B5. Aplicar D08 no G3 conforme contrato vigente. |
+| P2-09/P2-10 EOM-1 | Duas máquinas, cifragem, portabilidade e conectores com P0 do G3. Receber dados reais num único computador antes dessa prova requer decisão explícita de alterar o gate. |
+| P2-11 EOM-1 e RB2-R05 | Manter as mutações Windows dirigidas B3-Q07 para as defesas afetadas. A ressalva histórica B2 permanece P2. |
+| P2-12/P2-13 EOM-1 | Cumprir a skill e homologação mínima de ambos os clientes. Empacotamento adicional, consultas ampliadas e demais refinamentos de uso podem seguir em P2. |
+| P2-14 EOM-1, RB2-R04/R06/R07 | P2 aberto. Injeção de falha, perda de diagnóstico da ponte e EPERM conservador preservados no registro de origem. R09 segue precondição, R10 é prova histórica. |
+| RB2-R03/B2-INF-05/R-10 | P0 no G3. Volume, backup e temporários em claro, categorias, redação e modo estrito exigem prova. O limite residual de segredo desconhecido deve ser documentado. |
+| REM-004 / R-17 | Aberto. P2 no primeiro marco se o primeiro acesso funcionar. Elevar se impedir o uso. Resolver ou levar a aceite formal no D14. |
+
+Na consolidação anterior à entrega, referenciar cada ID canônico e seu estado atualizado. Se o registro de origem não traz causa, impacto ou procedimento suficientes para retomada, descrever a hipótese e o próximo teste sem abrir investigação longa para P2. O motivo do adiamento, dependências, marco de retomada e solução conhecida ficam na mesma entrada.
