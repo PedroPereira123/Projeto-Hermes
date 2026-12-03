@@ -65,3 +65,9 @@ Ler, nesta ordem:
 
 - O anexo da entrevista não chegou na primeira mensagem: o trabalho parou e o arquivo foi pedido, sem reconstruir decisões por suposição.
 - O plano foi escrito em ramo documental isolado. O PR #19 e o seu CI não foram tocados.
+
+## Revisão 1 (2026-12-03)
+
+- Entrada: auditoria revisada do Codex (`audit/v0.5-b3-plan`, `aa5d61b`) e a orientação do proprietário (menor prazo, gates vigentes).
+- Saída: [[PLAN-V05-B3-R1]] (delta) e [[PEND-V05]] (pendências consolidadas). Notas de revisão nos cabeçalhos do plano, dos contratos, dos critérios e da EOM-1. Nenhum texto anterior foi apagado.
+- Próximo: revisão dirigida do Codex (§9 da revisão), decisões OD-01 e OD-02, autorização do B3 (OD-08).

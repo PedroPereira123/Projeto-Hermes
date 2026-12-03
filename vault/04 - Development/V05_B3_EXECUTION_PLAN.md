@@ -11,6 +11,8 @@ related_documents: [INTERVIEW-V05-B3, PRD-V05, AGENT-INT-ARCH, ACCEPT-V05, PLAN-
 
 # Plano executivo do B3 · API `agents/v1`, adaptador MCP stdio e skill operacional
 
+> **Revisão 1 (2026-12-03):** a sequência (§13 e §14), o recorte por marco e as questões do §17 foram revistos pela [[PLAN-V05-B3-R1|revisão 1]], depois da auditoria do Codex (`aa5d61b`). O restante continua vigente.
+
 **Estado: candidato documental, aguardando revisão independente (Codex) e decisão do proprietário.** Este plano **não autoriza** implementação, Issue, branch de implementação, merge, tag, credencial real ou dado real. A implementação funcional do B3 só começa depois da revisão independente deste plano e de autorização explícita do proprietário.
 
 **Dependência documental declarada:** este candidato parte de `96e80ec` (head do PR #19, encerramento documental do B2), que **ainda não está integrado** à `main` (`2c7aa63`). Antes da publicação definitiva, a base é reconciliada com a `main` depois da integração autorizada do #19 (ver [[CP-V05-B3-PLAN]]). Se o #19 mudar antes disso, as referências a `96e80ec` são revistas.

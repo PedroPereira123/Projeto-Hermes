@@ -11,6 +11,8 @@ related_documents: [PLAN-V05, PLAN-V05-B3, CONTRACTS-V05-B3, ACCEPT-V05, ACCEPT-
 
 # Primeira entrega operacional mínima (EOM-1)
 
+> **Situação (2026-12-03):** substituída em parte pela [[PLAN-V05-B3-R1|revisão 1 do B3]] (§0). PG-01, PG-04 e PG-05 foram **retiradas**: valem os gates vigentes, por orientação do proprietário depois da auditoria do Codex (`aa5d61b`). As pendências P2 estão consolidadas em [[PEND-V05]].
+
 **Origem:** diretriz executiva do proprietário (2026-12-03): colocar o Hermes em uso operacional no menor prazo tecnicamente viável, com entrega incremental, classificação P0/P1/P2 e preservação dos gates de segurança, autorização, proteção de dados e integridade.
 
 **Natureza:** proposta de **reordenação e recorte**. Não implementa código, não aprova gate e não altera critério. O que muda gate ou critério obrigatório está separado na §8 e **depende de decisão do proprietário**. Nada aprovado é descartado: o que é postergado vai para o backlog ([[BACKLOG-V05]], seção "Postergado pela EOM-1").

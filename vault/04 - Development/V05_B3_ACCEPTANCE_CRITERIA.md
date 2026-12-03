@@ -10,6 +10,8 @@ related_documents: [PLAN-V05-B3, CONTRACTS-V05-B3, TRACE-V05-B3, ACCEPT-V05, PLA
 
 # Critérios de aceite executáveis do B3
 
+> **Revisão 1 (2026-12-03):** foram acrescentados os critérios negativos AC-B3-65 a 98, e AC-B3-04, 06, 07, 60 e 63 foram reinterpretados sem afrouxar. Ver a [[PLAN-V05-B3-R1|revisão 1]], §4.
+
 **Regras de leitura:**
 - cada critério nomeia o teste ou o roteiro que o prova;
 - todo critério começa **pendente**;

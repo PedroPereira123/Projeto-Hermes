@@ -1,5 +1,17 @@
 # Checkpoint de execução · v0.5 (B2 encerrado em sandbox; B3 não iniciado)
 
+## Estado atual (2026-12-03): revisão 1 do plano do B3 depois da auditoria do Codex
+
+- A auditoria revisada do Codex (`audit/v0.5-b3-plan`, `aa5d61b`) concluiu **NÃO APTO** para escrita operacional ou piloto real e recomendou uma entrega incremental em sandbox.
+- Delta documental: `vault/04 - Development/V05_B3_REVISAO_1.md` (PLAN-V05-B3-R1). Contém:
+  - os marcos M0 a M4, com leitura nos dias 4–7, primeiro ciclo com escrita em sandbox nos dias 8–13 e candidato a G2 nos dias 10–17;
+  - os contratos P0 revistos (C-B3-02R âncora de autoridade, C-B3-14R escrita verificável, saída, idempotência, prova do SHA);
+  - os critérios negativos AC-B3-65 a 98;
+  - as decisões OD-01 a OD-09.
+- Pendências consolidadas: `vault/04 - Development/V05_REGISTRO_PENDENCIAS.md` (PEND-V05).
+- PG-01, PG-04 e PG-05 da EOM-1 foram retiradas: **valem os gates vigentes**.
+- Próximo: revisão dirigida do Codex só dos pontos alterados (§9 da revisão), integração do #19 e autorização do proprietário. Nada implementado; `main` em `2c7aa63`.
+
 ## Estado atual (2026-12-03): diretriz de prioridade de entrega · proposta EOM-1
 
 - Diretriz do proprietário: uso operacional no menor prazo viável, com classificação P0/P1/P2 e gates de segurança preservados.

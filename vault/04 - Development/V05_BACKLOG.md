@@ -42,7 +42,7 @@ related_documents: [PLAN-V05, ACCEPT-V05, HOMOLOG-V05, PLAN-V05-B1]
 - **Depende de:** G1 (para escrita de agente).
 
 ## B3 · API `agents/v1` e adaptador MCP stdio
-- **Situação:** não autorizado. Planejamento executivo elaborado em 2026-12-03 como candidato documental ([[PLAN-V05-B3]]), aguardando a revisão do Codex e a decisão do proprietário.
+- **Situação:** não autorizado. Planejamento executivo elaborado em 2026-12-03 ([[PLAN-V05-B3]]). Auditado pelo Codex (`aa5d61b`, NÃO APTO para escrita operacional) e revisto na [[PLAN-V05-B3-R1|revisão 1]], que aguarda revisão dirigida e decisão do proprietário.
 - **Objetivo:**
   - rotas Bearer;
   - comandos semânticos;
@@ -86,24 +86,12 @@ related_documents: [PLAN-V05, ACCEPT-V05, HOMOLOG-V05, PLAN-V05-B1]
 - **Saída:** D11 e D15–D17.
 - **Gate:** G4.
 
-## Postergado pela EOM-1 (proposta de 2026-12-03, pendente de decisão do proprietário)
+## Pendências e postergações
 
-A proposta de primeira entrega operacional ([[PLAN-V05-EOM]], §2.3) **posterga sem descartar** os itens abaixo. Todos continuam exigidos para o G4 (D01–D17 sem alteração). Se a proposta não for aceita, eles voltam à sequência original.
+Consolidadas no [[PEND-V05|registro de pendências da v0.5]], com prioridade, gravidade, causa, impacto, evidência, motivo do adiamento, solução, dependências, origem, estado e marco de retomada. Inclui:
+- os IDs P2-01 a P2-14 da EOM-1, que antes ficavam nesta seção;
+- os achados P01 a P11 do Codex;
+- RB2-R01 a R10;
+- REM-004 e R-10.
 
-| # | Item | Bloco de retomada |
-|---|---|---|
-| P2-01 | Fila offline cifrada, área retida, recuperação supervisionada e D10 completo | B3 (complemento), antes do G2 completo |
-| P2-02 | Heartbeat e presença | B5 |
-| P2-03 | Resolução de projeto pelo remoto Git (`projects.repositories`) | Quando houver mais de um projeto em uso |
-| P2-04 | Escrita de supervisão por agente | B4 |
-| P2-05 | Capacidades externas e documentos por referência | B4 |
-| P2-06 | `propose_activity`, `propose_decision`, `request_context_expansion` | Após a EOM-1 |
-| P2-07 | Curadoria, promoção institucional, skills aprovadas, retenção, Context Builder (D06, D07) | B4 |
-| P2-08 | Agent Center e Central de Aprovações ampliada (D08) | B5 |
-| P2-09 | Portabilidade em duas máquinas e SSD (D09) | G3-PORT / B6 |
-| P2-10 | Conectores Notion homologados (EXT-01) | G3-PORT / B6 |
-| P2-11 | Campanha de mutação no Windows | Antes do G3-PORT |
-| P2-12 | Empacotamento versionado da skill e homologação ampliada | Após a EOM-1 |
-| P2-13 | `branch_comparison`, `related_runs`, consulta de aprendizados | Após a EOM-1 |
-| P2-14 | RB2-R04, R06, R07, R09, R10 (não bloqueantes) | Sem prazo |
-| DE-01 | Barreira de restauração contra cópia manual (C-B3-02 integral) | Após a EOM-1 |
+A sequência vigente do B3 está na [[PLAN-V05-B3-R1|revisão 1]] (marcos M0 a M4, com os gates vigentes).
