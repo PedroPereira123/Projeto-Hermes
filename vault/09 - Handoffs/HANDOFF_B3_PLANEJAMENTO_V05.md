@@ -35,8 +35,8 @@ related_documents: [CLOSE-V05-B2, PLAN-V05, PLAN-V05-B2, HOMOLOG-V05, CP-V05-B2]
 
 ## Decisões pendentes do proprietário
 
-- Autorizar a elaboração do plano executivo do B3 (sem implementar).
-- Revisor independente do B3 (no B1 e no B2 foi o Codex).
+- Autorizar a elaboração do plano executivo do B3 (sem implementar). **Situação em 2026-12-03:** o proprietário vai encaminhar o planejamento executivo em separado, junto com a entrevista consolidada de 38 decisões. Até lá, nenhuma implementação funcional do B3.
+- **Revisor independente do B3, decidido em 2026-12-03:** o Codex continua como revisor independente do B3, como foi no B1 e no B2.
 - Destino da issue #15 do B2 (continua aberta).
 - Configuração dos clientes para a homologação real (autenticação do Claude Code CLI e política de aprovação do Codex), exigida pelo G2.
 
