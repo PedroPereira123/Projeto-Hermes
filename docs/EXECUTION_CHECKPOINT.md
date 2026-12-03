@@ -1,19 +1,27 @@
-# Checkpoint de execução · v0.5 (B2 remediado, aguardando reauditoria dirigida)
+# Checkpoint de execução · v0.5 (B2 encerrado em sandbox; B3 não iniciado)
 
-## Estado atual (2026-12-02): remediação do B2 concluída, sem merge
+## Estado atual (2026-12-03): B2 integrado e encerrado em sandbox
+
+- **`main` = `2c7aa63`**, por fast-forward a partir de `5bfad90` autorizado pelo proprietário. A árvore `85eebb1` é idêntica à do combinado auditado (quarta reauditoria `163e75a`, APTO COM RESSALVAS).
+- **Encerramento:** `vault/06 - Audits/ENCERRAMENTO_B2_V05.md`, com a homologação pós-integração, o CI, os critérios de saída, as ressalvas RB2-R01 a R10 e os gates. Evidências em `docs/evidence/v05-b2/encerramento/`.
+- **Homologação no SHA da `main`:** `npm test` 762/762 (22.13.0, 24.23.0, 26.14.0); navegador 37/37; smoke; mutações do ciclo de vida 12/12 nas três versões; mutações da autorização 3.202 (3.006 mortas, 196 equivalentes, **0 sobreviventes**).
+- **Gates:** B2 encerrado em sandbox; G1 parcial: núcleo mantido; **G1 integral e G3 pendentes**. Credenciais e dados reais continuam proibidos.
+- **Próximo passo:** autorização para o planejamento executivo do B3 (`vault/09 - Handoffs/HANDOFF_B3_PLANEJAMENTO_V05.md`). B3 **não iniciado**. A issue #15 segue aberta.
+
+## Histórico (2026-12-02): remediação do B2 concluída, sem merge
 
 - Auditoria do Codex `9e5bb33`: NÃO APTO (13 achados). Remediação: `docs/evidence/v05-b2/REMEDIACAO_B2.md`; contratos R0–R7; reauditoria: `vault/09 - Handoffs/HANDOFF_REAUDIT_V05_B2.md`.
 - Código final: PR-A `966e9e7`, PR-B `6de39ed`, combinado em `b2/integracao-ab`. G1 integral não aprovado; sem credenciais ou dados reais; B3 não iniciado.
 
 
-## Estado atual (2026-12-02): B2 implementado em dois PRs, sem merge
+## Histórico (2026-12-02): B2 implementado em dois PRs, sem merge
 
 - **PR-A** `feature/v0.5-b2-agent-core` (código `08f579f`) e **PR-B** `feature/v0.5-b2-portability` (código `93c8a8d`); Issue #15; PR documental #14.
 - Retomada: `vault/10 - Checkpoints/CHECKPOINT_V05_B2.md`. Relatório: `docs/evidence/v05-b2/RELATORIO_B2.md`. Auditoria: `vault/09 - Handoffs/HANDOFF_AUDIT_V05_B2.md`.
 - **G1 integral não aprovado; credenciais reais não habilitadas.** Próximo: CI dos PRs, auditoria do Codex, decisão de merge do proprietário, B3.
 
 
-## B2R-01a (terceira reauditoria, 2026-12-02): remediado, pendente de reauditoria independente
+## Histórico · B2R-01a (terceira reauditoria, 2026-12-02): remediado; encerrado pela reauditoria 4 (`163e75a`)
 
 - **Origem:** `audit/v0.5-b2-reaudit3` (`3de36a5`): PR #17 (`b0907c5`) e combinado (`630aa95`) NÃO APTOS só por B2R-01a — no Node 22.13.0 a abertura SQLite que falha retém o handle nativo e o servidor liberava a trava como `not-opened`.
 - **Correção (PR-B):** `openRepository` constrói com `{open: false}` e abre explicitamente dentro do bloco que confirma o fechamento. Código: `2d41a07`; mutações e job de CI: `543e544`. Relatório: `docs/evidence/v05-b2/rem4/RELATORIO_B2R01A.md`. Handoff: `vault/09 - Handoffs/HANDOFF_REAUDIT4_V05_B2.md`.
@@ -21,7 +29,7 @@
 - **SHAs finais e CI:** um commit não registra o próprio SHA; ficam no comentário de evidências do PR #17 e no handoff da reauditoria.
 - **Gates:** B2R-01a pendente de reauditoria; B2R-02 resolvido (preservar); **G1 integral e G3 pendentes**. Nada integrado à `main`; PR-A intocado em `813dac7`.
 
-## Estado atual (2026-12-02): B1 encerrado · G1 parcial: núcleo aprovado
+## Histórico (2026-12-02): B1 encerrado · G1 parcial: núcleo aprovado
 
 - **`main` = `5bfad90`** (merge do PR #13 pelo proprietário; árvore idêntica ao candidato auditado `e8ace83`). CI pós-merge [46861503252](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46861503252) verde; CI do PR 7/7 ([46798201309](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46798201309)). Homologação local: `npm test` 560/560, navegador 37/37, smoke aprovado.
 - **Parecer independente final** (Codex): APTO COM RESSALVAS para G1 parcial: núcleo, na branch `audit/v0.5-g1-core-b1-closure` (`9db0d01`). Ressalva da pasta vazia aceita pelo proprietário em 2026-12-02.

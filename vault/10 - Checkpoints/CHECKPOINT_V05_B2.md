@@ -91,3 +91,11 @@ Só o integrador mescla nas branches de PR, em ordem de dependência: PR-A ← D
 - Homologação local: PR-B 652/652 e combinado 752/752 no Node 22.13.0, 24.23.0, 26.14.0 e no sistema (`CI=1`, concorrência 2); contratos independentes 12/12 (PR-B) e 25/25 (combinado); navegador 37/37 e smoke nos dois.
 - CI do PR-A: sem run do Actions para `813dac7` (incidente do GitHub de 2026-12-02); depende do processamento pendente do GitHub ou de ação do proprietário no PR.
 - **Próximo:** CI do PR-B no SHA `7c00a14`; reauditoria dirigida; merge só por decisão do proprietário (#14, #16, #17 com a resolução do combinado).
+
+## Integração e encerramento do B2 (2026-12-03)
+
+- Quarta reauditoria `163e75a`: B2R-01a encerrado; PR-A `813dac7`, PR-B `810a2dd` e combinado `2c7aa63` **APTOS COM RESSALVAS** no escopo de sandbox.
+- A sequência "#16 e depois #17" foi simulada e **conflitou** (`server/hermes/api.mjs`, `server/cli.mjs`, contratos da remediação), e a árvore divergiria do combinado. O procedimento foi interrompido. Por decisão do proprietário, a `main` avançou por **fast-forward** até `2c7aa63` (árvore `85eebb1`, idêntica à auditada). #14, #16, #17 e #18 constam como mesclados.
+- Pós-integração: `npm test` 762/762 em 22.13.0, 24.23.0 e 26.14.0; contrato da reauditoria 4 2/2; mutações do ciclo de vida 12/12 nas três versões; mutações da autorização 3.202 (3.006 mortas, 196 equivalentes, 0 sobreviventes; execução em duas partes, ver `docs/evidence/v05-b2/encerramento/README.md`); navegador 37/37; smoke. CI da `main` [47112307532](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/47112307532): 6/6 executados (mutações só em PR: lacuna coberta pelo run 46987393902 no mesmo SHA e pela campanha local).
+- **B2 encerrado em sandbox, com ressalvas:** [[CLOSE-V05-B2]]. Riscos RB2-R01 a R10. **G1 integral e G3 pendentes.**
+- **Próximo:** planejamento executivo do B3, se o proprietário autorizar ([[HANDOFF-PLAN-V05-B3]]). B3 não iniciado.

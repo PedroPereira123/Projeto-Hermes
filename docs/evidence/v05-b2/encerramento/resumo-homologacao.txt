@@ -1,0 +1,15 @@
+npm-test 22.13.0 status=0 ℹ tests 762 ℹ pass 762 ℹ fail 0 ℹ skipped 0 
+contratos 22.13.0 status=1 ℹ tests 50 ℹ pass 48 ℹ fail 2  ✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (2.914003ms) ✖ failing tests: ✖ falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava (131.559545ms) 
+reaudit4 22.13.0 status=0 ℹ tests 2 ℹ pass 2 ℹ fail 0 
+mutacoes-ciclo-vida 22.13.0 status=0 12 / 12
+npm-test 24.23.0 status=0 ℹ tests 762 ℹ pass 762 ℹ fail 0 ℹ skipped 0 
+contratos 24.23.0 status=1 ℹ tests 50 ℹ pass 49 ℹ fail 1  ✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (2.221139ms) ✖ failing tests: 
+reaudit4 24.23.0 status=0 ℹ tests 2 ℹ pass 2 ℹ fail 0 
+mutacoes-ciclo-vida 24.23.0 status=0 12 / 12
+npm-test 26.14.0 status=0 ℹ tests 762 ℹ pass 762 ℹ fail 0 ℹ skipped 0 
+contratos 26.14.0 status=1 ℹ tests 50 ℹ pass 49 ℹ fail 1  ✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (3.113025ms) ✖ failing tests: 
+reaudit4 26.14.0 status=0 ℹ tests 2 ℹ pass 2 ℹ fail 0 
+mutacoes-ciclo-vida 26.14.0 status=0 12 / 12
+navegador status=0   37 passed (44.3s)
+smoke status=0 Navegador: associação, links, histórico, exportação, diffs, aprovação, recarga, troca de projeto, tema e menu móvel verificados.
+mutacoes-autorizacao (duas partes, consolidado) total=3202 MORTA=3006 EQUIVALENTE=196 sobreviventes=0 tempo=0 invalidas=0
