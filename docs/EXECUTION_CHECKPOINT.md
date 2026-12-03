@@ -1,5 +1,12 @@
 # Checkpoint de execução · v0.5 (B2 encerrado em sandbox; B3 não iniciado)
 
+## Estado atual (2026-12-03): planejamento executivo do B3 elaborado (candidato documental)
+
+- O proprietário autorizou **somente** o planejamento do B3. A entrevista de 38 decisões está em `vault/01 - Requirements/INTERVIEW_V05_B3.md`.
+- O plano e os documentos associados estão em `vault/04 - Development/V05_B3_*.md`. Checkpoint em `vault/10 - Checkpoints/CHECKPOINT_V05_B3_PLANEJAMENTO.md`; revisão do Codex em `vault/09 - Handoffs/HANDOFF_REVISAO_PLANO_B3_V05.md`.
+- Ramo documental a partir de `96e80ec` (PR #19, **não integrado**): candidato que depende do #19 e deve ser reconciliado com a `main` depois da integração.
+- **B3 não iniciado:** nenhum código funcional, Issue, merge ou tag. A `main` continua em `2c7aa63`. G1 integral, G2 e G3 continuam pendentes.
+
 ## Estado atual (2026-12-03): B2 integrado e encerrado em sandbox
 
 - **`main` = `2c7aa63`**, por fast-forward a partir de `5bfad90` autorizado pelo proprietário. A árvore `85eebb1` é idêntica à do combinado auditado (quarta reauditoria `163e75a`, APTO COM RESSALVAS).

@@ -42,7 +42,7 @@ related_documents: [PLAN-V05, ACCEPT-V05, HOMOLOG-V05, PLAN-V05-B1]
 - **Depende de:** G1 (para escrita de agente).
 
 ## B3 · API `agents/v1` e adaptador MCP stdio
-- **Situação:** não autorizado.
+- **Situação:** não autorizado. Planejamento executivo elaborado em 2026-12-03 como candidato documental ([[PLAN-V05-B3]]), aguardando a revisão do Codex e a decisão do proprietário.
 - **Objetivo:**
   - rotas Bearer;
   - comandos semânticos;

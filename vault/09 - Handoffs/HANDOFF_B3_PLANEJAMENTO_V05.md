@@ -43,3 +43,7 @@ related_documents: [CLOSE-V05-B2, PLAN-V05, PLAN-V05-B2, HOMOLOG-V05, CP-V05-B2]
 ## Restrições que continuam valendo
 
 Credenciais e dados reais seguem proibidos. Sem exposição remota e sem escrita em GitHub ou Notion. G1 integral e G3 continuam pendentes.
+
+## Nota de 2026-12-03 (posterior, sem alterar o texto acima)
+
+O proprietário encaminhou a entrevista de 38 decisões e autorizou somente o planejamento executivo. O plano está em [[PLAN-V05-B3]], com contratos, critérios, matriz, riscos, checkpoint ([[CP-V05-B3-PLAN]]) e handoff para o Codex ([[HANDOFF-REVIEW-PLAN-V05-B3]]). As entradas 1 a 7 acima estão tratadas no plano (§3, §11, §13 e §15). O B3 continua não iniciado.

@@ -62,6 +62,7 @@ type: index
 - [[DOC-AUDIT-V05|Parecer da auditoria documental]] · [[SPIKES-V05|Testes de viabilidade]] · [[HOMOLOG-V05|Situação de homologação]]
 - [[CLOSE-V05-B1|Encerramento do B1 e G1 parcial: núcleo]] · [[PLAN-V05-B2|Plano executivo do B2]] · [[CONTRACTS-V05-B2|Contratos do B2]] · [[CP-V05-B2|Checkpoint do B2]] · [[HANDOFF-AUDIT-V05-B2|Handoff da auditoria do B2]] · [[CONTRACTS-V05-B2-REM|Contratos da remediação]] · [[HANDOFF-REAUDIT-V05-B2|Reauditoria dirigida do B2]]
 - [[HANDOFF-IMPL-V05|Handoff de implementação]] · [[CP-V05-B0|Checkpoint do B0]]
+- **B3 (planejamento, candidato documental, não autorizado):** [[INTERVIEW-V05-B3|Entrevista executiva do B3 (38 decisões)]] · [[PLAN-V05-B3|Plano executivo do B3]] · [[CONTRACTS-V05-B3|Contratos propostos]] · [[ACCEPT-V05-B3|Critérios de aceite]] · [[TRACE-V05-B3|Rastreabilidade das 38 decisões]] · [[RISKS-V05-B3|Riscos e dependências]] · [[CP-V05-B3-PLAN|Checkpoint do planejamento]] · [[HANDOFF-REVIEW-PLAN-V05-B3|Revisão independente do plano]]
 
 A Frente A foi executada pelo Claude em substituição ao Codex; os nomes `CODEX_*` e `COD-*` identificam a frente, não a autoria.
 
