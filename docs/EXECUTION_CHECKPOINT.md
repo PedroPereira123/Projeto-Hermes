@@ -1,5 +1,12 @@
 # Checkpoint de execução · v0.5 (B2 encerrado em sandbox; B3 não iniciado)
 
+## Estado atual (2026-12-03): diretriz de prioridade de entrega · proposta EOM-1
+
+- Diretriz do proprietário: uso operacional no menor prazo viável, com classificação P0/P1/P2 e gates de segurança preservados.
+- Proposta: `vault/04 - Development/V05_ENTREGA_OPERACIONAL_MINIMA.md` (PLAN-V05-EOM). Ela traz o recorte da EOM-1 (uma máquina, Capital SP ERP, leitura e escrita controlada pelos dois clientes), o caminho crítico, as frentes paralelas, a estimativa (≈ 7 a 11 dias úteis) e as propostas PG-01 a PG-05, que alteram gate e **dependem de decisão do proprietário**.
+- Itens postergados registrados em `V05_BACKLOG.md` ("Postergado pela EOM-1"). D01–D17 e o G4 sem alteração.
+- Nada implementado; `main` em `2c7aa63`; PR #19 aberto e não modificado; nenhum gate aprovado.
+
 ## Estado atual (2026-12-03): planejamento executivo do B3 elaborado (candidato documental)
 
 - O proprietário autorizou **somente** o planejamento do B3. A entrevista de 38 decisões está em `vault/01 - Requirements/INTERVIEW_V05_B3.md`.
