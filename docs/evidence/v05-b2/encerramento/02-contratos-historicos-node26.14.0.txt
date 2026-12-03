@@ -1,0 +1,102 @@
+✔ R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava (147.723938ms)
+✔ falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava (155.86574ms)
+✔ falha síncrona de escuta encerra SQLite antes de liberar a trava (167.615159ms)
+✔ falha na inicialização preserva erro original se o fechamento tem sucesso (125.313114ms)
+✔ falha na inicialização preserva erro original e retém trava se fechar também falhar (175.885846ms)
+✔ SIGTERM normal fecha SQLite antes de soltar a trava (194.509016ms)
+✔ SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos (143.335678ms)
+✔ somente dois estados explícitos autorizam liberar a trava (1.783451ms)
+✔ conexão real comprova fechamento e condição de já fechado (2.111527ms)
+ℹ {"node":"v26.14.0","reportsIsOpen":true}
+✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (3.113025ms)
+✔ caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite (23.088978ms)
+ℹ gracefulStop resolveu sem propagar a falha sintética da ponte
+✔ AC-20: ATLAS_DATA_DIR relativo resolve contra a raiz da instância, não contra o diretório de trabalho (7.690349ms)
+✔ AC-20: sem ATLAS_INSTANCE_ROOT a raiz é a pasta do repositório; absolutos continuam valendo (1.117104ms)
+✔ AC-20: servidor real com ATLAS_DATA_DIR relativo e diretório de trabalho diferente grava na raiz da instância (185.892078ms)
+✔ AC-20: raízes de memória relativas resolvem contra a raiz da instância; ATLAS_MEMORY_BINDINGS absoluto segue valendo (3.364756ms)
+✔ AC-20: ATLAS_MACHINE_PROFILE escolhe a entrada de machines.json; perfil ausente ou inválido é recusado (4.841668ms)
+✔ AC-20: machines.json malformado dá diagnóstico claro (2.623967ms)
+✔ AC-20: simula outra letra de unidade movendo a raiz da instância; caminhos relativos seguem a raiz nova (8.975561ms)
+✔ AC-23: verificação de ambiente: Node abaixo de 22.13 recusa, Git ausente só avisa (0.715188ms)
+✔ INF-07: raiz relativa ancora na pasta do repositório, com qualquer diretório de trabalho (5.129831ms)
+✔ INF-07: servidor real com raiz relativa e dados relativos grava sob o repositório, não sob o diretório de trabalho (162.084495ms)
+✔ A-05: restore e restore-cifrado bem-sucedidos avisam que revogações e desativações podem ser revertidas (1062.859179ms)
+✔ A-08: a trava nunca é visível vazia, mesmo sob aquisição e liberação em laço (172.823607ms)
+ℹ leituras=2124 vazias=0 parciais=0 transitórias={} inesperadas={}
+✔ A-09: falha no checkpoint é registrada no stderr, não engolida; o banco ainda é fechado (88.002095ms)
+✔ A-10: requireEnvironment recusa Node antigo com a mensagem clara e sem carregar nada (0.401577ms)
+✔ A-10: a CLI verifica o ambiente antes e não importa estaticamente módulos que carregam node:sqlite (0.37705ms)
+✔ INF-06: leitor concorrente real gera busy; há novas tentativas limitadas, aviso explícito, banco fechado e nada apagado/perdido (27.041806ms)
+✔ INF-06: busy que se resolve numa nova tentativa não gera aviso (6.457891ms)
+✔ INF-06: sem conflito, uma tentativa e WAL truncado (3.185146ms)
+✔ combinado: agent é recusado com o servidor ativo (trava R1) e funciona com ele parado (426.101115ms)
+✔ matriz · abertura que falha: fechamento confirmado antes de liberar a trava; diagnóstico preservado (129.715508ms)
+✔ matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava (139.941292ms)
+✔ matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1 (134.420483ms)
+✔ matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava (330.676723ms)
+✔ matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém (495.807031ms)
+✔ matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1 (333.091744ms)
+✔ matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera (0.900057ms)
+✔ matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova (0.469431ms)
+✔ detector: caminho absoluto via fileURLToPath é reprovado; URL file: e relativo são aceitos (1.030569ms)
+✔ nenhum teste passa caminho de arquivo absoluto a --import (Windows: ERR_UNSUPPORTED_ESM_URL_SCHEME) (9.426021ms)
+✔ B2R-01a · runtime: caracterização nativa do handle após abertura que falha (2.771007ms)
+ℹ {"node":"v26.14.0","handleRetidoAposFalha":false}
+✔ B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado (15.552944ms)
+✔ B2R-01a · falha sem alocação: nenhuma tentativa nativa de abertura → not-opened (0.856845ms)
+✔ B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle) (1.348682ms)
+✔ B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos (1.110616ms)
+✔ B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo (2.462776ms)
+✔ B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula (15.627767ms)
+✔ B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação) (135.14304ms)
+ℹ {"node":"v26.14.0","confirmacao":"sqlite-ja-fechado"}
+✔ B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois (380.954052ms)
+✔ B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle (395.485245ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 49
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3460.416399
+
+✖ failing tests:
+
+test at docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:36:1
+✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (3.113025ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+      code: 'ERR_SQLITE_ERROR',
+      message: 'unable to open database file',
+  +   storage: 'closed'
+  -   storage: 'not-opened'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/hom/main/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: unable to open database file
+        at openRepository (file:///tmp/claude-0/hom/main/server/persistence/repository.mjs:113:8)
+        at assert.throws.code (file:///tmp/claude-0/hom/main/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:23)
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (file:///tmp/claude-0/hom/main/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:10)
+        at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+        at Test.run (node:internal/test_runner/test:1447:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+        at Test.postRun (node:internal/test_runner/test:1587:19)
+        at Test.run (node:internal/test_runner/test:1512:12),
+    expected: { code: 'ERR_SQLITE_ERROR', message: 'unable to open database file', storage: 'not-opened' },
+    operator: 'throws',
+    diff: 'simple'
+  }

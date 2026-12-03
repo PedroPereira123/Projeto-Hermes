@@ -1,0 +1,81 @@
+✔ R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava (953.996224ms)
+✔ falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava (652.437054ms)
+✔ falha síncrona de escuta encerra SQLite antes de liberar a trava (1033.240157ms)
+✔ falha na inicialização preserva erro original se o fechamento tem sucesso (784.788934ms)
+✔ falha na inicialização preserva erro original e retém trava se fechar também falhar (776.375715ms)
+✔ SIGTERM normal fecha SQLite antes de soltar a trava (602.734934ms)
+✔ SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos (601.000378ms)
+✔ somente dois estados explícitos autorizam liberar a trava (15.163989ms)
+✔ conexão real comprova fechamento e condição de já fechado (12.021422ms)
+ℹ {"node":"v24.23.0","reportsIsOpen":true}
+✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (22.773444ms)
+✔ caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite (171.271771ms)
+ℹ gracefulStop resolveu sem propagar a falha sintética da ponte
+✔ matriz · abertura que falha: fechamento confirmado antes de liberar a trava; diagnóstico preservado (896.386575ms)
+✔ matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava (829.246617ms)
+✔ matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1 (779.35308ms)
+✔ matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava (1429.766912ms)
+✔ matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém (2255.735166ms)
+✔ matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1 (555.634229ms)
+✔ matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera (1.263566ms)
+✔ matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova (0.831132ms)
+✔ B2R-01a · runtime: caracterização nativa do handle após abertura que falha (6.263191ms)
+ℹ {"node":"v24.23.0","handleRetidoAposFalha":false}
+✔ B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado (124.433128ms)
+✔ B2R-01a · falha sem alocação: nenhuma tentativa nativa de abertura → not-opened (1.490917ms)
+✔ B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle) (1.922481ms)
+✔ B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos (1.533028ms)
+✔ B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo (19.955854ms)
+✔ B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula (91.617165ms)
+✔ B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação) (448.400561ms)
+ℹ {"node":"v24.23.0","confirmacao":"sqlite-ja-fechado"}
+✔ B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois (1781.835195ms)
+✔ B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle (1853.740498ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9871.796704
+
+✖ failing tests:
+
+test at docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:36:1
+✖ caracterização: estado do handle nativo após erro SQLite ao abrir um diretório (22.773444ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    Comparison {
+      code: 'ERR_SQLITE_ERROR',
+      message: 'unable to open database file',
+  +   storage: 'closed'
+  -   storage: 'not-opened'
+    }
+
+      at TestContext.<anonymous> (file:///tmp/hermes-reaudit4.QjHrYE/AB/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: unable to open database file
+        at openRepository (file:///tmp/hermes-reaudit4.QjHrYE/AB/server/persistence/repository.mjs:113:8)
+        at assert.throws.code (file:///tmp/hermes-reaudit4.QjHrYE/AB/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:23)
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///tmp/hermes-reaudit4.QjHrYE/AB/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:10)
+        at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+        at Test.run (node:internal/test_runner/test:1432:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+        at Test.postRun (node:internal/test_runner/test:1572:19)
+        at Test.run (node:internal/test_runner/test:1497:12),
+    expected: { code: 'ERR_SQLITE_ERROR', message: 'unable to open database file', storage: 'not-opened' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+status=1

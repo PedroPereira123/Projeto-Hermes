@@ -51,3 +51,14 @@ Registro vivo. Atualize uma linha só com evidência nova. Nunca promova um nív
 | AgentRun, seis estados, supervisão (D05) | VT (núcleo, sandbox) | PR-A: `tests/v05-b2-b-agentrun-*.test.mjs`, `tests/v05-b2-a-supervisao.test.mjs` | Rotas de agente (B3), auditoria |
 | Modo portátil e trava (D09 parcial) | VT (uma máquina, raiz movida) | PR-B: `tests/v05-b2-c-*.test.mjs` | Duas máquinas físicas (B6) |
 | R-11, R-12 | tratados com teste | PR-A: `tests/v05-b2-d-*.test.mjs` | Auditoria |
+
+## Atualização de 2026-12-03 (B2 integrado e encerrado em sandbox)
+
+As linhas acima ficam como estavam; esta seção registra só a mudança de situação. Detalhes em [[CLOSE-V05-B2]].
+
+| Item | Nível | Evidência | Falta |
+|---|---|---|---|
+| Credenciais por agente, associação, supervisão (D04) | **Implementado em sandbox (núcleo)**, integrado na `main` `2c7aa63` | Pareceres independentes até `163e75a`; `npm test` 762/762 (22.13.0, 24.23.0, 26.14.0); CI 46987393902 10/10 e 47112307532 6/6 | Bearer e rotas `agents/v1` (B3); RB2-R08 antes de credenciais reais (G1 integral) |
+| AgentRun, seis estados, presença (D05) | **Implementado em sandbox (núcleo)**, integrado | Idem | Heartbeat e rotas de agente (B3) |
+| Modo portátil, trava R1, desligamento seguro, backup cifrado (D09 parcial) | Implementado em uma máquina, integrado | Idem; B2R-01a/b/c encerrados | Duas máquinas, DPAPI, cifragem de volume, resíduos em claro (G3) |
+| Default Deny estendido (G1, revalidação parcial) | Revalidado para o B2 (3.202 mutações, nenhuma sobrevivente) | CI 46987393902; campanha local no SHA da `main` | Rotas do B3 (E4); **G1 integral pendente** |

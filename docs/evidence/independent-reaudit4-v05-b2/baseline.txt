@@ -1,0 +1,10 @@
+Thu Dec  3 00:42:45 UTC 2026
+Linux x86_64
+11.19.1
+813dac71a261dad7ae844f8d8974c0e6b6d17925	refs/pull/16/head
+810a2dd4463190cc22ea39acdd212030e0e07ab4	refs/pull/17/head
+2c7aa63a7fa3697c60e9c9ad4c654300f21ac982	refs/pull/18/head
+PR-A exato é ancestral do combinado
+PR-B exato é ancestral do combinado
+Evidências e contratos históricos idênticos em 810a2dd
+Evidências e contratos históricos idênticos em 2c7aa63

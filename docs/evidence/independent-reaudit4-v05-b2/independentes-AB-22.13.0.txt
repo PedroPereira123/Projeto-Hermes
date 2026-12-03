@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: abertura recusada confirma a conexão real antes de remover a trava
+ok 1 - abertura recusada confirma a conexão real antes de remover a trava
+  ---
+  duration_ms: 201.474761
+  ...
+# v22.13.0: abertura-falhou → fechado → remoção:confirmado
+# Subtest: close-failed recusa recuperação com o dono vivo e permite recuperação após saída
+ok 2 - close-failed recusa recuperação com o dono vivo e permite recuperação após saída
+  ---
+  duration_ms: 384.249133
+  ...
+# dono vivo: LOCK_HELD; dono encerrado: LOCK_STALE; recuperação explícita aprovada
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 683.136355
+status=0

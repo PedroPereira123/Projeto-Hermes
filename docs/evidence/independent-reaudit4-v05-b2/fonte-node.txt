@@ -1,0 +1,24 @@
+
+v22.13.0
+245:  if (open) {
+263:    sqlite3_close_v2(connection_);
+274:bool DatabaseSync::Open() {
+284:  int r = sqlite3_open_v2(
+
+v24.23.0
+566:    backup_status_ = sqlite3_open_v2(
+978:  if (open) {
+1009:    sqlite3_close_v2(connection_);
+1020:bool DatabaseSync::Open() {
+1026:  // sqlite3_open_v2() assigns a database handle even when it fails. Such a
+1032:  auto reset_connection_on_failure = OnScopeLeave([&]() {
+1034:      sqlite3_close_v2(connection_);
+1044:  int r = sqlite3_open_v2(open_config_.location().c_str(),
+
+v26.14.0
+640:    backup_status_ = sqlite3_open_v2(
+1562:  if (open) {
+1618:bool Database::Open() {
+1624:  // sqlite3_open_v2() assigns a database handle even when it fails. Such a
+1630:  auto reset_connection_on_failure = OnScopeLeave([&]() {
+1642:  int r = sqlite3_open_v2(open_config_.location().c_str(),

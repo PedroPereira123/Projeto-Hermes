@@ -68,3 +68,7 @@ Tratamentos implementados no núcleo. **Nenhum risco é declarado resolvido ante
 ## Nota do B2 (2026-12-02, sem alterar as linhas acima)
 
 R-02, R-11 e R-12 receberam tratamento com teste no B2 (R-02 no PR-B; R-11 e R-12 no PR-A), ainda **não auditado** de forma independente e **sem merge**. A resolução formal fica para depois da auditoria do Codex. Ver `docs/evidence/v05-b2/RELATORIO_B2.md`.
+
+## Encerramento do B2 (2026-12-03, sem alterar as linhas acima)
+
+O registro consolidado dos riscos e dívidas do B2 (RB2-R01 a RB2-R10) está em [[CLOSE-V05-B2]], seção 5. Condicionam o **G1 integral**: RB2-R08 (credenciais restauradas). Condicionam o **G3**: RB2-R01 (trava da CLI), RB2-R02 (aberturas automáticas em cópias) e RB2-R03 (resíduos em claro), além de B2-INF-05.

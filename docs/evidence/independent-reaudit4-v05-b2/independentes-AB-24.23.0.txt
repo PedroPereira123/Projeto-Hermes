@@ -1,0 +1,13 @@
+✔ abertura recusada confirma a conexão real antes de remover a trava (157.468929ms)
+ℹ v24.23.0: abertura-falhou → já-fechado → remoção:confirmado
+✔ close-failed recusa recuperação com o dono vivo e permite recuperação após saída (322.503546ms)
+ℹ dono vivo: LOCK_HELD; dono encerrado: LOCK_STALE; recuperação explícita aprovada
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 565.763708
+status=0
