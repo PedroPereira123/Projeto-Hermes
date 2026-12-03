@@ -1,0 +1,33 @@
+commit e65a82eb45c80a320c38f8bac752f479169c4597
+parent 96e80ecb86815a5e7e5d1e8bc90f1905b6b24f76
+tree 77e53d955f7060a6c0f770ebd8100ef6a8463a4e
+base 96e80ecb86815a5e7e5d1e8bc90f1905b6b24f76
+base tree 6ed7bd68e7c75eeca3e73b301c5d45ba5897ad4b
+Thu Dec  3 17:51:30 UTC 2026
+e65a82eb45c80a320c38f8bac752f479169c4597	refs/heads/ccr-33c1a2a4-e32j7t
+2c7aa63a7fa3697c60e9c9ad4c654300f21ac982	refs/heads/main
+96e80ecb86815a5e7e5d1e8bc90f1905b6b24f76	refs/pull/19/head
+{"baseRefName":"main","headRefOid":"96e80ecb86815a5e7e5d1e8bc90f1905b6b24f76","isDraft":false,"mergeStateStatus":"UNSTABLE","state":"OPEN","url":"https://github.com/PedroPereira123/Projeto-Hermes/pull/19"}
+{"conclusion":"","headSha":"96e80ecb86815a5e7e5d1e8bc90f1905b6b24f76","status":"in_progress","url":"https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/47150318965"}
+M	docs/EXECUTION_CHECKPOINT.md
+A	vault/01 - Requirements/INTERVIEW_V05_B3.md
+A	vault/04 - Development/V05_B3_ACCEPTANCE_CRITERIA.md
+A	vault/04 - Development/V05_B3_CONTRACTS.md
+A	vault/04 - Development/V05_B3_EXECUTION_PLAN.md
+A	vault/04 - Development/V05_B3_RISKS_AND_DEPENDENCIES.md
+A	vault/04 - Development/V05_B3_TRACEABILITY.md
+M	vault/04 - Development/V05_BACKLOG.md
+M	vault/09 - Handoffs/HANDOFF_B3_PLANEJAMENTO_V05.md
+A	vault/09 - Handoffs/HANDOFF_REVISAO_PLANO_B3_V05.md
+A	vault/10 - Checkpoints/CHECKPOINT_V05_B3_PLANEJAMENTO.md
+M	vault/INDEX.md
+38 decisões B3: IDs exatos, sem duplicados
+18 contratos B3: IDs exatos, sem duplicados
+64 critérios B3: IDs exatos, sem duplicados
+Matriz do candidato (38 decisões): IDs exatos, sem duplicados
+Matriz independente (38 decisões B3): IDs exatos, sem duplicados
+Matriz independente (66 Q originais): IDs exatos, sem duplicados
+Matriz independente (10 DA): IDs exatos, sem duplicados
+Matriz independente (17 D): IDs exatos, sem duplicados
+Matriz independente (17 RF): IDs exatos, sem duplicados
+Matriz independente (5 EXT): IDs exatos, sem duplicados
