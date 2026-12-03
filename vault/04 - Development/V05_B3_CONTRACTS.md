@@ -10,7 +10,7 @@ related_documents: [PLAN-V05-B3, INTERVIEW-V05-B3, CONTRACTS-V05-B2, CONTRACTS-V
 
 # Contratos técnicos propostos do B3
 
-> **Revisão 1 (2026-12-03):** C-B3-02 e C-B3-14 foram **substituídos** por C-B3-02R e C-B3-14R. C-B3-03/04/05/06/07/09/11/12/13/16/17 foram **complementados**. Os textos estão na [[PLAN-V05-B3-R1|revisão 1]], §2.
+> **Revisão 1 (2026-12-03):** C-B3-02 e C-B3-14 foram **substituídos** por C-B3-02R e C-B3-14R. C-B3-03/04/05/06/07/09/11/12/13/16/17 foram **complementados**. Os textos estão na [[PLAN-V05-B3-R1|revisão 1]], §2. C-B3-02R, 14R e 06R foram corrigidos pela [[PLAN-V05-B3-R2|revisão 2]].
 
 **Estado: proposta para revisão independente.** São congelados em T-A0 somente depois da autorização do B3. Depois de congelado, quem precisar mudar um contrato **para** e pede ao integrador, como no B2. Os nomes de rota, campo e erro são normativos; os valores numéricos de limite são propostas ajustáveis em T-A0, com justificativa.
 

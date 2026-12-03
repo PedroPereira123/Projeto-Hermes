@@ -80,3 +80,7 @@ Referências obrigatórias:
 ## Adendo · revisão dirigida da revisão 1 (2026-12-03)
 
 O parecer `aa5d61b` foi respondido pela [[PLAN-V05-B3-R1|revisão 1]]. A nova revisão examina **só os pontos alterados** listados no §9 dela, mais o registro [[PEND-V05]]. Use o mesmo ramo de auditoria. O SHA do candidato está na resposta de entrega.
+
+## Adendo · revisão dirigida da revisão 2 (2026-12-03)
+
+A reauditoria `bec5639` foi respondida pela [[PLAN-V05-B3-R2|revisão 2]]. Revisar só os §1 a §5 dela, com a matriz curta do §6.

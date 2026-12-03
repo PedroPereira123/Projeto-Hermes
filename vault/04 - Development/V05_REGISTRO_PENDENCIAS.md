@@ -5,7 +5,7 @@ type: risk-register
 status: active
 authors: [claude]
 created: 2026-12-03
-related_documents: [PLAN-V05-B3-R1, PLAN-V05-EOM, CLOSE-V05-B2, RISKS-V05-B3, RISKS-V04, BACKLOG-V05, ACCEPT-V05]
+related_documents: [PLAN-V05-B3-R1, PLAN-V05-B3-R2, PLAN-V05-EOM, CLOSE-V05-B2, RISKS-V05-B3, RISKS-V04, BACKLOG-V05, ACCEPT-V05]
 ---
 
 # Registro consolidado de pendências da v0.5
@@ -31,11 +31,11 @@ related_documents: [PLAN-V05-B3-R1, PLAN-V05-EOM, CLOSE-V05-B2, RISKS-V05-B3, RI
 
 | ID | P | Grav. | Componente | Causa / hipótese | Impacto | Evidência · reprodução | Motivo do adiamento | Solução conhecida | Depende de | Origem | Estado | Retomada |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P01 | P0 (G1) | A | restore, autoridade | As revogações moram no banco; uma cópia da mesma geração faz a autoridade retroceder | Uma credencial revogada volta a valer | EVIDENCIAS (Codex): `agent-credentials.mjs:56–105`, `auth.mjs:91–160` · reproduzir: copiar o `.db`, revogar, repor a cópia | — (não adiado) | C-B3-02R | C-B3-01, migração 7 | Codex | contrato revisto; implementação pendente | M2 (G1) |
-| P02 | P0 (G1/escrita) | A | gate de escrita | A flag no `workspace` volta com o snapshot | Escrita reabilitada por um backup | `workspace` em `schema.mjs:37` · restaurar um backup habilitado | — | C-B3-14R | P01 | Codex | contrato revisto | M2 |
+| P01 | P0 (G1) | A | restore, autoridade | As revogações moram no banco; uma cópia da mesma geração faz a autoridade retroceder | Uma credencial revogada volta a valer | EVIDENCIAS (Codex): `agent-credentials.mjs:56–105`, `auth.mjs:91–160` · reproduzir: copiar o `.db`, revogar, repor a cópia | — (não adiado) | C-B3-02R | C-B3-01, migração 7 | Codex | contrato revisto (R1); R1-01 poda, R1-02 autoridade revertida e R1-03 restore incerto corrigidos na R2; implementação pendente | M2 (G1) |
+| P02 | P0 (G1/escrita) | A | gate de escrita | A flag no `workspace` volta com o snapshot | Escrita reabilitada por um backup | `workspace` em `schema.mjs:37` · restaurar um backup habilitado | — | C-B3-14R; R2 §2 e §5 | P01 | Codex | contrato revisto; R1-02 (aprovação revertida) corrigido na R2 | M2 |
 | P03 | P0 (superfície exposta) | A | Default Deny, `approvals` | `createApproval` altera o nó; o `gate` afeta as recomendações | O agente forja um gate ou altera a etapa | `ops.mjs:90–99`, `actions.mjs:50` | — | C-B3-04/07/11R, `createAgentRequest` | integrador | Codex | contrato revisto | M1 (golden) / M2 |
 | P04 | P0 (leitura exposta; G3) | A | saída de dados | `canAccess` padrão não é política de saída; a redação não cobre `hag_` isolado nem os metadados | Vazamento para o agente | `context.mjs:43–110`, `redact.mjs:5–36` | Vault e Git adiados para M3 | C-B3-07R | — | Codex | contrato revisto | M1 |
-| P05 | P0 (escrita) | A | idempotência | O digest é incompleto; os conflitos são gravados fora da transação no B2 | Efeito duplicado ou resultado indevido | `repository.mjs:91–320` | — | C-B3-06R | migração 7 | Codex | contrato revisto | M2 |
+| P05 | P0 (escrita) | A | idempotência | O digest é incompleto; os conflitos são gravados fora da transação no B2 | Efeito duplicado ou resultado indevido | `repository.mjs:91–320` | — | C-B3-06R; R2 §4 | migração 7 | Codex | contrato revisto; R1-04 (escopo do `opId` e concorrência) corrigido na R2 | M2 |
 | P06 | P0 (G2 / ao expor) | A | fila | `discovery` global não autoriza por operação | Reenvio sob autoridade indevida | C-B3-13 | Não é necessária em M1 e M2; fica indisponível | C-B3-13 revisto em M3 (concessão por operação) | OD-03, OD-04 | Codex | adiado, superfície fechada | M3 (G2, D10) |
 | P07 | P0 guardas / P1 fluxo | M | AgentRun | `closure` e `handoffFrom` sem guardas conjuntas | Selo violado, vazamento por handoff | `validate.mjs:19–56` | — | C-B3-09/12R | integrador | Codex | contrato revisto | M2 |
 | P08 | P0 no gate / P1 execução | M | executor, CI | `write-tree` atesta o índice e não o worktree; o filtro de CI cobre só a `main` | Prova inválida do candidato | `ci.yml:3–37`, `b2r01a-mutations.mjs:24–86` | — | C-B3-16R | — | Codex | contrato revisto | M1 |
@@ -79,6 +79,7 @@ related_documents: [PLAN-V05-B3-R1, PLAN-V05-EOM, CLOSE-V05-B2, RISKS-V05-B3, RI
 | PEND-B3-01 | P0 ao expor (M3); G3 | A | fontes vault e Git para agentes | O modo estrito não prova sensibilidade (P04) | Leitura limitada aos registros do Hermes | — | Exige revisão própria de saída | C-B3-07R mais classificação por fonte | P04 | R1 | adiado, `not_available` | M3 |
 | PEND-B3-02 | P2 | B | medição de uso do briefing (B3-Q31) | Sem vínculo durável entre briefing e uso | Sem indicador | — | Não exigido em M1–M3; não fabricar | Gravar referência e hash do briefing no início do run | — | R1 | adiado | B4 |
 | PEND-B3-03 | P1 (G3) | M | âncora independente | Limite de reposição conjunta (OD-02) | Rollback total por quem controla o disco | — | Fora do modelo de ameaça local | Âncora DPAPI ou externa homologável | OD-02 | R1 | aguardando decisão | G3 |
+| PEND-B3-05 | P2 | B | poda da âncora | Volume cresce sem compactação (R1-01) | Âncora maior | Diagnóstico de tamanho | Uma poda segura exige prova independente do relógio e das cópias | Compactação com prova | — | R2 | adiado | após G3 |
 | PEND-B3-04 | P2 | B | polimento visual e diagnósticos | — | Ergonomia | — | Não bloqueante | Registros pequenos por ocorrência | — | R1 | aberto | contínuo |
 
 ## D. Questões do §17 resolvidas pela opção compatível (sem nova decisão)

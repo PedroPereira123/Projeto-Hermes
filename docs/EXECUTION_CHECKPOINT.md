@@ -1,5 +1,17 @@
 # Checkpoint de execução · v0.5 (B2 encerrado em sandbox; B3 não iniciado)
 
+## Estado atual (2026-12-03): revisão 2 do plano do B3 (R1-01 a R1-04)
+
+- Reauditoria dirigida do Codex (`bec5639`): a sequência M0–M4 preserva os gates e o recorte do M1 é adequado; continua NÃO APTO para congelar os contratos do G1 e do M2 por quatro P0.
+- Delta: `vault/04 - Development/V05_B3_REVISAO_2.md` (PLAN-V05-B3-R2):
+  - sem poda de revogações;
+  - lista fechada de restrições versionadas na âncora (aprovação vinculada, associação, papel, senha);
+  - restore com fases e digests verificáveis, cancelamento explícito e recuperação conservadora;
+  - concessões com bloqueio pendente;
+  - `op_id` único na instância, vinculado à credencial, com transação `BEGIN IMMEDIATE`;
+  - critérios AC-B3-99 a 111.
+- Próximo: revisão dirigida só da R2; OD-01, OD-02 e OD-08. Nada implementado; `main` em `2c7aa63`; PR #19 aberto.
+
 ## Estado atual (2026-12-03): revisão 1 do plano do B3 depois da auditoria do Codex
 
 - A auditoria revisada do Codex (`audit/v0.5-b3-plan`, `aa5d61b`) concluiu **NÃO APTO** para escrita operacional ou piloto real e recomendou uma entrega incremental em sandbox.

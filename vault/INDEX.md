@@ -63,7 +63,7 @@ type: index
 - [[CLOSE-V05-B1|Encerramento do B1 e G1 parcial: núcleo]] · [[PLAN-V05-B2|Plano executivo do B2]] · [[CONTRACTS-V05-B2|Contratos do B2]] · [[CP-V05-B2|Checkpoint do B2]] · [[HANDOFF-AUDIT-V05-B2|Handoff da auditoria do B2]] · [[CONTRACTS-V05-B2-REM|Contratos da remediação]] · [[HANDOFF-REAUDIT-V05-B2|Reauditoria dirigida do B2]]
 - [[HANDOFF-IMPL-V05|Handoff de implementação]] · [[CP-V05-B0|Checkpoint do B0]]
 - **B3 (planejamento, candidato documental, não autorizado):** [[INTERVIEW-V05-B3|Entrevista executiva do B3 (38 decisões)]] · [[PLAN-V05-B3|Plano executivo do B3]] · [[CONTRACTS-V05-B3|Contratos propostos]] · [[ACCEPT-V05-B3|Critérios de aceite]] · [[TRACE-V05-B3|Rastreabilidade das 38 decisões]] · [[RISKS-V05-B3|Riscos e dependências]] · [[CP-V05-B3-PLAN|Checkpoint do planejamento]] · [[HANDOFF-REVIEW-PLAN-V05-B3|Revisão independente do plano]]
-- **Primeira entrega operacional (proposta, pendente de decisão):** [[PLAN-V05-EOM|EOM-1 (substituída em parte)]] · [[PLAN-V05-B3-R1|Revisão 1 do B3: marcos M0–M4 e contratos P0]] · [[PEND-V05|Registro consolidado de pendências]]
+- **Primeira entrega operacional (proposta, pendente de decisão):** [[PLAN-V05-EOM|EOM-1 (substituída em parte)]] · [[PLAN-V05-B3-R1|Revisão 1 do B3: marcos M0–M4 e contratos P0]] · [[PLAN-V05-B3-R2|Revisão 2 do B3: R1-01 a R1-04]] · [[PEND-V05|Registro consolidado de pendências]]
 
 A Frente A foi executada pelo Claude em substituição ao Codex; os nomes `CODEX_*` e `COD-*` identificam a frente, não a autoria.
 

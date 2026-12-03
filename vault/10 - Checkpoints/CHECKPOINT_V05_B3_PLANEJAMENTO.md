@@ -71,3 +71,9 @@ Ler, nesta ordem:
 - Entrada: auditoria revisada do Codex (`audit/v0.5-b3-plan`, `aa5d61b`) e a orientação do proprietário (menor prazo, gates vigentes).
 - Saída: [[PLAN-V05-B3-R1]] (delta) e [[PEND-V05]] (pendências consolidadas). Notas de revisão nos cabeçalhos do plano, dos contratos, dos critérios e da EOM-1. Nenhum texto anterior foi apagado.
 - Próximo: revisão dirigida do Codex (§9 da revisão), decisões OD-01 e OD-02, autorização do B3 (OD-08).
+
+## Revisão 2 (2026-12-03)
+
+- Entrada: reauditoria dirigida `bec5639` (R1-01 a R1-04).
+- Saída: [[PLAN-V05-B3-R2]] e a atualização de [[PEND-V05]] (P01, P02 e P05; PEND-B3-05).
+- Próximo: revisão dirigida da R2; preparação de M1 em paralelo, com autorização.

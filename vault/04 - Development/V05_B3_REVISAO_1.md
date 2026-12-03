@@ -11,6 +11,8 @@ related_documents: [PLAN-V05-B3, CONTRACTS-V05-B3, ACCEPT-V05-B3, RISKS-V05-B3, 
 
 # Revisão 1 do planejamento do B3 (delta)
 
+> **Revisão 2 (2026-12-03):** C-B3-02R, C-B3-14R e C-B3-06R foram corrigidos pela [[PLAN-V05-B3-R2|revisão 2]] (R1-01 a R1-04 da reauditoria `bec5639`). O restante continua vigente.
+
 **Origem:**
 - auditoria revisada do Codex no ramo `audit/v0.5-b3-plan`, commit `aa5d61b`: parecer `vault/06 - Audits/INDEPENDENT_REVIEW_B3_PLAN_V05.md`, matriz e evidências em `docs/evidence/independent-b3-plan/`, handoff `vault/09 - Handoffs/INDEPENDENT_REVIEW_HANDOFF_B3_PLAN_V05.md`;
 - orientação do proprietário de 2026-12-03: menor prazo viável, **com a capacidade atual e os gates vigentes**.
@@ -246,7 +248,7 @@ M2 sem D10 é uma **entrega intermediária** e é registrado assim. M1 e M2 não
 - Testes com bancos legados (v0.4 e B2) passando pela migração 7 e pelo restore.
 - A sessão exploratória é preservada, e os aprendizados ficam como candidatos.
 - Não há ranking.
-- A medição de uso do briefing (B3-Q31) é **adiada explicitamente** (PEND-B3-09), sem indicador fabricado.
+- A medição de uso do briefing (B3-Q31) é **adiada explicitamente** (PEND-B3-02), sem indicador fabricado.
 
 ## 3. Itens que não mudam
 
