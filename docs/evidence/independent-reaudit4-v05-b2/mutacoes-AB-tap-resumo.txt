@@ -1,0 +1,98 @@
+./B2R01A-M03-rem4.tap:not ok 2 - B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado
+./B2R01A-M03-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M03-rem4.tap:not ok 4 - B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle)
+./B2R01A-M03-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M03-rem4.tap:not ok 5 - B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos
+./B2R01A-M03-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M03-rem4.tap:not ok 6 - B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo
+./B2R01A-M03-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M03-rem4.tap:not ok 7 - B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula
+./B2R01A-M03-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M03-rem4.tap:not ok 8 - B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)
+./B2R01A-M03-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M03-rem4.tap:not ok 9 - B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois
+./B2R01A-M03-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M03-rem4.tap:not ok 10 - B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle
+./B2R01A-M03-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M03-rem4.tap:# tests 10
+./B2R01A-M03-rem4.tap:# fail 8
+./B2R01A-M03-rem4.tap:# cancelled 0
+./B2R01A-M03-rem4.tap:# skipped 0
+./B2R01A-M05-rem4.tap:not ok 4 - B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle)
+./B2R01A-M05-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M05-rem4.tap:not ok 5 - B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos
+./B2R01A-M05-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M05-rem4.tap:not ok 6 - B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo
+./B2R01A-M05-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M05-rem4.tap:not ok 7 - B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula
+./B2R01A-M05-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M05-rem4.tap:not ok 8 - B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)
+./B2R01A-M05-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M05-rem4.tap:not ok 9 - B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois
+./B2R01A-M05-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M05-rem4.tap:not ok 10 - B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle
+./B2R01A-M05-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M05-rem4.tap:# tests 10
+./B2R01A-M05-rem4.tap:# fail 7
+./B2R01A-M05-rem4.tap:# cancelled 0
+./B2R01A-M05-rem4.tap:# skipped 0
+./controle-rem4.tap:# tests 10
+./controle-rem4.tap:# fail 0
+./controle-rem4.tap:# cancelled 0
+./controle-rem4.tap:# skipped 0
+./B2R01A-M03-rem2.tap:# tests 8
+./B2R01A-M03-rem2.tap:# fail 0
+./B2R01A-M03-rem2.tap:# cancelled 0
+./B2R01A-M03-rem2.tap:# skipped 0
+./controle-rem2.tap:# tests 8
+./controle-rem2.tap:# fail 0
+./controle-rem2.tap:# cancelled 0
+./controle-rem2.tap:# skipped 0
+./B2R01A-M10-rem4.tap:not ok 4 - B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle)
+./B2R01A-M10-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M10-rem4.tap:not ok 5 - B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos
+./B2R01A-M10-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M10-rem4.tap:not ok 6 - B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo
+./B2R01A-M10-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M10-rem4.tap:not ok 7 - B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula
+./B2R01A-M10-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M10-rem4.tap:not ok 8 - B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)
+./B2R01A-M10-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M10-rem4.tap:not ok 9 - B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois
+./B2R01A-M10-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M10-rem4.tap:not ok 10 - B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle
+./B2R01A-M10-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M10-rem4.tap:# tests 10
+./B2R01A-M10-rem4.tap:# fail 7
+./B2R01A-M10-rem4.tap:# cancelled 0
+./B2R01A-M10-rem4.tap:# skipped 0
+./B2R01A-M10-rem2.tap:# tests 8
+./B2R01A-M10-rem2.tap:# fail 0
+./B2R01A-M10-rem2.tap:# cancelled 0
+./B2R01A-M10-rem2.tap:# skipped 0
+./B2R01A-M04-rem4.tap:not ok 4 - B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle)
+./B2R01A-M04-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M04-rem4.tap:not ok 5 - B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos
+./B2R01A-M04-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M04-rem4.tap:not ok 6 - B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo
+./B2R01A-M04-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M04-rem4.tap:not ok 7 - B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula
+./B2R01A-M04-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M04-rem4.tap:not ok 8 - B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)
+./B2R01A-M04-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M04-rem4.tap:not ok 9 - B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois
+./B2R01A-M04-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M04-rem4.tap:not ok 10 - B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle
+./B2R01A-M04-rem4.tap:  code: 'ERR_ASSERTION'
+./B2R01A-M04-rem4.tap:# tests 10
+./B2R01A-M04-rem4.tap:# fail 7
+./B2R01A-M04-rem4.tap:# cancelled 0
+./B2R01A-M04-rem4.tap:# skipped 0
+./B2R01A-M05-rem2.tap:# tests 8
+./B2R01A-M05-rem2.tap:# fail 0
+./B2R01A-M05-rem2.tap:# cancelled 0
+./B2R01A-M05-rem2.tap:# skipped 0
+./B2R01A-M04-rem2.tap:# tests 8
+./B2R01A-M04-rem2.tap:# fail 0
+./B2R01A-M04-rem2.tap:# cancelled 0
+./B2R01A-M04-rem2.tap:# skipped 0

@@ -1,0 +1,231 @@
+TAP version 13
+# Subtest: R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+ok 1 - R1: indisponibilidade da porta deve fechar SQLite antes de liberar a trava
+  ---
+  duration_ms: 947.371481
+  ...
+# Subtest: falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+not ok 2 - falha sem conexão SQLite aberta conserva o diagnóstico e libera a trava
+  ---
+  duration_ms: 833.75931
+  location: '/tmp/hermes-reaudit4.QjHrYE/B/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+    +   'sqlite-fechado',
+        'trava-liberada'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'trava-liberada'
+  actual:
+    0: 'sqlite-fechado'
+    1: 'trava-liberada'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/hermes-reaudit4.QjHrYE/B/docs/evidence/independent-reaudit2-v05-b2/fechamento-falhas.test.mjs:49:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:932:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: falha síncrona de escuta encerra SQLite antes de liberar a trava
+ok 3 - falha síncrona de escuta encerra SQLite antes de liberar a trava
+  ---
+  duration_ms: 669.371586
+  ...
+# Subtest: falha na inicialização preserva erro original se o fechamento tem sucesso
+ok 4 - falha na inicialização preserva erro original se o fechamento tem sucesso
+  ---
+  duration_ms: 317.886237
+  ...
+# Subtest: falha na inicialização preserva erro original e retém trava se fechar também falhar
+ok 5 - falha na inicialização preserva erro original e retém trava se fechar também falhar
+  ---
+  duration_ms: 472.252931
+  ...
+# Subtest: SIGTERM normal fecha SQLite antes de soltar a trava
+ok 6 - SIGTERM normal fecha SQLite antes de soltar a trava
+  ---
+  duration_ms: 866.367564
+  ...
+# Subtest: SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+ok 7 - SIGTERM mantém a trava quando fechamento e sonda falham por motivos distintos
+  ---
+  duration_ms: 1105.267852
+  ...
+# (node:218109) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: somente dois estados explícitos autorizam liberar a trava
+ok 8 - somente dois estados explícitos autorizam liberar a trava
+  ---
+  duration_ms: 2.049217
+  ...
+# Subtest: conexão real comprova fechamento e condição de já fechado
+ok 9 - conexão real comprova fechamento e condição de já fechado
+  ---
+  duration_ms: 2.559798
+  ...
+# {"node":"v22.13.0","reportsIsOpen":false}
+# Subtest: caracterização: estado do handle nativo após erro SQLite ao abrir um diretório
+not ok 10 - caracterização: estado do handle nativo após erro SQLite ao abrir um diretório
+  ---
+  duration_ms: 3.556612
+  location: '/tmp/hermes-reaudit4.QjHrYE/B/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      Comparison {
+        code: 'ERR_SQLITE_ERROR',
+        message: 'unable to open database file',
+    +   storage: 'closed'
+    -   storage: 'not-opened'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ERR_SQLITE_ERROR'
+    message: 'unable to open database file'
+    storage: 'not-opened'
+  actual:
+  error: 'unable to open database file'
+  stack: |-
+    openRepository (file:///tmp/hermes-reaudit4.QjHrYE/B/server/persistence/repository.mjs:113:8)
+    assert.throws.code (file:///tmp/hermes-reaudit4.QjHrYE/B/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:23)
+    getActual (node:assert:805:5)
+    Function.throws (node:assert:951:24)
+    TestContext.<anonymous> (file:///tmp/hermes-reaudit4.QjHrYE/B/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:931:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+    Test.postRun (node:internal/test_runner/test:1042:19)
+    Test.run (node:internal/test_runner/test:970:12)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/hermes-reaudit4.QjHrYE/B/docs/evidence/independent-reaudit3-v05-b2/contrato-complementar.test.mjs:43:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:931:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:629:18)
+    Test.postRun (node:internal/test_runner/test:1042:19)
+    Test.run (node:internal/test_runner/test:970:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:629:7)
+  ...
+# Subtest: caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite
+ok 11 - caracterização: diagnóstico da ponte se perde apesar do fechamento confirmado do SQLite
+  ---
+  duration_ms: 62.402453
+  ...
+# gracefulStop resolveu sem propagar a falha sintética da ponte
+# (node:218213) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: matriz · abertura que falha: fechamento confirmado antes de liberar a trava; diagnóstico preservado
+ok 12 - matriz · abertura que falha: fechamento confirmado antes de liberar a trava; diagnóstico preservado
+  ---
+  duration_ms: 790.175116
+  ...
+# Subtest: matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava
+ok 13 - matriz · durante a abertura: erro original preservado; fechamento confirmado libera a trava
+  ---
+  duration_ms: 634.531146
+  ...
+# Subtest: matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1
+ok 14 - matriz · durante a abertura com falha de fechamento: erros primário e secundário, trava mantida, saída 1
+  ---
+  duration_ms: 355.054632
+  ...
+# Subtest: matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava
+ok 15 - matriz · depois da abertura: fecha (confirmado) antes de liberar; com falha de fechamento mantém a trava
+  ---
+  duration_ms: 1254.369645
+  ...
+# Subtest: matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém
+ok 16 - matriz · escuta assíncrona (EADDRINUSE) e síncrona (porta inválida): fecha antes de liberar; com falha de fechamento mantém
+  ---
+  duration_ms: 2516.123887
+  ...
+# Subtest: matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1
+ok 17 - matriz · encerramento normal por sinal fecha antes de liberar; falha de fechamento mantém a trava e sai com 1
+  ---
+  duration_ms: 1249.398683
+  ...
+# Subtest: matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera
+ok 18 - matriz · desligamento (unidade): sem confirmação não há liberação; com confirmação, fecha e depois libera
+  ---
+  duration_ms: 1.37622
+  ...
+# Subtest: matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova
+ok 19 - matriz · confirmação inconclusiva: só close() bem-sucedido ou "database is not open" confirmam; isOpen=true reprova
+  ---
+  duration_ms: 0.892779
+  ...
+# (node:218699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B2R-01a · runtime: caracterização nativa do handle após abertura que falha
+ok 20 - B2R-01a · runtime: caracterização nativa do handle após abertura que falha
+  ---
+  duration_ms: 17.576957
+  ...
+# {"node":"v22.13.0","handleRetidoAposFalha":true}
+# Subtest: B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado
+ok 21 - B2R-01a · abertura bem-sucedida: open() explícito, estado open, fechamento confirmado
+  ---
+  duration_ms: 76.59061
+  ...
+# Subtest: B2R-01a · falha sem alocação: nenhuma tentativa nativa de abertura → not-opened
+ok 22 - B2R-01a · falha sem alocação: nenhuma tentativa nativa de abertura → not-opened
+  ---
+  duration_ms: 13.474743
+  ...
+# Subtest: B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle)
+ok 23 - B2R-01a · falha após alocação parcial: a abertura que falha é seguida de fechamento confirmado (estado closed, sem handle)
+  ---
+  duration_ms: 8.745661
+  ...
+# Subtest: B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos
+ok 24 - B2R-01a · encerramento não confirmado após abertura que falha: close-failed, trava não liberável, dois diagnósticos
+  ---
+  duration_ms: 4.366846
+  ...
+# Subtest: B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo
+ok 25 - B2R-01a · contenção: sem confirmação a trava permanece efetiva contra aquisição concorrente e recuperação com o dono vivo
+  ---
+  duration_ms: 16.061561
+  ...
+# Subtest: B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula
+ok 26 - B2R-01a · falhas consecutivas de abertura: cada tentativa termina com fechamento confirmado e nenhum handle acumula
+  ---
+  duration_ms: 99.61515
+  ...
+# Subtest: B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)
+ok 27 - B2R-01a · servidor: abertura que falha confirma o fechamento antes de liberar a trava (sem handle na liberação)
+  ---
+  duration_ms: 801.992906
+  ...
+# {"node":"v22.13.0","confirmacao":"sqlite-fechado"}
+# Subtest: B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois
+ok 28 - B2R-01a · servidor: fechamento não confirmado mantém a trava, preserva os dois diagnósticos e sai com 1; recuperação segura depois
+  ---
+  duration_ms: 2569.2307
+  ...
+# Subtest: B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle
+ok 29 - B2R-01a · servidor: falhas consecutivas de abertura liberam a trava a cada vez, sem trava obsoleta nem handle
+  ---
+  duration_ms: 879.960477
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 27
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9530.484544
+status=1
