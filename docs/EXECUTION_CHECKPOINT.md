@@ -4,6 +4,7 @@
 
 - **`main` = `2c7aa63`**, por fast-forward a partir de `5bfad90` autorizado pelo proprietário. A árvore `85eebb1` é idêntica à do combinado auditado (quarta reauditoria `163e75a`, APTO COM RESSALVAS).
 - **Encerramento:** `vault/06 - Audits/ENCERRAMENTO_B2_V05.md`, com a homologação pós-integração, o CI, os critérios de saída, as ressalvas RB2-R01 a R10 e os gates. Evidências em `docs/evidence/v05-b2/encerramento/`.
+- **Homologação no SHA da `main`:** `npm test` 762/762 (22.13.0, 24.23.0, 26.14.0); navegador 37/37; smoke; mutações do ciclo de vida 12/12 nas três versões; mutações da autorização 3.202 (3.006 mortas, 196 equivalentes, **0 sobreviventes**).
 - **Gates:** B2 encerrado em sandbox; G1 parcial: núcleo mantido; **G1 integral e G3 pendentes**. Credenciais e dados reais continuam proibidos.
 - **Próximo passo:** autorização para o planejamento executivo do B3 (`vault/09 - Handoffs/HANDOFF_B3_PLANEJAMENTO_V05.md`). B3 **não iniciado**. A issue #15 segue aberta.
 

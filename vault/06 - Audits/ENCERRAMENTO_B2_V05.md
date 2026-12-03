@@ -37,7 +37,9 @@ created: 2026-12-03
 | Contratos históricos + compatibilidade (50 casos) | 48/50 ⓢ | 49/50 ⓢ | 49/50 ⓢ |
 | Mutações do ciclo de vida (B2R-01a) | 12/12 mortas | 12/12 | 12/12 |
 
-Também: navegador 37/37 e smoke aprovado (Node do sistema, Chromium pré-instalado). A campanha de mutações da autorização (Default Deny) está na seção 3. Evidências: `docs/evidence/v05-b2/encerramento/`.
+Também: navegador 37/37 e smoke aprovado (Node do sistema, Chromium pré-instalado). Evidências: `docs/evidence/v05-b2/encerramento/`.
+
+**Mutações da autorização (Default Deny) no SHA da `main`, Node 24.23.0:** 3.202 mutações, **3.006 mortas, 196 equivalentes, 0 sobreviventes, 0 tempo esgotado, 0 inválidas**. A execução foi feita em duas partes. A primeira foi interrompida pelo limite de tempo do ambiente após 3.116 mutações, sem nenhuma sobrevivente. A tabela mutada foi restaurada e a worktree verificada limpa. As 86 restantes rodaram pelo filtro de identificadores do roteiro. O consolidado cobre cada identificador da lista exatamente uma vez (detalhes em `docs/evidence/v05-b2/encerramento/README.md`).
 
 ⓢ As falhas são exatamente as **premissas superadas** registradas pela reauditoria 4. No 22.13.0, `independent-reaudit2-v05-b2/fechamento-falhas.test.mjs` › "falha sem conexão SQLite aberta …" agora tem `sqlite-fechado` antes da liberação. Nas três versões, `independent-reaudit3-v05-b2/contrato-complementar.test.mjs` › "caracterização: estado do handle nativo …" vê o estado `closed` em vez de `not-opened`. Os dois testes ficam **preservados sem edição**, como registro histórico, com a justificativa independente em [[INDEPENDENT_REAUDIT4_V05_B2]].
 
@@ -50,7 +52,7 @@ Também: navegador 37/37 e smoke aprovado (Node do sistema, Chromium pré-instal
 | [46987365704](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46987365704) | `810a2dd` (PR-B) | pull_request #17 | 10/10 |
 | [46962254300](https://github.com/PedroPereira123/Projeto-Hermes/actions/runs/46962254300) | `813dac7` (PR-A) | pull_request #16 | 7/7 |
 
-**Lacuna registrada e coberta.** O push na `main` não dispara os jobs de mutação. A evidência equivalente tem duas partes. Primeiro, o workflow 46987393902 rodou **no mesmo SHA** com todos os jobs. Segundo, a homologação local reexecutou no SHA da `main` as mutações do ciclo de vida nas três versões e a campanha da autorização (seção 2). Nenhuma validação foi enfraquecida. A matriz do CI tem Windows só em 22.13.0 e 24 (decisão anterior do `ci.yml`), então não há execução de Node 26 no Windows.
+**Lacuna registrada e coberta.** O push na `main` não dispara os jobs de mutação. A evidência equivalente tem duas partes. Primeiro, o workflow 46987393902 rodou **no mesmo SHA** com todos os jobs. Segundo, a homologação local reexecutou no SHA da `main` as mutações do ciclo de vida nas três versões (36/36 mortas) e a campanha da autorização (3.202 mutações, nenhuma sobrevivente; seção 2). Nenhuma validação foi enfraquecida. A matriz do CI tem Windows só em 22.13.0 e 24 (decisão anterior do `ci.yml`), então não há execução de Node 26 no Windows.
 
 ## 4. Critérios de saída do B2 ([[PLAN-V05-B2]])
 

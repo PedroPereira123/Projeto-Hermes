@@ -1,0 +1,68 @@
+{
+ "total": 86,
+ "byStatus": {
+  "EQUIVALENTE": 12,
+  "MORTA": 74
+ },
+ "byKind": {
+  "campo-papel": {
+   "EQUIVALENTE": 10,
+   "MORTA": 18
+  },
+  "autoria": {
+   "MORTA": 18
+  },
+  "origem": {
+   "MORTA": 3
+  },
+  "historico": {
+   "MORTA": 3
+  },
+  "completude": {
+   "MORTA": 5
+  },
+  "transicao": {
+   "MORTA": 1
+  },
+  "papel": {
+   "EQUIVALENTE": 1,
+   "MORTA": 3
+  },
+  "selo": {
+   "MORTA": 1
+  },
+  "servidor": {
+   "MORTA": 3,
+   "EQUIVALENTE": 1
+  },
+  "condicao": {
+   "MORTA": 18
+  },
+  "propriedade": {
+   "MORTA": 1
+  }
+ },
+ "killedBy": {
+  "geradosApenas": 7,
+  "E1Matriz": 29,
+  "ambos": 7,
+  "outros": 31
+ },
+ "survivors": [],
+ "timeouts": [],
+ "invalid": [],
+ "equivalent": {
+  "fp-trava:supervision:notSupervisorOfTarget:create+update:collaborator": "base-domina: collaborator: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:supervision:notSupervisorOfTarget:create+update:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:supervision:recordOfAnotherAccount:update:owner": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:supervision:recordOfAnotherAccount:update:admin": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:supervision:recordOfAnotherAccount:update:collaborator": "base-domina: collaborator: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:supervision:recordOfAnotherAccount:update:observer": "base-domina: observer: alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:owner": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:admin": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:collaborator": "Trava relacional do B2: a condição começa por role === 'agent' e é falsa para todo papel humano (provado em tests/v05-b2-authorization-expectations.test.mjs, 'equivalências'); tirar o papel humano da trava não muda nenhuma decisão.",
+  "fp-trava:learningLog:learningOfAnotherAgent:create+update:observer": "base-domina: observer: criação: o papel não consta de create; alteração: nenhum campo da trava admite o papel (nos estados em que a trava vale)",
+  "codigo:15:papel": "A tabela já restringe a criação de projetos ao proprietário (projects.create).",
+  "codigo:23:servidor": "Sem o desvio, identificador e campo fixo caem em \"Campo sem regra\" e continuam negados."
+ }
+}

@@ -9,7 +9,11 @@ Executada numa worktree isolada exatamente no SHA `2c7aa63a7fa3697c60e9c9ad4c654
 | `03-contrato-reaudit4-node*.txt` | contrato independente da reauditoria 4: 2/2 |
 | `04-mutacoes-ciclo-vida-node*.tsv` | 12/12 mortas nas três versões |
 | `05-navegador.txt`, `06-smoke.txt` | 37/37; smoke aprovado |
-| `07-mutacoes-autorizacao/` | campanha Default Deny no SHA da `main` (o push na `main` não a dispara no CI) |
+| `07-mutacoes-autorizacao/` | campanha Default Deny no SHA da `main` (o push na `main` não a dispara no CI), Node 24.23.0: **3.202 mutações, 3.006 mortas, 196 equivalentes, 0 sobreviventes, 0 tempo esgotado, 0 inválidas**. Executada em duas partes (ver abaixo) |
 | `resumo-homologacao.txt` | saída resumida do roteiro |
+
+### Campanha da autorização em duas partes
+
+A primeira execução foi interrompida pelo limite de tempo do ambiente depois de registrar 3.116 mutações (2.932 mortas, 184 equivalentes, nenhum outro resultado). A mutação em andamento no momento da interrupção não chegou a ser registrada. A worktree ficou com a tabela mutada: ela foi restaurada com `git checkout` e a worktree voltou a ficar limpa. As 86 mutações restantes (a diferença entre `MUTATION_LIST=1` e as já registradas, incluindo a interrompida) rodaram pelo filtro de identificadores do próprio `table-mutations.mjs`: 74 mortas e 12 equivalentes (`parte2-86-restantes-summary.json`, saída original do roteiro, com as justificativas das equivalentes). `table-mutations.tsv` e `table-mutations-summary.json` consolidam as duas partes: cada um dos 3.202 identificadores da lista aparece exatamente uma vez. No resumo consolidado, `equivalent` lista os identificadores. As justificativas estão no próprio roteiro (`EQUIVALENT` e `classify`), igual ao CI.
 
 Relatório: `vault/06 - Audits/ENCERRAMENTO_B2_V05.md`.

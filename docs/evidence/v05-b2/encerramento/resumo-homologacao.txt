@@ -12,3 +12,4 @@ reaudit4 26.14.0 status=0 ℹ tests 2 ℹ pass 2 ℹ fail 0
 mutacoes-ciclo-vida 26.14.0 status=0 12 / 12
 navegador status=0   37 passed (44.3s)
 smoke status=0 Navegador: associação, links, histórico, exportação, diffs, aprovação, recarga, troca de projeto, tema e menu móvel verificados.
+mutacoes-autorizacao (duas partes, consolidado) total=3202 MORTA=3006 EQUIVALENTE=196 sobreviventes=0 tempo=0 invalidas=0
