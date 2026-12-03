@@ -1,0 +1,8 @@
+Verificação de integridade da campanha consolidada (SHA 2c7aa63, Node 24.23.0), 2026-12-03
+
+Lista de referência: MUTATION_LIST=1 de scripts/meta-audit/table-mutations.mjs numa worktree nova em 2c7aa63 = 3202 identificadores, todos distintos.
+table-mutations.tsv: 3202 linhas de dados, 3202 identificadores distintos (sem duplicidade), conjunto idêntico à lista de referência; 7 colunas em todas as linhas.
+Resultados: MORTA 3006, EQUIVALENTE 196, SOBREVIVEU 0, TEMPO ESGOTADO 0, INVALIDA 0. Toda mutação morta registra ao menos uma suíte detectora.
+Equivalentes: as 196 do TSV são exatamente as de table-mutations-summary.json.
+Justificativas: equivalentes-justificativas.tsv, gerado pela própria regra do roteiro (EQUIVALENT[id] || classify(id) de equivalences.mjs; cópia temporária do roteiro com uma linha de impressão, removida depois). 196/196 com justificativa; as 12 da parte 2 coincidem com o resumo original do roteiro.
+Reexecução das 196 equivalentes numa worktree nova em 2c7aa63 (reexecucao-equivalentes.*): 196/196 EQUIVALENTE, nenhuma morta, sobrevivente, inválida ou com tempo esgotado. A reexecução também foi feita em duas partes (172 + 24) por causa do limite de tempo do ambiente; a tabela interrompida foi restaurada com git checkout e a worktree conferida limpa.
