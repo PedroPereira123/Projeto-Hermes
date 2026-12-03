@@ -7,3 +7,7 @@
 - Próximo delta documental: restore/autoridade, gate de escrita, fronteira e egress, idempotência e prova do SHA. Reconciliar base autorizada do PR #19. Manter P06 para G2 e não expor fila quando indefinida.
 
 [Parecer](../06%20-%20Audits/INDEPENDENT_REVIEW_B3_PLAN_V05.md) · [Matriz](../../docs/evidence/independent-b3-plan/MATRIZ.md) · [Handoff](../09%20-%20Handoffs/INDEPENDENT_REVIEW_HANDOFF_B3_PLAN_V05.md)
+
+## Revisão dirigida de `4ed62c4`
+
+A sequência incremental M1–M4 preserva os gates. O recorte de M1 é adequado sob seus controles e a autorização do proprietário. Restam R1-01 a R1-04 para congelar os contratos de G1 e M2. Retomar pelo parecer dirigido, aplicar a correção somente nesses contratos e devolver uma matriz curta de provas. Manter a fila fora de M1/M2 e D10 no G2. [Reauditoria R1](../06%20-%20Audits/INDEPENDENT_REAUDIT_B3_PLAN_V05_R1.md)
