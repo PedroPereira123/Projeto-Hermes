@@ -101,7 +101,7 @@ Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://gi
 
 ### T6 — execução autorizada em 27/12/2026
 
-[Registro parcial de T6-0, decisões e obrigações adiadas](evidence/t6/t6-execution-checkpoint.md). Os documentos de transição abaixo preservam a situação anterior à autorização.
+[Registro parcial de T6-0, decisões e obrigações adiadas](evidence/t6/t6-execution-checkpoint.md). [Proposta de integração futura do upstream](evidence/t6/t6-upstream-integration-proposal.md). Os documentos de transição abaixo preservam a situação anterior à autorização.
 
 ### T6 — transição (preparação)
 

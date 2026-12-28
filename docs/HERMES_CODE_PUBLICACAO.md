@@ -124,3 +124,15 @@ O original e a cópia têm checksums diferentes mesmo sem máscara, por causa da
 - O texto da auditoria `AUDIT-ARCH-HERMES-T3` não foi autorizado, e só a ficha dela está aqui.
 - Os documentos históricos foram preservados como estavam. Onde um deles diz "não publicado" ou "aguarda homologação", vale o estado do [índice](HERMES_CODE_GOVERNANCA.md).
 - Esta branch é documental. Ela não foi integrada à `main`, e nenhum PR, tag ou release foi criado.
+
+## 6. Adendo de execução T6-0
+
+O inventário anterior registra a transição. Este adendo identifica os textos vigentes após a definição da branch e o aceite de RR-04. Os hashes SHA-256 se referem aos bytes do Git, com fim de linha LF. O relatório não inclui o próprio hash.
+
+| Documento | SHA-256 |
+| --- | --- |
+| [Índice](HERMES_CODE_GOVERNANCA.md) | `46eb4de8df29ff33783b40530f2ac582b01ebbef01654457ea5450e7c2a329a1` |
+| [Checkpoint](evidence/t6/t6-execution-checkpoint.md) | `08cd5b57543f522013b0941f5c81b8c6d91a3f603212128461a4e69ed7846360` |
+| [Proposta futura](evidence/t6/t6-upstream-integration-proposal.md) | `5d3e9b95b1ac95536ca9c8fad2b4043a33ba296eec77790b1aecb4fdc031db26` |
+
+As referências ao upstream identificam mudanças públicas para avaliação. O registro não publica o inventário privado, diagnósticos operacionais, resultados brutos ou dados de perfil.
