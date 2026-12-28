@@ -1,15 +1,15 @@
 # Hermes Code — índice de governança
 
-**Estado em 27/12/2026:** T1, T2, T3, T4 e T5 homologadas por Pedro · `T6 = PREPARADA — AGUARDANDO AUTORIZAÇÃO HUMANA`
+**Estado em 27/12/2026:** T1, T2, T3, T4 e T5 homologadas por Pedro · `T6-0 = EM EXECUÇÃO`
 
-Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://github.com/PedroPereira123/hermes-code). O próximo orquestrador começa pelo [handoff](evidence/t6/HANDOFF_T6_CODEX.md).
+Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://github.com/PedroPereira123/hermes-code). Para retomar, leia o [registro de execução](evidence/t6/t6-execution-checkpoint.md) e o [handoff](evidence/t6/HANDOFF_T6_CODEX.md).
 
 | Etapa | Código homologado | CI |
 | --- | --- | --- |
 | T4 | `be798a869033c54d82ea5be300889685d2bb7332`, branch `t4/hermes-evidence-governance` | ver a [decisão T4](evidence/t4/t4-homologation-decision-2026-12-27.md) |
 | T5 | `881f7225e6b7374a3c8d0df272fb0c024be5a6ad`, branch `t5/hermes-memory-sources` | [run 52176799717](https://github.com/PedroPereira123/hermes-code/actions/runs/52176799717) |
 
-**Continua sem autorização:** implementar a T6, dado ou credencial real, sync, escrita externa, `R8`, merge, PR, tag, release, deploy e distribuição.
+**Continua sem autorização:** implementar fora de T6-D1 e da lista da seção 8.1, executar o piloto ou o importador, usar dado ou credencial real, sync, escrita externa, `R8`, merge, PR, tag, release, deploy e distribuição.
 
 ## Documentos
 
@@ -98,6 +98,10 @@ Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://gi
 | T5 — Matriz de Prontidão, Superfícies, Aceite e Obrigações Residuais | [`t5-readiness-and-acceptance-matrix.md`](evidence/t5/t5-readiness-and-acceptance-matrix.md) | [link](https://github.com/PedroPereira123/Projeto-Hermes/blob/474d8f9b9d11468fbf990dcce1ca86c909653916/docs/evidence/t5/t5-readiness-and-acceptance-matrix.md) |
 | PROMPT_MESTRE_T5.md | [`PROMPT_MESTRE_T5.md`](evidence/t5/PROMPT_MESTRE_T5.md) | [link](https://github.com/PedroPereira123/Projeto-Hermes/blob/474d8f9b9d11468fbf990dcce1ca86c909653916/docs/evidence/t5/PROMPT_MESTRE_T5.md) |
 | Decisão Formal de Homologação Humana — Hermes Code T5 | [`t5-homologation-decision-2026-12-27.md`](evidence/t5/t5-homologation-decision-2026-12-27.md) | [link](https://github.com/PedroPereira123/Projeto-Hermes/blob/474d8f9b9d11468fbf990dcce1ca86c909653916/docs/evidence/t5/t5-homologation-decision-2026-12-27.md) |
+
+### T6 — execução autorizada em 27/12/2026
+
+[Registro parcial de T6-0, decisões e obrigações adiadas](evidence/t6/t6-execution-checkpoint.md). Os documentos de transição abaixo preservam a situação anterior à autorização.
 
 ### T6 — transição (preparação)
 
