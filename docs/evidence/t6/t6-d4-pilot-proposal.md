@@ -1,6 +1,7 @@
 # T6-D4 — Proposta de autorização do piloto real
 
 - **Data:** 29/12/2026
+- **Versão:** 2, posterior à homologação
 - **Situação:** **PROPOSTA. NÃO AUTORIZADA.** Nenhum dado real entra no Hermes antes da decisão de Pedro.
 - **Piloto proposto:** o laboratório de imagem de um jogo autoral de Pedro, chamado aqui de laboratório.
 - **Muda em relação ao plano original:** a matriz previa o Capital SP ERP. Este piloto o substitui, porque não envolve clientes, dados de terceiros nem operação de negócio.
@@ -8,6 +9,27 @@
 ## 1. Pedido
 
 Autorizar **um** projeto real no Hermes Code, nesta máquina, por **14 dias**, com uma pessoa. Ao fim, Pedro decide entre encerrar, prorrogar ou ampliar.
+
+**Objetivo:** conduzir a etapa de base do laboratório (inventário das máquinas, escolha e versão das ferramentas, critérios de avaliação) e os primeiros experimentos de imagem, até um portão decidido por Pedro.
+
+### Onde cada coisa fica
+
+| Fonte | Guarda | Papel do Hermes |
+| --- | --- | --- |
+| Repositório Git próprio e **privado** | Código, cenas, configurações, capturas e registros curtos em Markdown | Aponta para commits. Nunca é a única cópia |
+| Notion | Direção autoral e planejamento | Nenhum acesso pelo produto |
+| Hermes | Andamento, critérios, evidências por SHA-256 e decisões | Apoio. Sem ele, o projeto continua |
+
+Criar o repositório privado faz parte do pedido. Ele não se mistura com os do Hermes. Os agentes trabalham em uma branch própria, só nessa pasta, com acesso limitado. Integrar na principal cabe a Pedro.
+
+### Duas máquinas, um só Hermes
+
+| Máquina | Faz | Não faz |
+| --- | --- | --- |
+| Notebook | Hermes, coordenação, documentos, revisão, testes sem imagem | Medir desempenho gráfico nem aprovar imagem |
+| Computador de mesa | Motor gráfico, modelagem, capturas, vídeos e medições | Ter uma segunda cópia do Hermes |
+
+As duas se encontram só pelo Git: o computador de mesa envia capturas e medições em commits, e o Hermes registra os hashes. O uso do Hermes em duas máquinas continua adiado por `T6-D7`. A divisão será confirmada pelo inventário, porque a capacidade do computador de mesa ainda não foi medida.
 
 ## 2. Dados
 
@@ -28,8 +50,8 @@ São as sete da [matriz](t6-readiness-and-acceptance-matrix.md), seção 5.1. To
 
 | # | Condição | Hoje |
 | --- | --- | --- |
-| 1 | T6 homologada, com `A7`, `A8`, `A9` e `A10` aprovados | **Falta** a homologação e o ensaio `A8` nesta máquina |
-| 2 | Hermes sem exposição fora da instalação local | Provado na CI. Repetir na máquina |
+| 1 | T6 homologada, com `A7`, `A8`, `A9` e `A10` aprovados | Homologada. **Falta** o ensaio `A8` nesta máquina |
+| 2 | Hermes sem exposição fora da instalação local | Provado na CI. Na máquina, o servidor escuta só o endereço local |
 | 3 | Frase guardada fora da máquina, com recuperação ensaiada | **Falta** |
 | 4 | Windows ainda com correções de segurança, conferido na máquina | **Falta** conferir |
 | 5 | Categorias de dado autorizadas por escrito | **Falta.** A proposta é a seção 2 |
@@ -43,8 +65,10 @@ Além das sete, o [ensaio sintético](t6-synthetic-rehearsal.md) precisa ter sid
 1. Trabalhar só com o volume cifrado aberto e desmontá-lo ao terminar.
 2. Um backup por dia de uso e uma cópia do contêiner por semana em outro disco.
 3. Restaurar um backup no terceiro dia e conferir o projeto.
-4. Ler a prévia inteira antes de aprovar cada briefing.
+4. Ler a prévia inteira antes de aprovar cada briefing. O envio direto à conversa é recusado (`ENS-01`): exportar e colar.
 5. Manter fora do Hermes um registro simples do andamento, para voltar atrás sem depender dele.
+6. Abrir as conversas com acesso limitado, nunca com acesso total.
+7. Uma entrega gráfica só é aprovada com captura real feita no computador de mesa. Compilar não basta.
 
 ## 5. Parar na hora
 

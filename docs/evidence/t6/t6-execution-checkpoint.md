@@ -1,6 +1,10 @@
 # Hermes Code · Execução da T6
 
-27 a 29/12/2026 · Registro posterior ao pacote de transição. Situação atual: **T6 = TECNICAMENTE CONCLUÍDA — AGUARDANDO HOMOLOGAÇÃO HUMANA** no [SHA d91066fa](https://github.com/PedroPereira123/hermes-code/commit/d91066fa20a031a53e290e2101750c0c35d7e907). Resultados no [dossiê](../../../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md). O [handoff](HANDOFF_T6_CODEX.md) e a [matriz auditada](t6-readiness-and-acceptance-matrix.md) preservam o contexto anterior à ordem de execução. A ordem integral fica no Notion privado.
+27 a 29/12/2026 · Registro posterior ao pacote de transição. Situação atual: **T6 = HOMOLOGADA** em 29/12/2026, só para uso pessoal com dados sintéticos ([decisão](t6-homologation-decision-2026-12-29.md)), no [SHA d91066fa](https://github.com/PedroPereira123/hermes-code/commit/d91066fa20a031a53e290e2101750c0c35d7e907). Resultados no [dossiê](../../../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md). O [handoff](HANDOFF_T6_CODEX.md) e a [matriz auditada](t6-readiness-and-acceptance-matrix.md) preservam o contexto anterior à ordem de execução. A ordem integral fica no Notion privado.
+
+## Depois da homologação
+
+Regime de validação operacional, sem desenvolvimento contínuo e sem T7. O aplicativo está instalado e a etapa A do ensaio está parcial ([registro](t6-local-installation-and-rehearsal-2026-12-29.md)). Próximos passos: decisões de Pedro na tela, passo 12, etapa B com VeraCrypt após confirmação específica e decisão sobre a [proposta T6-D4](t6-d4-pilot-proposal.md).
 
 ## Decisões e escopo
 

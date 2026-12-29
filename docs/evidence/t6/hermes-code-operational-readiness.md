@@ -1,16 +1,16 @@
 # Hermes Code — Matriz de prontidão operacional
 
 - **Data:** 2026-12-29
-- **Retrato de:** `d91066fa20a031a53e290e2101750c0c35d7e907`, T6 tecnicamente concluída e aguardando homologação humana
+- **Retrato de:** `d91066fa20a031a53e290e2101750c0c35d7e907`, T6 homologada em 29/12/2026 para uso pessoal com dados sintéticos
 - **Regra:** concluir a T6 não autoriza produção. Cada linha abaixo é uma decisão diferente.
 
 ## 1. As dimensões, separadas
 
 | Dimensão | Hoje | Falta | Quem decide |
 | --- | --- | --- | --- |
-| **Conclusão técnica do roteiro** | T0–T5 homologadas. T6 concluída tecnicamente | Homologação | Pedro |
+| **Conclusão técnica do roteiro** | T0–T6 homologadas. [Decisão da T6](t6-homologation-decision-2026-12-29.md) | Nada. Não há T7 autorizada | Pedro |
 | **Conclusão do escopo funcional autorizado** | Completa para T1–T6. Itens do Plano v0.2 sem etapa foram adiados por `T6-D7` | Nada nesta etapa | Pedro |
-| **Uso pessoal com dado sintético** | Aplicativo próprio provado em Windows descartável, com perfil separado do T3 Code. [Kit](t6-operational-kit.md) e [roteiro](t6-synthetic-rehearsal.md) prontos | Homologação e confirmação de Pedro para instalar | Pedro |
+| **Uso pessoal com dado sintético** | Aplicativo próprio provado em Windows descartável, com perfil separado do T3 Code. Instalado na máquina de Pedro, com a [etapa A do ensaio](t6-local-installation-and-rehearsal-2026-12-29.md) parcial | Decisões de Pedro no ensaio e a etapa B | Pedro |
 | **Uso com dado real** | **Não pronto e proibido**. [Proposta de piloto](t6-d4-pilot-proposal.md) escrita, não autorizada | As sete condições da [matriz](t6-readiness-and-acceptance-matrix.md), seção 5.1: entre elas `DA-05` na máquina-alvo, frase guardada fora dela, sistema operacional com correções e prova de que não há acesso remoto | Pedro, `T6-D3` e `T6-D4` |
 | **Distribuição a terceiros** | **Não pronto e proibido** | Marca própria, licenças, assinatura, canal de atualização, suporte | Pedro, decisão própria de release |
 | **Produção** (rede, várias pessoas, operação contínua) | **Não pronto e fora do roteiro** | Nova arquitetura de isolamento (`DA-01`), operação, monitoramento, resposta a incidente | Pedro, novo roteiro |
@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | Roteiro, atividades, dependências, progresso | Homologada | Web |
 | Revisão, aprovação, decisões, evidências | Homologada | Uma pessoa decide |
-| Briefing com prévia, consentimento e hash | Homologada | Só o canal do briefing é governado |
+| Briefing com prévia, consentimento e hash | Homologada | Só o canal do briefing é governado. O envio direto a uma conversa de Claude ou Codex é recusado (`ENS-01`): exporte e cole |
 | Vínculo com conversas, continuidade e handoff | Homologada | Um ambiente. Relação entre ambientes depende de `R8` |
 | Observação de Git, CI e terminal | Homologada | Somente leitura |
 | Fontes externas por referência | Homologada | Só cofre sintético |

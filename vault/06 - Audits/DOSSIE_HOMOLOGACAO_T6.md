@@ -3,7 +3,7 @@ id: DOSSIE-HOMOLOGACAO-T6
 title: "Dossiê de Homologação T6 — Hermes Code"
 type: audit
 status: final-reviewed
-gate_status: AGUARDANDO_HOMOLOGACAO_HUMANA
+gate_status: HOMOLOGADA
 created: 2026-12-28
 updated: 2026-12-29
 baseline_sha: 881f7225e6b7374a3c8d0df272fb0c024be5a6ad
@@ -16,7 +16,9 @@ authors: [gpt-6.3-astra, claude-opus-5-6]
 
 # Dossiê de Homologação T6 — Hermes Code
 
-29/12/2026 · **`T6 = TECNICAMENTE CONCLUÍDA — AGUARDANDO HOMOLOGAÇÃO HUMANA`**
+29/12/2026 · **`T6 = HOMOLOGADA`** por Pedro, só para uso pessoal com dados sintéticos. Ver a [decisão formal](../../docs/evidence/t6/t6-homologation-decision-2026-12-29.md)
+
+> As seções 1 a 8 preservam o texto apresentado para a decisão, anterior à homologação e à instalação local. O que veio depois está no [registro da instalação e do ensaio](../../docs/evidence/t6/t6-local-installation-and-rehearsal-2026-12-29.md).
 
 A conclusão vale para as ondas T6-0 a T6-5, com dados sintéticos. Ela **não** libera dado real, piloto, distribuição nem produção. Só Pedro homologa.
 

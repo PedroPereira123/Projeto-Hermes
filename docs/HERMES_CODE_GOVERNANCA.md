@@ -1,13 +1,14 @@
 # Hermes Code — índice de governança
 
-**Estado em 29/12/2026:** T1, T2, T3, T4 e T5 homologadas por Pedro · `T6 = TECNICAMENTE CONCLUÍDA — AGUARDANDO HOMOLOGAÇÃO HUMANA`
+**Estado em 29/12/2026:** T1 a T6 homologadas por Pedro. A T6 vale só para uso pessoal com dados sintéticos
 
-Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://github.com/PedroPereira123/hermes-code). Para decidir sobre a T6, leia o [dossiê de homologação](../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md). Para retomar, leia o [registro de execução](evidence/t6/t6-execution-checkpoint.md) e o [handoff](evidence/t6/HANDOFF_T6_CODEX.md).
+Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://github.com/PedroPereira123/hermes-code). A decisão da T6 está [aqui](evidence/t6/t6-homologation-decision-2026-12-29.md), e a base dela, no [dossiê de homologação](../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md). Para retomar, leia o [registro de execução](evidence/t6/t6-execution-checkpoint.md) e o [handoff](evidence/t6/HANDOFF_T6_CODEX.md).
 
 | Etapa | Código homologado | CI |
 | --- | --- | --- |
 | T4 | `be798a869033c54d82ea5be300889685d2bb7332`, branch `t4/hermes-evidence-governance` | ver a [decisão T4](evidence/t4/t4-homologation-decision-2026-12-27.md) |
 | T5 | `881f7225e6b7374a3c8d0df272fb0c024be5a6ad`, branch `t5/hermes-memory-sources` | [run 52176799717](https://github.com/PedroPereira123/hermes-code/actions/runs/52176799717) |
+| T6 | `d91066fa20a031a53e290e2101750c0c35d7e907`, branch `t6/hermes-operational-readiness` | [run 52520732612](https://github.com/PedroPereira123/hermes-code/actions/runs/52520732612) |
 
 **Continua sem autorização:** implementar fora de T6-D1 e da lista da seção 8.1, executar o piloto ou o importador, usar dado ou credencial real, sync, escrita externa, `R8`, merge, PR, tag, release, deploy e distribuição.
 
@@ -103,6 +104,8 @@ Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://gi
 
 | Documento | Arquivo |
 | --- | --- |
+| Decisão formal de homologação da T6 | [`t6-homologation-decision-2026-12-29.md`](evidence/t6/t6-homologation-decision-2026-12-29.md) |
+| Instalação local e ensaio, etapa A | [`t6-local-installation-and-rehearsal-2026-12-29.md`](evidence/t6/t6-local-installation-and-rehearsal-2026-12-29.md) |
 | Dossiê de homologação da T6 | [`DOSSIE_HOMOLOGACAO_T6.md`](../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md) |
 | Auditorias independentes | [`t6-independent-audits.md`](evidence/t6/t6-independent-audits.md) |
 | Prontidão operacional | [`hermes-code-operational-readiness.md`](evidence/t6/hermes-code-operational-readiness.md) |

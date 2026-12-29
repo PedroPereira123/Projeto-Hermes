@@ -153,3 +153,19 @@ Publicado em 29/12/2026, para a decisão de homologação. Os hashes SHA-256 seg
 | [Proposta T6-D4](evidence/t6/t6-d4-pilot-proposal.md) | `44c7717c4ae6c535bbcec786f6324cadd8d057e337679fea379575c1d51b13a0` |
 
 Ficaram só na máquina de Pedro: o instalador, os pedidos feitos aos auditores e as respostas integrais, os logs e o patch da pendência `R99`.
+
+## 8. Adendo da homologação da T6
+
+Publicado em 29/12/2026, depois da decisão de Pedro. Substitui os hashes da seção 7 para os mesmos arquivos. As auditorias não mudaram.
+
+| Documento | SHA-256 |
+| --- | --- |
+| [Índice](HERMES_CODE_GOVERNANCA.md) | `5cc8e2b806348c543bffc21c63ad7129094dad59ebcd673c239d0f5220c82d23` |
+| [Decisão de homologação](evidence/t6/t6-homologation-decision-2026-12-29.md) | `60257ec2e4772641e99455bd13db559f5bcd1b4e00d87ae77b405f4854843965` |
+| [Instalação e ensaio](evidence/t6/t6-local-installation-and-rehearsal-2026-12-29.md) | `f344116fcab178cae254c3ae62f3f93cd5e9ce4893ee14c0ead1e14931bfe80b` |
+| [Dossiê de homologação](../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md) | `11b66256f08e1c6153f92030b9b9ea94df943156bfcd924144f4ebef59a9a034` |
+| [Checkpoint](evidence/t6/t6-execution-checkpoint.md) | `d4a5929aa72233e309abef73bea9d01c50fa79990c509c9adcce52dab6d2f4e4` |
+| [Prontidão operacional](evidence/t6/hermes-code-operational-readiness.md) | `65990720ec528a780a25b38356af6b229093159de3e0a247d936060bbaa2c36e` |
+| [Kit de instalação](evidence/t6/t6-operational-kit.md) | `8c87a9ce9ea61bed5ace5d128bf119d9bb5becb9ceb331e4318e53ae680106c2` |
+| [Ensaio sintético](evidence/t6/t6-synthetic-rehearsal.md) | `e4c7cc68ae5549b97d760bb3b56e70d34ab1e77294b4bc17d876020f6379a7cf` |
+| [Proposta T6-D4](evidence/t6/t6-d4-pilot-proposal.md) | `3bab6b81b3bd9d38ca1e43bc035bf5c7537cecb339d20a8499760604f93e028b` |

@@ -1,7 +1,7 @@
 # T6 — Ensaio funcional com o Laboratório Vila do Farol
 
 - **Data:** 29/12/2026
-- **Situação:** `NOT_RUN`. Só começa depois da homologação da T6 e da confirmação de Pedro para instalar.
+- **Situação:** etapa A **parcial** em 29/12/2026. Faltam as decisões de Pedro (passos 9, 10 e 12). Etapa B `NOT_RUN`. Ver o [resultado](t6-local-installation-and-rehearsal-2026-12-29.md).
 - **Representa:** o trabalho do laboratório de imagem, a primeira etapa de um jogo autoral: experimentos comparáveis, portões de avaliação, decisões registradas e capturas como evidência.
 - **Material:** inventado. Nenhum nome, texto, regra ou imagem do jogo foi usado.
 

@@ -2,7 +2,7 @@
 
 - **Data:** 29/12/2026
 - **Versão:** `hermes-code` @ `d91066fa20a031a53e290e2101750c0c35d7e907`
-- **Situação:** preparado. **Nada foi instalado.** Instalar o aplicativo ou o VeraCrypt exige uma confirmação específica de Pedro para cada um, e só depois da homologação da T6.
+- **Situação:** T6 homologada. **Aplicativo instalado em 29/12/2026**, com autorização de Pedro ([registro](t6-local-installation-and-rehearsal-2026-12-29.md)). **VeraCrypt baixado e conferido, não instalado:** exige confirmação específica.
 - **Dados:** somente sintéticos.
 
 O uso diário, as cópias e a recuperação estão no [manual pessoal](https://github.com/PedroPereira123/hermes-code/blob/d91066fa20a031a53e290e2101750c0c35d7e907/docs/internals/22_hermes-manual-pessoal.md). Aqui fica o que é próprio desta instalação.
@@ -18,7 +18,7 @@ O uso diário, as cópias e a recuperação estão no [manual pessoal](https://g
 | Assinatura | nenhuma (`RR-04` aceito por escrito) |
 | Publicado | não. O binário fica só nesta máquina |
 
-O binário da CI é outro: duas compilações do mesmo código não geram os mesmos bytes. As provas da CI valem para o código deste SHA, não para este arquivo. **Este arquivo nunca foi aberto.** A primeira abertura dele é o próprio ensaio.
+O binário da CI é outro: duas compilações do mesmo código não geram os mesmos bytes. As provas da CI valem para o código deste SHA, não para este arquivo. A primeira abertura deste arquivo foi o próprio ensaio, em 29/12/2026.
 
 Antes de instalar, confira:
 
