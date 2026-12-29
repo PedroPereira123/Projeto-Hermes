@@ -1,8 +1,8 @@
 # Hermes Code — índice de governança
 
-**Estado em 27/12/2026:** T1, T2, T3, T4 e T5 homologadas por Pedro · `T6-0 = EM EXECUÇÃO`
+**Estado em 29/12/2026:** T1, T2, T3, T4 e T5 homologadas por Pedro · `T6 = TECNICAMENTE CONCLUÍDA — AGUARDANDO HOMOLOGAÇÃO HUMANA`
 
-Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://github.com/PedroPereira123/hermes-code). Para retomar, leia o [registro de execução](evidence/t6/t6-execution-checkpoint.md) e o [handoff](evidence/t6/HANDOFF_T6_CODEX.md).
+Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://github.com/PedroPereira123/hermes-code). Para decidir sobre a T6, leia o [dossiê de homologação](../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md). Para retomar, leia o [registro de execução](evidence/t6/t6-execution-checkpoint.md) e o [handoff](evidence/t6/HANDOFF_T6_CODEX.md).
 
 | Etapa | Código homologado | CI |
 | --- | --- | --- |
@@ -101,7 +101,16 @@ Este é o ponto de entrada no GitHub. O código fica em [hermes-code](https://gi
 
 ### T6 — execução autorizada em 27/12/2026
 
-[Registro parcial de T6-0, decisões e obrigações adiadas](evidence/t6/t6-execution-checkpoint.md). [Proposta de integração futura do upstream](evidence/t6/t6-upstream-integration-proposal.md). Os documentos de transição abaixo preservam a situação anterior à autorização.
+| Documento | Arquivo |
+| --- | --- |
+| Dossiê de homologação da T6 | [`DOSSIE_HOMOLOGACAO_T6.md`](../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md) |
+| Auditorias independentes | [`t6-independent-audits.md`](evidence/t6/t6-independent-audits.md) |
+| Prontidão operacional | [`hermes-code-operational-readiness.md`](evidence/t6/hermes-code-operational-readiness.md) |
+| Kit de instalação pessoal | [`t6-operational-kit.md`](evidence/t6/t6-operational-kit.md) |
+| Ensaio funcional sintético | [`t6-synthetic-rehearsal.md`](evidence/t6/t6-synthetic-rehearsal.md) |
+| Proposta T6-D4, do piloto real | [`t6-d4-pilot-proposal.md`](evidence/t6/t6-d4-pilot-proposal.md) |
+
+[Registro de execução, decisões e obrigações adiadas](evidence/t6/t6-execution-checkpoint.md). [Proposta de integração futura do upstream](evidence/t6/t6-upstream-integration-proposal.md). Os documentos de transição abaixo preservam a situação anterior à autorização.
 
 ### T6 — transição (preparação)
 

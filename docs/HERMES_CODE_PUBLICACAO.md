@@ -136,3 +136,20 @@ O inventário anterior registra a transição. Este adendo identifica os textos 
 | [Proposta futura](evidence/t6/t6-upstream-integration-proposal.md) | `5d3e9b95b1ac95536ca9c8fad2b4043a33ba296eec77790b1aecb4fdc031db26` |
 
 As referências ao upstream identificam mudanças públicas para avaliação. O registro não publica o inventário privado, diagnósticos operacionais, resultados brutos ou dados de perfil.
+
+## 7. Adendo de encerramento técnico da T6
+
+Publicado em 29/12/2026, para a decisão de homologação. Os hashes SHA-256 seguem a regra da seção 6 e substituem os dela para os mesmos arquivos e o da prontidão na seção 3.2.
+
+| Documento | SHA-256 |
+| --- | --- |
+| [Índice](HERMES_CODE_GOVERNANCA.md) | `16bc32b34eda8ac26995f736cf63cee81aedee4e173940c07a57444f1930ee62` |
+| [Dossiê de homologação](../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md) | `66c6b09a850197e340ec10ee7f0226fe63bdb59e7a5203c12bc6a4539ee15f10` |
+| [Checkpoint](evidence/t6/t6-execution-checkpoint.md) | `f71902d04f8cafc7d4a108dcca0c9a372b3e2e458193e8edb4bba767fb31e1af` |
+| [Auditorias](evidence/t6/t6-independent-audits.md) | `c5ddf9612aadcc8b7059dcf672ebee60b7e8eb7df6e6cd2ba38926ebfd96c6de` |
+| [Prontidão operacional](evidence/t6/hermes-code-operational-readiness.md) | `766d04830b4f330d5c161f73eb3e7f03163ea99ff125ddc2de6fa558be0e2eee` |
+| [Kit de instalação](evidence/t6/t6-operational-kit.md) | `0db91bb8cb5e3cdb37322323fc37a920b6efbe49ab64c1608f0a37c932be60c3` |
+| [Ensaio sintético](evidence/t6/t6-synthetic-rehearsal.md) | `92a8275cfacda218fd72fb3f4626d851ef484a3c2f17da5ecbbe84eafbcff0d7` |
+| [Proposta T6-D4](evidence/t6/t6-d4-pilot-proposal.md) | `44c7717c4ae6c535bbcec786f6324cadd8d057e337679fea379575c1d51b13a0` |
+
+Ficaram só na máquina de Pedro: o instalador, os pedidos feitos aos auditores e as respostas integrais, os logs e o patch da pendência `R99`.

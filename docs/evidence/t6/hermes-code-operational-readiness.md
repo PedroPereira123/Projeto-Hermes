@@ -1,17 +1,17 @@
 # Hermes Code — Matriz de prontidão operacional
 
-- **Data:** 2026-12-27
-- **Retrato de:** `881f7225e6b7374a3c8d0df272fb0c024be5a6ad`, T5 homologada, T6 não iniciada
+- **Data:** 2026-12-29
+- **Retrato de:** `d91066fa20a031a53e290e2101750c0c35d7e907`, T6 tecnicamente concluída e aguardando homologação humana
 - **Regra:** concluir a T6 não autoriza produção. Cada linha abaixo é uma decisão diferente.
 
 ## 1. As dimensões, separadas
 
 | Dimensão | Hoje | Falta | Quem decide |
 | --- | --- | --- | --- |
-| **Conclusão técnica do roteiro** | T0–T5 homologadas | T6 de ponta a ponta e homologação | Pedro, `T6-D1` e homologação |
-| **Conclusão do escopo funcional autorizado** | Completa para T1–T5. Itens do Plano v0.2 ficaram sem etapa | Decidir a lacuna (`T6-D7`) | Pedro |
-| **Uso pessoal com dado sintético** | Possível pelo código-fonte, em perfil isolado. O aplicativo empacotado **não** está pronto: ainda se identifica como T3 Code e usa a pasta padrão dele | `T6-1` | Pedro, `T6-D2` |
-| **Uso com dado real** | **Não pronto e proibido** | As sete condições da [matriz](t6-readiness-and-acceptance-matrix.md), seção 5.1: entre elas `DA-05` na máquina-alvo, frase guardada fora dela, sistema operacional com correções e prova de que não há acesso remoto | Pedro, `T6-D3` e `T6-D4` |
+| **Conclusão técnica do roteiro** | T0–T5 homologadas. T6 concluída tecnicamente | Homologação | Pedro |
+| **Conclusão do escopo funcional autorizado** | Completa para T1–T6. Itens do Plano v0.2 sem etapa foram adiados por `T6-D7` | Nada nesta etapa | Pedro |
+| **Uso pessoal com dado sintético** | Aplicativo próprio provado em Windows descartável, com perfil separado do T3 Code. [Kit](t6-operational-kit.md) e [roteiro](t6-synthetic-rehearsal.md) prontos | Homologação e confirmação de Pedro para instalar | Pedro |
+| **Uso com dado real** | **Não pronto e proibido**. [Proposta de piloto](t6-d4-pilot-proposal.md) escrita, não autorizada | As sete condições da [matriz](t6-readiness-and-acceptance-matrix.md), seção 5.1: entre elas `DA-05` na máquina-alvo, frase guardada fora dela, sistema operacional com correções e prova de que não há acesso remoto | Pedro, `T6-D3` e `T6-D4` |
 | **Distribuição a terceiros** | **Não pronto e proibido** | Marca própria, licenças, assinatura, canal de atualização, suporte | Pedro, decisão própria de release |
 | **Produção** (rede, várias pessoas, operação contínua) | **Não pronto e fora do roteiro** | Nova arquitetura de isolamento (`DA-01`), operação, monitoramento, resposta a incidente | Pedro, novo roteiro |
 
@@ -25,9 +25,10 @@
 | Vínculo com conversas, continuidade e handoff | Homologada | Um ambiente. Relação entre ambientes depende de `R8` |
 | Observação de Git, CI e terminal | Homologada | Somente leitura |
 | Fontes externas por referência | Homologada | Só cofre sintético |
-| Backup e restauração | Homologada | Em claro sem frase; banco inteiro |
-| Painel no desktop | **Não provado** | Mesmo cliente web, sem teste no Electron |
-| Aplicativo empacotado | **Não pronto** | `T6-1` |
+| Backup e restauração | Concluída na T6 | No pacote, recusa sem frase válida. Banco inteiro |
+| Volume cifrado obrigatório (VeraCrypt) | Concluída na T6 | `NOT_RUN` na máquina de uso (`T6-A8`) |
+| Painel no desktop | Provado no aplicativo instalado | Só na janela do próprio aplicativo |
+| Aplicativo empacotado | Provado na CI | Uso pessoal, sem assinatura (`RR-04`), sem atualização automática |
 | Supervisão e aprendizagem | **Só o modelo** | Escrita negada no servidor, sem tela |
 | Mobile | **Não existe** | Fora do escopo |
 
@@ -38,8 +39,9 @@
 | `R8`, projeto entre ambientes | Adiada (`T5-D2`) | Nova decisão e segundo ambiente |
 | Sync com GitHub ou rede | Adiada (`T5-D3`) | Nova decisão; redação antes de `applyImport` (`T5-A8`) |
 | Escrita externa | Recusada (`T5-D5`) | Nova decisão e controles próprios |
-| Importador do standalone | Sem decisão | `T6-D5` |
-| Duas máquinas físicas, aprendizagem, OpenCode (T5 do Plano v0.2) e supervisão (matriz de paridade do mesmo plano) | Sem decisão | `T6-D7` |
+| Versão pública do produto | Não autorizada | Nova decisão e, antes dela, a correção do `R99`, limite do detector aceito só para uso pessoal |
+| Importador do standalone | Adiado (`T6-D5`) | Nova decisão |
+| Duas máquinas físicas, aprendizagem, OpenCode (T5 do Plano v0.2) e supervisão (matriz de paridade do mesmo plano) | Adiados (`T6-D7`) | Nova decisão |
 | Mobile e acesso remoto | Fora | ADR que trate `DA-01` |
 
 ## 4. Restrições permanentes

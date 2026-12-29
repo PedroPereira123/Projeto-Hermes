@@ -1,29 +1,51 @@
-# Hermes Code · T6-0 em execução
+# Hermes Code · Execução da T6
 
-27/12/2026 · Registro parcial posterior ao pacote de transição. O [handoff](HANDOFF_T6_CODEX.md) e a [matriz auditada](t6-readiness-and-acceptance-matrix.md) preservam o contexto anterior à ordem de execução. A ordem integral fica no Notion privado.
+27 a 29/12/2026 · Registro posterior ao pacote de transição. Situação atual: **T6 = TECNICAMENTE CONCLUÍDA — AGUARDANDO HOMOLOGAÇÃO HUMANA** no [SHA d91066fa](https://github.com/PedroPereira123/hermes-code/commit/d91066fa20a031a53e290e2101750c0c35d7e907). Resultados no [dossiê](../../../vault/06%20-%20Audits/DOSSIE_HOMOLOGACAO_T6.md). O [handoff](HANDOFF_T6_CODEX.md) e a [matriz auditada](t6-readiness-and-acceptance-matrix.md) preservam o contexto anterior à ordem de execução. A ordem integral fica no Notion privado.
 
 ## Decisões e escopo
 
 | Decisão | Registro vigente |
 | --- | --- |
 | T6-D1 | Ondas 0 a 5 autorizadas com a lista fechada e exclusões da seção 8.1, apenas dados sintéticos, uma branch de implementação do fork, CI gratuita, provedores configurados e documentação revisada. Pedro definiu [t6/hermes-operational-readiness](https://github.com/PedroPereira123/hermes-code/tree/t6/hermes-operational-readiness). Primeiro envio no [SHA a5f65c6a](https://github.com/PedroPereira123/hermes-code/commit/a5f65c6a055e3768ad9f9f9f98887a6724c98ac6). |
-| T6-D2 | Uso pessoal, marca própria, sem distribuição nem certificado pago. Pedro aceitou RR-04 por escrito para uso pessoal sem assinatura, com SHA-256, sem distribuição e com possíveis avisos de editor desconhecido. Falta a prova do instalador para A13. |
-| T6-D3 | Avaliar primeiro VeraCrypt. A prova na máquina-alvo e a recuperação permanecem pendentes. A avaliação local não encerra D09 do ADR-V05-005. |
+| T6-D2 | Uso pessoal, marca própria, sem distribuição nem certificado pago. Pedro aceitou RR-04 por escrito para uso pessoal sem assinatura, com SHA-256, sem distribuição e com possíveis avisos de editor desconhecido. A prova do instalador passou na CI. |
+| T6-D3 | Avaliar primeiro VeraCrypt. O mecanismo e a recuperação passaram com VeraCrypt real em um Windows descartável. A prova na máquina-alvo continua pendente e depende de Pedro. A avaliação não encerra D09 do ADR-V05-005. |
 | T6-D4 e D5 da T6 | Piloto e importador adiados. A14 e A16 ficam fora da execução atual. |
 | T6-D6 | Incorporação fora da seção 8.1 adiada. Manter gravação e respostas a diálogos fora de uso por precaução de escopo. Ver [proposta separada e condições para retomada](t6-upstream-integration-proposal.md). |
 | T6-D7 | Registrar itens sem etapa como obrigações futuras. |
 | Regime | REMOTE-FIRST / HUMAN-ON-EXCEPTION, mantido após 05/01/2027 até nova decisão. Custo incremental autorizado de US$ 0. |
 
+## Decisões de convergência de 28 e 29/12/2026
+
+| Decisão de Pedro | Efeito |
+| --- | --- |
+| T6-A10 | Aceitos os limites do detector descritos no manual, os nomes de pastas no histórico e as pastas acima da raiz como confiáveis. Cobertura do detector congelada |
+| O que ainda bloqueia | Regressão da cobertura obrigatória, corrupção de texto, custo inadequado e violação demonstrável de segurança |
+| Independência | Exceção autorizada para encerrar só com o GPT-6.2 Sol. Não foi necessária: o Gemini voltou em 29/12/2026 e cumpre o requisito original |
+| `R99` | Limite do detector aceito em 29/12/2026, só para uso pessoal. Pendência obrigatória antes de uma versão pública |
+| T6-A8 | Encerramento técnico com o ensaio local em `NOT_RUN`. Ele continua obrigatório antes de dado real |
+| T6-A12 | CI toda verde e dois pareceres sem bloqueantes no SHA final continuam obrigatórios |
+| Preparação | Autorizados instalador local, instruções, projeto sintético, roteiro de ensaio e proposta do piloto. Instalar exige confirmação específica |
+
 ## Exceção específica à seção 8.1
 
-Pedro autorizou, exclusivamente em `apps/server/src/preview/ServerBrowser.ts` e `apps/server/src/preview/ServerBrowser.test.ts`, recusar operações de gravação e respostas a diálogos no Hermes empacotado, inclusive pelo visualizador humano, e provar as recusas com testes positivos, negativos e de regressão para A5 e BY-11. Aceitou a indisponibilidade temporária de respostas a diálogos de autenticação nesse navegador. Preservar o comportamento do T3 original. Não incorporar commits upstream, alterar MCP ou contratos nem estender a exceção a outro arquivo. Esta autorização não comprova eficácia.
+Pedro autorizou, exclusivamente em `apps/server/src/preview/ServerBrowser.ts` e `apps/server/src/preview/ServerBrowser.test.ts`, recusar operações de gravação e respostas a diálogos no Hermes empacotado, inclusive pelo visualizador humano, e provar as recusas com testes positivos, negativos e de regressão para A5 e BY-11. Aceitou a indisponibilidade temporária de respostas a diálogos de autenticação nesse navegador. Preservar o comportamento do T3 original. Não incorporar commits upstream, alterar MCP ou contratos nem estender a exceção a outro arquivo. A eficácia foi provada no aplicativo instalado. As limitações continuam: no pacote, o navegador interno não grava nem responde a diálogos, inclusive de autenticação.
 
-## Evidência parcial
+## Ondas
 
-- Conferidas as pontas remotas da T4 e da [T5](https://github.com/PedroPereira123/hermes-code/commit/881f7225e6b7374a3c8d0df272fb0c024be5a6ad), o [run da base](https://github.com/PedroPereira123/hermes-code/actions/runs/52176799717) e os seis hashes publicados da transição. A T5 continua homologada.
-- T6-A1 em andamento. Preparados verificador por lista fechada, testes, catálogo adicional, proposta de proteção em repouso, decisão de empacotamento e workflow. Após revisão, 63 testes locais passaram e quatro mutações foram detectadas por asserção. No ensaio Windows, uma cópia do catálogo chamou o mesmo Vite+ pelo Node. A [primeira CI da T6](https://github.com/PedroPereira123/hermes-code/actions/runs/52209012596) foi iniciada com os 140 alvos históricos e os quatro novos. O disparo por si só não comprova o aceite.
-- T6-A11 com triagem e decisão de adiamento registradas. Na comparação da T5 com [upstream no corte](https://github.com/pingdotgg/t3code/commit/8f9e611cead344e76bdf26e98f219fc817f7b984), a base comum é [40c2f88](https://github.com/pingdotgg/t3code/commit/40c2f88e9d3b7fdb0d60d64d1825a09b99f99009). Foram 103 commits exclusivos do fork e 1.100 do upstream. Triagem por assuntos e caminhos, com leitura dirigida de mudanças. Os 75 itens selecionados por possíveis implicações de segurança receberam classificação de impacto no registro privado. A classificação não equivale a uma auditoria integral. Sem incorporação. O exercício de atualização do ADR-HC-005 continua em aberto.
-- T6-1 a T6-5 aguardam as dependências da seção 5. Não há prova do pacote, isolamento, cifragem física, restauração cruzada ou aceite final. Não há candidato de homologação. O gatilho do primeiro envio corresponde somente à branch definida. Conferir os resultados e tratar falhas antes do avanço.
+| Onda | Resultado | Envios |
+| --- | --- | --- |
+| T6-0 Fundação | Lista fechada de caminhos conferida por script, catálogo de mutações, CI própria e decisões de empacotamento. Triagem do upstream registrada, sem incorporação | [`a5f65c6a`](https://github.com/PedroPereira123/hermes-code/commit/a5f65c6a055e3768ad9f9f9f98887a6724c98ac6), [CI](https://github.com/PedroPereira123/hermes-code/actions/runs/52209012596) |
+| T6-1 Aplicativo | Identidade e perfil próprios, atualização desligada, barreira do navegador interno, instalação e remoção ao lado de um T3 Code sintético | `860441ee`, `e3f8dd1d`, `47349686` |
+| T6-2 Dados em repouso | Backup sem saída em claro, frase só em memória, volume VeraCrypt obrigatório no modo protegido | `d092f91e`, `d351b81b` |
+| T6-3 Recuperação | Cópia antes de migrar, retorno com o aplicativo fechado, restauração entre Windows e Linux | `c4338e22` |
+| T6-4 Condições para dado real | Hermes só na janela local, detector ampliado, avisos e manual pessoal | `c4338e22`, `aa144941` |
+| T6-5 Validação final | Paridade, regressão, mutações, auditorias e dossiê | `efba660c` até `d91066fa` |
+
+Das 52 execuções anteriores da CI nesta branch, 15 terminaram verdes, 22 falharam e 15 foram canceladas, quase sempre por um envio mais novo. Vale a do SHA final.
+
+## Troca de orquestrador
+
+A sessão do Codex (GPT-6.3 Astra) parou pelo limite de uso durante a T6. O Claude Opus 5.6 continuou do mesmo ponto, sem repetir ondas nem mudar decisões. O Gemini não pôde auditar no início: um acesso estava sem cota e o outro exigia compra de créditos, que não foi feita. Voltou em 29/12/2026, sem custo adicional. Grok (xAI) e Composer (Cursor), que não escreveram código da T6, auditaram até o limite semanal deles. O Gemini 4 Neon (Google) e o GPT-6.2 Sol (Codex) deram os pareceres finais, cada um em duas sessões: correção e segurança. Custo adicional: US$ 0.
 
 ## Obrigações futuras
 
